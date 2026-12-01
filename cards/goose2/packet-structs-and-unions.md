@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p08-packet-structs-unions.go, internal/codegen/goose2/runtime/slot_p08-packet-structs-unions.goose, internal/codegen/goose2/slot_p08-packet-structs-unions_test.go, compiler/carries_goose2_p08-packet-structs-unions.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P08PacketStructsUnions(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P08PacketStructsUnions(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P08PacketStructsUnions(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P08PacketStructsUnions(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p08-packet-structs-unions surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY
@@ -59,7 +59,7 @@ Refusals: this card's tokens are `past_end` (a short field), `value_out_of_range
 Tests, in `internal/codegen/goose2/slot_p08-packet-structs-unions_test.go`:
 
 - `TestSlot_Goose2_P08PacketStructsUnions`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p08.goose` beside a `main.goose` that starts with `import .p08;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `/opt/nova/sdk/goose-v2026.2/goose`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p08.goose` beside a `main.goose` that starts with `import .p08;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
   - Assert every field value, the bit count and the bytes in both directions against the public vectors: `encode ArmsDisagree 21 0 1234 5 99` is `ok 16 55c7`; `encode ArmsDisagree 21 1 1234 5 99` is `ok 24 b534c7`; `encode HoldsUneven 21 0 0 1500` is `ok 18 15ee02`; `encode HoldsUneven 21 1 5 1500` is `ok 21 b57217`; `encode HoldsUneven 21 2 123456789012 1500` is `ok 55 550a8d4c5fce5d`; each decode returns the same fields with the untaken `ArmsDisagree` side read back as zero. Then the refusals by status code (table above): a bad union tag (`value_out_of_range`, decoding stops at the tag), a short field (`past_end`), a trailing whole byte (`trailing_data`, taking precedence over nonzero final-byte padding), nonzero terminal padding (`nonzero_padding`), and out-of-domain writer arguments (`invalid_value`: a LEAD of 32, an A of 2048 on the taken side, a TAG of 3 on encode, an arm past its width, a TAIL past its width). Print every verdict, refusals included, and assert the markers on the Go side.
 - `TestSlot_Goose2_P08PacketStructsUnionsNegativeControl`: take the valid wide packet `550a8d4c5fce5d` in memory, drop its last byte, and require the read to refuse as `past_end`, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 

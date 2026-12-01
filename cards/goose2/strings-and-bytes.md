@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p06-strings-bytes.go, internal/codegen/goose2/runtime/slot_p06-strings-bytes.goose, internal/codegen/goose2/slot_p06-strings-bytes_test.go, compiler/carries_goose2_p06-strings-bytes.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P06StringsBytes(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P06StringsBytes(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P06StringsBytes(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P06StringsBytes(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p06-strings-bytes surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY
@@ -63,7 +63,7 @@ Corpus:
 Tests, in `internal/codegen/goose2/slot_p06-strings-bytes_test.go`:
 
 - `TestSlot_Goose2_P06StringsBytes`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p06.goose` beside a `main.goose` that starts with `import .p06;` and does not import `goose2` (generate the Goose source from the corpus in Go), plus any fixture read with `embed_file`, and run it with `goose2run`. `goose2run` also writes `goose2.goose` into the directory, but a Goose program compiles only the files its root imports, so the slot file is compiled alone, as in the trial (an accidental use of a core name fails to compile). Also run `goose check p06.goose` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `/opt/nova/sdk/goose-v2026.2/goose`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p06.goose` beside a `main.goose` that starts with `import .p06;` and does not import `goose2` (generate the Goose source from the corpus in Go), plus any fixture read with `embed_file`, and run it with `goose2run`. `goose2run` also writes `goose2.goose` into the directory, but a Goose program compiles only the files its root imports, so the slot file is compiled alone, as in the trial (an accidental use of a core name fails to compile). Also run `goose check p06.goose` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
   - `chat.bin`: `p06_decode(true, 256, ...)` gives payload `wire parity` and the `.bits` count; `p06_encode` of that payload gives the file's bytes.
   - Every `string.txt` record, asserting status, payload and bit count, and the canonical re-encode.
   - The same payloads as `bytes`: a payload with an interior `00` (for example `41 00 42`, max 16) round-trips through `p06_decode(false, ...)`/`p06_encode(false, ...)`.

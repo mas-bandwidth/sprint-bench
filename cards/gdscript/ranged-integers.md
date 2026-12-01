@@ -11,8 +11,8 @@ tier: pro
 BASE: 9c9067e00273ecbff7c62822594b9cd88437d872
 PATHS: internal/codegen/gdscript/slot_p03-ranged-int.go, internal/codegen/gdscript/runtime/slot_p03-ranged-int.gd, internal/codegen/gdscript/slot_p03-ranged-int_test.go
 NEEDS: none
-TEST: env GODOT=/opt/nova/sdk/godot-4.7.2/Godot go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_P03RangedInt(|NegativeControl)$" ./internal/codegen/gdscript/
-DONE-WHEN: env GODOT=/opt/nova/sdk/godot-4.7.2/Godot go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_P03RangedInt(|NegativeControl)$" ./internal/codegen/gdscript/
+TEST: env GODOT=$GODOT go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_P03RangedInt(|NegativeControl)$" ./internal/codegen/gdscript/
+DONE-WHEN: env GODOT=$GODOT go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_P03RangedInt(|NegativeControl)$" ./internal/codegen/gdscript/
 TAGS: lang=gdscript slot=p03-ranged-int surface=packet wave=1 base_sha=9c9067e00273ecbff7c62822594b9cd88437d872
 
 THE REPOSITORY. mas-bandwidth/schema at exact commit 9c9067e00273ecbff7c62822594b9cd88437d872 (trial-clean/gdscript). Read `docs/PORT-GDSCRIPT.md` (THE SLOTS, THE RUNTIME, THE HARNESS) and `docs/PORTING.md` first. Foundation is landed at base. Edit ONLY the three pre-wired slot files in PATHS; touch NO shared files (`internal/codegen/gdscript/slots.go`, `codec.go`, `gdscript.go`, `runtime/schema_*.gd` and the other slots stay as they are).

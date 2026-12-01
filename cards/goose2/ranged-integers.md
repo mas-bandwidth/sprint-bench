@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p03-ranged-int.go, internal/codegen/goose2/runtime/slot_p03-ranged-int.goose, internal/codegen/goose2/slot_p03-ranged-int_test.go, compiler/carries_goose2_p03-ranged-int.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P03RangedInt(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P03RangedInt(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P03RangedInt(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P03RangedInt(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p03-ranged-int surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY

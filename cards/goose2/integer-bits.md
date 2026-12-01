@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p02-int-bits.go, internal/codegen/goose2/runtime/slot_p02-int-bits.goose, internal/codegen/goose2/slot_p02-int-bits_test.go, compiler/carries_goose2_p02-int-bits.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P02IntBits(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P02IntBits(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P02IntBits(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P02IntBits(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p02-int-bits surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY
@@ -60,7 +60,7 @@ Corpus:
 Tests, in `internal/codegen/goose2/slot_p02-int-bits_test.go`:
 
 - `TestSlot_Goose2_P02IntBits`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p02.goose` beside a `main.goose` that starts with `import .p02;` and does not import `goose2` (the `probebits` cross-check below is a separate program that does import `goose2`), plus the fixtures (read with `embed_file`), and run it with `goose2run`. `goose2run` also writes `goose2.goose` into the directory, but a Goose program compiles only the files its root imports, so the slot file is compiled alone, as in the trial (an accidental use of a core name fails to compile). Also run `goose check p02.goose` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `/opt/nova/sdk/goose-v2026.2/goose`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p02.goose` beside a `main.goose` that starts with `import .p02;` and does not import `goose2` (the `probebits` cross-check below is a separate program that does import `goose2`), plus the fixtures (read with `embed_file`), and run it with `goose2run`. `goose2run` also writes `goose2.goose` into the directory, but a Goose program compiles only the files its root imports, so the slot file is compiled alone, as in the trial (an accidental use of a core name fails to compile). Also run `goose check p02.goose` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
   - `bench_bits.bin`: `p02_decode` gives the eight values above (assert each one, not only the bytes), `sum(widths)` (156) equals the `.bits` count, and `p02_encode` of those values returns the same bit count and byte-identical output.
   - `probebits.bin`: `p02_decode` succeeds with five values; `p02_encode` of them returns `202` bits (the `.bits` count) and the file's bytes. Cross-check the five values against the emitted codec: `emit(t, "ProbeBits", ...)` of the `ProbeBits` declaration above (a `package probe` schema, as `TestProbeBitsGolden` writes it) and `probe::probe_bits_read` over `goose2::bit_reader` give the same values.
   - Refusals from `p02_decode`: the fixture minus its last byte (`1`, `past_end`), the fixture plus one trailing zero byte (`3`, `trailing_data`), and `bench_bits.bin` with a nonzero padding bit (`2`, `nonzero_padding`; 156 bits leave 4 unused high bits in byte 19; set bit `0x80`). From `p02_encode` (`4`, `value_out_of_range`): a value `2^N` for a width N < 64 (for example `128` for `bits(7)`), and a width outside `1..64`.

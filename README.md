@@ -17,8 +17,15 @@ gate and a strict referee pass without touching anything else.
 Every card in `cards/` is **proven**: a genuine reference implementation,
 written from the brief and the pinned BASE tree alone, turns both the
 card's public gate (`DONE-WHEN`) and the referee green, while the
-unmodified BASE tree fails both. Card bodies are published byte-for-byte
-as they were proven. A card is only as hard as its brief: everything a
+unmodified BASE tree fails both. Card bodies are published as they were
+proven, with exactly one mechanical change: toolchain paths in `TEST`/
+`DONE-WHEN` lines are environment variables (`$JAVA_HOME`,
+`$JUNIT_CONSOLE`, `$GODOT`, `$GOOSE`, `$GOOSE_STDLIB`, `$LOBSTER`), set
+by the runner from your `PATH`. Nothing else differs.
+
+Each body opens with a `tier:` line (`tier: pro`) from the original
+brief format. It names the trial tier the card was proven under and
+carries no scoring meaning here. A card is only as hard as its brief: everything a
 solver needs is in the brief or in the schema repository at the pinned
 commit (see [CARD-QUALITY.md](CARD-QUALITY.md) for the defect classes this
 rule caught while the cards were made).
@@ -51,8 +58,10 @@ A solution is a directory of files at schema-repository-relative paths
 test) — for example the changed files copied out of a working checkout.
 The runner:
 
-1. exports the card's pinned `base` commit of `mas-bandwidth/schema`
-   (cloned once into `~/.cache/sprint-cards`, override with
+1. exports the card's pinned `base` commit of `mas-bandwidth/schema` —
+   fetched by its `sprint-cards/<language>` tag in that repository (one
+   tag per language, at the pin; the runner verifies the fetched commit
+   is the pin) and cached under `~/.cache/sprint-cards` (override with
    `SPRINT_CARDS_CACHE`),
 2. overlays the solution directory on that export,
 3. runs the card's `DONE-WHEN` gate in the result, and
@@ -70,9 +79,13 @@ judges every scored row; a green verdict means all of them matched,
 including the refusal cases). To run only the referee on a prepared tree:
 `python3 scoring/score.py <language> <slot> <candidate-dir>`.
 
-**No sandbox.** The fleet version of this referee ran candidate code
-inside a wall; this public runner runs it as your user. Only score
-solutions you trust, ideally in a VM or container.
+**No sandbox.** The original version of this referee ran candidate code
+inside a sandbox wall; this public runner runs it as your user. Only
+score solutions you trust, ideally in a VM or container.
+
+**Diagnosing a red referee.** `./run.sh --diagnose <card> <solution>`
+adds one line per case (`case-0000: ok`, `mismatch: expected ... got
+...`, or the failure that stopped it) after the verdict.
 
 **Coverage.** The shipped drivers score all 174 (language, slot) pairs:
 every card in `cards/` can be gated and refereed with what is in
@@ -149,6 +162,7 @@ material alone.
 AGPL-3.0, as [mas-bandwidth/schema](https://github.com/mas-bandwidth/schema)
 whose code and spec the cards quote. See `LICENSE`.
 
-The cards were exported from the authors' private proof corpus on
-2026-12-01; receipts, machine names and internal branch names were
-stripped, and card bodies are otherwise unchanged.
+The cards were exported from the authors' proof corpus on 2026-12-01;
+receipts, machine names and internal branch names were stripped, and
+card bodies are otherwise unchanged (the toolchain variables above are
+the one exception).

@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p01-const-enum-flags.go, internal/codegen/goose2/runtime/slot_p01-const-enum-flags.goose, internal/codegen/goose2/slot_p01-const-enum-flags_test.go, compiler/carries_goose2_p01-const-enum-flags.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P01ConstEnumFlags(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P01ConstEnumFlags(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P01ConstEnumFlags(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P01ConstEnumFlags(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p01-const-enum-flags surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY
@@ -58,7 +58,7 @@ Refusals: this card's tokens are `wire` for a malformed packet (wrong constant, 
 Tests, in `internal/codegen/goose2/slot_p01-const-enum-flags_test.go`:
 
 - `TestSlot_Goose2_P01ConstEnumFlags`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p01.goose` beside a `main.goose` that starts with `import .p01;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `/opt/nova/sdk/goose-v2026.2/goose`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p01.goose` beside a `main.goose` that starts with `import .p01;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
   - Assert every field value, the bit count and the bytes in both directions: encode of state 0, mask 0 is the packet `0500` (13 bits); decode of `0500` gives state 0, mask 0; the largest packet is state 4, mask 31 (`851f`). Then the refusals by status code (table above): a wrong constant (`0400`), a set reserved bit (`0d00`), a spare enum ordinal (`a500`, state 5), a wrong packet length (`05`, or `050000`), nonzero terminal padding (`0520`), and an out-of-domain writer argument (state 5, mask 32). Print every verdict, refusals included, and assert the markers on the Go side.
 - `TestSlot_Goose2_P01ConstEnumFlagsNegativeControl`: take the valid packet `0500` in memory, set one reserved bit (giving `0d00`), and require the read to refuse, while the unmodified packet read the same way succeeds. Removing the reserved-bit check must turn this test red.
 

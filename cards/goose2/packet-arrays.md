@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p07-packet-arrays.go, internal/codegen/goose2/runtime/slot_p07-packet-arrays.goose, internal/codegen/goose2/slot_p07-packet-arrays_test.go, compiler/carries_goose2_p07-packet-arrays.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p07-packet-arrays surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY
@@ -57,7 +57,7 @@ Refusals: this card's tokens are `value_out_of_range` (a read count code beyond 
 Tests, in `internal/codegen/goose2/slot_p07-packet-arrays_test.go`:
 
 - `TestSlot_Goose2_P07PacketArrays`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p07.goose` beside a `main.goose` that starts with `import .p07;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `/opt/nova/sdk/goose-v2026.2/goose`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p07.goose` beside a `main.goose` that starts with `import .p07;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
   - Assert every element, the bit count and the bytes in both directions: fixed `encode` of `1,2,3,4` for `[4]uint16` is `ok 64 0100020003000400` and decoding that image returns the same elements; counted `encode` of `1,2` for `[2..6]uint16` is `ok 35 0800100000` (the zero count code in 3 bits, then the two elements) and decoding returns them; `encode counted 0 6 -` is `ok 3 00` while `encode counted 2 6 -` refuses. Then the refusals by status code (table above): a spare count code (`decode counted 2 6 07`, `value_out_of_range` before reading any elements), a fixed array with the wrong element count (`invalid_value`), a counted array outside its bounds (`invalid_value`), an element outside `uint16` (`invalid_value`), a packet shorter than the field (`past_end`), a whole byte longer (`trailing_data`), and nonzero terminal padding (`nonzero_padding`). Print every verdict, refusals included, and assert the markers on the Go side.
 - `TestSlot_Goose2_P07PacketArraysNegativeControl`: take the valid counted packet `0800100000` in memory, set its count code to 7 (byte `07` in place of `08`'s low bits, giving packet `0f00100000`'s count field), and require the read to refuse as `value_out_of_range`, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 

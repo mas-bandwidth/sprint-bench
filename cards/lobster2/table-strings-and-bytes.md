@@ -11,8 +11,8 @@ tier: pro
 BASE: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 PATHS: internal/codegen/lobster2/slot_t04-table-strings-bytes.go, internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster, internal/codegen/lobster2/slot_t04-table-strings-bytes_test.go, compiler/carries_lobster2_t04-table-strings-bytes.go
 NEEDS: none
-TEST: env LOBSTER=/opt/nova/sdk/lobster-v2026.8/bin/lobster go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/lobster2/
-DONE-WHEN: env LOBSTER=/opt/nova/sdk/lobster-v2026.8/bin/lobster go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/lobster2/
+TEST: env LOBSTER=$LOBSTER go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/lobster2/
+DONE-WHEN: env LOBSTER=$LOBSTER go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/lobster2/
 TAGS: lang=lobster2 slot=t04-table-strings-bytes surface=table wave=secondary base_sha=c2b8f453befb1d5562d376f4b4ba9e9990889b04
 
 THE REPOSITORY. mas-bandwidth/schema at the BASE commit above. The `lobster2` backend of the schema compiler emits Lobster source for the v2026.8 toolchain (`docs/PORT-LOBSTER2.md`); this card wires slot `t04-table-strings-bytes` (surface `table`): the Form-1 string/bytes table wire for `Note`. The foundation carries `bool` and bare `uint8..uint64` on the packet wire and the Form-1 table frame. Edit exactly the files in PATHS.

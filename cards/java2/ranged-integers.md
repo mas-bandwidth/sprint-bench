@@ -11,8 +11,8 @@ tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023
 PATHS: internal/codegen/java2/slot_p03-ranged-int.go, internal/codegen/java2/runtime/slot_p03-ranged-int.java, internal/codegen/java2/slot_p03-ranged-int_test.go, compiler/carries_java2_p03-ranged-int.go
 NEEDS: none
-TEST: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P03RangedInt(|NegativeControl)$" ./internal/codegen/java2/
-DONE-WHEN: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P03RangedInt(|NegativeControl)$" ./internal/codegen/java2/
+TEST: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P03RangedInt(|NegativeControl)$" ./internal/codegen/java2/
+DONE-WHEN: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P03RangedInt(|NegativeControl)$" ./internal/codegen/java2/
 TAGS: lang=java2 slot=p03-ranged-int surface=packet wave=secondary base_sha=70fdd43492804abd52db2d1023b802ead400d023
 
 # java2-p03-ranged-int

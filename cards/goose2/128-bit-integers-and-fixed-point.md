@@ -11,8 +11,8 @@ tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
 PATHS: internal/codegen/goose2/slot_p05-int128-fixed.go, internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose, internal/codegen/goose2/slot_p05-int128-fixed_test.go, compiler/carries_goose2_p05-int128-fixed.go
 NEEDS: none
-TEST: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/goose2/
-DONE-WHEN: env GOOSE=/opt/nova/sdk/goose-v2026.2/goose GOOSE_STDLIB=/opt/nova/sdk/goose-v2026.2/stdlib go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/goose2/
+TEST: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/goose2/
+DONE-WHEN: env GOOSE=$GOOSE GOOSE_STDLIB=$GOOSE_STDLIB go test -tags schema_leg_goose2 -v -count=1 -run "^TestSlot_Goose2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/goose2/
 TAGS: lang=goose2 slot=p05-int128-fixed surface=packet wave=secondary base_sha=e35229aaec013b5878b1445d450708ff95cf1378
 
 ## THE REPOSITORY
@@ -58,7 +58,7 @@ Never hardcode a fixture's bytes or bit counts in the runtime or the test.
 Tests, in `internal/codegen/goose2/slot_p05-int128-fixed_test.go`:
 
 - `TestSlot_Goose2_P05Int128Fixed`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p05.goose` beside a `main.goose` that starts with `import .p05;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `/opt/nova/sdk/goose-v2026.2/goose`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p05.goose` beside a `main.goose` that starts with `import .p05;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
   - Read every corpus file from the repository at test time. Run every record of `third_party/serialize.py/conformance/int128.txt`, `uint128.txt` and `fixed.txt` as one field at bit zero in a whole packet: an accepted record must decode to exactly that value and bit count and re-encode to the same bytes; a refused record must refuse with the record's own token (`value_out_of_range`, `past_end`). The `fixed` records' `min`/`max` are whole-unit bounds. The worked example: `fixed` with `I = 8, F = 8, min = -100, max = 100` and raw value `-832` encodes to `ok 16 c060` and decodes back to `-832`. Also prove: a write outside its domain refuses as `invalid_value` (an `int128` value below `MIN` or above `MAX`, a scaled fixed raw outside its raw bounds), a packet shorter than the field refuses as `past_end`, a whole byte longer as `trailing_data`, and nonzero terminal padding as `nonzero_padding`. Print every verdict, refusals included, and assert the markers on the Go side.
 - `TestSlot_Goose2_P05Int128FixedNegativeControl`: take an accepted `fixed` record's packet in memory, add one to its offset (the first byte, for the Q8.8 worked example giving offset one past a value the reader accepts — use a record whose offset is below the span), and require the read to refuse or land on a different value than the unmodified packet, while the unmodified packet read the same way gives the record's value. Never modify a checked-in fixture.
 

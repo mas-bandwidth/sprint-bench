@@ -11,8 +11,8 @@ tier: pro
 BASE: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 PATHS: internal/codegen/kotlin/slot_t08-table-unbounded-lists.go, internal/codegen/kotlin/runtime/slot_t08-table-unbounded-lists.kt, internal/codegen/kotlin/slot_t08-table-unbounded-lists_test.go
 NEEDS: none
-TEST: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 JUNIT_CONSOLE=/opt/nova/sdk/junit-6.1.3/junit-platform-console-standalone-6.1.3.jar go test -tags schema_leg_kotlin -v -count=1 -run "^TestSlot_Kotlin_T08TableUnboundedLists(|NegativeControl)$" ./internal/codegen/kotlin/
-DONE-WHEN: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 JUNIT_CONSOLE=/opt/nova/sdk/junit-6.1.3/junit-platform-console-standalone-6.1.3.jar go test -tags schema_leg_kotlin -v -count=1 -run "^TestSlot_Kotlin_T08TableUnboundedLists(|NegativeControl)$" ./internal/codegen/kotlin/
+TEST: env JAVA_HOME=$JAVA_HOME JUNIT_CONSOLE=$JUNIT_CONSOLE go test -tags schema_leg_kotlin -v -count=1 -run "^TestSlot_Kotlin_T08TableUnboundedLists(|NegativeControl)$" ./internal/codegen/kotlin/
+DONE-WHEN: env JAVA_HOME=$JAVA_HOME JUNIT_CONSOLE=$JUNIT_CONSOLE go test -tags schema_leg_kotlin -v -count=1 -run "^TestSlot_Kotlin_T08TableUnboundedLists(|NegativeControl)$" ./internal/codegen/kotlin/
 TAGS: lang=kotlin slot=t08-table-unbounded-lists surface=table wave=1 base_sha=6fdf1beabd6d540e61db226adebfa034dd6805fd
 
 THE REPOSITORY

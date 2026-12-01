@@ -11,8 +11,8 @@ tier: pro
 BASE: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 PATHS: internal/codegen/lobster2/slot_p05-int128-fixed.go, internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster, internal/codegen/lobster2/slot_p05-int128-fixed_test.go, compiler/carries_lobster2_p05-int128-fixed.go
 NEEDS: none
-TEST: env LOBSTER=/opt/nova/sdk/lobster-v2026.8/bin/lobster go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/lobster2/
-DONE-WHEN: env LOBSTER=/opt/nova/sdk/lobster-v2026.8/bin/lobster go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/lobster2/
+TEST: env LOBSTER=$LOBSTER go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/lobster2/
+DONE-WHEN: env LOBSTER=$LOBSTER go test -tags schema_leg_lobster2 -v -count=1 -run "^TestSlot_Lobster2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/lobster2/
 TAGS: lang=lobster2 slot=p05-int128-fixed surface=packet wave=secondary base_sha=c2b8f453befb1d5562d376f4b4ba9e9990889b04
 
 THE REPOSITORY. mas-bandwidth/schema at the BASE commit above. The `lobster2` backend of the schema compiler emits Lobster source for the v2026.8 toolchain (`docs/PORT-LOBSTER2.md`); this card wires slot `p05-int128-fixed` (surface `packet`): `uint128`, ranged `int128`, `fixed(I,F)` and `ufixed(I,F)` fields on the packet wire. The foundation carries `bool` and bare `uint8..uint64` on the packet wire and the Form-1 table frame. Edit exactly the files in PATHS.

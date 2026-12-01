@@ -11,8 +11,8 @@ tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023
 PATHS: internal/codegen/java2/slot_p02-int-bits.go, internal/codegen/java2/runtime/slot_p02-int-bits.java, internal/codegen/java2/slot_p02-int-bits_test.go, compiler/carries_java2_p02-int-bits.go
 NEEDS: none
-TEST: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P02IntBits(|NegativeControl)$" ./internal/codegen/java2/
-DONE-WHEN: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P02IntBits(|NegativeControl)$" ./internal/codegen/java2/
+TEST: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P02IntBits(|NegativeControl)$" ./internal/codegen/java2/
+DONE-WHEN: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P02IntBits(|NegativeControl)$" ./internal/codegen/java2/
 TAGS: lang=java2 slot=p02-int-bits surface=packet wave=secondary base_sha=70fdd43492804abd52db2d1023b802ead400d023
 
 # java2-p02-int-bits

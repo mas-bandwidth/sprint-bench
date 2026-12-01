@@ -45,11 +45,37 @@ def write_result(res_dir, exit_str, trunc, out, err):
     (res_dir / "stderr").write_bytes(err)
 
 
+def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
+    """Per-case detail for a red verdict: which cases failed, and how."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import compare_cases
+    rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
+    manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
+    for idx, ((_, expected), case) in enumerate(zip(rows, manifest["cases"])):
+        cid = case["id"]
+        result = results / cid
+        status = "ok"
+        if not result.is_dir() or (result / "exit").read_bytes() != b"0\n":
+            status = "case failed to run"
+        else:
+            raw = (result / "stdout").read_bytes()
+            try:
+                actual = compare_cases.parse(raw)
+                if not compare_cases.same(actual, expected):
+                    status = f"mismatch: expected {json.dumps(expected)[:300]} got {json.dumps(actual)[:300]}"
+            except Exception:
+                status = f"unparsable output: {raw[:200]!r}"
+        print(f"{cid}: {status}")
+
+
 def main() -> int:
-    if len(sys.argv) != 4:
-        print("usage: score.py <lang> <slot> <candidate-repo-dir>", file=sys.stderr)
+    argv = sys.argv[1:]
+    want_diagnose = "--diagnose" in argv
+    argv = [a for a in argv if a != "--diagnose"]
+    if len(argv) != 3:
+        print("usage: score.py [--diagnose] <lang> <slot> <candidate-repo-dir>", file=sys.stderr)
         return 2
-    lang, slot, cand_arg = sys.argv[1], sys.argv[2], sys.argv[3]
+    lang, slot, cand_arg = argv
     cand_src = Path(cand_arg).resolve()
     if not cand_src.is_dir():
         print(f"missing candidate dir {cand_src}", file=sys.stderr)
@@ -67,17 +93,18 @@ def main() -> int:
         base_env = {
             **os.environ,
             "HOME": str(home),
+            "COURSIER_CACHE": os.environ.get("COURSIER_CACHE", str(Path.home() / ".cache" / "coursier")),
             "TMPDIR": str(tmp),
-            "NOVA_SPRINT_TAG_lang": lang,
-            "NOVA_SPRINT_TAG_slot": slot,
-            "NOVA_SPRINT_STAGED": str(staged),
-            "NOVA_SPRINT_PLAN": str(plan_dir),
-            "NOVA_SPRINT_RESULTS": str(results),
+            "SPRINT_CARDS_TAG_lang": lang,
+            "SPRINT_CARDS_TAG_slot": slot,
+            "SPRINT_CARDS_STAGED": str(staged),
+            "SPRINT_CARDS_PLAN": str(plan_dir),
+            "SPRINT_CARDS_RESULTS": str(results),
         }
 
         def phase(name, extra=None):
-            env = {**base_env, "NOVA_SPRINT_REFEREE_DIR": str(ROOT if name == "stage" else staged),
-                   "NOVA_SPRINT_REFEREE_PHASE": name}
+            env = {**base_env, "SPRINT_CARDS_REFEREE_DIR": str(ROOT if name == "stage" else staged),
+                   "SPRINT_CARDS_REFEREE_PHASE": name}
             if extra:
                 env.update(extra)
             return subprocess.run([sys.executable, "-I", str((ROOT if name == "stage" else staged) / "trial-driver.py")],
@@ -106,7 +133,7 @@ def main() -> int:
                 shutil.copytree(build_repo, case_repo, symlinks=True)
                 req_file = wroot / f"request-{idx}.json"
                 shutil.copyfile(plan_dir / case["request"], req_file)
-                env = {**base_env, "NOVA_SPRINT_REQUEST": str(req_file)}
+                env = {**base_env, "SPRINT_CARDS_REQUEST": str(req_file)}
                 c_exit, c_trunc, c_out, c_err = run_plain(
                     manifest["launch"]["argv"], case_repo, env, int(manifest["case_timeout_seconds"]))
                 write_result(results / cid, c_exit, c_trunc, c_out, c_err)
@@ -115,11 +142,13 @@ def main() -> int:
         nonce = secrets.token_hex(16)
         nonce_file = wroot / "nonce"
         nonce_file.write_text(nonce + "\n", encoding="utf-8")
-        r = phase("judge", {"NOVA_SPRINT_NONCE_FILE": str(nonce_file)})
-        if r.returncode == 0 and f"NOVA-REFEREE-PASS {nonce}" in r.stdout.splitlines():
+        r = phase("judge", {"SPRINT_CARDS_NONCE_FILE": str(nonce_file)})
+        if r.returncode == 0 and f"SPRINT-CARDS-REFEREE-PASS {nonce}" in r.stdout.splitlines():
             print("REFEREE_VERDICT=green")
             return 0
         print("REFEREE_VERDICT=red")
+        if want_diagnose:
+            diagnose(results, plan_dir, slot)
         if b_exit != "0\n":
             sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
         if r.stderr:

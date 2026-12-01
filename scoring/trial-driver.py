@@ -1,4 +1,4 @@
-"""Trusted phases of the nova-sprint trial referee. The worker owns candidate execution."""
+"""Phases of the sprint-cards trial referee: stage, plan, judge. Candidate execution belongs to the runner (scoring/score.py)."""
 import json
 import os
 from pathlib import Path
@@ -12,7 +12,7 @@ import compare_cases as comparator
 
 
 def directory(name):
-    return Path(os.environ["NOVA_SPRINT_" + name])
+    return Path(os.environ["SPRINT_CARDS_" + name])
 
 
 def stage(lang, slot, staged):
@@ -99,18 +99,18 @@ def result_status(result):
 
 
 def main():
-    phase = os.environ["NOVA_SPRINT_REFEREE_PHASE"]
-    if not all(os.environ.get("NOVA_SPRINT_TAG_" + key) for key in ("lang", "slot")):
+    phase = os.environ["SPRINT_CARDS_REFEREE_PHASE"]
+    if not all(os.environ.get("SPRINT_CARDS_TAG_" + key) for key in ("lang", "slot")):
         print("sprint-cards: missing lang or slot tag in brief header", file=sys.stderr)
         return 2
-    slot = os.environ["NOVA_SPRINT_TAG_slot"]
+    slot = os.environ["SPRINT_CARDS_TAG_slot"]
     staged = directory("STAGED")
     if phase == "stage":
-        stage(os.environ["NOVA_SPRINT_TAG_lang"], slot, staged)
+        stage(os.environ["SPRINT_CARDS_TAG_lang"], slot, staged)
         return 0
     rows = comparator.cases(slot, staged / "ledger.jsonl")
     if phase == "plan":
-        plan(rows, staged, directory("PLAN"), os.environ["NOVA_SPRINT_TAG_lang"], slot)
+        plan(rows, staged, directory("PLAN"), os.environ["SPRINT_CARDS_TAG_lang"], slot)
         return 0
     if phase != "judge":
         raise ValueError("unknown referee phase")
@@ -119,7 +119,7 @@ def main():
     nonce = directory("NONCE_FILE").read_bytes().removesuffix(b"\n")
     if not re.fullmatch(rb"[A-Za-z0-9_-]{1,128}", nonce):
         raise ValueError("invalid worker nonce")
-    print("NOVA-REFEREE-PASS " + nonce.decode("ascii"))
+    print("SPRINT-CARDS-REFEREE-PASS " + nonce.decode("ascii"))
     return 0
 
 

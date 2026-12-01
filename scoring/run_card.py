@@ -44,22 +44,42 @@ def parse_card(path: Path) -> dict:
     return meta
 
 
-def schema_export(base_sha: str, dest: Path) -> None:
+def schema_export(base_sha: str, lang: str, dest: Path) -> None:
+    """Export the card's pinned schema commit, fetched by its sprint-cards tag.
+
+    The schema repository carries one tag per card language,
+    sprint-cards/<language>, at the pinned BASE commit. Fetch just that
+    tag (never the whole history), verify the fetched commit is the pin,
+    and export it. The exported tree is cached per (language, pin).
+    """
     cache = Path(os.environ.get("SPRINT_CARDS_CACHE", Path.home() / ".cache" / "sprint-cards"))
-    mirror = cache / "schema.git"
+    cached = cache / "exports" / f"{lang}-{base_sha}"
+    if cached.is_dir():
+        shutil.copytree(cached, dest)
+        return
     cache.mkdir(parents=True, exist_ok=True)
-    if not mirror.is_dir():
-        subprocess.run(["git", "clone", "--mirror", "--quiet", SCHEMA_URL, str(mirror)], check=True)
-    else:
-        subprocess.run(["git", "-C", str(mirror), "fetch", "--quiet", "--all"], check=False)
-    dest.mkdir(parents=True, exist_ok=True)
-    archive = subprocess.run(["git", "-C", str(mirror), "archive", base_sha],
+    with tempfile.TemporaryDirectory(dir=cache) as td:
+        repo = Path(td) / "repo"
+        subprocess.run(["git", "init", "--quiet", str(repo)], check=True)
+        subprocess.run(["git", "-C", str(repo), "remote", "add", "origin", SCHEMA_URL], check=True)
+        tag = f"sprint-cards/{lang}"
+        got = subprocess.run(["git", "-C", str(repo), "fetch", "--quiet", "--depth", "1", "origin", "tag", tag],
                              capture_output=True)
-    if archive.returncode != 0:
-        subprocess.run(["git", "clone", "--quiet", SCHEMA_URL, str(cache / "schema-full")], check=True)
-        archive = subprocess.run(["git", "-C", str(cache / "schema-full"), "archive", base_sha],
+        if got.returncode != 0:
+            subprocess.run(["git", "-C", str(repo), "fetch", "--quiet", "--depth", "1", "origin", base_sha],
+                           check=True)
+        fetched = subprocess.run(["git", "-C", str(repo), "rev-parse", "FETCH_HEAD"],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        if fetched != base_sha:
+            raise ValueError(f"{tag} resolves to {fetched}, not the card's pin {base_sha}")
+        archive = subprocess.run(["git", "-C", str(repo), "archive", "FETCH_HEAD"],
                                  capture_output=True, check=True)
-    subprocess.run(["tar", "-x", "-C", str(dest)], input=archive.stdout, check=True)
+        staging = Path(td) / "tree"
+        staging.mkdir()
+        subprocess.run(["tar", "-x", "-C", str(staging)], input=archive.stdout, check=True)
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(staging, cached)
+    shutil.copytree(cached, dest)
 
 
 def overlay(solution: Path, candidate: Path) -> None:
@@ -75,47 +95,46 @@ def overlay(solution: Path, candidate: Path) -> None:
             shutil.copyfile(src, dst)
 
 
-def gate_command(done_when: str) -> str:
-    """Adapt a card's DONE-WHEN to local toolchains.
+def toolchain_env() -> dict:
+    """Discover the card toolchains on PATH, under the names briefs use.
 
-    Cards were proven against a reference toolchain layout whose SDK paths
-    may not exist here. Drop `env` assignments pointing at that layout and
-    rediscover the same tools on PATH instead (GODOT, a JDK for JAVA_HOME,
-    and a JUnit Platform Console jar for JUNIT_CONSOLE).
+    Card DONE-WHEN lines name tools by environment variable ($JAVA_HOME,
+    $JUNIT_CONSOLE, $GODOT, $GOOSE, $GOOSE_STDLIB, $LOBSTER — the only
+    change from the proven bodies). Set each from PATH when the caller
+    has not already set it.
     """
-    cmd = done_when.strip()
-    if cmd.startswith("env "):
-        tokens = cmd[4:].split()
-        start = next((i for i, t in enumerate(tokens) if "=" not in t), len(tokens))
-        kept = [t for t in tokens[:start] if "/opt/nova/" not in t]
-        rest = tokens[start:]
-        cmd = " ".join(kept + rest) if kept else " ".join(rest)
-    env_bits = []
-    godot = shutil.which("godot") or shutil.which("Godot")
-    if godot:
-        env_bits.append(f"GODOT={godot}")
+    env = dict(os.environ)
     javac = shutil.which("javac")
-    if javac:
-        env_bits.append(f"JAVA_HOME={Path(javac).resolve().parent.parent}")
-    junit = os.environ.get("JUNIT_CONSOLE", "")
-    if not junit:
+    if javac and "JAVA_HOME" not in env:
+        env["JAVA_HOME"] = str(Path(javac).resolve().parent.parent)
+    if "JUNIT_CONSOLE" not in env:
         for cand in [Path("/usr/share/java/junit-platform-console-standalone.jar"),
                      Path.home() / ".local/share/junit/junit-platform-console-standalone.jar"]:
             if cand.is_file():
-                junit = str(cand)
+                env["JUNIT_CONSOLE"] = str(cand)
                 break
-    if junit:
-        env_bits.append(f"JUNIT_CONSOLE={junit}")
-    if env_bits:
-        cmd = "env " + " ".join(env_bits) + " " + cmd
-    return cmd
+    godot = shutil.which("godot") or shutil.which("Godot")
+    if godot and "GODOT" not in env:
+        env["GODOT"] = godot
+    goose = shutil.which("goose")
+    if goose:
+        if "GOOSE" not in env:
+            env["GOOSE"] = goose
+        if "GOOSE_STDLIB" not in env:
+            env["GOOSE_STDLIB"] = str(Path(goose).resolve().parent / "stdlib")
+    lobster = shutil.which("lobster")
+    if lobster and "LOBSTER" not in env:
+        env["LOBSTER"] = lobster
+    return env
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
-        print("usage: run.sh <card> <solution-dir>", file=sys.stderr)
+    args = [a for a in sys.argv[1:] if a != "--diagnose"]
+    diagnose = len(args) != len(sys.argv[1:])
+    if len(args) != 2:
+        print("usage: run.sh [--diagnose] <card> <solution-dir>", file=sys.stderr)
         return 2
-    card_arg, solution_arg = sys.argv[1], Path(sys.argv[2]).resolve()
+    card_arg, solution_arg = args[0], Path(args[1]).resolve()
     card_path = Path(card_arg)
     if not card_path.is_file():
         card_path = ROOT / "cards" / (card_arg if card_arg.endswith(".md") else card_arg + ".md")
@@ -127,16 +146,19 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="sprint-cards-run-") as td:
         candidate = Path(td) / "candidate"
-        schema_export(meta["base_sha"], candidate)
+        schema_export(meta["base_sha"], lang, candidate)
         overlay(solution_arg, candidate)
 
-        gate_cmd = gate_command(meta["done_when"])
-        gate = subprocess.run(["/bin/sh", "-c", gate_cmd], cwd=candidate,
-                              capture_output=True, text=True, timeout=900)
+        gate = subprocess.run(["/bin/sh", "-c", meta["done_when"]], cwd=candidate,
+                              env=toolchain_env(), capture_output=True, text=True, timeout=900)
         sys.stdout.write(gate.stdout[-4000:])
         sys.stderr.write(gate.stderr[-4000:])
 
-        score = subprocess.run([sys.executable, str(ROOT / "scoring" / "score.py"), lang, slot, str(candidate)],
+        score_argv = [sys.executable, str(ROOT / "scoring" / "score.py")]
+        if diagnose:
+            score_argv.append("--diagnose")
+        score_argv += [lang, slot, str(candidate)]
+        score = subprocess.run(score_argv, env=toolchain_env(),
                                capture_output=True, text=True, timeout=1800)
         sys.stdout.write(score.stdout)
         sys.stderr.write(score.stderr)

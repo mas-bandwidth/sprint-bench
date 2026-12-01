@@ -11,8 +11,8 @@ tier: pro
 BASE: 9c9067e00273ecbff7c62822594b9cd88437d872
 PATHS: internal/codegen/gdscript/slot_t01-table-scalars.go, internal/codegen/gdscript/runtime/slot_t01-table-scalars.gd, internal/codegen/gdscript/slot_t01-table-scalars_test.go
 NEEDS: none
-TEST: env GODOT=/opt/nova/sdk/godot-4.7.2/Godot go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_T01TableScalars(|NegativeControl)$" ./internal/codegen/gdscript/
-DONE-WHEN: env GODOT=/opt/nova/sdk/godot-4.7.2/Godot go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_T01TableScalars(|NegativeControl)$" ./internal/codegen/gdscript/
+TEST: env GODOT=$GODOT go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_T01TableScalars(|NegativeControl)$" ./internal/codegen/gdscript/
+DONE-WHEN: env GODOT=$GODOT go test -tags schema_leg_gdscript -v -count=1 -run "^TestSlot_GDScript_T01TableScalars(|NegativeControl)$" ./internal/codegen/gdscript/
 TAGS: lang=gdscript slot=t01-table-scalars surface=table wave=1 base_sha=9c9067e00273ecbff7c62822594b9cd88437d872
 
 THE REPOSITORY. mas-bandwidth/schema at exact commit 9c9067e00273ecbff7c62822594b9cd88437d872 (trial-clean/gdscript). Read `docs/PORT-GDSCRIPT.md` and `docs/PORTING.md` first. Foundation is landed at base. Edit ONLY the pre-wired slot files in PATHS; touch NO shared files.

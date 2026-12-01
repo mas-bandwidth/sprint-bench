@@ -62,5 +62,5 @@ def recipe(lang, slot, root):
     command = "./.trial-native/driver"
     if bridge:
         command = "/usr/bin/python3 -I ./.trial-native/bridge.py " + command
-    launch = ["/bin/sh", "-c", f'exec {command} < "$NOVA_SPRINT_REQUEST"']
+    launch = ["/bin/sh", "-c", f'exec {command} < "$SPRINT_CARDS_REQUEST"']
     return build, launch

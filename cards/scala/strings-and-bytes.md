@@ -11,8 +11,8 @@ tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 PATHS: internal/codegen/scala/slot_P06StringsBytes.go, internal/codegen/scala/runtime/slot_P06StringsBytes.scala, internal/codegen/scala/slot_P06StringsBytes_test.go
 NEEDS: none
-TEST: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 go test -tags schema_leg_scala -v -count=1 -run "^TestSlot_Scala_P06StringsBytes(|NegativeControl)$" ./internal/codegen/scala/
-DONE-WHEN: env JAVA_HOME=/opt/nova/sdk/jdk-21.0.12.1_1 go test -tags schema_leg_scala -v -count=1 -run "^TestSlot_Scala_P06StringsBytes(|NegativeControl)$" ./internal/codegen/scala/
+TEST: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_scala -v -count=1 -run "^TestSlot_Scala_P06StringsBytes(|NegativeControl)$" ./internal/codegen/scala/
+DONE-WHEN: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_scala -v -count=1 -run "^TestSlot_Scala_P06StringsBytes(|NegativeControl)$" ./internal/codegen/scala/
 TAGS: lang=scala slot=p06-strings-bytes surface=packet wave=1 base_sha=eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 
 THE REPOSITORY

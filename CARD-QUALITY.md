@@ -20,18 +20,18 @@ the defects were class A, B, C or D.
 | C | **Undeclared schemas or fixtures**: the brief relies on a schema or fixture that it neither supplies nor points to | `bench_ints` schema absent; a 110-bit wire with no field declarations; the t12/t13 pilot schemas absent at all twelve secondary BASEs | lint: each schema or fixture named must exist at BASE or be included in the brief; cold read |
 | D | **Hidden dependencies on unlanded slots** | example schemas for ranged integers that need other unlanded slots in order to parse | lint: the schemas the gate exercises must use only features landed at BASE plus this slot; reference |
 | E | **Not doable inside PATHS** | the Odin table hook returns only an error and Generate never calls it (pin the native slot plus a local emission helper, with no shared-generator integration); the shared generator refuses table fields at BASE, so slot hooks cannot emit; a referee unit wider than PATHS (cook form over every file of `tables/examples/`); the build version tied to the unit; a shared case file chosen by slot alone, so a fix for one language changes the others (cook form, JVM pair) | reference (it gets stuck); referee audit: the referee unit must equal what the PATHS files can produce |
-| F | **Rules left undefined** | the default for a range that excludes zero; malformed vs wire_damaged; the shape a refusal is returned in; when a Zig slot replaces the BASE-only refusal sentinel (see notes/zig.md) | cold read; reference reports the fact it needed |
+| F | **Rules left undefined** | the default for a range that excludes zero; malformed vs wire_damaged; the shape a refusal is returned in; when a Zig slot replaces the BASE-only refusal sentinel | cold read; reference reports the fact it needed |
 | G | **Referee contradicts the pinned spec** | table unbounded lists: SPEC-TABLES at BASE retires `count_over_length` (unfittable elements are `wire_damaged`), but the referee still scored `count_over_length` | referee audit against the spec at BASE; reference that follows the spec goes red |
 | H | **Public test can pass without exercising the feature** | a two-chunk byte projection passing ranged integers without any ranged field semantics | cold read; mutation check: the gate must fail when the feature code is stubbed out |
 | I | **Environment** | sandbox `TMPDIR`; AppleDouble (`._*`) files in shipped tars (fix: `COPYFILE_DISABLE=1 tar --no-xattrs`); a helper the card needs is missing on the proving machines | red-at-BASE run on a real machine; reference run on a real machine |
-| J | **Language mechanics left unstated** | c2 `static inline` helpers; moo2 has no top-level `return`; goose2 namespace append (`import .<tag>;`); js2 name clashes between spliced slot files; java2 package-private access; lua2 slot files spliced into one chunk (slot-prefixed globals); python2 hyphenated file name not importable | notes/<language>.md fed into the body, and a lint check for slot-prefixed names; reference |
+| J | **Language mechanics left unstated** | c2 `static inline` helpers; moo2 has no top-level `return`; goose2 namespace append (`import .<tag>;`); js2 name clashes between spliced slot files; java2 package-private access; lua2 slot files spliced into one chunk (slot-prefixed globals); python2 hyphenated file name not importable | notes/<language>.md fed into the body, and a lint check for slot-prefixed names; the reference run surfaces anything left (the missing mechanic shows up as a build failure) |
 
 ## Rules
 
 - Every fact comes from the code and spec at BASE. Never type one from memory.
 - Any fact a reference needed outside the brief becomes a brief fix at the source (body or
   source file at the card's origin), followed by a regenerate and a new pass from check 1.
-- A card with a found gap gets no more attempts from anyone until it is fixed at its source.
+- A card with a found gap is withdrawn until it is fixed at its source; nobody works around a gap in the brief.
 - Measure models on proven cards first.
 
 ## Finite input domains
@@ -43,5 +43,7 @@ scored input may also occur in an exhaustive public test.
 
 For each language, check the rendered brief and its public examples for any scored
 request paired with its expected answer, including answers expressed in prose, tables
-or an equivalent byte spelling. Keep those pairs private. A published formula for the
-wire encoding gives solvers the information they need to calculate the answer themselves.
+or an equivalent byte spelling. In this public set those pairs are published on
+purpose (see the README's contamination warning): the check survives as the rule for
+any future card whose cases are held back. A published formula for the wire encoding
+gives solvers the information they need to calculate the answer themselves.

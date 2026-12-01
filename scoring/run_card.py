@@ -144,7 +144,7 @@ def main() -> int:
     meta = parse_card(card_path)
     lang, slot = meta["language"], meta["slot"]
 
-    with tempfile.TemporaryDirectory(prefix="sprint-cards-run-") as td:
+    with tempfile.TemporaryDirectory(prefix="sprint-bench-run-") as td:
         candidate = Path(td) / "candidate"
         schema_export(meta["base_sha"], lang, candidate)
         overlay(solution_arg, candidate)

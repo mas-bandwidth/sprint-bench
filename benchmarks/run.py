@@ -10,7 +10,7 @@ Supported benchmarks:
   - mmlu-pro       (TIGER-Lab/MMLU-Pro, 12,032 test + 70 validation CoT exemplars)
   - gpqa-diamond   (idavidrein/gpqa, 198 Diamond questions)
   - aime           (MathArena/aime_2025 + HuggingFaceH4/aime_2024, 30 + 30 problems)
-  - ifeval         (google/IFEval, 541 prompts / 834 verifiable instructions)
+  - ifeval         (google/IFEval, 541 prompts, 25 verifiable instruction classes)
   - livecodebench  (livecodebench/code_generation_lite release_v6, 1,055 problems)
 
 Datasets are never stored in this repository. Each run fetches immutable upstream
@@ -46,6 +46,15 @@ import zlib
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCHMARKS_DIR = Path(__file__).resolve().parent
+
+HARNESS_PINS: dict[str, str] = {
+    "lm-evaluation-harness": (
+        "EleutherAI/lm-evaluation-harness >= 0.4.8 "
+        "(tasks: leaderboard_mmlu_pro, gpqa_diamond_cot_zeroshot, aime24, aime25, ifeval)"
+    ),
+    "mmlu-pro-eval": "TIGER-AI-Lab/MMLU-Pro@f418b116db00b065c2aea046518d8fcf74d39872",
+    "livecodebench-runner": "LiveCodeBench/LiveCodeBench@28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+}
 
 
 # ---------------------------------------------------------------------------
@@ -168,9 +177,22 @@ LCB_SPLITS: dict[str, list[str]] = {
     "release_v4": ["v1", "v2", "v3", "v4"],
     "release_v5": ["v1", "v2", "v3", "v4", "v5"],
     "release_v6": ["v1", "v2", "v3", "v4", "v5", "v6"],
+    "test": ["v1", "v2", "v3", "v4", "v5", "v6"],
+    "all": ["v1", "v2", "v3", "v4", "v5", "v6"],
+    "v1": ["v1"],
+    "v2": ["v2"],
+    "v3": ["v3"],
+    "v4": ["v4"],
     "v5": ["v5"],
     "v6": ["v6"],
     "v5_v6": ["v5", "v6"],
+    "test.jsonl": ["v1"],
+    "test2.jsonl": ["v2"],
+    "test3.jsonl": ["v3"],
+    "test4.jsonl": ["v4"],
+    "test5.jsonl": ["v5"],
+    "test6.jsonl": ["v6"],
+    "test6": ["v6"],
 }
 
 
@@ -262,6 +284,10 @@ def load_parquet_rows(path: Path) -> list[dict[str, Any]]:
 
 def normalize_endpoint_url(api: str, base_url: str) -> str:
     base = base_url.rstrip("/")
+    if api == "openai" and base.endswith("/v1/chat/completions"):
+        return base
+    if api == "anthropic" and base.endswith("/v1/messages"):
+        return base
     if base.endswith("/v1"):
         base = base[: -len("/v1")]
     if api == "openai":
@@ -711,7 +737,7 @@ def lcb_extract_code(raw_text: str) -> str:
     fences = [i for i, line in enumerate(lines) if "```" in line]
     if len(fences) < 2:
         return ""
-    return "\n".join(lines[fences[-2] + 1 : fences[-1]])
+    return "\n".join(lines[fences[0] + 1 : fences[1]])
 
 
 def lcb_decode_tests(row: dict[str, Any]) -> list[dict[str, Any]]:
@@ -806,9 +832,31 @@ def lcb_grade_solution(row: dict[str, Any], code: str, timeout_sec: float = 6.0)
 # Card & Canary Integrity Check
 # ---------------------------------------------------------------------------
 
+REQUIRED_FRONT_MATTER_KEYS: tuple[str, ...] = (
+    "name",
+    "benchmark_version",
+    "harness_version",
+    "dataset_sources",
+    "dataset_license",
+    "split",
+    "items",
+    "metric",
+    "canary",
+)
+
+
 def check_cards_integrity(repo_root: Path = ROOT) -> dict[str, str]:
     canaries_file = repo_root / "canaries.json"
     canaries = json.loads(canaries_file.read_text(encoding="utf-8"))
+    bench_dir = repo_root / "benchmarks"
+    on_disk = {f"benchmarks/{p.parent.name}/card.md" for p in bench_dir.glob("*/card.md")}
+    expected_rels = {f"benchmarks/{name}/card.md" for name in SOURCES}
+    if on_disk != expected_rels:
+        raise RuntimeError(
+            f"Card set mismatch between benchmarks/*/card.md ({sorted(on_disk)}) "
+            f"and SOURCES ({sorted(expected_rels)})"
+        )
+
     checked: dict[str, str] = {}
     for bench_name, spec_map in sorted(SOURCES.items()):
         rel = f"benchmarks/{bench_name}/card.md"
@@ -818,10 +866,32 @@ def check_cards_integrity(repo_root: Path = ROOT) -> dict[str, str]:
         if rel not in canaries:
             raise RuntimeError(f"Missing canary entry in canaries.json for {rel}")
         expected_canary = canaries[rel]
+        if not expected_canary.startswith("sprint-cards-"):
+            raise RuntimeError(f"{rel}: invalid canary prefix {expected_canary!r}")
         text = card_path.read_text(encoding="utf-8")
-        if not text.startswith("---\n"):
+        if not text.startswith("---\n") or "\n---\n" not in text[4:]:
             raise RuntimeError(f"{rel}: missing YAML front matter")
         front, body = text[4:].split("\n---\n", 1)
+
+        for key in REQUIRED_FRONT_MATTER_KEYS:
+            m_key = re.search(rf"^{re.escape(key)}:(.*)$", front, re.M)
+            if not m_key:
+                raise RuntimeError(f"{rel}: missing required front-matter field {key!r}")
+            if key != "dataset_sources" and not m_key.group(1).strip():
+                raise RuntimeError(f"{rel}: empty front-matter field {key!r}")
+
+        m_name = re.search(r"^name:\s*(\S+)\s*$", front, re.M)
+        if not m_name or m_name.group(1).strip('"') != bench_name:
+            raise RuntimeError(f"{rel}: front-matter name mismatch (expected {bench_name!r})")
+
+        m_items = re.search(r"^items:\s*(\d+)\s*$", front, re.M)
+        if not m_items or int(m_items.group(1)) <= 0:
+            raise RuntimeError(f"{rel}: front-matter items must be a positive integer")
+
+        redist = re.findall(r"^\s*redistribution:\s*(\S+)\s*$", front, re.M)
+        if len(redist) < len(spec_map) or any(r.strip('"') != "download-only" for r in redist):
+            raise RuntimeError(f"{rel}: all dataset_sources must declare redistribution: download-only")
+
         m_front = re.search(r"^canary:\s*(\S+)\s*$", front, re.M)
         if not m_front or m_front.group(1).strip('"') != expected_canary:
             raise RuntimeError(f"{rel}: front-matter canary mismatch against canaries.json")
@@ -863,6 +933,10 @@ def verify_benchmark(benchmark: str, subset: str | None, gpqa_source: str, cache
         verified_files.append({"role": "test", "path": str(p), "sha256": spec["sha256"], "bytes": spec["bytes"]})
     elif benchmark == "livecodebench":
         split_name = subset or "release_v6"
+        if split_name not in LCB_SPLITS:
+            raise RuntimeError(
+                f"Unknown livecodebench subset {split_name!r}; expected one of {sorted(LCB_SPLITS)}"
+            )
         for shard in LCB_SPLITS[split_name]:
             spec = SOURCES["livecodebench"][shard]
             p = fetch_verified("livecodebench", spec, cache_root)
@@ -875,6 +949,10 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
         checked = check_cards_integrity()
         return {"checked_cards": len(checked), "canaries": checked, "verdict": "ok"}
 
+    if args.benchmark_pos and args.benchmark_opt and args.benchmark_pos != args.benchmark_opt:
+        raise RuntimeError(
+            f"Conflicting benchmark arguments: {args.benchmark_pos!r} vs --benchmark {args.benchmark_opt!r}"
+        )
     benchmark = args.benchmark_pos or args.benchmark_opt
     if not benchmark:
         raise RuntimeError("Specify a benchmark name (e.g. `gpqa-diamond` or `--benchmark gpqa-diamond`).")
@@ -939,7 +1017,7 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
                     })
 
     elif benchmark == "ifeval":
-        primary_metric = "prompt_level_strict_acc"
+        primary_metric = "prompt-level strict"
         p = fetch_verified("ifeval", SOURCES["ifeval"]["test"], cache_root)
         with p.open("r", encoding="utf-8") as f:
             for line in f:
@@ -951,7 +1029,13 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
         primary_metric = "pass@1"
         system_prompt = LCB_SYSTEM_PROMPT
         split_name = args.subset or "release_v6"
+        if split_name not in LCB_SPLITS:
+            raise RuntimeError(
+                f"Unknown livecodebench subset {split_name!r}; expected one of {sorted(LCB_SPLITS)}"
+            )
         for shard in LCB_SPLITS[split_name]:
+            if args.limit and args.limit > 0 and len(tasks) >= args.limit:
+                break
             spec = SOURCES["livecodebench"][shard]
             p = fetch_verified("livecodebench", spec, cache_root)
             with p.open("r", encoding="utf-8") as f:
@@ -959,7 +1043,7 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
                     if not line.strip():
                         continue
                     r = json.loads(line)
-                    cdate = (r.get("contest_date") or "")[:10]
+                    cdate = (r.get("contest_date") or r.get("question_date") or "")[:10]
                     if args.start_date and cdate < args.start_date:
                         continue
                     if args.end_date and cdate > args.end_date:
@@ -971,6 +1055,8 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
                         "prompt": lcb_build_prompt(r),
                         "row": r,
                     })
+                    if args.limit and args.limit > 0 and len(tasks) >= args.limit:
+                        break
 
     if args.limit and args.limit > 0:
         tasks = tasks[: args.limit]
@@ -1122,6 +1208,8 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
         by_diff.setdefault(t["difficulty"], []).append(ok)
         by_file.setdefault(t["shard"], []).append(ok)
     score = passed / len(tasks) if tasks else 0.0
+    by_diff_acc = {k: round(sum(v) / len(v), 6) for k, v in sorted(by_diff.items())}
+    print(f"pass@1: {score:.4f} (by_difficulty={by_diff_acc})", file=sys.stderr)
     return {
         "benchmark": "livecodebench",
         "subset": args.subset or "release_v6",
@@ -1133,7 +1221,7 @@ def run_evaluation(args: argparse.Namespace) -> dict[str, Any]:
         "primary_metric": primary_metric,
         "score": round(score, 6),
         "passed": passed,
-        "by_difficulty": {k: round(sum(v) / len(v), 6) for k, v in sorted(by_diff.items())},
+        "by_difficulty": by_diff_acc,
         "by_file": {k: round(sum(v) / len(v), 6) for k, v in sorted(by_file.items())},
         "wall_seconds": wall_s,
         "results_file": str(out_path),
@@ -1163,8 +1251,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
                    help="concurrent requests in flight (default 8)")
     p.add_argument("--limit", type=int, default=0,
                    help="only the first N items (default 0 = full split)")
-    p.add_argument("--subset", default="",
-                   help="subset selector (aime: 2025|2024|all; livecodebench: release_v6|v6|release_v5)")
+    p.add_argument("--subset", "--split", dest="subset", default="",
+                   help="subset selector (aime: 2025|2024|all; livecodebench: release_v6|v6|test6.jsonl|release_v5)")
     p.add_argument("--shots", type=int, default=5,
                    help="validation CoT exemplars per category for mmlu-pro (default 5; 0 for zero-shot)")
     p.add_argument("--repeats", type=int, default=1,

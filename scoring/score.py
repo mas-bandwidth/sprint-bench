@@ -68,6 +68,10 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
             tail = (result / "stderr").read_bytes()[-200:].decode("utf-8", "replace").replace("\n", " ").strip()
             if tail:
                 stderr_tail = f" | stderr: ...{tail}"
+        if not stderr_tail and (result / "stdout").is_file():
+            tail = (result / "stdout").read_bytes()[-200:].decode("utf-8", "replace").replace("\n", " ").strip()
+            if tail:
+                stderr_tail = f" | stdout: ...{tail}"
         if exit_code != "0":
             reason = "build failed; case not run" if build_exit != "0" else "case exited nonzero"
             print(f"{cid}: exit={exit_code} {reason}{stderr_tail}")

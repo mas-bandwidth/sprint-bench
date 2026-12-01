@@ -30,7 +30,7 @@ This fans all 174 cards out at the chosen width against any OpenAI-style
 (`/v1/chat/completions`) or Anthropic-style (`/v1/messages`) endpoint,
 one agent attempt per card, scores each attempt with the card's gate and
 referee, and prints the per-language table and passing cards per hour.
-`--lang` and `--limit` run a subset. A run takes a while and a real
+`--lang` and `--limit` run a subset; `--cards lang/feature,...` names specific cards. A run takes a while and a real
 endpoint; `./bench --width 2 --lang python2 --limit 2 ...` proves the
 loop in minutes.
 

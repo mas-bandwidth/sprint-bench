@@ -98,8 +98,14 @@ once per card inside the candidate tree with the card brief on stdin,
 and whatever files it leaves behind are scored. Name the harness and
 its version in any report, as the rule above requires.
 
+`--base-url` is the endpoint root, with or without a trailing `/v1`
+(both accepted; `/v1/chat/completions` or `/v1/messages` is appended).
 The API key comes from the environment variable named by
-`--api-key-env` (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY` by default).
+`--api-key-env` (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY` by default);
+when it is unset no key is sent, which suits local endpoints — hosted
+endpoints need the variable set. `--limit N` takes the first N cards
+in alphabetical order; `--cards lang/feature,lang/feature` names
+specific cards.
 `--card-timeout` (seconds, default 900) bounds one attempt's endpoint
 call and gate; the referee gets four times that.
 
@@ -131,7 +137,8 @@ The last line of output is one JSON object:
 ```
 
 `verdict` is `pass` only when the gate exits 0 **and** the referee is
-green. `cases` is the number of rows in the slot's ledger (the referee
+green. `./run.sh` exits 0 only on `pass`; scripts should read the JSON
+line either way. `cases` is the number of rows in the slot's ledger (the referee
 judges every scored row; a green verdict means all of them matched,
 including the refusal cases). To run only the referee on a prepared tree:
 `python3 scoring/score.py <language> <slot> <candidate-dir>`.
@@ -141,8 +148,9 @@ inside a sandbox wall; this public runner runs it as your user. Only
 score solutions you trust, ideally in a VM or container.
 
 **Diagnosing a red referee.** `./run.sh --diagnose <card> <solution>`
-adds one line per case (`case-0000: ok`, `mismatch: expected ... got
-...`, or the failure that stopped it) after the verdict.
+prints one line per scored case (its exit code, the mismatch or the
+failure that stopped it, and a stderr tail) before the final JSON
+verdict line, which stays last.
 
 **Coverage.** The shipped drivers score all 174 (language, slot) pairs:
 every card in `cards/` can be gated and refereed with what is in

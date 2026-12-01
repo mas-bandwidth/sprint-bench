@@ -12,6 +12,14 @@ does, and it was built to push
 [inky](https://github.com/robotgamedevelopers/inky), a local inference
 engine for exactly that load.
 
+Terms, in one line each: a **card** is one stand-alone task (a brief, a
+pinned BASE, a gate, a referee). **Width** is how many cards are being
+attempted at once. The **gate** is the card's public test command
+(`DONE-WHEN`); the **referee** is the strict scorer that checks a
+solution against the card's fixed cases. **Report the harness, the
+model and the width with every score** — scores without all three are
+not comparable.
+
 ## Run the whole benchmark
 
 ```sh
@@ -35,10 +43,12 @@ loop in minutes.
 A solution is a directory of files at schema-repository-relative paths.
 The last line of output is a JSON verdict.
 
-You need `git`, Python 3.11+ and Go 1.26, plus the toolchain for each
-card's language (the docs list them all).
+You need `git`, Python 3.11 or newer and Go 1.26 or newer, plus the
+toolchain for each card's language (the docs list them all). The first
+run downloads each language's pinned schema commit (a depth-1 tag
+fetch, a few MB per language) into `~/.cache/sprint-bench`.
 
 AGPL-3.0, as [mas-bandwidth/schema](https://github.com/mas-bandwidth/schema).
 See `LICENSE`.
 
-For more information, please ask your AI to [read the docs](docs/README.md).
+Full guide: [docs/README.md](docs/README.md).

@@ -54,8 +54,11 @@ def parse_paths(body: str) -> list[str]:
 
 def call_endpoint(args, system: str, user: str) -> str:
     key = os.environ.get(args.api_key_env, "")
+    base = args.base_url.rstrip("/")
+    if base.endswith("/v1"):
+        base = base[: -len("/v1")]
     if args.api == "openai":
-        url = args.base_url.rstrip("/") + "/v1/chat/completions"
+        url = base + "/v1/chat/completions"
         payload = {"model": args.model, "temperature": 0,
                    "messages": [{"role": "system", "content": system},
                                 {"role": "user", "content": user}]}
@@ -63,7 +66,7 @@ def call_endpoint(args, system: str, user: str) -> str:
         if key:
             headers["Authorization"] = f"Bearer {key}"
     else:
-        url = args.base_url.rstrip("/") + "/v1/messages"
+        url = base + "/v1/messages"
         payload = {"model": args.model, "temperature": 0, "max_tokens": 32000,
                    "system": system,
                    "messages": [{"role": "user", "content": user}]}
@@ -141,16 +144,30 @@ def run_one(args, card_path: Path) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--width", type=int, default=8)
-    ap.add_argument("--api", choices=("openai", "anthropic"), required=True)
-    ap.add_argument("--base-url", required=True)
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--api-key-env", default="")
-    ap.add_argument("--harness-command", default="")
-    ap.add_argument("--lang", default="")
-    ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--card-timeout", type=int, default=900)
-    ap.add_argument("--out", default="bench-results.json")
+    ap.add_argument("--width", type=int, default=8,
+                    help="cards attempted at once (default 8)")
+    ap.add_argument("--api", choices=("openai", "anthropic"), required=True,
+                    help="endpoint style: openai posts to <base-url>/v1/chat/completions, "
+                         "anthropic to <base-url>/v1/messages")
+    ap.add_argument("--base-url", required=True,
+                    help="endpoint root, with or without a trailing /v1 (both accepted)")
+    ap.add_argument("--model", required=True, help="model name sent to the endpoint")
+    ap.add_argument("--api-key-env", default="",
+                    help="environment variable holding the API key (default OPENAI_API_KEY "
+                         "or ANTHROPIC_API_KEY); when it is unset no key is sent, which "
+                         "suits local endpoints")
+    ap.add_argument("--harness-command", default="",
+                    help="external agent command run once per card in the candidate tree "
+                         "(default: the stock bench-harness v1)")
+    ap.add_argument("--lang", default="", help="only this language's cards")
+    ap.add_argument("--limit", type=int, default=0,
+                    help="only the first N cards in alphabetical order (default: all)")
+    ap.add_argument("--cards", default="",
+                    help="comma-separated cards to run, as language/feature (overrides --limit)")
+    ap.add_argument("--card-timeout", type=int, default=900,
+                    help="seconds bounding one attempt's call and gate (default 900)")
+    ap.add_argument("--out", default="bench-results.json",
+                    help="results file (default bench-results.json)")
     args = ap.parse_args()
     if not args.api_key_env:
         args.api_key_env = "OPENAI_API_KEY" if args.api == "openai" else "ANTHROPIC_API_KEY"
@@ -158,7 +175,10 @@ def main() -> int:
     cards = sorted((ROOT / "cards").glob("*/*.md"))
     if args.lang:
         cards = [c for c in cards if c.parent.name == args.lang]
-    if args.limit:
+    if args.cards:
+        wanted = set(args.cards.split(","))
+        cards = [c for c in cards if f"{c.parent.name}/{c.stem}" in wanted]
+    elif args.limit:
         cards = cards[: args.limit]
     if not cards:
         print("no cards selected", file=sys.stderr)

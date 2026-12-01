@@ -54,6 +54,11 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
     total = sum(1 for line in (ROOT / "cases" / (slot + ".jsonl")).read_text().splitlines() if line.strip())
     print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
           "the rest are smoke controls the judge skips)")
+    build = results / "build"
+    build_exit = (build / "exit").read_text().strip() if (build / "exit").is_file() else "missing"
+    if build_exit != "0":
+        tail = (build / "stderr").read_bytes()[-200:].decode("utf-8", "replace").splitlines()
+        print(f"build: exit={build_exit}" + (f" | stderr: ...{tail[-1]}" if tail else ""))
     for (_, expected), case in zip(rows, manifest["cases"]):
         cid = case["id"]
         result = results / cid
@@ -64,7 +69,8 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
             if tail:
                 stderr_tail = f" | stderr: ...{tail}"
         if exit_code != "0":
-            print(f"{cid}: exit={exit_code} case failed to run{stderr_tail}")
+            reason = "build failed; case not run" if build_exit != "0" else "case exited nonzero"
+            print(f"{cid}: exit={exit_code} {reason}{stderr_tail}")
             continue
         raw = (result / "stdout").read_bytes()
         try:

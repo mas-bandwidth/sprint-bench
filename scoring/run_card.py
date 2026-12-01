@@ -52,7 +52,7 @@ def schema_export(base_sha: str, lang: str, dest: Path) -> None:
     tag (never the whole history), verify the fetched commit is the pin,
     and export it. The exported tree is cached per (language, pin).
     """
-    cache = Path(os.environ.get("SPRINT_BENCH_CACHE", os.environ.get("SPRINT_BENCH_CACHE", Path.home() / ".cache" / "sprint-bench")))
+    cache = Path(os.environ.get("SPRINT_BENCH_CACHE") or os.environ.get("SPRINT_CARDS_CACHE") or Path.home() / ".cache" / "sprint-bench")
     cached = cache / "exports" / f"{lang}-{base_sha}"
     if cached.is_dir():
         shutil.copytree(cached, dest)
@@ -78,7 +78,13 @@ def schema_export(base_sha: str, lang: str, dest: Path) -> None:
         staging.mkdir()
         subprocess.run(["tar", "-x", "-C", str(staging)], input=archive.stdout, check=True)
         cached.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(staging, cached)
+        # Concurrent first runs race here: publish by atomic rename and
+        # tolerate the loser finding the winner's export already in place.
+        try:
+            os.rename(staging, cached)
+        except OSError:
+            if not cached.is_dir():
+                raise
     shutil.copytree(cached, dest)
 
 

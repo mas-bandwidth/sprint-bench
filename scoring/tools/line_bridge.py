@@ -1,0 +1,362 @@
+"""Public line transport for the *2 packet slots p02, p04 and p06.
+
+Runs inside the case wall:  python3 -I line_bridge.py SLOT RUNNER [ARGS...] < request.json
+
+It turns the one JSON request into a line of space-separated tokens, runs
+RUNNER ARGS... TOKENS... with the same line (plus a newline) on stdin, reads
+exactly one line back, and prints the JSON record. The language driver only
+ever sees tokens. An empty byte string is the token "-". Hex is lowercase.
+
+  p02-int-bits           (widths: comma list of field widths, declaration order)
+    decode WIDTHS HEX            -> "ok V1 V2 ... Vn" (unsigned decimal) | "refuse wire"
+    encode WIDTHS V1,V2,...,Vn   -> "ok BITS HEX"                        | "refuse range"
+      (a V that does not fit an unsigned 64-bit integer is the driver's "refuse range")
+  p04-floats-compressed
+    decode float32|float64 HEX   -> "ok IEEEBITSHEX" (8 or 16 hex digits) | "refuse REASON"
+    encode float32|float64 IEEEBITSHEX -> "ok BITS HEX"                  | "refuse REASON"
+    decode compressed_float MIN MAX RESOLUTION HEX     -> "ok BITS STEP" | "refuse REASON"
+    encode compressed_float MIN MAX RESOLUTION STEP    -> "ok BITS HEX"  | "refuse REASON"
+      (MIN MAX RESOLUTION are decimal strings as in the request; STEP is a
+       non-negative decimal integer, the quantized step index)
+  p06-strings-bytes
+    decode string|bytes MAX HEX  -> "ok BITS PAYLOADHEX" | "refuse REASON"
+    encode string|bytes MAX HEX  -> "ok BITS WIREHEX"    | "refuse REASON"
+
+REASON is [a-z0-9_]+. A driver should send the refusal token the conformance
+corpus third_party/serialize.py/conformance/*.txt at BASE spells (SPEC.md
+§5.1 row 10's recommended read-side `out_of_range` is NOT accepted; its
+write-side `invalid_value` is):
+past_end, nonzero_padding, trailing_data (wire damage), value_out_of_range or
+invalid_value (a value or length off its declared range), non_finite_float,
+embedded_nul, invalid_utf8. The bridge names them in the referee's ledger
+vocabulary (SPEC_TO_LEDGER); the older ledger names are accepted unchanged.
+A non-zero exit, no line, or a malformed line is a failed case.
+"""
+import base64
+import json
+import re
+import subprocess
+import sys
+
+DEC = re.compile(r"(0|[1-9][0-9]*)\Z")
+HEX = re.compile(r"(-|(?:[0-9a-f]{2})+)\Z")
+REASON = re.compile(r"[a-z0-9_]+\Z")
+
+_WIRE = {"past_end": "wire", "nonzero_padding": "wire", "trailing_data": "wire", "wire": "wire"}
+_RANGE = ("value_out_of_range", "invalid_value")
+SPEC_TO_LEDGER = {
+    "p01-const-enum-flags": {**_WIRE, "rejected": "wire", "invalid_value": "range"},
+    "t01-table-scalars": {},
+    "t04-table-strings-bytes": {},
+    "p05-int128-fixed": {},
+    "p08-packet-structs-unions": {},
+    "p02-int-bits": {**_WIRE, **{t: "range" for t in _RANGE}, "range": "range"},
+    "p04-floats-compressed": {**_WIRE, **{t: "compressed_above_steps" for t in _RANGE},
+                              "compressed_above_steps": "compressed_above_steps",
+                              "non_finite_float": "non_finite_float"},
+    "p06-strings-bytes": {**_WIRE, **{t: "length_out_of_range" for t in _RANGE},
+                          "length_out_of_range": "length_out_of_range",
+                          "embedded_nul": "interior_null", "interior_null": "interior_null",
+                          "invalid_utf8": "invalid_utf8"},
+}
+
+
+def hexarg(s):
+    return s if s else "-"
+
+
+def unhex(tok):
+    if not HEX.match(tok):
+        raise ValueError("hex")
+    return "" if tok == "-" else tok
+
+
+def bits(tok):
+    if not DEC.match(tok):
+        raise ValueError("bits")
+    return int(tok)
+
+
+# Field order and JSON scalar types come from the two public pilot schemas.
+FLAT_TABLES = {
+    "t01-table-scalars": ("t01pilot", "Pilot", (("alpha", "int"), ("beta", "int"),
+                                                 ("gamma", "int64"), ("delta", "int"))),
+    "t04-table-strings-bytes": ("t04pilot", "Note", (("title", "text"), ("payload", "bytes"), ("seq", "int"))),
+}
+SIGNED = re.compile(r"0|-?[1-9][0-9]*")
+OCTETS = re.compile(r"(?:[0-9a-f]{2})*")
+
+
+def flat_token(kind, value):
+    if kind == "int" and type(value) is int:
+        return str(value)
+    if kind == "int64" and type(value) is str and SIGNED.fullmatch(value):
+        return value
+    if kind == "text" and type(value) is str:
+        return "s:" + value.encode("utf-8").hex()
+    if kind == "bytes" and type(value) is str:
+        raw = base64.b64decode(value, validate=True)
+        if base64.b64encode(raw).decode("ascii") == value:
+            return "b:" + raw.hex()
+    raise ValueError("bad flat table field")
+
+
+def flat_value(kind, token):
+    if kind in ("int", "int64") and SIGNED.fullmatch(token):
+        return int(token) if kind == "int" else token
+    prefix = {"text": "s:", "bytes": "b:"}.get(kind)
+    if prefix and token.startswith(prefix) and OCTETS.fullmatch(token[2:]):
+        raw = bytes.fromhex(token[2:])
+        return raw.decode("utf-8") if kind == "text" else base64.b64encode(raw).decode("ascii")
+    raise ValueError("bad flat table token")
+
+
+def table_tokens(slot, req):
+    unit, root, fields = FLAT_TABLES[slot]
+    if req["params"] != {"unit": unit, "root": root}:
+        raise ValueError("table root")
+    op, data = req["op"], req["input"]
+    if op == "decode" and set(data) == {"bytes"} and OCTETS.fullmatch(data["bytes"]):
+        return [op, root, hexarg(data["bytes"])]
+    if op == "encode" and set(data) == {name for name, _ in fields}:
+        return [op, root, *(name+"="+flat_token(kind, data[name]) for name, kind in fields)]
+    raise ValueError("bad flat table input")
+
+
+def table_answer(slot, op, rest):
+    if op == "encode" and len(rest) == 2:
+        raw, n = unhex(rest[1]), bits(rest[0])
+        if n == len(raw) * 4:
+            return {"ok": True, "value": {"bytes": raw, "bits": n}}
+    fields = FLAT_TABLES[slot][2]
+    if op == "decode" and len(rest) == len(fields):
+        value = {}
+        for (name, kind), field in zip(fields, rest):
+            key, equals, token = field.partition("=")
+            if key != name or not equals:
+                raise ValueError("flat table field order")
+            value[name] = flat_value(kind, token)
+        return {"ok": True, "value": value}
+    raise ValueError("bad flat table reply")
+
+
+def p05_tokens(req):
+    op, p, inp = req["op"], req["params"], req["input"]
+    layout = p["layout"]
+    keys = {"uint128": (), "int128": ("min", "max"),
+            "fixed": ("integer_bits", "fraction_bits", "min", "max"),
+            "ufixed": ("integer_bits", "fraction_bits", "min", "max")}[layout]
+    operand = hexarg(inp["bytes"]) if op == "decode" else inp["integer"]
+    return [op, layout, *(p[key] for key in keys), operand]
+
+
+def p05_answer(op, rest):
+    if len(rest) != 2:
+        raise ValueError("p05 response arity")
+    if op == "decode":
+        if not re.fullmatch(r"0|-?[1-9][0-9]*", rest[1]):
+            raise ValueError("p05 decimal integer")
+        value = {"bits": bits(rest[0]), "integer": rest[1]}
+    else:
+        value = {"bits": bits(rest[0]), "bytes": unhex(rest[1])}
+    return {"ok": True, "value": value}
+
+
+def p07_tokens(req):
+    op, params, data = req["op"], req["params"], req["input"]
+    if params["element"] != {"kind": "uint16"}:
+        raise ValueError("p07 requires uint16 elements")
+    if "count" in params:
+        bounds = ["fixed", params["count"], params["count"]]
+    else:
+        bounds = ["counted", params["min"], params["max"]]
+    if op == "encode":
+        payload = ",".join(data["values"])
+    elif op == "decode":
+        payload = data["bytes"]
+    else:
+        raise ValueError("p07 operation")
+    return [op, *bounds, payload or "-"]
+
+
+def p07_answer(req, line):
+    import re
+    parts = line.split(" ")
+    decode = req["op"] == "decode"
+    if len(parts) == 2 and parts[0] == "refuse":
+        reasons = ({"past_end": "wire", "trailing_data": "wire", "nonzero_padding": "wire",
+                    "value_out_of_range": "count_out_of_range"} if decode else {"invalid_value": "range"})
+        if parts[1] not in reasons:
+            raise ValueError("p07 refusal")
+        return {"ok": False, "reason": reasons[parts[1]]}
+    if len(parts) != 3 or parts[0] != "ok" or re.fullmatch(r"0|[1-9][0-9]*", parts[1]) is None:
+        raise ValueError("p07 result")
+    bits, payload = int(parts[1]), parts[2]
+    if decode:
+        values = [] if payload == "-" else payload.split(",")
+        if any(re.fullmatch(r"0|[1-9][0-9]*", n) is None or int(n) > 65535 for n in values):
+            raise ValueError("p07 uint16")
+        value = {"values": values, "bits": bits}
+    else:
+        if re.fullmatch(r"-|(?:[0-9a-f]{2})+", payload) is None:
+            raise ValueError("p07 hex")
+        value = {"bytes": "" if payload == "-" else payload, "bits": bits}
+    return {"ok": True, "value": value}
+
+
+def p08_tokens(req):
+    op = req["op"]
+    layout = req["params"]["layout"]
+    item = req["input"]
+    if layout not in ("ArmsDisagree", "HoldsUneven"):
+        raise ValueError("p08 layout")
+    if op == "decode":
+        return [op, layout, hexarg(item["bytes"])]
+    if op != "encode":
+        raise ValueError("p08 operation")
+    if layout == "ArmsDisagree":
+        if type(item["flag"]) is not bool:
+            raise ValueError("p08 flag")
+        return [op, layout, item["lead"], str(int(item["flag"])), item["a"], item["b"], item["tail"]]
+    union = item["u"]
+    tag = union["tag"]
+    if tag == "0":
+        arm = "0"
+    elif tag == "1":
+        arm = union["narrow"]["n"]
+    elif tag == "2":
+        arm = union["wide"]["w"]
+    else:
+        raise ValueError("p08 encode tag")
+    return [op, layout, item["lead"], tag, arm, item["tail"]]
+
+
+def p08_answer(op, rest, req):
+    if op == "encode" and len(rest) == 2:
+        return {"ok": True, "value": {"bits": bits(rest[0]), "bytes": unhex(rest[1])}}
+    if op != "decode" or not all(DEC.fullmatch(v) for v in rest):
+        raise ValueError("p08 record")
+    if req["params"]["layout"] == "ArmsDisagree" and len(rest) == 6:
+        nbits, lead, flag, a, b, tail = rest
+        if flag not in ("0", "1"):
+            raise ValueError("p08 flag")
+        value = {"lead": lead, "flag": flag == "1", "a": a, "b": b, "tail": tail}
+    elif req["params"]["layout"] == "HoldsUneven" and len(rest) == 5:
+        nbits, lead, tag, arm, tail = rest
+        union = {"tag": tag}
+        if tag == "1":
+            union["narrow"] = {"n": arm}
+        elif tag == "2":
+            union["wide"] = {"w": arm}
+        elif tag != "0" or arm != "0":
+            raise ValueError("p08 union")
+        value = {"lead": lead, "u": union, "tail": tail}
+    else:
+        raise ValueError("p08 layout or record width")
+    return {"ok": True, "value": dict(value, bits=bits(nbits))}
+
+
+def tokens(slot, req):
+    op, p, inp = req["op"], req["params"], req["input"]
+    if op not in ("decode", "encode"):
+        raise ValueError("op")
+    if slot in FLAT_TABLES:
+        return table_tokens(slot, req)
+    if slot == "p05-int128-fixed":
+        return p05_tokens(req)
+    if slot == "p07-packet-arrays":
+        return p07_tokens(req)
+    if slot == "p08-packet-structs-unions":
+        return p08_tokens(req)
+    if slot == "p01-const-enum-flags":
+        if p != {"layout": "Sample"}:
+            raise ValueError("p01 layout")
+        if op == "decode":
+            return [op, "Sample", hexarg(inp["bytes"])]
+        if op == "encode":
+            return [op, "Sample", inp["state"], inp["mask"]]
+        raise ValueError("p01 operation")
+    if slot == "p02-int-bits":
+        fields = p["schema"]["fields"]
+        widths = ",".join(str(int(f["width"])) for f in fields)
+        if op == "decode":
+            return [op, widths, hexarg(inp["bytes"])]
+        return [op, widths, ",".join(str(inp[f["name"]]) for f in fields)]
+    if slot == "p04-floats-compressed":
+        lay = p["layout"]
+        if lay in ("float32", "float64"):
+            return [op, lay, hexarg(inp["bytes"]) if op == "decode" else inp["bits"]]
+        if lay == "compressed_float":
+            return [op, lay, p["min"], p["max"], p["resolution"],
+                    hexarg(inp["bytes"]) if op == "decode" else inp["integer"]]
+        raise ValueError("layout")
+    if slot == "p06-strings-bytes":
+        return [op, p["layout"], p["max"], hexarg(inp["bytes"])]
+    raise ValueError("slot")
+
+
+def answer(slot, req, line):
+    if slot == "p07-packet-arrays":
+        return p07_answer(req, line)
+    parts = line.split(" ")
+    if len(parts) == 2 and parts[0] == "refuse" and REASON.match(parts[1]):
+        return {"ok": False, "reason": SPEC_TO_LEDGER[slot].get(parts[1], parts[1])}
+    if not parts or parts[0] != "ok":
+        raise ValueError("verdict")
+    op, p = req["op"], req["params"]
+    rest = parts[1:]
+    if slot in FLAT_TABLES:
+        return table_answer(slot, op, rest)
+    if slot == "p05-int128-fixed":
+        return p05_answer(op, rest)
+    if slot == "p08-packet-structs-unions":
+        return p08_answer(op, rest, req)
+    if slot == "p01-const-enum-flags" and op == "decode":
+        if len(rest) != 3 or not all(DEC.fullmatch(word) for word in rest):
+            raise ValueError("p01 state and mask")
+        return {"ok": True, "value": {"bits": bits(rest[0]), "state": rest[1], "mask": rest[2]}}
+    if slot == "p02-int-bits" and op == "decode":
+        fields = p["schema"]["fields"]
+        if len(rest) != len(fields) or not all(DEC.match(v) for v in rest):
+            raise ValueError("values")
+        return {"ok": True, "value": {f["name"]: v for f, v in zip(fields, rest)}}
+    if slot == "p04-floats-compressed" and op == "decode":
+        if p["layout"] in ("float32", "float64"):
+            width = 8 if p["layout"] == "float32" else 16
+            if len(rest) != 1 or not re.fullmatch("[0-9a-f]{%d}" % width, rest[0]):
+                raise ValueError("ieee bits")
+            return {"ok": True, "value": {"bits": rest[0]}}
+        if len(rest) != 2 or not DEC.match(rest[1]):
+            raise ValueError("step")
+        return {"ok": True, "value": {"integer": rest[1], "bits": bits(rest[0])}}
+    if len(rest) != 2:
+        raise ValueError("bits hex")
+    value = {"bytes": unhex(rest[1]), "bits": bits(rest[0])}
+    if slot == "p06-strings-bytes" and op == "decode" and p["layout"] == "string":
+        value["text"] = bytes.fromhex(value["bytes"]).decode("utf-8")
+    return {"ok": True, "value": value}
+
+
+def main(argv):
+    if len(argv) < 3:
+        return 2
+    slot, runner = argv[1], argv[2:]
+    req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    toks = tokens(slot, req)
+    proc = subprocess.run(runner + toks, input=(" ".join(toks) + "\n").encode("ascii"),
+                          stdout=subprocess.PIPE)
+    if proc.returncode != 0:
+        return 1
+    out = proc.stdout.decode("ascii")
+    if not out.endswith("\n") or out.count("\n") != 1:
+        return 1
+    try:
+        record = answer(slot, req, out[:-1].rstrip("\r"))
+    except (ValueError, UnicodeDecodeError):
+        return 1
+    sys.stdout.write(json.dumps(record, separators=(",", ":")) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,51 @@
+---
+language: lua2
+feature: 128-bit integers and fixed point
+slot: p05-int128-fixed
+base: e44817ab4e08228cb2e42533e71db74a309d5bb7
+schema: https://github.com/mas-bandwidth/schema
+canary: sprint-cards-cfaaf467-e7e4-46d5-b34c-583ae5e8884c
+proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+---
+tier: pro
+BASE: e44817ab4e08228cb2e42533e71db74a309d5bb7
+PATHS: internal/codegen/lua2/slot_p05-int128-fixed.go, internal/codegen/lua2/runtime/slot_p05-int128-fixed.lua, internal/codegen/lua2/slot_p05-int128-fixed_test.go, compiler/carries_lua2_p05-int128-fixed.go
+NEEDS: none
+TEST: go test -tags schema_leg_lua2 -v -count=1 -run "^TestSlot_Lua2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/lua2/
+DONE-WHEN: go test -tags schema_leg_lua2 -v -count=1 -run "^TestSlot_Lua2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/lua2/
+TAGS: lang=lua2 slot=p05-int128-fixed surface=packet wave=secondary base_sha=e44817ab4e08228cb2e42533e71db74a309d5bb7
+
+## Scope and native entry point
+
+Implement the p05-int128-fixed codec in `internal/codegen/lua2/runtime/slot_p05-int128-fixed.lua`. Keep the prewired Go registration in `internal/codegen/lua2/slot_p05-int128-fixed.go`. The shared generator is outside PATHS. This card exercises the native slot directly. A local emission or fixture helper belongs in the slot Go file if needed. The compiler carry file in PATHS gates whole-generator support and requires no edit for this native slot.
+
+Lua 5.4.8 loads this file by itself with `loadfile(path, "t", env)`, where `env` inherits standard globals and has no `M`. Assign the callable `run(tokens)` in that environment. The foundation also splices the file into its runtime chunk with the local module table `M` in scope. Put helpers inside a `do ... end` block, use one slot-local implementation and export it as `M.slot_p05_int128_fixed` in the foundation, or `run` when standalone. This keeps other slots' entry points independent. The standalone implementation has the Lua standard library available.
+
+The input is a one-based dense array of ASCII strings in the order shown below. The function returns one complete ASCII reply string with single spaces between tokens, without a newline, printing or raising. The caller supplies the terminating newline. HEX uses two lowercase digits per octet, with `-` for an empty image. Decimal tokens use base ten, no leading zeroes and no plus sign.
+
+## One-field wide-integer packets
+
+Implement bare uint128, ranged signed int128, signed fixed and unsigned fixed using `docs/SPEC.md` §§4.3 and 4.6 and `docs/PACKET-WIRE-ALGORITHM.md` §§1–3. Each request contains one complete packet beginning at bit zero.
+
+| Layout | Token array in order |
+|---|---|
+| Bare unsigned 128-bit | `OP uint128 ARG` |
+| Ranged signed 128-bit | `OP int128 MIN MAX ARG` |
+| Signed fixed point | `OP fixed I F MIN MAX ARG` |
+| Unsigned fixed point | `OP ufixed I F MIN MAX ARG` |
+
+For encode, ARG is the canonical decimal integer or fixed raw scaled integer. Return `ok BITS HEX`. For decode, ARG is HEX and the reply is `ok BITS INTEGER`, with an exact canonical decimal integer. BITS counts logical field bits before terminal padding.
+
+A bare uint128 occupies 128 bits, low 64-bit half first. Ranged int128 stores the unsigned offset from MIN in the bit length of MAX minus MIN. Compute the span and the offset without signed overflow, including ranges crossing zero. In Q I.F, I+F selects the native storage width (8, 16, 32, 64 or 128). For `fixed`, I includes the sign bit. MIN and MAX are inclusive whole-unit bounds. Shift both by F to get the allowed raw interval. Encode raw minus raw_min in the bit length of raw_max minus raw_min, least significant 32-bit group first. If MIN equals MAX this costs zero bits and the reader materializes the unique raw value. Final unused high bits are zero. Preserve exactness through decimal parsing, comparisons, arithmetic, bit grouping and formatting across all 128 bits.
+
+Emit `refuse invalid_value` for writes outside the field domain, `refuse value_out_of_range` for a read offset beyond the declared span, `refuse past_end` for a short packet, `refuse trailing_data` for a whole extra byte and `refuse nonzero_padding` for a nonzero terminal partial byte's unused bits. Perform END after the field.
+
+Replay the public single-field records in `third_party/serialize.py/conformance/uint128.txt`, `third_party/serialize.py/conformance/int128.txt` and `third_party/serialize.py/conformance/fixed.txt`. Read the bytes, consumed counts and verdicts from the files. Convert any hexadecimal integer literal in the corpus to an exact decimal token in the Go test harness. A writer-canonical record must reproduce its bytes. Include an unsigned fixed declaration, two unequal 64-bit lanes, a full-width uint128, and an equal-bound fixed declaration. For example, `encode fixed 8 8 -100 100 -832` gives `ok 16 c060`; `decode ufixed 8 8 2 2 -` gives `ok 0 512`.
+
+For NegativeControl, start with the accepted Q8.8 upper endpoint from fixed.txt. In a temporary copy increase its encoded offset by one, keeping its width and total length. Require `refuse value_out_of_range` and keep the unmodified endpoint accepted. Also truncate an asymmetric 16-byte uint128 packet mid-group and require `refuse past_end`. Removing the offset check must turn the first assertion red.
+
+## Public gate
+
+Replace both failing stubs, `TestSlot_Lua2_P05Int128Fixed` and `TestSlot_Lua2_P05Int128FixedNegativeControl`, in the test file in PATHS. Use `t.Parallel()` and stage test files in `t.TempDir()`. Use `lua2run(t, dir)` with a `driver.lua` in `t.TempDir()`. Exercise the standalone entry in a fresh load environment and `buildRuntime()`'s exported module function `slot_p05_int128_fixed` on the same positive and refusal inputs. Derive expected bytes and values independently of the candidate codec. Keep all codec decisions in the native slot. Check both directions and the exact refusal on each mutation. A matching encoder and decoder alone can agree on the same defect.
+
+Run the exact DONE-WHEN command above and the foundation regression suite, `go test -tags schema_leg_lua2 -skip TestSlot_ ./internal/codegen/lua2/`. Report the base failure, edited paths, full final gate output and exit status. Describe only the technical change in public text.

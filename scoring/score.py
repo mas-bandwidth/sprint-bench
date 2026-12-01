@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Local referee runner for sprint-cards.
+
+Scores one candidate tree (a mas-bandwidth/schema checkout with a solution
+applied) against the full case ledger for a (language, slot) pair:
+
+  python3 scoring/score.py <lang> <slot> <candidate-repo-dir>
+
+It runs the vendored trial driver in four phases (stage, plan, build and
+per-case launches, judge) and prints REFEREE_VERDICT=green or =red as the
+last line. Exit status 0 is green, 1 is red, 2 is an infrastructure error.
+
+Unlike the fleet referee this runs candidate code directly as your user —
+there is no sandbox. Only score solutions you trust, ideally in a VM or
+container. Toolchains are found on PATH (see README.md, Toolchains).
+"""
+from __future__ import annotations
+
+import json
+import os
+import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+MAX_OUT_BYTES = 1 << 20
+
+
+def run_plain(argv, cwd, env, timeout_sec):
+    try:
+        cp = subprocess.run(argv, cwd=str(cwd), env=env, capture_output=True, timeout=timeout_sec)
+        return f"{cp.returncode}\n", False, cp.stdout[:MAX_OUT_BYTES], cp.stderr[:MAX_OUT_BYTES]
+    except subprocess.TimeoutExpired as te:
+        return "timeout\n", True, (te.stdout or b"")[:MAX_OUT_BYTES], (te.stderr or b"")[:MAX_OUT_BYTES]
+
+
+def write_result(res_dir, exit_str, trunc, out, err):
+    res_dir.mkdir(parents=True, exist_ok=True)
+    (res_dir / "exit").write_bytes(exit_str.encode("ascii"))
+    (res_dir / "truncated").write_bytes(b"true\n" if trunc else b"false\n")
+    (res_dir / "stdout").write_bytes(out)
+    (res_dir / "stderr").write_bytes(err)
+
+
+def main() -> int:
+    if len(sys.argv) != 4:
+        print("usage: score.py <lang> <slot> <candidate-repo-dir>", file=sys.stderr)
+        return 2
+    lang, slot, cand_arg = sys.argv[1], sys.argv[2], sys.argv[3]
+    cand_src = Path(cand_arg).resolve()
+    if not cand_src.is_dir():
+        print(f"missing candidate dir {cand_src}", file=sys.stderr)
+        return 2
+    if not (ROOT / "cases" / (slot + ".jsonl")).is_file():
+        print(f"no case ledger for slot {slot}", file=sys.stderr)
+        return 2
+
+    with tempfile.TemporaryDirectory(prefix=f"sprint-cards-ref-{lang}-{slot}-") as td:
+        wroot = Path(td)
+        staged, plan_dir, results = wroot / "staged", wroot / "plan", wroot / "results"
+        home, tmp = wroot / "home", wroot / "tmp"
+        for d in (staged, plan_dir, results, home, tmp):
+            d.mkdir(parents=True, exist_ok=True)
+        base_env = {
+            **os.environ,
+            "HOME": str(home),
+            "TMPDIR": str(tmp),
+            "NOVA_SPRINT_TAG_lang": lang,
+            "NOVA_SPRINT_TAG_slot": slot,
+            "NOVA_SPRINT_STAGED": str(staged),
+            "NOVA_SPRINT_PLAN": str(plan_dir),
+            "NOVA_SPRINT_RESULTS": str(results),
+        }
+
+        def phase(name, extra=None):
+            env = {**base_env, "NOVA_SPRINT_REFEREE_DIR": str(ROOT if name == "stage" else staged),
+                   "NOVA_SPRINT_REFEREE_PHASE": name}
+            if extra:
+                env.update(extra)
+            return subprocess.run([sys.executable, "-I", str((ROOT if name == "stage" else staged) / "trial-driver.py")],
+                                  cwd=str(wroot), env=env, capture_output=True, text=True)
+
+        r = phase("stage")
+        if r.returncode != 0:
+            sys.stderr.write(f"stage failed ({r.returncode}):\n{r.stderr}")
+            return 2
+        r = phase("plan")
+        if r.returncode != 0:
+            sys.stderr.write(f"plan failed ({r.returncode}):\n{r.stderr}")
+            return 2
+        manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
+
+        build_repo = wroot / "build-repo"
+        shutil.copytree(cand_src, build_repo, symlinks=True, ignore=shutil.ignore_patterns(".git"))
+        b_exit, b_trunc, b_out, b_err = run_plain(
+            manifest["build"]["argv"], build_repo, base_env, int(manifest["build"]["timeout_seconds"]))
+        write_result(results / "build", b_exit, b_trunc, b_out, b_err)
+
+        if b_exit == "0\n" and not b_trunc:
+            for idx, case in enumerate(manifest["cases"]):
+                cid = case["id"]
+                case_repo = wroot / f"case-repo-{idx}"
+                shutil.copytree(build_repo, case_repo, symlinks=True)
+                req_file = wroot / f"request-{idx}.json"
+                shutil.copyfile(plan_dir / case["request"], req_file)
+                env = {**base_env, "NOVA_SPRINT_REQUEST": str(req_file)}
+                c_exit, c_trunc, c_out, c_err = run_plain(
+                    manifest["launch"]["argv"], case_repo, env, int(manifest["case_timeout_seconds"]))
+                write_result(results / cid, c_exit, c_trunc, c_out, c_err)
+                shutil.rmtree(case_repo, ignore_errors=True)
+
+        nonce = secrets.token_hex(16)
+        nonce_file = wroot / "nonce"
+        nonce_file.write_text(nonce + "\n", encoding="utf-8")
+        r = phase("judge", {"NOVA_SPRINT_NONCE_FILE": str(nonce_file)})
+        if r.returncode == 0 and f"NOVA-REFEREE-PASS {nonce}" in r.stdout.splitlines():
+            print("REFEREE_VERDICT=green")
+            return 0
+        print("REFEREE_VERDICT=red")
+        if b_exit != "0\n":
+            sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
+        if r.stderr:
+            sys.stderr.write(r.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

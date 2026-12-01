@@ -1,0 +1,8 @@
+package main
+import rt "../runtime"
+import "core:fmt"
+main :: proc() {
+    if rt.run_SLOT() != .None {
+        fmt.println(`{"ok":false,"reason":"unimplemented"}`)
+    }
+}

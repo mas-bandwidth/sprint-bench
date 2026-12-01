@@ -1,0 +1,175 @@
+# sprint-bench
+
+Proven trial cards and scoring for testing coding work. This is the full
+guide; the top-level [README](../README.md) is the short version.
+
+
+A public benchmark of small, self-contained implementation tasks ("cards")
+for coding agents and models. Each card is one feature of one language
+backend of [mas-bandwidth/schema](https://github.com/mas-bandwidth/schema)
+(a schema compiler with seventeen code generators): a brief, a pinned
+upstream commit, a public test gate, and a referee that scores a solution
+against a fixed set of request/response cases.
+
+The cards measure the sort of work a coding agent does in a real
+repository: read the spec, find the pre-wired slot, implement one construct
+exactly (wire formats, bounds, refusal behaviour), and make both the public
+gate and a strict referee pass without touching anything else.
+
+## The proven rule
+
+Every card in `cards/` is **proven**: a genuine reference implementation,
+written from the brief and the pinned BASE tree alone, turns both the
+card's public gate (`DONE-WHEN`) and the referee green, while the
+unmodified BASE tree fails both. Card bodies are published as they were
+proven, with exactly one mechanical change: toolchain paths in `TEST`/
+`DONE-WHEN` lines are environment variables (`$JAVA_HOME`,
+`$JUNIT_CONSOLE`, `$GODOT`, `$GOOSE`, `$GOOSE_STDLIB`, `$LOBSTER`), set
+by the runner from your `PATH`. Nothing else differs.
+
+Each body opens with a `tier:` line (`tier: pro`) from the original
+brief format. It names the trial tier the card was proven under and
+carries no scoring meaning here. A card is only as hard as its brief: everything a
+solver needs is in the brief or in the schema repository at the pinned
+commit (see [CARD-QUALITY.md](CARD-QUALITY.md) for the defect classes this
+rule caught while the cards were made).
+
+## Layout
+
+- `cards/<language>/<feature>.md` — the 174 proven cards. Front matter
+  names the language, feature, slot, the pinned schema commit (`base`),
+  and a canary GUID (below). The body is the brief a solver receives.
+- `scoring/` — the referee: the trial driver, per-language build/launch
+  recipes and protocol adapters, and the **complete** case ledger for
+  every slot (`scoring/cases/<slot>.jsonl`: request/response pairs,
+  including the accept and refusal cases the proofs were scored against).
+- `run.sh` — the local runner (below).
+- `benchmarks/` — reserved for standard benchmark cards (MMLU-Pro, GPQA,
+  AIME, IFEval, LiveCodeBench, ...), packaged the same way but fetching
+  their datasets by pinned URL and SHA-256 rather than copying them, for
+  licence reasons. See the benchmarks guide (../benchmarks/README.md).
+- `canaries.json` — the index of canary GUIDs, one per card and case file.
+
+## Running a card
+
+```sh
+./run.sh cards/python2/ranged-integers.md /path/to/solution
+./run.sh python2/ranged-integers /path/to/solution
+```
+
+A solution is a directory of files at schema-repository-relative paths
+(the card's `PATHS`, typically one generator hook, one runtime file, one
+test) — for example the changed files copied out of a working checkout.
+The runner:
+
+1. exports the card's pinned `base` commit of `mas-bandwidth/schema` —
+   fetched by its `sprint-cards/<language>` tag in that repository (the tags keep their original name; one
+   tag per language, at the pin; the runner verifies the fetched commit
+   is the pin) and cached under `~/.cache/sprint-bench` (override with
+   `SPRINT_BENCH_CACHE`),
+2. overlays the solution directory on that export,
+3. runs the card's `DONE-WHEN` gate in the result, and
+4. scores it with `scoring/score.py` against the slot's full ledger.
+
+The last line of output is one JSON object:
+
+```json
+{"card": "python2/ranged-integers", "slot": "p03-ranged-int", "base": "711a162d8021ad1486f554f8e95c0af52dabac31", "gate_exit": 1, "referee": "red", "cases": 14, "verdict": "fail"}
+```
+
+`verdict` is `pass` only when the gate exits 0 **and** the referee is
+green. `cases` is the number of rows in the slot's ledger (the referee
+judges every scored row; a green verdict means all of them matched,
+including the refusal cases). To run only the referee on a prepared tree:
+`python3 scoring/score.py <language> <slot> <candidate-dir>`.
+
+**No sandbox.** The original version of this referee ran candidate code
+inside a sandbox wall; this public runner runs it as your user. Only
+score solutions you trust, ideally in a VM or container.
+
+**Diagnosing a red referee.** `./run.sh --diagnose <card> <solution>`
+adds one line per case (`case-0000: ok`, `mismatch: expected ... got
+...`, or the failure that stopped it) after the verdict.
+
+**Coverage.** The shipped drivers score all 174 (language, slot) pairs:
+every card in `cards/` can be gated and refereed with what is in
+`scoring/`.
+
+## Toolchains
+
+Every card needs `git`, Python 3.11+ and Go 1.26 (the schema repository
+and its gates are Go). Per language, on `PATH`:
+
+| Language | Also needed |
+|---|---|
+| kotlin | JDK 21, Kotlin 2.4.21, JUnit Platform Console standalone jar (`JUNIT_CONSOLE`) |
+| scala | JDK 21, scala-cli 1.19 (Scala 3.10.1 via a coursier cache, `COURSIER_CACHE`) |
+| gdscript | Godot 4.7.2 headless (`GODOT`, or `godot`/`Godot` on PATH) |
+| zig | Zig 0.17.1 |
+| odin | Odin dev-2026-11a, clang |
+| c2 | a C11 compiler (`cc`) |
+| cpp2 | a C++20 compiler (`c++`) |
+| go2, rust2 | Go 1.26; rustc 1.98 (edition 2021) |
+| python2 | Python 3.11 |
+| java2 | JDK 21 |
+| csharp2 | .NET SDK 10 |
+| js2 | Node 26 |
+| lua2 | Lua 5.4 |
+| moo2 | Moo 1.3 |
+| goose2 | Goose v2026.2 |
+| lobster2 | Lobster v2026.8 |
+
+Cards' `DONE-WHEN` lines were written against a reference toolchain
+layout; the runner rediscovers the same tools on `PATH` and rewrites those
+assignments (see `scoring/run_card.py`).
+
+## Cards by language
+
+| Language | Proven cards | Features |
+|---|---:|---|
+| c2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| cpp2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| csharp2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| gdscript | 11 | integer bits, ranged integers, floats and compressed floats, strings and bytes, table scalars, table strings and bytes, table blobs, table by-value pointers, table fixed and counted arrays, table unbounded lists, table pointer lists |
+| go2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| goose2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| java2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| js2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| kotlin | 12 | block form, integer bits, ranged integers, floats and compressed floats, strings and bytes, table scalars, table strings and bytes, table blobs, table by-value pointers, table fixed and counted arrays, table unbounded lists, table pointer lists |
+| lobster2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| lua2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| moo2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| odin | 10 | block form, cook form, integer bits, ranged integers, floats and compressed floats, strings and bytes, table scalars, table blobs, table by-value pointers, table fixed and counted arrays |
+| python2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| rust2 | 10 | constants enums and flags, integer bits, ranged integers, floats and compressed floats, 128-bit integers and fixed point, strings and bytes, packet arrays, packet structs and unions, table scalars, table strings and bytes |
+| scala | 11 | fixed form core, block form, integer bits, ranged integers, floats and compressed floats, strings and bytes, table scalars, table strings and bytes, table blobs, table unbounded lists, table pointer lists |
+| zig | 10 | fixed form core, block form, cook form, integer bits, ranged integers, floats and compressed floats, strings and bytes, table scalars, table fixed and counted arrays, table unbounded lists |
+
+## Canary GUIDs, and a contamination warning
+
+Every card and every case file carries a unique canary GUID
+(`canary: sprint-cards-<uuid>` in a card's front matter; a `"canary"`
+field in every case row; indexed in `canaries.json`). These exist so the
+cards and cases can be recognised if they leak into training data. The
+repository was renamed from sprint-cards to sprint-bench; the canary
+strings keep their `sprint-cards-` prefix exactly as first published, so
+copies made under the old name stay detectable.
+
+**The cases are public.** All of them — the scored accept and refusal
+rows the proofs ran against are in `scoring/cases/`, exactly as shipped.
+That is deliberate, so anyone can reproduce a score exactly. It also
+means results on these cards should be read with training contamination
+in mind: a model may have seen the briefs and the answers. The canary
+GUIDs are the detection mechanism; the finite-domain rule in
+CARD-QUALITY.md explains which cards can be answered from the public
+material alone.
+
+## Licence
+
+AGPL-3.0, as [mas-bandwidth/schema](https://github.com/mas-bandwidth/schema)
+whose code and spec the cards quote. See `LICENSE`.
+
+The cards were exported from the authors' proof corpus on 2026-12-01;
+receipts, machine names and internal branch names were stripped, and
+card bodies are otherwise unchanged (the toolchain variables above are
+the one exception).

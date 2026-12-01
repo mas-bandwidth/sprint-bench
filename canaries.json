@@ -1,6 +1,9 @@
 {
+ "benchmarks/aime/card.md": "sprint-cards-9ebb1f16-0ab2-4a74-b231-6ca707324d8f",
+ "benchmarks/gpqa-diamond/card.md": "sprint-cards-e587e06e-f0e1-4aa7-8eed-589e0676b25d",
  "benchmarks/ifeval/card.md": "sprint-cards-9a55c8da-1470-4018-b370-9ab62d4c8dcf",
  "benchmarks/livecodebench/card.md": "sprint-cards-8a4b5a9f-af80-49e1-8b83-5a69a5e0e3b0",
+ "benchmarks/mmlu-pro/card.md": "sprint-cards-a7870a5e-ca54-44ae-88d6-c1d615e3dad7",
  "cards/c2/128-bit-integers-and-fixed-point.md": "sprint-cards-d213428a-786c-4f56-9c49-bc81c828931f",
  "cards/c2/constants-enums-and-flags.md": "sprint-cards-7fb5101c-e0bd-4ed8-8e59-ca6ab1c11adc",
  "cards/c2/floats-and-compressed-floats.md": "sprint-cards-7c5f4742-f152-4372-a695-0f08c5ccca2c",

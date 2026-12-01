@@ -61,10 +61,11 @@ rule caught while the cards were made).
   every slot (`scoring/cases/<slot>.jsonl`: request/response pairs,
   including the accept and refusal cases the proofs were scored against).
 - `run.sh` — the local runner (below).
-- `benchmarks/` — reserved for standard benchmark cards (MMLU-Pro, GPQA,
-  AIME, IFEval, LiveCodeBench, ...), packaged the same way but fetching
-  their datasets by pinned URL and SHA-256 rather than copying them, for
-  licence reasons. See the benchmarks guide (../benchmarks/README.md).
+- `benchmarks/` — standard benchmark cards (MMLU-Pro, GPQA Diamond,
+  AIME, IFEval, LiveCodeBench) and their shared `benchmarks/run.py`
+  verifier/runner, fetching datasets by pinned URL and SHA-256 rather
+  than copying them, for licence reasons. See
+  [benchmarks/README.md](../benchmarks/README.md).
 - `canaries.json` — the index of canary GUIDs, one per card and case file.
 
 ## Running the whole benchmark

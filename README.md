@@ -43,6 +43,16 @@ loop in minutes.
 A solution is a directory of files at schema-repository-relative paths.
 The last line of output is a JSON verdict.
 
+## Standard benchmarks
+
+[`benchmarks/`](benchmarks/README.md) packages MMLU-Pro, GPQA Diamond,
+AIME (2024 & 2025), IFEval and LiveCodeBench as download-only cards
+(pinned URL + SHA-256, never copied into this repository):
+
+```sh
+python3 benchmarks/run.py gpqa-diamond --api openai --base-url https://your-endpoint --model your-model
+```
+
 You need `git`, Python 3.11 or newer and Go 1.26 or newer, plus the
 toolchain for each card's language (the docs list them all). The first
 run downloads each language's pinned schema commit (a depth-1 tag

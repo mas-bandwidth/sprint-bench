@@ -1,8 +1,64 @@
-# benchmarks/ (reserved)
+# benchmarks/
 
-Standard LLM benchmark cards (MMLU-Pro, GPQA, AIME, IFEval, LiveCodeBench
-and others) will live here beside `cards/`, packaged in the same spirit:
-one card per benchmark, with the dataset fetched by pinned URL and
-SHA-256 (never copied into this repository, for licence reasons) and the
-same canary GUID line as the schema cards. The format is being designed;
-this tree is reserved so the layout does not move when it lands.
+Standard public LLM benchmark cards sitting beside `cards/`, packaged in
+the same spirit: one self-contained `card.md` per benchmark, immutable
+pinned dataset URLs verified by `SHA-256` before a single row is read,
+exact prompt templates and deterministic scorers, and a unique
+`sprint-cards-<uuid>` canary GUID indexed in `../canaries.json`.
+
+## Download, never copy
+
+Benchmark datasets carry heterogeneous licences and anti-contamination
+rules: `MIT` (`MMLU-Pro`), `Apache-2.0` (`IFEval`), `CC-BY-4.0` with an
+explicit author request never to republish plaintext online (`GPQA`),
+`CC-BY-NC-SA-4.0` / Mathematical Association of America competition
+copyright (`AIME`), and contest platform terms (`LiveCodeBench`). Zero
+dataset rows live in this repository. Every run downloads directly into
+`${SPRINT_BENCH_CACHE:-~/.cache/sprint-bench}/benchmarks` and halts on
+any byte-length or `SHA-256` mismatch.
+
+## Cards
+
+| Card | Pinned Source & Revision | Split & Items | Dataset Licence (`download-only`) | Headline Metric |
+|---|---|---:|---|---|
+| [`mmlu-pro/card.md`](mmlu-pro/card.md) | `TIGER-Lab/MMLU-Pro` (`b189ec765aa7`) | `test` (`12,032`) + `validation` (`70`) | `MIT` | `exact_match` |
+| [`gpqa-diamond/card.md`](gpqa-diamond/card.md) | `idavidrein/gpqa` (`56686c06f5e1` / HF `83022cefff93`) | `diamond` (`198`) | `CC-BY-4.0` (no plaintext republication) | `accuracy` |
+| [`aime/card.md`](aime/card.md) | `MathArena/aime_2025` (`c94da77eb22b`) + `HuggingFaceH4/aime_2024` (`2fe88a2f1091`) | `2025` (`30`) + `2024` (`30`) = `60` | `CC-BY-NC-SA-4.0` / MAA copyright | `exact_match` |
+| [`ifeval/card.md`](ifeval/card.md) | `google/IFEval` (`966cd89545d6`) | `test` (`541` prompts / `834` instructions) | `Apache-2.0` | `prompt-level strict` |
+| [`livecodebench/card.md`](livecodebench/card.md) | `livecodebench/code_generation_lite` (`0fe84c3912ea`) | `release_v6` (`1,055`; `v6` = `175`) | `MIT` (code) / `CC` & contest terms | `pass@1` |
+
+## Running a benchmark card
+
+`benchmarks/run.py` uses the same endpoint flags as `./bench`:
+`--api openai` posts to `<base-url>/v1/chat/completions`, and
+`--api anthropic` posts to `<base-url>/v1/messages` (`--base-url`
+accepts URLs with or without `/v1`; when the variable named by
+`--api-key-env` is unset, no auth header is sent, suiting local
+endpoints). Each card also documents equivalent EleutherAI
+`lm-evaluation-harness` (`lm_eval`) invocations.
+
+```sh
+# Verify pinned upstream artifacts and SHA-256 digests (no endpoint needed):
+python3 benchmarks/run.py --check-cards
+python3 benchmarks/run.py gpqa-diamond --verify-only
+
+# Run against any OpenAI-style (/v1/chat/completions) endpoint:
+python3 benchmarks/run.py gpqa-diamond --api openai \
+  --base-url https://your-endpoint --api-key-env OPENAI_API_KEY --model your-model --width 8
+
+# Run against any Anthropic-style (/v1/messages) endpoint:
+python3 benchmarks/run.py gpqa-diamond --api anthropic \
+  --base-url https://your-endpoint --api-key-env ANTHROPIC_API_KEY --model your-model --width 8
+```
+
+## Optional packages and sandboxing
+
+- Python 3.11+ standard library covers HTTP, `SHA-256` verification,
+  `gpqa-diamond` (`zipfile`/`csv`), `livecodebench` (`json`/`zlib`), and
+  all regex / `\boxed{}` / subprocess scorers.
+- Optional packages: `pyarrow` (for Parquet files in `mmlu-pro` and
+  `aime`) and `langdetect` (for `language:response_language` in
+  `ifeval`).
+- **No sandbox**: `livecodebench` executes model-generated Python
+  programs as the current user. Run it inside an isolated container or
+  VM, just as `./bench` and `./run.sh` advise for schema cards.

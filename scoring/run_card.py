@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one sprint-card end to end on a local machine.
+"""Run one sprint-bench card end to end on a local machine.
 
   ./run.sh cards/<language>/<feature>.md <solution-dir>
   ./run.sh <language>/<feature> <solution-dir>
@@ -52,7 +52,7 @@ def schema_export(base_sha: str, lang: str, dest: Path) -> None:
     tag (never the whole history), verify the fetched commit is the pin,
     and export it. The exported tree is cached per (language, pin).
     """
-    cache = Path(os.environ.get("SPRINT_CARDS_CACHE", Path.home() / ".cache" / "sprint-cards"))
+    cache = Path(os.environ.get("SPRINT_BENCH_CACHE", os.environ.get("SPRINT_BENCH_CACHE", Path.home() / ".cache" / "sprint-bench")))
     cached = cache / "exports" / f"{lang}-{base_sha}"
     if cached.is_dir():
         shutil.copytree(cached, dest)

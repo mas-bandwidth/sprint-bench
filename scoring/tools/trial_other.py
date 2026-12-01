@@ -47,7 +47,7 @@ dotnet build driver.csproj -c Release --nologo -o out \
     "js2": ("mjs", "driver.mjs", 'node --check "$slot.mjs"', 'node driver.mjs "$PWD/$slot.mjs"'),
     "lua2": ("lua", "driver.lua", """lua -e 'assert(loadfile("slot_p03-ranged-int.lua", "t"))'""",
              'lua driver.lua "$PWD/$slot.lua"'),
-    "moo2": ("moo", "driver.moo", 'moo "$slot.moo"', """moo driver.moo -a "$(/usr/bin/od -An -v -tx1 < "$SPRINT_CARDS_REQUEST" | /usr/bin/tr -d '[:space:]')" """),
+    "moo2": ("moo", "driver.moo", 'moo "$slot.moo"', """moo driver.moo -a "$(/usr/bin/od -An -v -tx1 < "$SPRINT_BENCH_REQUEST" | /usr/bin/tr -d '[:space:]')" """),
     "goose2": ("goose", "driver.goose", """
 goose check "$slot.goose"
 /bin/cp "$slot.goose" p03.goose
@@ -159,10 +159,10 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         build.extend([name, source.read_text(encoding="utf-8")])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
     if slot == P03:
-        launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_CARDS_REQUEST"']
+        launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_BENCH_REQUEST"']
     else:
         # The runner text stays a positional argument; the inner shell appends the tokens.
         build.extend(["line_bridge.py", (root / "tools" / "line_bridge.py").read_text(encoding="utf-8")])
-        launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {slot} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_CARDS_REQUEST"',
+        launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {slot} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_BENCH_REQUEST"',
                   "trial-launch", runner]
     return build, launch

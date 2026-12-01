@@ -16,7 +16,7 @@ _SURFACE = '''extends SceneTree
 const Slot = preload("res://slot_SLOT.gd")
 
 func _init() -> void:
-    var request = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("SPRINT_CARDS_REQUEST")))
+    var request = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("SPRINT_BENCH_REQUEST")))
     var result = Slot.surface("trial_observe", [request])
     if result is Dictionary:
         print(JSON.stringify(result))
@@ -39,7 +39,7 @@ _UNIT = '''
 import json, os, re
 from pathlib import Path
 
-bounds = json.loads(Path(os.environ["SPRINT_CARDS_REQUEST"]).read_bytes())["params"]
+bounds = json.loads(Path(os.environ["SPRINT_BENCH_REQUEST"]).read_bytes())["params"]
 if set(bounds) != {"min", "max"} or any(
     not isinstance(value, str) or not re.fullmatch(r"0|-?[1-9][0-9]*", value)
     for value in bounds.values()
@@ -75,7 +75,7 @@ def recipe(slot, root):
     with tempfile.TemporaryDirectory() as directory:
         main = adapter.build_unit_and_main(
             [(b'{"params":{"min":"0","max":"1"}}', None)], Path(directory), None)
-    main = main.replace('"res://inputs/request.json"', 'OS.get_environment("SPRINT_CARDS_REQUEST")')
+    main = main.replace('"res://inputs/request.json"', 'OS.get_environment("SPRINT_BENCH_REQUEST")')
     main = main.replace('str(params["min"]) + ":" + str(params["max"])', '"0:1"')
     build = _BUILD + """printf '%s' "$1" > .trial-gd/main.gd
 printf '%s' "$2" > .trial-gd/unit.py

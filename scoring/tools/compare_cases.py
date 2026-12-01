@@ -1,4 +1,4 @@
-"""Referee judge (sprint-cards). Invoke with SLOT LEDGER -- LAUNCHER [ARGS...]."""
+"""Referee judge (sprint-bench). Invoke with SLOT LEDGER -- LAUNCHER [ARGS...]."""
 
 import json
 import math

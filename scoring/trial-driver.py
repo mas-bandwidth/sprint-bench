@@ -1,4 +1,4 @@
-"""Phases of the sprint-cards trial referee: stage, plan, judge. Candidate execution belongs to the runner (scoring/score.py)."""
+"""Phases of the sprint-bench trial referee: stage, plan, judge. Candidate execution belongs to the runner (scoring/score.py)."""
 import json
 import os
 from pathlib import Path
@@ -12,7 +12,7 @@ import compare_cases as comparator
 
 
 def directory(name):
-    return Path(os.environ["SPRINT_CARDS_" + name])
+    return Path(os.environ["SPRINT_BENCH_" + name])
 
 
 def stage(lang, slot, staged):
@@ -99,18 +99,18 @@ def result_status(result):
 
 
 def main():
-    phase = os.environ["SPRINT_CARDS_REFEREE_PHASE"]
-    if not all(os.environ.get("SPRINT_CARDS_TAG_" + key) for key in ("lang", "slot")):
-        print("sprint-cards: missing lang or slot tag in brief header", file=sys.stderr)
+    phase = os.environ["SPRINT_BENCH_REFEREE_PHASE"]
+    if not all(os.environ.get("SPRINT_BENCH_TAG_" + key) for key in ("lang", "slot")):
+        print("sprint-bench: missing lang or slot tag in brief header", file=sys.stderr)
         return 2
-    slot = os.environ["SPRINT_CARDS_TAG_slot"]
+    slot = os.environ["SPRINT_BENCH_TAG_slot"]
     staged = directory("STAGED")
     if phase == "stage":
-        stage(os.environ["SPRINT_CARDS_TAG_lang"], slot, staged)
+        stage(os.environ["SPRINT_BENCH_TAG_lang"], slot, staged)
         return 0
     rows = comparator.cases(slot, staged / "ledger.jsonl")
     if phase == "plan":
-        plan(rows, staged, directory("PLAN"), os.environ["SPRINT_CARDS_TAG_lang"], slot)
+        plan(rows, staged, directory("PLAN"), os.environ["SPRINT_BENCH_TAG_lang"], slot)
         return 0
     if phase != "judge":
         raise ValueError("unknown referee phase")
@@ -128,5 +128,5 @@ if __name__ == "__main__":
         sys.exit(main())
     except (ValueError, TypeError, KeyError, OSError, RecursionError, comparator.InfrastructureError):
         # Never forward candidate output, expected answers, or a nonce on failure.
-        print("sprint-cards: phase failed", file=sys.stderr)
+        print("sprint-bench: phase failed", file=sys.stderr)
         sys.exit(1)

@@ -181,7 +181,7 @@ def main():
                 compile_unit(generator, folder, src, assets / (str(index) + ".jar"), scala_cp)
         return 0
 
-    raw = Path(os.environ["SPRINT_CARDS_REQUEST"]).read_bytes()
+    raw = Path(os.environ["SPRINT_BENCH_REQUEST"]).read_bytes()
     request = json.loads(raw)
     if request["slot"] != slot:
         raise ValueError("request for another slot")

@@ -1,4 +1,4 @@
-# sprint-cards
+# sprint-bench: proven trial cards and scoring for testing coding work
 
 A public benchmark of small, self-contained implementation tasks ("cards")
 for coding agents and models. Each card is one feature of one language
@@ -59,10 +59,10 @@ test) — for example the changed files copied out of a working checkout.
 The runner:
 
 1. exports the card's pinned `base` commit of `mas-bandwidth/schema` —
-   fetched by its `sprint-cards/<language>` tag in that repository (one
+   fetched by its `sprint-cards/<language>` tag in that repository (the tags keep their original name; one
    tag per language, at the pin; the runner verifies the fetched commit
-   is the pin) and cached under `~/.cache/sprint-cards` (override with
-   `SPRINT_CARDS_CACHE`),
+   is the pin) and cached under `~/.cache/sprint-bench` (override with
+   `SPRINT_BENCH_CACHE`),
 2. overlays the solution directory on that export,
 3. runs the card's `DONE-WHEN` gate in the result, and
 4. scores it with `scoring/score.py` against the slot's full ledger.
@@ -146,7 +146,10 @@ assignments (see `scoring/run_card.py`).
 Every card and every case file carries a unique canary GUID
 (`canary: sprint-cards-<uuid>` in a card's front matter; a `"canary"`
 field in every case row; indexed in `canaries.json`). These exist so the
-cards and cases can be recognised if they leak into training data.
+cards and cases can be recognised if they leak into training data. The
+repository was renamed from sprint-cards to sprint-bench; the canary
+strings keep their `sprint-cards-` prefix exactly as first published, so
+copies made under the old name stay detectable.
 
 **The cases are public.** All of them — the scored accept and refusal
 rows the proofs ran against are in `scoring/cases/`, exactly as shipped.

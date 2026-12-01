@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local referee runner for sprint-cards.
+"""Local referee runner for sprint-bench.
 
 Scores one candidate tree (a mas-bandwidth/schema checkout with a solution
 applied) against the full case ledger for a (language, slot) pair:
@@ -94,7 +94,7 @@ def main() -> int:
         print(f"no case ledger for slot {slot}", file=sys.stderr)
         return 2
 
-    with tempfile.TemporaryDirectory(prefix=f"sprint-cards-ref-{lang}-{slot}-") as td:
+    with tempfile.TemporaryDirectory(prefix=f"sprint-bench-ref-{lang}-{slot}-") as td:
         wroot = Path(td)
         staged, plan_dir, results = wroot / "staged", wroot / "plan", wroot / "results"
         home, tmp = wroot / "home", wroot / "tmp"
@@ -105,16 +105,16 @@ def main() -> int:
             "HOME": str(home),
             "COURSIER_CACHE": os.environ.get("COURSIER_CACHE", str(Path.home() / ".cache" / "coursier")),
             "TMPDIR": str(tmp),
-            "SPRINT_CARDS_TAG_lang": lang,
-            "SPRINT_CARDS_TAG_slot": slot,
-            "SPRINT_CARDS_STAGED": str(staged),
-            "SPRINT_CARDS_PLAN": str(plan_dir),
-            "SPRINT_CARDS_RESULTS": str(results),
+            "SPRINT_BENCH_TAG_lang": lang,
+            "SPRINT_BENCH_TAG_slot": slot,
+            "SPRINT_BENCH_STAGED": str(staged),
+            "SPRINT_BENCH_PLAN": str(plan_dir),
+            "SPRINT_BENCH_RESULTS": str(results),
         }
 
         def phase(name, extra=None):
-            env = {**base_env, "SPRINT_CARDS_REFEREE_DIR": str(ROOT if name == "stage" else staged),
-                   "SPRINT_CARDS_REFEREE_PHASE": name}
+            env = {**base_env, "SPRINT_BENCH_REFEREE_DIR": str(ROOT if name == "stage" else staged),
+                   "SPRINT_BENCH_REFEREE_PHASE": name}
             if extra:
                 env.update(extra)
             return subprocess.run([sys.executable, "-I", str((ROOT if name == "stage" else staged) / "trial-driver.py")],
@@ -143,7 +143,7 @@ def main() -> int:
                 shutil.copytree(build_repo, case_repo, symlinks=True)
                 req_file = wroot / f"request-{idx}.json"
                 shutil.copyfile(plan_dir / case["request"], req_file)
-                env = {**base_env, "SPRINT_CARDS_REQUEST": str(req_file)}
+                env = {**base_env, "SPRINT_BENCH_REQUEST": str(req_file)}
                 c_exit, c_trunc, c_out, c_err = run_plain(
                     manifest["launch"]["argv"], case_repo, env, int(manifest["case_timeout_seconds"]))
                 write_result(results / cid, c_exit, c_trunc, c_out, c_err)
@@ -152,7 +152,7 @@ def main() -> int:
         nonce = secrets.token_hex(16)
         nonce_file = wroot / "nonce"
         nonce_file.write_text(nonce + "\n", encoding="utf-8")
-        r = phase("judge", {"SPRINT_CARDS_NONCE_FILE": str(nonce_file)})
+        r = phase("judge", {"SPRINT_BENCH_NONCE_FILE": str(nonce_file)})
         if r.returncode == 0 and f"SPRINT-CARDS-REFEREE-PASS {nonce}" in r.stdout.splitlines():
             print("REFEREE_VERDICT=green")
             return 0

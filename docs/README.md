@@ -16,6 +16,23 @@ repository: read the spec, find the pre-wired slot, implement one construct
 exactly (wire formats, bounds, refusal behaviour), and make both the public
 gate and a strict referee pass without touching anything else.
 
+## How the cards relate to nova-sprint
+
+A card here is a stand-alone sprint card in the sense of
+[nova-sprint](https://github.com/mas-bandwidth/nova-sprint), the public
+system these cards were made for: it declares `NEEDS: none` (nothing
+else must land first), pins a fixed `BASE` commit of the repository it
+works on, and carries two checks — a public gate (`DONE-WHEN`) and a
+referee that scores a solution against fixed cases. nova-sprint runs
+cards like these across many agents, models and machines at full
+width, keeping the work in the cards rather than in any model's
+context, and reviews every result before it merges.
+
+sprint-bench is that same unit of work, published with its scoring:
+the cards under `cards/` are the ones that were run at full width and
+proven under the rule below, and anyone can re-run and re-score them
+locally with the runner in this repository.
+
 ## The proven rule
 
 Every card in `cards/` is **proven**: a genuine reference implementation,

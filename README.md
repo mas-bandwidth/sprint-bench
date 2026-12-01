@@ -6,6 +6,8 @@ implementation tasks for the seventeen code generators of
 proven solvable from its brief alone, with the referee that scored the
 proofs and the complete case ledgers it scored against.
 
+sprint-bench measures the kind of work [nova-sprint](https://github.com/mas-bandwidth/nova-sprint) does: many agents working stand-alone cards in parallel, each card self-contained, each result checked before it counts.
+
 With **sprint-bench**, you can:
 
 * Run one card end to end on your own machine and get a pass/fail verdict

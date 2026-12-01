@@ -107,8 +107,9 @@ is read.
 
 **pass@1.** The extracted program is executed against every test case,
 public and private (private cases decoded from their base64-zlib
-form), with a 6-second timeout per problem (the official runner's
-default) in a subprocess with no network:
+form: base64, zlib, then a pickled test list, as the official loader
+decodes it), with a 6-second timeout per problem (the official
+runner's default) in a subprocess with no network:
 
 - `testtype: stdin`: the program runs with the case's `input` on stdin;
   stdout, stripped of trailing whitespace, must equal `output` exactly.

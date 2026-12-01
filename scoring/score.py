@@ -10,8 +10,8 @@ It runs the vendored trial driver in four phases (stage, plan, build and
 per-case launches, judge) and prints REFEREE_VERDICT=green or =red as the
 last line. Exit status 0 is green, 1 is red, 2 is an infrastructure error.
 
-Unlike the fleet referee this runs candidate code directly as your user —
-there is no sandbox. Only score solutions you trust, ideally in a VM or
+Unlike the original referee, which ran candidate code inside a sandbox
+wall, this runs it directly as your user — there is no sandbox. Only score solutions you trust, ideally in a VM or
 container. Toolchains are found on PATH (see README.md, Toolchains).
 """
 from __future__ import annotations
@@ -51,21 +51,31 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
     import compare_cases
     rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
-    for idx, ((_, expected), case) in enumerate(zip(rows, manifest["cases"])):
+    total = sum(1 for line in (ROOT / "cases" / (slot + ".jsonl")).read_text().splitlines() if line.strip())
+    print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
+          "the rest are smoke controls the judge skips)")
+    for (_, expected), case in zip(rows, manifest["cases"]):
         cid = case["id"]
         result = results / cid
-        status = "ok"
-        if not result.is_dir() or (result / "exit").read_bytes() != b"0\n":
-            status = "case failed to run"
-        else:
-            raw = (result / "stdout").read_bytes()
-            try:
-                actual = compare_cases.parse(raw)
-                if not compare_cases.same(actual, expected):
-                    status = f"mismatch: expected {json.dumps(expected)[:300]} got {json.dumps(actual)[:300]}"
-            except Exception:
-                status = f"unparsable output: {raw[:200]!r}"
-        print(f"{cid}: {status}")
+        exit_code = (result / "exit").read_text().strip() if (result / "exit").is_file() else "missing"
+        stderr_tail = ""
+        if (result / "stderr").is_file():
+            tail = (result / "stderr").read_bytes()[-200:].decode("utf-8", "replace").replace("\n", " ").strip()
+            if tail:
+                stderr_tail = f" | stderr: ...{tail}"
+        if exit_code != "0":
+            print(f"{cid}: exit={exit_code} case failed to run{stderr_tail}")
+            continue
+        raw = (result / "stdout").read_bytes()
+        try:
+            actual = compare_cases.parse(raw)
+            if compare_cases.same(actual, expected):
+                print(f"{cid}: exit=0 ok")
+            else:
+                print(f"{cid}: exit=0 mismatch: expected {json.dumps(expected)[:300]} "
+                      f"got {json.dumps(actual)[:300]}{stderr_tail}")
+        except Exception:
+            print(f"{cid}: exit=0 unparsable output: {raw[:200]!r}{stderr_tail}")
 
 
 def main() -> int:

@@ -1,4 +1,4 @@
-"""Public Godot adapters for the sprint worker's build-once/case protocol."""
+"""Public Godot adapters for the runner's build-once/case protocol."""
 
 import importlib.util
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Worker build and launch argv for the qualified Zig and Odin trial slots."""
+"""Runner build and launch argv for the qualified Zig and Odin trial slots."""
 
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-"""Public transport inside the observation sandbox: native result to JSON."""
+"""Public transport for native trial drivers: native result to JSON."""
 import json
 import os
 import subprocess

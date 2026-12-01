@@ -1,4 +1,4 @@
-"""Worker-side recipes for the twelve *2 runtime ABIs and GDScript.
+"""Runner-side recipes for the twelve *2 runtime ABIs and GDScript.
 
 p03 drivers speak the JSON request directly. The bridged packet slots
 (BRIDGED) run the language's own <lang>/driver_<tag>.<ext> under
@@ -16,7 +16,7 @@ TOKEN_SLOTS = frozenset({"p01-const-enum-flags", "p05-int128-fixed", "p07-packet
 BRIDGED = TOKEN_SLOTS | frozenset({"p02-int-bits", "p04-floats-compressed", "p06-strings-bytes"})
 
 # (extension of the candidate implementation, adapter filename, build, launch).
-# Scripts run only inside the worker's candidate wall, from its own build output.
+# Scripts run only inside the candidate tree, from its own build output.
 _RECIPES = {
     "c2": ("h", "driver.c", """
 set -- driver.c
@@ -92,7 +92,7 @@ _LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\") 
 _BRIDGED_OVERRIDES["lobster2"] = {s: (_RECIPES["lobster2"][2], _LOBSTER2_RUNNER, "driver.lobster") for s in BRIDGED}
 
 # These assets are public protocol adapters and compiler inputs, selected here
-# by name. Candidate files are opened only by the argv executed by the worker.
+# by name. Candidate files are opened only by the argv executed by the runner.
 def recipe(lang, slot, root):
     root = Path(root)
     if lang == "gdscript":
@@ -122,7 +122,7 @@ def recipe(lang, slot, root):
         if lang == "moo2" and slot in TOKEN_SLOTS:
             driver = root / lang / "driver_tokens.moo"
             # At BASE the foundation and slots share one lexical Moo2 table.
-            # Return the native entry only from this isolated worker module.
+            # Return the native entry only from this isolated runner module.
             hook = "slot_" + slot.replace("-", "_")
             compiler = ('/bin/cat "$runtime/../runtime.moo" "$slot.moo" > candidate_slot.moo\n'
                         f"printf '\\nreturn {{ run = Moo2.{hook} }}\\n' >> candidate_slot.moo\n"

@@ -1,4 +1,4 @@
-"""Build-once worker recipes for the public JVM conformance interfaces."""
+"""Build-once runner recipes for the public JVM conformance interfaces."""
 
 import json
 from pathlib import Path
@@ -57,7 +57,7 @@ _PACKET_UNITS["p06-strings-bytes"] = "package trial\n" + "".join(
 SLOTS = frozenset(_PACKET_UNITS) | frozenset(_TABLE_UNITS) | {"p03-ranged-int"}
 
 
-# Serialized into the plan. It runs entirely in the worker's candidate wall.
+# Serialized into the plan. It runs entirely in the candidate tree.
 _PROGRAM = r'''
 import json
 import os
@@ -132,7 +132,7 @@ def compile_unit(generator, work, source, artifact, scala_cp, bridge=()):
     sources = [*sorted(emitted.glob("*." + ext)), *bridge]
     if lang == "kotlin":
         # The kotlinc shell launcher invokes system utilities outside the
-        # worker's narrow PATH. Call its compiler using the granted JDK.
+        # runner's narrow PATH. Call its compiler using the granted JDK.
         kotlin = tool("kotlinc").parent.parent
         compiler = kotlin / "lib/kotlin-compiler.jar"
         run(java, "-Dkotlin.home=" + str(kotlin), "-cp", compiler,

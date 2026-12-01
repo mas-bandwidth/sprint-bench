@@ -3,7 +3,7 @@ set -euo pipefail
 lang=$1
 candidate=$2
 build=$PWD
-# All commands in this file run inside the candidate build sandbox.
+# All commands in this file run inside the candidate build tree.
 cd "$candidate"
 go build -tags "schema_leg_${lang}" -o "$build/generator" ./cmd/schema || exit 20
 cd "$build"

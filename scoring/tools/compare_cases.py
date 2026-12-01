@@ -1,4 +1,4 @@
-"""Referee judge (sprint-cards). Invoke with [--diagnose] SLOT LEDGER -- TRUSTED-SANDBOX-LAUNCHER [ARGS...]."""
+"""Referee judge (sprint-cards). Invoke with SLOT LEDGER -- LAUNCHER [ARGS...]."""
 
 import json
 import math
@@ -115,7 +115,7 @@ def cases(slot, path):
 
 
 def observe(command, request, *, cwd=None, env=None):
-    # Inputs and results stay on pipes. The caller supplies the sandbox entry point.
+    # Inputs and results stay on pipes. The caller supplies the launcher.
     deadline = time.monotonic() + TIMEOUT
     with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, start_new_session=True, cwd=cwd, env=env) as proc:

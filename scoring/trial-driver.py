@@ -118,7 +118,7 @@ def main():
         return 1
     nonce = directory("NONCE_FILE").read_bytes().removesuffix(b"\n")
     if not re.fullmatch(rb"[A-Za-z0-9_-]{1,128}", nonce):
-        raise ValueError("invalid worker nonce")
+        raise ValueError("invalid runner nonce")
     print("SPRINT-CARDS-REFEREE-PASS " + nonce.decode("ascii"))
     return 0
 

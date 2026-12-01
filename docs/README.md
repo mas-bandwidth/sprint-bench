@@ -67,6 +67,42 @@ rule caught while the cards were made).
   licence reasons. See the benchmarks guide (../benchmarks/README.md).
 - `canaries.json` — the index of canary GUIDs, one per card and case file.
 
+## Running the whole benchmark
+
+`./bench` runs every card (or a `--lang`/`--limit` subset) against an
+endpoint at a chosen width:
+
+```sh
+./bench --width 8 --api openai --base-url https://your-endpoint --model your-model
+./bench --width 8 --api anthropic --base-url https://your-endpoint --model your-model
+```
+
+For each card it exports the pinned BASE, makes one agent attempt,
+writes the attempt's files, and scores with the same gate and referee
+as `./run.sh`. Attempts run `--width` at a time (default 8). The report
+is the per-language table of cards passed, the wall time, and **passing
+cards per hour** at that width; the full record, one entry per card
+with its gate exit, referee verdict and seconds, lands in
+`bench-results.json` (override with `--out`).
+
+**The stock harness** (`bench-harness v1`) is deliberately small so
+results are comparable: one greedy (temperature 0) completion per card,
+no retries, no tools, which must answer with exactly one JSON object
+mapping each of the card's `PATHS` files to its complete new contents.
+Anything else is a failed attempt. **Comparability rule:** a score is
+only meaningful with its harness, model and width. Report all three.
+Scores from different harnesses are not comparable.
+
+To use a real agent harness, pass `--harness-command 'cmd'`: it runs
+once per card inside the candidate tree with the card brief on stdin,
+and whatever files it leaves behind are scored. Name the harness and
+its version in any report, as the rule above requires.
+
+The API key comes from the environment variable named by
+`--api-key-env` (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY` by default).
+`--card-timeout` (seconds, default 900) bounds one attempt's endpoint
+call and gate; the referee gets four times that.
+
 ## Running a card
 
 ```sh

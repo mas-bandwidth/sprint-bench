@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run the whole sprint-bench card set against an endpoint, at width.
+# ./bench --width 8 --api openai --base-url https://endpoint --model NAME
+exec python3 "$(dirname "$0")/bench.py" "$@"

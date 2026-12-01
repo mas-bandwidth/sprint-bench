@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Run the whole sprint-bench card set against an endpoint, at width.
+
+  ./bench --width 8 --api openai --base-url https://endpoint --model NAME
+  ./bench --width 2 --lang python2 --limit 2 --api anthropic ...
+
+For each card, one agent attempt is made in a fresh export of the card's
+pinned schema BASE: the stock harness (below) asks the endpoint for the
+complete contents of the card's PATHS files, writes them, and the card's
+public gate and referee score the result, exactly as ./run.sh scores a
+hand-made solution. Cards run `width` at a time. The report is the
+per-language table of cards passed, the wall time, and passing cards
+per hour at that width — the number this benchmark exists to measure.
+
+The stock harness (bench-harness v1) is deliberately small so results
+are comparable: one greedy (temperature 0) completion per card, no
+retries, no tools, which must answer with one JSON object mapping each
+PATHS file to its complete new contents. Anything else scores as a
+failed attempt. To use a real agent harness instead, pass
+--harness-command 'cmd': it is run once per card inside the candidate
+tree with the card brief on stdin, and whatever files it leaves are
+scored. Comparability rule: report the harness (name and version, or
+the command), the model, and the width with every score; scores from
+different harnesses are not comparable.
+
+Endpoints: --api openai posts to <base-url>/v1/chat/completions,
+--api anthropic to <base-url>/v1/messages. The API key comes from the
+environment variable named by --api-key-env (default OPENAI_API_KEY or
+ANTHROPIC_API_KEY by --api). Results land in bench-results.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scoring"))
+import run_card  # noqa: E402
+
+
+def parse_paths(body: str) -> list[str]:
+    m = re.search(r"^PATHS: (.+)$", body, re.M)
+    return [p.strip() for p in m.group(1).split(",")] if m else []
+
+
+def call_endpoint(args, system: str, user: str) -> str:
+    key = os.environ.get(args.api_key_env, "")
+    if args.api == "openai":
+        url = args.base_url.rstrip("/") + "/v1/chat/completions"
+        payload = {"model": args.model, "temperature": 0,
+                   "messages": [{"role": "system", "content": system},
+                                {"role": "user", "content": user}]}
+        headers = {"Content-Type": "application/json"}
+        if key:
+            headers["Authorization"] = f"Bearer {key}"
+    else:
+        url = args.base_url.rstrip("/") + "/v1/messages"
+        payload = {"model": args.model, "temperature": 0, "max_tokens": 32000,
+                   "system": system,
+                   "messages": [{"role": "user", "content": user}]}
+        headers = {"Content-Type": "application/json", "anthropic-version": "2023-06-01"}
+        if key:
+            headers["x-api-key"] = key
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers)
+    with urllib.request.urlopen(req, timeout=args.card_timeout) as resp:
+        data = json.loads(resp.read())
+    if args.api == "openai":
+        return data["choices"][0]["message"]["content"]
+    return "".join(part.get("text", "") for part in data.get("content", []))
+
+
+STOCK_SYSTEM = (
+    "You are a coding agent solving one stand-alone task. Answer with exactly one JSON "
+    "object and no other text: keys are repository-relative file paths, values are the "
+    "complete new contents of each file. Produce every file the task's PATHS line names."
+)
+
+
+def stock_solution(args, brief: str, paths: list[str]) -> dict:
+    user = ("PATHS: " + ", ".join(paths) + "\n\n" + brief)
+    reply = call_endpoint(args, STOCK_SYSTEM, user)
+    reply = reply.strip()
+    if reply.startswith("```"):
+        reply = reply.split("\n", 1)[1].rsplit("```", 1)[0]
+    files = json.loads(reply)
+    if not isinstance(files, dict) or not files:
+        raise ValueError("harness reply is not a file map")
+    return {str(k): str(v) for k, v in files.items()}
+
+
+def run_one(args, card_path: Path) -> dict:
+    meta = run_card.parse_card(card_path)
+    lang, slot = meta["language"], meta["slot"]
+    body = card_path.read_text(encoding="utf-8").split("\n---\n", 1)[1]
+    started = time.time()
+    outcome = {"card": f"{lang}/{card_path.stem}", "slot": slot, "passed": False,
+               "gate_exit": None, "referee": "not-run", "error": ""}
+    try:
+        with tempfile.TemporaryDirectory(prefix="sprint-bench-card-") as td:
+            candidate = Path(td) / "candidate"
+            run_card.schema_export(meta["base_sha"], lang, candidate)
+            if args.harness_command:
+                subprocess.run(args.harness_command, shell=True, cwd=candidate,
+                               input=card_path.read_text(encoding="utf-8"),
+                               text=True, timeout=args.card_timeout, capture_output=True)
+            else:
+                files = stock_solution(args, card_path.read_text(encoding="utf-8"),
+                                       parse_paths(body))
+                sol = Path(td) / "solution"
+                for rel, content in files.items():
+                    dst = sol / rel
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_text(content, encoding="utf-8")
+                run_card.overlay(sol, candidate)
+            env = run_card.toolchain_env()
+            gate = subprocess.run(["/bin/sh", "-c", meta["done_when"]], cwd=candidate,
+                                  env=env, capture_output=True, text=True,
+                                  timeout=args.card_timeout)
+            outcome["gate_exit"] = gate.returncode
+            score = subprocess.run([sys.executable, str(ROOT / "scoring" / "score.py"),
+                                    lang, slot, str(candidate)],
+                                   env=env, capture_output=True, text=True,
+                                   timeout=args.card_timeout * 4)
+            outcome["referee"] = ("green" if "REFEREE_VERDICT=green" in score.stdout
+                                  else "red" if score.returncode == 1 else "unsupported")
+            outcome["passed"] = gate.returncode == 0 and outcome["referee"] == "green"
+    except Exception as exc:  # one card's failure never stops the bench
+        outcome["error"] = f"{type(exc).__name__}: {exc}"[:300]
+    outcome["seconds"] = round(time.time() - started, 1)
+    return outcome
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--width", type=int, default=8)
+    ap.add_argument("--api", choices=("openai", "anthropic"), required=True)
+    ap.add_argument("--base-url", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--api-key-env", default="")
+    ap.add_argument("--harness-command", default="")
+    ap.add_argument("--lang", default="")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--card-timeout", type=int, default=900)
+    ap.add_argument("--out", default="bench-results.json")
+    args = ap.parse_args()
+    if not args.api_key_env:
+        args.api_key_env = "OPENAI_API_KEY" if args.api == "openai" else "ANTHROPIC_API_KEY"
+
+    cards = sorted((ROOT / "cards").glob("*/*.md"))
+    if args.lang:
+        cards = [c for c in cards if c.parent.name == args.lang]
+    if args.limit:
+        cards = cards[: args.limit]
+    if not cards:
+        print("no cards selected", file=sys.stderr)
+        return 2
+
+    harness = args.harness_command or "bench-harness v1 (stock, one greedy completion)"
+    print(f"bench: {len(cards)} cards at width {args.width}, model {args.model}, harness: {harness}")
+    started = time.time()
+    with ThreadPoolExecutor(max_workers=args.width) as pool:
+        results = list(pool.map(lambda c: run_one(args, c), cards))
+    wall = time.time() - started
+
+    by_lang: dict[str, list[int]] = {}
+    for r in results:
+        lang = r["card"].split("/")[0]
+        by_lang.setdefault(lang, [0, 0])
+        by_lang[lang][1] += 1
+        by_lang[lang][0] += 1 if r["passed"] else 0
+    passed = sum(1 for r in results if r["passed"])
+    print(f"\n| Language | Passed | Cards |")
+    print(f"|---|---:|---:|")
+    for lang in sorted(by_lang):
+        ok, total = by_lang[lang]
+        print(f"| {lang} | {ok} | {total} |")
+    hours = wall / 3600
+    print(f"\npassed {passed}/{len(results)} cards in {wall:.0f}s at width {args.width}: "
+          f"{passed / hours:.2f} passing cards per hour")
+    report = {"model": args.model, "api": args.api, "width": args.width, "harness": harness,
+              "wall_seconds": round(wall, 1), "passed": passed, "cards": len(results),
+              "passing_cards_per_hour": round(passed / hours, 3) if hours else 0,
+              "results": results}
+    Path(args.out).write_text(json.dumps(report, indent=1) + "\n")
+    print(f"wrote {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

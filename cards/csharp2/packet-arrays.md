@@ -4,12 +4,13 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-393be9d3-ed3c-401c-894e-cfe0855522ab
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
-PATHS: internal/codegen/csharp2/slot_p07-packet-arrays.go, internal/codegen/csharp2/runtime/slot_p07-packet-arrays.py, internal/codegen/csharp2/slot_p07-packet-arrays_test.go, compiler/carries_csharp2_p07-packet-arrays.go
+PATHS: internal/codegen/csharp2/slot_p07-packet-arrays.go, internal/codegen/csharp2/runtime/slot_p07-packet-arrays.cs, internal/codegen/csharp2/slot_p07-packet-arrays_test.go, compiler/carries_csharp2_p07-packet-arrays.go
 NEEDS: none
 TEST: env DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false go test -tags schema_leg_csharp2 -v -count=1 -run "^TestSlot_Csharp2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/csharp2/
 DONE-WHEN: env DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false go test -tags schema_leg_csharp2 -v -count=1 -run "^TestSlot_Csharp2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/csharp2/

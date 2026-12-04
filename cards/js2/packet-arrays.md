@@ -4,12 +4,13 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-050f82bd-734d-4ce4-9c23-f3eae729d331
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
-PATHS: internal/codegen/js2/slot_p07-packet-arrays.go, internal/codegen/js2/runtime/slot_p07-packet-arrays.py, internal/codegen/js2/slot_p07-packet-arrays_test.go, compiler/carries_js2_p07-packet-arrays.go
+PATHS: internal/codegen/js2/slot_p07-packet-arrays.go, internal/codegen/js2/runtime/slot_p07-packet-arrays.mjs, internal/codegen/js2/slot_p07-packet-arrays_test.go, compiler/carries_js2_p07-packet-arrays.go
 NEEDS: none
 TEST: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/js2/
 DONE-WHEN: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_P07PacketArrays(|NegativeControl)$" ./internal/codegen/js2/

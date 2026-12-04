@@ -66,4 +66,4 @@ python3 benchmarks/run.py gpqa-diamond --api anthropic \
   `ifeval`).
 - **No sandbox**: `livecodebench` executes model-generated Python
   programs as the current user. Run it inside an isolated container or
-  VM, just as `./bench` and `./run.sh` advise for schema cards.
+  VM. The schema-card runner has its own Linux sandbox.

@@ -46,6 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scoring"))
 import run_card  # noqa: E402
+import toolchains  # noqa: E402
 
 
 def parse_paths(body: str) -> list[str]:
@@ -75,7 +76,7 @@ def call_endpoint(args, system: str, user: str) -> str:
         if key:
             headers["x-api-key"] = key
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers)
-    with urllib.request.urlopen(req, timeout=args.card_timeout) as resp:
+    with urllib.request.urlopen(req, timeout=args.card_timeout or None) as resp:
         data = json.loads(resp.read())
     if args.api == "openai":
         return data["choices"][0]["message"]["content"]
@@ -95,10 +96,22 @@ def stock_solution(args, brief: str, paths: list[str]) -> dict:
     reply = reply.strip()
     if reply.startswith("```"):
         reply = reply.split("\n", 1)[1].rsplit("```", 1)[0]
-    files = json.loads(reply)
+    try:
+        files = json.loads(reply)
+    except ValueError as exc:
+        raise ReplyError("the reply is not JSON") from exc
     if not isinstance(files, dict) or not files:
-        raise ValueError("harness reply is not a file map")
-    return {str(k): str(v) for k, v in files.items()}
+        raise ReplyError("the reply is not a file map")
+    for name, content in files.items():
+        if (name not in paths or Path(name).is_absolute()
+                or any(part in ("", ".", "..", ".git") for part in name.split("/"))
+                or not isinstance(content, str)):
+            raise ReplyError("the file map must contain only declared PATHS with text values")
+    return files
+
+
+class ReplyError(Exception):
+    """The endpoint answered, and the answer is not the one JSON file map the stock harness requires."""
 
 
 OUTPUT_TAIL = 6000
@@ -113,47 +126,85 @@ def run_one(args, card_path: Path) -> dict:
     lang, slot = meta["language"], meta["slot"]
     body = card_path.read_text(encoding="utf-8").split("\n---\n", 1)[1]
     started = time.time()
-    outcome = {"card": f"{lang}/{card_path.stem}", "slot": slot, "passed": False,
-               "gate_exit": None, "referee": "not-run", "error": ""}
+    # Three states are kept apart: whether a submission was made (the harness's
+    # side), what the gate said and what the referee said (the scorer's side).
+    # The verdict is drawn from them; none of them stands in for another.
+    outcome = {"card": f"{lang}/{card_path.stem}", "slot": slot,
+               "revision": int(meta.get("revision", 1)), "passed": False, "verdict": "hold",
+               "cause": "", "submission": "none", "harness_exit": None,
+               "gate_exit": None, "gate": "not-run", "referee": "not-run", "error": ""}
+    limit = args.card_timeout or None  # 0 means no time limit
+    held = toolchains.hold_reason(lang)
+    if held:
+        # never spend an attempt, or a red, on a machine that cannot score the card
+        outcome["cause"] = held
+        outcome["submission"] = "none: not attempted, the toolchain is absent"
+        outcome["seconds"] = 0.0
+        return outcome
     try:
         with tempfile.TemporaryDirectory(prefix="sprint-bench-card-") as td:
             candidate = Path(td) / "candidate"
             run_card.schema_export(meta["base_sha"], lang, candidate)
-            if args.harness_command:
-                subprocess.run(args.harness_command, shell=True, cwd=candidate,
-                               input=card_path.read_text(encoding="utf-8"),
-                               text=True, timeout=args.card_timeout, capture_output=True)
-            else:
-                files = stock_solution(args, card_path.read_text(encoding="utf-8"),
-                                       parse_paths(body))
-                sol = Path(td) / "solution"
-                for rel, content in files.items():
-                    dst = sol / rel
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    dst.write_text(content, encoding="utf-8")
-                run_card.overlay(sol, candidate)
-            env = run_card.toolchain_env()
-            gate = subprocess.run(["/bin/sh", "-c", meta["done_when"]], cwd=candidate,
-                                  env=env, capture_output=True, text=True,
-                                  timeout=args.card_timeout)
-            outcome["gate_exit"] = gate.returncode
+            try:
+                if args.harness_command:
+                    # the agent gets the same toolchain environment the gate and the
+                    # referee get, so its own DONE-WHEN runs see what the scorer sees
+                    ran = subprocess.run(args.harness_command, shell=True, cwd=candidate,
+                                         env=run_card.toolchain_env(),
+                                         input=card_path.read_text(encoding="utf-8"),
+                                         text=True, errors="replace", timeout=limit, capture_output=True)
+                    outcome["harness_exit"] = ran.returncode
+                    if ran.returncode != 0:
+                        outcome["submission"] = f"none: harness launch or run failed (exit {ran.returncode})"
+                        # a harness that could not start, crashed or was killed made no
+                        # attempt: the tree is not scored, and BASE is never graded as the model
+                        outcome["cause"] = (f"harness command exited {ran.returncode}; no attempt to score: "
+                                            + ((ran.stderr or "").strip().splitlines() or [""])[-1][:200])
+                        outcome["seconds"] = round(time.time() - started, 1)
+                        return outcome
+                else:
+                    files = stock_solution(args, card_path.read_text(encoding="utf-8"),
+                                           parse_paths(body))
+                    sol = Path(td) / "solution"
+                    for rel, content in files.items():
+                        dst = sol / rel
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        dst.write_text(content, encoding="utf-8")
+                    run_card.overlay(sol, candidate)
+            except (subprocess.TimeoutExpired, TimeoutError):
+                # a timeout is its own category: the attempt is not scored, and it is no failure
+                outcome["verdict"] = "timeout"
+                outcome["submission"] = "none: the attempt ran out of time"
+                outcome["cause"] = f"the attempt exceeded --card-timeout {args.card_timeout}"
+                outcome["seconds"] = round(time.time() - started, 1)
+                return outcome
+            except ReplyError as exc:
+                # the stock harness's one rule, witnessed: the model answered, and not with a file map
+                outcome["verdict"] = "fail"
+                outcome["submission"] = "none: the model's reply is not a file map"
+                outcome["cause"] = f"stock harness: {exc}"
+                outcome["seconds"] = round(time.time() - started, 1)
+                return outcome
+            outcome["submission"] = "made"
             # a verdict always carries its reason: the gate's own output and the
             # referee's per-case detail, the last OUTPUT_TAIL characters of each
-            outcome["gate_output"] = tail((gate.stdout or "") + (gate.stderr or ""))
-            score = subprocess.run([sys.executable, str(ROOT / "scoring" / "score.py"),
-                                    "--diagnose", lang, slot, str(candidate)],
-                                   env=env, capture_output=True, text=True,
-                                   timeout=args.card_timeout * 4)
-            outcome["referee_output"] = tail((score.stdout or "") + (score.stderr or ""))
+            scored = run_card.score_candidate(meta, candidate, diagnose=True, gate_timeout=limit,
+                                              referee_timeout=limit * 4 if limit else None)
             if args.keep_candidates:
                 keep = Path(args.keep_candidates) / f"{lang}_{slot}"
+                keep.parent.mkdir(parents=True, exist_ok=True)
                 shutil.rmtree(keep, ignore_errors=True)
-                shutil.copytree(candidate, keep, symlinks=True, ignore_dangling_symlinks=True)
-            outcome["referee"] = ("green" if "REFEREE_VERDICT=green" in score.stdout
-                                  else "red" if score.returncode == 1 else "unsupported")
-            outcome["passed"] = gate.returncode == 0 and outcome["referee"] == "green"
-    except Exception as exc:  # one card's failure never stops the bench
+                run_card.copy_submission(candidate, keep)
+            for key in ("gate_exit", "gate", "referee", "verdict", "cause"):
+                outcome[key] = scored[key]
+            outcome["gate_output"] = tail(scored["gate_output"])
+            outcome["referee_output"] = tail(scored["referee_output"])
+            outcome["passed"] = scored["verdict"] == "pass"
+    except Exception as exc:  # one card's trouble never stops the bench, and is never a red
         outcome["error"] = f"{type(exc).__name__}: {exc}"[:300]
+        outcome["cause"] = "runner error: " + outcome["error"]
+        if outcome["submission"] == "none":
+            outcome["submission"] = "none: the runner failed before a submission existed"
     outcome["seconds"] = round(time.time() - started, 1)
     return outcome
 
@@ -181,7 +232,9 @@ def main() -> int:
     ap.add_argument("--cards", default="",
                     help="comma-separated cards to run, as language/feature (overrides --limit)")
     ap.add_argument("--card-timeout", type=int, default=900,
-                    help="seconds bounding one attempt's call and gate (default 900)")
+                    help="seconds bounding one attempt's call and gate (default 900; 0 for no "
+                         "limit). An attempt that runs out of time is reported as a timeout, "
+                         "never as a failure")
     ap.add_argument("--keep-candidates", metavar="DIR", default="",
                     help="copy each attempt's candidate tree to DIR/<language>_<slot> after scoring "
                          "(for ./run.sh --diagnose and referee debugging)")
@@ -203,6 +256,11 @@ def main() -> int:
         print("no cards selected", file=sys.stderr)
         return 2
 
+    try:
+        panel = run_card.panel_id()
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     harness = args.harness_command or "bench-harness v1 (stock, one greedy completion)"
     print(f"bench: {len(cards)} cards at width {args.width}, model {args.model}, harness: {harness}")
     started = time.time()
@@ -229,10 +287,15 @@ def main() -> int:
         ok, total = by_lang[lang]
         print(f"| {lang} | {ok} | {total} |")
     hours = wall / 3600
+    counts = {v: sum(1 for r in results if r["verdict"] == v) for v in ("pass", "fail", "hold", "timeout")}
     print(f"\npassed {passed}/{len(results)} cards in {wall:.0f}s at width {args.width}: "
           f"{passed / hours:.2f} passing cards per hour")
+    print(f"failed {counts['fail']} (a witnessed, named failure each), held {counts['hold']} "
+          f"(infrastructure; not scored), timed out {counts['timeout']} (not failures)")
     report = {"model": args.model, "api": args.api, "width": args.width, "harness": harness,
+              "panel": panel,
               "wall_seconds": round(wall, 1), "passed": passed, "cards": len(results),
+              "failed": counts["fail"], "held": counts["hold"], "timed_out": counts["timeout"],
               "passing_cards_per_hour": round(passed / hours, 3) if hours else 0,
               "results": results}
     Path(args.out).write_text(json.dumps(report, indent=1) + "\n")

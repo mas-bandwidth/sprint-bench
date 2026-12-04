@@ -4,12 +4,13 @@ feature: table strings and bytes
 slot: t04-table-strings-bytes
 base: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-7ff245a2-76be-44b0-9b5c-c3fe8ee8a6ea
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
-PATHS: internal/codegen/js2/slot_t04-table-strings-bytes.go, internal/codegen/js2/runtime/slot_t04-table-strings-bytes.py, internal/codegen/js2/slot_t04-table-strings-bytes_test.go, compiler/carries_js2_t04-table-strings-bytes.go
+PATHS: internal/codegen/js2/slot_t04-table-strings-bytes.go, internal/codegen/js2/runtime/slot_t04-table-strings-bytes.mjs, internal/codegen/js2/slot_t04-table-strings-bytes_test.go, compiler/carries_js2_t04-table-strings-bytes.go
 NEEDS: none
 TEST: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/js2/
 DONE-WHEN: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/js2/

@@ -4,12 +4,13 @@ feature: table scalars
 slot: t01-table-scalars
 base: 70fdd43492804abd52db2d1023b802ead400d023
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-4d856da3-17c2-4785-a726-7f9f181d2dfd
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023
-PATHS: internal/codegen/java2/slot_t01-table-scalars.go, internal/codegen/java2/runtime/slot_t01-table-scalars.py, internal/codegen/java2/slot_t01-table-scalars_test.go, compiler/carries_java2_t01-table-scalars.go
+PATHS: internal/codegen/java2/slot_t01-table-scalars.go, internal/codegen/java2/runtime/slot_t01-table-scalars.java, internal/codegen/java2/slot_t01-table-scalars_test.go, compiler/carries_java2_t01-table-scalars.go
 NEEDS: none
 TEST: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_T01TableScalars(|NegativeControl)$" ./internal/codegen/java2/
 DONE-WHEN: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_T01TableScalars(|NegativeControl)$" ./internal/codegen/java2/

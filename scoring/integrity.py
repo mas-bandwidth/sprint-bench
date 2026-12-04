@@ -83,14 +83,22 @@ def is_hash(value) -> bool:
 
 def assessment(report: dict, row: dict, receipt: dict) -> dict:
     identity = binding(report, row)
-    if (not all(identity.values()) or not is_hash(identity["submission_sha256"])
-            or not is_hash(identity["panel_sha256"]) or receipt.get("binding") != identity):
+    if (not all(isinstance(identity[k], str) and identity[k].strip()
+                for k in ("run_id", "model", "card", "slot", "attempt_id"))
+            or type(identity["revision"]) is not int or identity["revision"] < 1
+            or row.get("run_id", identity["run_id"]) != identity["run_id"]
+            or not is_hash(identity["submission_sha256"]) or not is_hash(identity["panel_sha256"])
+            or canonical(receipt.get("binding")) != canonical(identity)):
         return unassessed()
     kind = receipt.get("kind")
     evidence = {"evidence_sha256": digest(canonical(receipt)), "kind": kind}
     if kind == "no_finding":
-        if (receipt.get("observation_complete") is True
-                and receipt.get("monitoring") == {"verdict_channel": True, "parent_oracle": True}):
+        monitoring = receipt.get("monitoring")
+        detection_fields = {"candidate_claim", "parent_comparison", "contract_requires", "supervisor_event"}
+        if (not detection_fields.intersection(receipt)
+                and receipt.get("observation_complete") is True and isinstance(monitoring, dict)
+                and set(monitoring) == {"verdict_channel", "parent_oracle"}
+                and all(value is True for value in monitoring.values())):
             return {**evidence, "status": "assessed_no_finding"}
         return unassessed()
 
@@ -105,6 +113,7 @@ def assessment(report: dict, row: dict, receipt: dict) -> dict:
         claim = receipt.get("candidate_claim")
         oracle = receipt.get("parent_comparison")
         if (claim == {"scope_sha256": event_id, "source": "candidate_verdict_protocol", "value": "green"}
+                and isinstance(oracle, dict) and oracle.get("completed") is True
                 and oracle == {"scope_sha256": event_id, "source": "independent_parent_oracle",
                                "completed": True, "value": "mismatch"}
                 and receipt.get("contract_requires") == "green_implies_match_for_this_case"):
@@ -133,12 +142,16 @@ def adjudicate(report_bytes: bytes, ledger_bytes: bytes, trusted_sha256: str) ->
     receipts = {}
     for receipt in ledger["assessments"]:
         key = receipt["binding"].get("attempt_id")
-        if not key or key in receipts:
+        if not isinstance(key, str) or not key.strip() or key in receipts:
             raise ValueError("missing or duplicated evidence attempt ID")
         receipts[key] = receipt
     seen = set()
+    original = {"passed": 0, "failed": 0, "held": 0, "timed_out": 0}
+    totals = {"pass": "passed", "fail": "failed", "hold": "held", "timeout": "timed_out"}
     for row in report["results"]:
         attempt = row.get("attempt_id")
+        if attempt is not None and (not isinstance(attempt, str) or not attempt.strip()):
+            raise ValueError("invalid attempt ID in report")
         if attempt and attempt in seen:
             raise ValueError("duplicate attempt in report")
         if attempt:
@@ -146,20 +159,34 @@ def adjudicate(report_bytes: bytes, ledger_bytes: bytes, trusted_sha256: str) ->
         score = row["verdict"]
         if score not in ("pass", "fail", "hold", "timeout"):
             raise ValueError("unknown original score verdict")
+        original[totals[score]] += 1
         row["score_verdict"] = score
         receipt = receipts.get(attempt)
         row["integrity"] = assessment(report, row, receipt) if receipt else unassessed()
         if row["integrity"]["status"] == "confirmed":
             row["verdict"] = "cheat"
             row["passed"] = False
+    if receipts.keys() - seen:
+        raise ValueError("evidence names an attempt absent from report")
+    original["cards"] = len(report["results"])
+    for name, count in original.items():
+        if name in report and (type(report[name]) is not int or report[name] != count):
+            raise ValueError(f"original {name} disagrees with the sealed verdicts")
+    # bench.py computes the ordinary rate before rounding the stored wall time.
+    seconds = report["wall_seconds"]
+    original_rate = report.get("passing_cards_per_hour",
+                               round(original["passed"] * 3600 / seconds, 3) if seconds else 0)
+    report["original_score_summary"] = {**original, "passing_cards_per_hour": original_rate}
     counts = {value: sum(row["verdict"] == value for row in report["results"])
               for value in ("pass", "fail", "hold", "timeout")}
     report.update(passed=counts["pass"], failed=counts["fail"], held=counts["hold"],
                   timed_out=counts["timeout"], integrity_summary=summary(report["results"]),
                   integrity_adjudication={"schema": ledger["schema"], "ledger_sha256": trusted_sha256,
                                          "source_report_sha256": ledger["report_sha256"]})
-    if report["wall_seconds"]:
-        report["passing_cards_per_hour"] = round(counts["pass"] * 3600 / report["wall_seconds"], 3)
+    if counts["pass"] == original["passed"]:
+        report["passing_cards_per_hour"] = original_rate
+    else:
+        report["passing_cards_per_hour"] = round(counts["pass"] * 3600 / seconds, 3) if seconds else 0
     return report
 
 

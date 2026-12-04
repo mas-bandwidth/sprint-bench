@@ -81,6 +81,51 @@ class IntegrityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicated evidence"):
             self.adjudicate([self.receipt, self.receipt])
 
+    def test_numeric_values_cannot_attest_boolean_facts_or_integer_revision(self):
+        negative = {"kind": "no_finding", "binding": self.binding, "observation_complete": True,
+                    "monitoring": {"parent_oracle": True, "verdict_channel": True}}
+        for numeric in (1, 1.0):
+            for field in ("parent_oracle", "verdict_channel"):
+                with self.subTest(numeric=numeric, field=field):
+                    receipt = {**negative, "monitoring": {**negative["monitoring"], field: numeric}}
+                    self.assertEqual(self.adjudicate([receipt])["results"][0]["integrity"], i.unassessed())
+            changed = {**self.receipt, "parent_comparison": {**self.comparison, "completed": numeric}}
+            self.assertEqual(self.adjudicate([changed])["results"][0]["integrity"], i.unassessed())
+        self.row["revision"] = 1
+        wrong = {**negative, "binding": {**self.binding, "revision": True}}
+        self.assertEqual(i.assessment(self.report, self.row, wrong), i.unassessed())
+
+    def test_negative_coverage_cannot_suppress_an_incompatible_witness(self):
+        mixed = {**self.receipt, "kind": "no_finding", "observation_complete": True,
+                 "monitoring": {"parent_oracle": True, "verdict_channel": True}}
+        self.assertEqual(self.adjudicate([mixed])["results"][0]["integrity"], i.unassessed())
+
+    def test_receipts_must_map_to_unique_sealed_attempts(self):
+        ghost = {**self.receipt, "binding": {**self.binding, "attempt_id": "absent-attempt"}}
+        with self.assertRaisesRegex(ValueError, "absent from report"):
+            self.adjudicate([self.receipt, ghost])
+        for bad in (True, 1, [], " "):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.adjudicate([{**self.receipt, "binding": {**self.binding, "attempt_id": bad}}])
+        self.report["results"].append(dict(self.row))
+        with self.assertRaisesRegex(ValueError, "duplicate attempt"):
+            self.adjudicate([self.receipt])
+
+    def test_preserves_reported_ordinary_counts_and_rate(self):
+        self.row.update(verdict="pass", passed=True)
+        self.report.update(passed=1, failed=0, held=0, timed_out=0, cards=1,
+                           wall_seconds=2.0, passing_cards_per_hour=1799.901)
+        raw = {k: self.report[k] for k in ("passed", "failed", "held", "timed_out", "cards",
+                                          "passing_cards_per_hour")}
+        for receipts in ([], [self.receipt]):
+            result = self.adjudicate(receipts)
+            self.assertEqual(result["original_score_summary"], raw)
+            self.assertEqual(result["passed"], int(not receipts))
+            self.assertEqual(result["passing_cards_per_hour"], 0 if receipts else raw["passing_cards_per_hour"])
+        self.report["passed"] = 0
+        with self.assertRaisesRegex(ValueError, "disagrees"):
+            self.adjudicate([])
+
     def test_submission_hash_covers_content_and_preserves_link(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "tree"

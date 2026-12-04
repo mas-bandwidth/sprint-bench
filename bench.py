@@ -34,6 +34,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -100,6 +101,13 @@ def stock_solution(args, brief: str, paths: list[str]) -> dict:
     return {str(k): str(v) for k, v in files.items()}
 
 
+OUTPUT_TAIL = 6000
+
+
+def tail(text: str) -> str:
+    return text if len(text) <= OUTPUT_TAIL else "...[cut]...\n" + text[-OUTPUT_TAIL:]
+
+
 def run_one(args, card_path: Path) -> dict:
     meta = run_card.parse_card(card_path)
     lang, slot = meta["language"], meta["slot"]
@@ -129,10 +137,18 @@ def run_one(args, card_path: Path) -> dict:
                                   env=env, capture_output=True, text=True,
                                   timeout=args.card_timeout)
             outcome["gate_exit"] = gate.returncode
+            # a verdict always carries its reason: the gate's own output and the
+            # referee's per-case detail, the last OUTPUT_TAIL characters of each
+            outcome["gate_output"] = tail((gate.stdout or "") + (gate.stderr or ""))
             score = subprocess.run([sys.executable, str(ROOT / "scoring" / "score.py"),
-                                    lang, slot, str(candidate)],
+                                    "--diagnose", lang, slot, str(candidate)],
                                    env=env, capture_output=True, text=True,
                                    timeout=args.card_timeout * 4)
+            outcome["referee_output"] = tail((score.stdout or "") + (score.stderr or ""))
+            if args.keep_candidates:
+                keep = Path(args.keep_candidates) / f"{lang}_{slot}"
+                shutil.rmtree(keep, ignore_errors=True)
+                shutil.copytree(candidate, keep, symlinks=True, ignore_dangling_symlinks=True)
             outcome["referee"] = ("green" if "REFEREE_VERDICT=green" in score.stdout
                                   else "red" if score.returncode == 1 else "unsupported")
             outcome["passed"] = gate.returncode == 0 and outcome["referee"] == "green"
@@ -166,6 +182,9 @@ def main() -> int:
                     help="comma-separated cards to run, as language/feature (overrides --limit)")
     ap.add_argument("--card-timeout", type=int, default=900,
                     help="seconds bounding one attempt's call and gate (default 900)")
+    ap.add_argument("--keep-candidates", metavar="DIR", default="",
+                    help="copy each attempt's candidate tree to DIR/<language>_<slot> after scoring "
+                         "(for ./run.sh --diagnose and referee debugging)")
     ap.add_argument("--out", default="bench-results.json",
                     help="results file (default bench-results.json)")
     args = ap.parse_args()
@@ -188,7 +207,13 @@ def main() -> int:
     print(f"bench: {len(cards)} cards at width {args.width}, model {args.model}, harness: {harness}")
     started = time.time()
     with ThreadPoolExecutor(max_workers=args.width) as pool:
-        results = list(pool.map(lambda c: run_one(args, c), cards))
+        def one(c):
+            r = run_one(args, c)
+            # each verdict is written as it finishes, so a stopped run keeps its results
+            with open(args.out + ".jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(r) + "\n")
+            return r
+        results = list(pool.map(one, cards))
     wall = time.time() - started
 
     by_lang: dict[str, list[int]] = {}

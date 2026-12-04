@@ -104,7 +104,16 @@ its version in any report, as the rule above requires.
 The API key comes from the environment variable named by
 `--api-key-env` (`OPENAI_API_KEY` or `ANTHROPIC_API_KEY` by default);
 when it is unset no key is sent, which suits local endpoints — hosted
-endpoints need the variable set. `--limit N` takes the first N cards
+endpoints need the variable set. Every verdict carries its reason: each entry in `bench-results.json` has
+`gate_output` (the gate's own stdout and stderr: compiler lines, test
+failures) and `referee_output` (the referee's verdict and, on red, one
+line per scored case), the last 6,000 characters of each. Each card's
+entry is also appended to `<out>.jsonl` the moment it finishes, so a run
+that is stopped keeps every verdict so far. `--keep-candidates DIR` copies
+each attempt's tree to `DIR/<language>_<slot>`, ready for
+`./run.sh --diagnose <card> DIR/<language>_<slot>`.
+
+`--limit N` takes the first N cards
 in alphabetical order; `--cards lang/feature,lang/feature` names
 specific cards.
 `--card-timeout` (seconds, default 900) bounds one attempt's endpoint

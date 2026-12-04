@@ -57,8 +57,51 @@ def build(version: str) -> dict:
     return {"panel": f"sprint-bench-panel-{version}", "digest": digest, **body}
 
 
-def load() -> dict:
-    return json.loads(PANEL.read_text(encoding="utf-8"))
+def load(path: Path | None = None) -> dict:
+    return json.loads((path or PANEL).read_text(encoding="utf-8"))
+
+
+def verify(path: Path | None = None) -> str:
+    """"" when panel.json is exactly the panel of this tree, else the first difference.
+
+    The stored file is compared field by field and row by row with a fresh
+    build: a stored row that was edited is caught even when the stored
+    digest was left alone.
+    """
+    try:
+        stored = load(path)
+    except (OSError, ValueError) as exc:
+        return f"panel.json cannot be read ({exc})"
+    if not isinstance(stored, dict) or not isinstance(stored.get("version"), str):
+        return "panel.json has no version"
+    fresh = build(stored["version"])
+    extra = set(stored) - set(fresh) - {"replaces"}
+    if extra:
+        return "panel.json has unknown fields: " + ", ".join(sorted(extra))
+    for key in ("panel", "version", "scoring_sha256"):
+        if stored.get(key) != fresh[key]:
+            return f"{key} is {stored.get(key)!r}; this tree gives {fresh[key]!r}"
+    rows = stored.get("cards")
+    if not isinstance(rows, list):
+        return "panel.json has no card rows"
+    was = {r.get("card"): r for r in rows if isinstance(r, dict)}
+    for row in fresh["cards"]:
+        old = was.get(row["card"])
+        if old is None:
+            return f"{row['card']} is not in panel.json"
+        for field, value in row.items():
+            if old.get(field) != value:
+                note = ""
+                if field in ("brief_sha256", "cases_sha256", "base") and old.get("revision") == row["revision"]:
+                    note = " (and its revision was not raised)"
+                return f"{row['card']}: {field} is {old.get(field)!r}; this tree gives {value!r}{note}"
+        if set(old) != set(row):
+            return f"{row['card']}: unknown fields in its row"
+    if rows != fresh["cards"]:
+        return "panel.json lists cards this tree does not have, lists one twice, or is out of order"
+    if stored.get("digest") != fresh["digest"]:
+        return f"digest is {stored.get('digest')!r}; this tree gives {fresh['digest']!r}"
+    return ""
 
 
 def main(argv: list[str]) -> int:
@@ -74,22 +117,13 @@ def main(argv: list[str]) -> int:
         print(panel["panel"], panel["digest"])
         return 0
     if argv == ["check"]:
-        old = load()
-        new = build(old["version"])
-        if new["digest"] != old["digest"]:
-            was = {c["card"]: c for c in old["cards"]}
-            for c in new["cards"]:
-                o = was.get(c["card"])
-                if o is None:
-                    print(f"{c['card']}: not in panel.json")
-                elif (c["brief_sha256"], c["cases_sha256"], c["base"]) != (o["brief_sha256"], o["cases_sha256"], o["base"]):
-                    print(f"{c['card']}: brief, ledger or BASE changed"
-                          + ("" if c["revision"] > o["revision"] else " and its revision was not raised"))
-            if new["scoring_sha256"] != old["scoring_sha256"]:
-                print("the scoring code changed")
+        problem = verify()
+        if problem:
+            print(problem)
             print("panel.json is stale: raise the version with `python3 scoring/panel.py write <version>`")
             return 1
-        print(old["panel"], old["digest"])
+        stored = load()
+        print(stored["panel"], stored["digest"])
         return 0
     print(__doc__, file=sys.stderr)
     return 2

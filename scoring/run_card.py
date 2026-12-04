@@ -33,9 +33,17 @@ SCHEMA_URL = "https://github.com/mas-bandwidth/schema.git"
 
 
 def panel_id() -> dict:
-    """The panel this tree scores: its name and digest, for every result to carry."""
-    panel = json.loads((ROOT / "panel.json").read_text(encoding="utf-8"))
-    return {"panel": panel["panel"], "digest": panel["digest"]}
+    """The panel this tree scores: its name and digest, for every result to carry.
+
+    Raises ValueError when panel.json does not describe this tree exactly;
+    nothing is scored against a panel that cannot be named.
+    """
+    import panel
+    problem = panel.verify()
+    if problem:
+        raise ValueError("panel.json does not match this tree: " + problem)
+    stored = panel.load()
+    return {"panel": stored["panel"], "digest": stored["digest"]}
 
 
 def parse_card(path: Path) -> dict:
@@ -153,6 +161,8 @@ def toolchain_env() -> dict:
 
 
 GATE_RESULT = re.compile(r"^--- (PASS|FAIL|SKIP): (\S+) \(", re.M)
+GATE_SIGNAL = re.compile(r"^signal: ", re.M)
+GATE_BUILD_FAILED = re.compile(r"^FAIL\t\S+ \[build failed\]$", re.M)
 GATE_NAMES = re.compile(r'-run "\^(\w+)\(\|NegativeControl\)\$"')
 
 
@@ -167,24 +177,31 @@ def gate_tests(done_when: str) -> list[str]:
 def judge_gate(done_when: str, returncode, output: str, timed_out: bool = False) -> tuple[str, str]:
     """Judge one gate run: ("pass" | "fail" | "hold" | "timeout", cause).
 
-    The rules, in order:
+    A verdict needs a complete run: both of the card's tests, by exact name,
+    each with exactly one terminal result. Anything short of that is a hold,
+    and hold beats red. In order:
+
     - a timeout is its own category, never a failure;
-    - hold beats red: any infrastructure signature in the output (a missing
-      tool, a dependency download, a full disk) holds the verdict, whatever
-      else the output says;
-    - names match exactly, and each of the card's two tests must have exactly
-      one terminal result; two results for one name hold;
-    - red needs a witnessed, named failure: a `--- FAIL:` line for one of the
-      card's tests, a `--- SKIP:` for one (a skip is never a pass), a named
-      test that did not run although the gate exited 0, or a candidate that
-      does not compile (`[build failed]`);
-    - a nonzero exit with none of those is a hold, never a red.
+    - any infrastructure signature in the output (a missing tool, a
+      dependency download, a full disk) holds, whatever else the output says;
+    - a gate that was killed, or ended on a signal, holds: its results are
+      incomplete even when a `--- FAIL:` line was already printed;
+    - two terminal results for one name hold; a `--- SKIP:` holds (a skip is
+      never a pass, and it is not a witnessed failure either);
+    - a test with no terminal result holds, with one exception: when no test
+      ran at all because the candidate does not compile (`FAIL <package>
+      [build failed]`), that is a red of its own kind, a build error;
+    - with both results in: a `--- FAIL:` and a nonzero exit is a red (a
+      test failure); two `--- PASS` and exit 0 is a pass; results that
+      contradict the exit status hold.
     """
     if timed_out:
         return "timeout", "gate exceeded its time limit"
     infra = toolchains.infra_signature(output)
     if infra:
         return "hold", "gate infrastructure: " + infra
+    if returncode is None or returncode < 0 or returncode >= 128 or GATE_SIGNAL.search(output):
+        return "hold", f"gate did not finish (exit {returncode}, killed or ended on a signal): results incomplete"
     names = gate_tests(done_when)
     seen: dict[str, list[str]] = {n: [] for n in names}
     for status, name in GATE_RESULT.findall(output):
@@ -193,20 +210,43 @@ def judge_gate(done_when: str, returncode, output: str, timed_out: bool = False)
     for name, results in seen.items():
         if len(results) > 1:
             return "hold", f"{name} has {len(results)} terminal results"
-    failed = [n for n in names if seen[n] == ["FAIL"]]
-    if failed:
-        return "fail", "gate: --- FAIL: " + ", ".join(failed)
     skipped = [n for n in names if seen[n] == ["SKIP"]]
     if skipped:
-        return "fail", "gate: --- SKIP: " + ", ".join(skipped) + " (a skip is not a pass)"
-    if "[build failed]" in output:
-        return "fail", "gate: the candidate does not compile ([build failed])"
+        return "hold", "gate: --- SKIP: " + ", ".join(skipped) + " (a skip is not a pass and not a failure)"
     missing = [n for n in names if not seen[n]]
-    if returncode == 0 and not missing:
+    if missing:
+        if len(missing) == len(names) and returncode != 0 and GATE_BUILD_FAILED.search(output):
+            return "fail", "gate build error: the candidate does not compile ([build failed])"
+        return "hold", f"gate incomplete (exit {returncode}): no terminal result for " + ", ".join(missing)
+    failed = [n for n in names if seen[n] == ["FAIL"]]
+    if failed and returncode != 0:
+        return "fail", "gate test failure: --- FAIL: " + ", ".join(failed)
+    if not failed and returncode == 0:
         return "pass", ""
-    if returncode == 0:
-        return "fail", "gate: exited 0 without running " + ", ".join(missing)
-    return "hold", f"gate exited {returncode} with no named failure"
+    return "hold", f"gate results contradict its exit status {returncode}"
+
+
+REFEREE_MARKER = re.compile(r"^REFEREE_VERDICT=(.*)$", re.M)
+REFEREE_EXIT = {"green": 0, "red": 1, "hold": 2, "timeout": 3}
+
+
+def judge_referee(stdout: str, returncode) -> tuple[str, str]:
+    """Read the referee's verdict: ("green" | "red" | "hold" | "timeout", cause).
+
+    The referee's word counts only when it finished saying it: exactly one
+    REFEREE_VERDICT line on stdout, naming a known verdict, and an exit
+    status that matches it (green 0, red 1, hold 2, timeout 3). A green line
+    followed by a kill, two different lines, or a green line with exit 2 is
+    a hold, never a pass.
+    """
+    markers = REFEREE_MARKER.findall(stdout or "")
+    if len(markers) == 1 and REFEREE_EXIT.get(markers[0]) == returncode:
+        if markers[0] == "hold":
+            why = re.search(r"^REFEREE_HOLD=(.+)$", stdout, re.M)
+            return "hold", "referee infrastructure: " + (why.group(1) if why else "unnamed")
+        return markers[0], ""
+    return "hold", (f"referee did not end on one verdict matching its exit "
+                    f"(verdict lines {markers}, exit {returncode})")
 
 
 def combine(gate: str, referee: str) -> str:
@@ -246,13 +286,13 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
         score = subprocess.run(score_argv, env=env, capture_output=True, text=True,
                                errors="replace", timeout=referee_timeout)
         out["referee_output"] = (score.stdout or "") + (score.stderr or "")
-        m = re.search(r"^REFEREE_VERDICT=(green|red|hold|timeout)$", score.stdout or "", re.M)
-        out["referee"] = m.group(1) if m else "hold"
-        if out["referee"] == "hold" and not cause:
-            why = re.search(r"^REFEREE_HOLD=(.+)$", score.stdout or "", re.M)
-            cause = "referee infrastructure: " + (why.group(1) if why else f"exit {score.returncode}")
+        out["referee"], why = judge_referee(score.stdout or "", score.returncode)
+        if why and out["gate"] != "hold":
+            cause = why  # a referee hold decides the verdict; name it, not the gate's finding
     except subprocess.TimeoutExpired:
         out["referee"] = "timeout"
+        if out["gate"] == "pass":
+            cause = "referee exceeded its time limit"
     if out["referee"] == "red" and out["gate"] == "pass":
         # name the first witnessed failure when the referee printed its per-case lines
         first = re.search(r"^((?:build|case-\d+): (?!exit=0 ok).+)$", out["referee_output"], re.M)
@@ -277,6 +317,11 @@ def main() -> int:
         return 2
     meta = parse_card(card_path)
     lang, slot = meta["language"], meta["slot"]
+    try:
+        panel = panel_id()
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
 
     with tempfile.TemporaryDirectory(prefix="sprint-bench-run-") as td:
         candidate = Path(td) / "candidate"
@@ -299,7 +344,7 @@ def main() -> int:
             "cases": cases,
             "verdict": scored["verdict"],
             "cause": scored["cause"],
-            "panel": panel_id()["digest"],
+            "panel": panel["digest"],
         }
         print(json.dumps(result))
         return 0 if result["verdict"] == "pass" else 1

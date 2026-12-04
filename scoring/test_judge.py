@@ -43,21 +43,46 @@ class GateJudgeTest(unittest.TestCase):
     def test_exact_names_only(self):
         # a longer name, a subtest and an indented line are not the card's tests
         text = out(f"--- PASS: {A}Extra (0.1s)", f"    --- PASS: {A}/sub (0.1s)", f"--- PASS: {B} (0.1s)", "PASS")
-        self.assertEqual(self.judge(0, text), "fail")  # exited 0 without running A
+        self.assertEqual(self.judge(0, text), "hold")  # A has no result: incomplete, never a pass
         self.assertEqual(self.judge(1, text), "hold")
 
     def test_one_terminal_result_per_test(self):
         text = out(f"--- PASS: {A} (0.1s)", f"--- FAIL: {A} (0.1s)", f"--- PASS: {B} (0.1s)")
         self.assertEqual(self.judge(1, text), "hold")
 
-    def test_skip_is_not_a_pass(self):
-        text = out(f"--- SKIP: {A} (0.0s)", f"--- PASS: {B} (0.1s)", "PASS")
-        self.assertEqual(self.judge(0, text), "fail")
+    # --- review finding 3: an incomplete run is a hold, and hold beats red
 
-    def test_candidate_that_does_not_compile_is_red(self):
-        text = out("./slot_f01-fixed-form-core.go:12:2: undefined: x",
-                   "FAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/zig [build failed]")
-        self.assertEqual(self.judge(1, text), "fail")
+    def test_killed_after_one_fail_line_is_a_hold(self):
+        text = out("=== RUN   " + A, f"--- FAIL: {A} (0.1s)", "=== RUN   " + B, "signal: killed", "FAIL\tpkg\t0.1s", "FAIL")
+        self.assertEqual(self.judge(1, text), "hold")
+        self.assertEqual(self.judge(-9, out(f"--- FAIL: {A} (0.1s)")), "hold")
+        self.assertEqual(self.judge(137, out(f"--- FAIL: {A} (0.1s)")), "hold")
+
+    def test_fail_with_the_second_test_missing_is_a_hold(self):
+        self.assertEqual(self.judge(1, out(f"--- FAIL: {A} (0.1s)", "FAIL")), "hold")
+
+    def test_pass_plus_skip_is_a_hold(self):
+        for rc in (0, 1):
+            self.assertEqual(self.judge(rc, out(f"--- PASS: {A} (0.1s)", f"--- SKIP: {B} (0.0s)", "PASS")), "hold")
+        self.assertEqual(self.judge(1, out(f"--- FAIL: {A} (0.1s)", f"--- SKIP: {B} (0.0s)", "FAIL")), "hold")
+
+    def test_results_that_contradict_the_exit_status_hold(self):
+        both = out(f"--- PASS: {A} (0.1s)", f"--- PASS: {B} (0.1s)")
+        self.assertEqual(self.judge(1, both), "hold")
+        self.assertEqual(self.judge(0, out(f"--- FAIL: {A} (0.1s)", f"--- PASS: {B} (0.1s)")), "hold")
+
+    def test_build_error_is_told_apart_from_a_test_failure(self):
+        build = out("./slot_f01-fixed-form-core.go:12:2: undefined: x",
+                    "FAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/zig [build failed]", "FAIL")
+        verdict, cause = run_card.judge_gate(DW, 1, build)
+        self.assertEqual(verdict, "fail")
+        self.assertTrue(cause.startswith("gate build error:"), cause)
+        verdict, cause = run_card.judge_gate(DW, 1, out(f"--- FAIL: {A} (0.1s)", f"--- PASS: {B} (0.1s)", "FAIL"))
+        self.assertEqual(verdict, "fail")
+        self.assertTrue(cause.startswith("gate test failure:"), cause)
+        # the words alone, in a test's own output, are not a build error
+        said = out("    x_test.go:1: saw [build failed] in a log", f"--- FAIL: {A} (0.1s)")
+        self.assertEqual(self.judge(1, said), "hold")
 
     def test_timeout_is_its_own_category(self):
         self.assertEqual(self.judge(None, "", timed_out=True), "timeout")
@@ -71,6 +96,95 @@ class GateJudgeTest(unittest.TestCase):
         self.assertEqual(run_card.combine("timeout", "green"), "timeout")
         self.assertEqual(run_card.combine("timeout", "red"), "fail")   # a witnessed red stands
         self.assertEqual(run_card.combine("pass", "not-run"), "hold")
+
+
+class RefereeReadingTest(unittest.TestCase):
+    """Review finding 1: the referee's word counts only with one verdict line and a matching exit."""
+
+    def test_one_line_and_matching_exit(self):
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=green\n", 0)[0], "green")
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=red\ncase-0001: exit=0 mismatch\n", 1)[0], "red")
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=hold\nREFEREE_HOLD=build x\n", 2), ("hold", "referee infrastructure: build x"))
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=timeout\n", 3)[0], "timeout")
+
+    def test_green_then_killed_holds(self):
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=green\n", -9)[0], "hold")
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=green\n", 137)[0], "hold")
+
+    def test_green_with_exit_2_holds(self):
+        for rc in (1, 2, 3):
+            self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=green\n", rc)[0], "hold")
+
+    def test_conflicting_or_repeated_lines_hold(self):
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=green\nREFEREE_VERDICT=hold\n", 0)[0], "hold")
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=green\nREFEREE_VERDICT=green\n", 0)[0], "hold")
+        self.assertEqual(run_card.judge_referee("", 0)[0], "hold")
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=greenish\n", 0)[0], "hold")
+        self.assertEqual(run_card.judge_referee("REFEREE_VERDICT=red\n", 0)[0], "hold")
+
+    def test_score_candidate_never_passes_on_an_unfinished_referee(self):
+        """End to end through score_candidate, with the two subprocesses stood in."""
+        gate_out = out(f"--- PASS: {A} (0.1s)", f"--- PASS: {B} (0.1s)", "PASS")
+        cases = [("REFEREE_VERDICT=green\n", -9), ("REFEREE_VERDICT=green\nREFEREE_VERDICT=hold\n", 0),
+                 ("REFEREE_VERDICT=green\n", 2), ("REFEREE_VERDICT=green\n", 0)]
+        want = ["hold", "hold", "hold", "pass"]
+        got = []
+        real_run, real_hold = run_card.subprocess.run, toolchains.hold_reason
+        try:
+            toolchains.hold_reason = lambda lang: ""
+            for stdout, rc in cases:
+                def fake(argv, **kw):
+                    if argv[0] == "/bin/sh":
+                        return run_card.subprocess.CompletedProcess(argv, 0, gate_out, "")
+                    return run_card.subprocess.CompletedProcess(argv, rc, stdout, "")
+                run_card.subprocess.run = fake
+                got.append(run_card.score_candidate({"language": "zig", "slot": "f01-fixed-form-core",
+                                                     "done_when": DW}, Path("."))["verdict"])
+        finally:
+            run_card.subprocess.run, toolchains.hold_reason = real_run, real_hold
+        self.assertEqual(got, want)
+
+
+class HarnessFailureTest(unittest.TestCase):
+    """Review finding 2: a harness that could not run is a hold; BASE is never graded as the model."""
+
+    def run_one(self, command):
+        import argparse
+        import bench
+        card = panel.ROOT / "cards" / "python2" / "ranged-integers.md"
+        args = argparse.Namespace(harness_command=command, card_timeout=60, keep_candidates="")
+        scored = []
+        real = (run_card.schema_export, run_card.score_candidate, toolchains.hold_reason)
+        try:
+            toolchains.hold_reason = lambda lang: ""
+            run_card.schema_export = lambda sha, lang, dest: dest.mkdir(parents=True)
+
+            def fake_score(meta, candidate, **kw):  # what scoring an untouched BASE says
+                scored.append(candidate)
+                return {"gate_exit": 1, "gate": "fail", "referee": "red", "verdict": "fail",
+                        "cause": "gate test failure", "gate_output": "", "referee_output": ""}
+            run_card.score_candidate = fake_score
+            return bench.run_one(args, card), scored
+        finally:
+            run_card.schema_export, run_card.score_candidate, toolchains.hold_reason = real
+
+    def test_missing_harness_command_holds_and_scores_nothing(self):
+        outcome, scored = self.run_one("/nonexistent/harness-command")
+        self.assertEqual(outcome["verdict"], "hold")
+        self.assertFalse(outcome["passed"])
+        self.assertIn("127", outcome["cause"])
+        self.assertEqual(scored, [])
+
+    def test_harness_that_exits_nonzero_or_is_killed_holds(self):
+        for command in ("exit 1", "kill -9 $$"):
+            outcome, scored = self.run_one(command)
+            self.assertEqual(outcome["verdict"], "hold", command)
+            self.assertEqual(scored, [], command)
+
+    def test_harness_that_exits_zero_is_scored(self):
+        outcome, scored = self.run_one("true")
+        self.assertEqual(outcome["verdict"], "fail")
+        self.assertEqual(len(scored), 1)
 
 
 class ToolchainTest(unittest.TestCase):
@@ -89,14 +203,65 @@ class ToolchainTest(unittest.TestCase):
 
 class PanelTest(unittest.TestCase):
     def test_panel_json_matches_the_tree(self):
-        recorded = panel.load()
-        self.assertEqual(panel.build(recorded["version"])["digest"], recorded["digest"],
-                         "panel.json is stale: python3 scoring/panel.py write <new version>")
+        self.assertEqual(panel.verify(), "", "panel.json is stale: python3 scoring/panel.py write <new version>")
 
     def test_every_card_is_listed_once(self):
         cards = [c["card"] for c in panel.load()["cards"]]
         self.assertEqual(len(cards), len(set(cards)))
         self.assertEqual(len(cards), len(list((panel.ROOT / "cards").glob("*/*.md"))))
+
+    # --- review finding 4: the stored rows are checked, not only the stored digest
+
+    def tampered(self, change):
+        import json
+        import tempfile
+        stored = panel.load()
+        change(stored)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(stored, f)
+        self.addCleanup(Path(f.name).unlink)
+        return Path(f.name)
+
+    def test_a_changed_stored_base_is_caught_with_the_digest_left_alone(self):
+        path = self.tampered(lambda p: p["cards"][0].__setitem__("base", "0" * 40))
+        self.assertIn("base", panel.verify(path))
+        real = panel.PANEL
+        try:
+            panel.PANEL = path
+            self.assertEqual(panel.main(["check"]), 1)
+            with self.assertRaises(ValueError):
+                run_card.panel_id()
+        finally:
+            panel.PANEL = real
+
+    def test_other_edits_to_the_stored_panel_are_caught(self):
+        edits = {
+            "revision": lambda p: p["cards"][3].__setitem__("revision", 9),
+            "brief_sha256": lambda p: p["cards"][5].__setitem__("brief_sha256", "0" * 64),
+            "scoring_sha256": lambda p: p.__setitem__("scoring_sha256", "0" * 64),
+            "not in panel.json": lambda p: p["cards"].pop(7),
+            "does not have": lambda p: p["cards"].append(dict(p["cards"][0], card="zz/extra")),
+            "digest": lambda p: p.__setitem__("digest", "0" * 64),
+            "panel": lambda p: p.__setitem__("panel", "sprint-bench-panel-other"),
+            "unknown fields": lambda p: p.__setitem__("note", "x"),
+        }
+        for expect, change in edits.items():
+            self.assertIn(expect, panel.verify(self.tampered(change)), expect)
+
+    def test_scoring_refuses_a_stale_panel(self):
+        path = self.tampered(lambda p: p["cards"][0].__setitem__("base", "0" * 40))
+        real = panel.PANEL
+        try:
+            panel.PANEL = path
+            import contextlib
+            import io
+            argv, sys.argv = sys.argv, ["run_card.py", "python2/ranged-integers", str(panel.ROOT / "docs")]
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                self.assertEqual(run_card.main(), 2)
+            self.assertIn("panel.json does not match", err.getvalue())
+        finally:
+            panel.PANEL = real
+            sys.argv = argv
 
 
 if __name__ == "__main__":

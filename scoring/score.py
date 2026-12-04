@@ -158,6 +158,12 @@ def main() -> int:
             return subprocess.run([sys.executable, "-I", str((ROOT if name == "stage" else staged) / "trial-driver.py")],
                                   cwd=str(wroot), env=env, capture_output=True, text=True)
 
+        import panel
+        stale = panel.verify()
+        if stale:
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=panel.json does not match this tree: " + stale)
+            return 2
         held = toolchains.hold_reason(lang)
         if held:
             print("REFEREE_VERDICT=hold")

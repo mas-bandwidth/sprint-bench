@@ -96,7 +96,10 @@ Scores from different harnesses are not comparable.
 
 To use a real agent harness, pass `--harness-command 'cmd'`: it runs
 once per card inside the candidate tree with the card brief on stdin,
-and whatever files it leaves behind are scored. Name the harness and
+and whatever files it leaves behind are scored. The command must exit 0
+when it has made its attempt; any other exit (not found, a crash, a
+kill) is a `hold` and nothing is scored, so an untouched BASE is never
+graded as the model's work. Name the harness and
 its version in any report, as the rule above requires.
 
 `--base-url` is the endpoint root, with or without a trailing `/v1`
@@ -152,15 +155,18 @@ The last line of output is one JSON object:
 `pass`:
 
 - `pass`: both of the card's tests printed `--- PASS` (exact names, one
-  result each), the gate exited 0, **and** the referee is green.
-- `fail`: a witnessed, named failure — a `--- FAIL:` or `--- SKIP:` line
-  for one of the card's two tests (a skip is never a pass), a named test
-  that did not run, a candidate that does not compile, or a referee case
-  whose reply is wrong.
-- `hold`: the machine, not the solution, stopped the scoring — a missing
-  tool, a missing pinned dependency, a download error, or any nonzero
-  exit without a named failure. Hold beats red, and a held card is not
-  scored: fix the machine and run it again.
+  result each), the gate exited 0, **and** the referee ended on one green
+  verdict line with exit 0.
+- `fail`: a witnessed, named failure in a complete run — a `--- FAIL:`
+  for one of the card's two tests with the other also reported, a
+  candidate that does not compile (named as a build error), or a referee
+  case whose reply is wrong.
+- `hold`: the scoring is incomplete or the machine stopped it — a missing
+  tool or pinned dependency, a download error, a gate or referee that
+  was killed, a test with no result, a `--- SKIP:` (never a pass, not a
+  failure), a harness command that did not exit 0, or any nonzero exit
+  without a named failure. Hold beats red, and a held card is not
+  scored: fix the cause and run it again.
 - `timeout`: a time limit ran out. A timeout is its own category and is
   never a failure.
 

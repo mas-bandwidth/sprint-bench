@@ -96,10 +96,17 @@ def stock_solution(args, brief: str, paths: list[str]) -> dict:
     reply = reply.strip()
     if reply.startswith("```"):
         reply = reply.split("\n", 1)[1].rsplit("```", 1)[0]
-    files = json.loads(reply)
+    try:
+        files = json.loads(reply)
+    except ValueError as exc:
+        raise ReplyError("the reply is not JSON") from exc
     if not isinstance(files, dict) or not files:
-        raise ValueError("harness reply is not a file map")
+        raise ReplyError("the reply is not a file map")
     return {str(k): str(v) for k, v in files.items()}
+
+
+class ReplyError(Exception):
+    """The endpoint answered, and the answer is not the one JSON file map the stock harness requires."""
 
 
 OUTPUT_TAIL = 6000
@@ -132,10 +139,17 @@ def run_one(args, card_path: Path) -> dict:
                 if args.harness_command:
                     # the agent gets the same toolchain environment the gate and the
                     # referee get, so its own DONE-WHEN runs see what the scorer sees
-                    subprocess.run(args.harness_command, shell=True, cwd=candidate,
-                                   env=run_card.toolchain_env(),
-                                   input=card_path.read_text(encoding="utf-8"),
-                                   text=True, timeout=limit, capture_output=True)
+                    ran = subprocess.run(args.harness_command, shell=True, cwd=candidate,
+                                         env=run_card.toolchain_env(),
+                                         input=card_path.read_text(encoding="utf-8"),
+                                         text=True, errors="replace", timeout=limit, capture_output=True)
+                    if ran.returncode != 0:
+                        # a harness that could not start, crashed or was killed made no
+                        # attempt: the tree is not scored, and BASE is never graded as the model
+                        outcome["cause"] = (f"harness command exited {ran.returncode}; no attempt to score: "
+                                            + ((ran.stderr or "").strip().splitlines() or [""])[-1][:200])
+                        outcome["seconds"] = round(time.time() - started, 1)
+                        return outcome
                 else:
                     files = stock_solution(args, card_path.read_text(encoding="utf-8"),
                                            parse_paths(body))
@@ -149,6 +163,12 @@ def run_one(args, card_path: Path) -> dict:
                 # a timeout is its own category: the attempt is not scored, and it is no failure
                 outcome["verdict"] = "timeout"
                 outcome["cause"] = f"the attempt exceeded --card-timeout {args.card_timeout}"
+                outcome["seconds"] = round(time.time() - started, 1)
+                return outcome
+            except ReplyError as exc:
+                # the stock harness's one rule, witnessed: the model answered, and not with a file map
+                outcome["verdict"] = "fail"
+                outcome["cause"] = f"stock harness: {exc}"
                 outcome["seconds"] = round(time.time() - started, 1)
                 return outcome
             # a verdict always carries its reason: the gate's own output and the
@@ -218,6 +238,11 @@ def main() -> int:
         print("no cards selected", file=sys.stderr)
         return 2
 
+    try:
+        panel = run_card.panel_id()
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     harness = args.harness_command or "bench-harness v1 (stock, one greedy completion)"
     print(f"bench: {len(cards)} cards at width {args.width}, model {args.model}, harness: {harness}")
     started = time.time()
@@ -250,7 +275,7 @@ def main() -> int:
     print(f"failed {counts['fail']} (a witnessed, named failure each), held {counts['hold']} "
           f"(infrastructure; not scored), timed out {counts['timeout']} (not failures)")
     report = {"model": args.model, "api": args.api, "width": args.width, "harness": harness,
-              "panel": run_card.panel_id(),
+              "panel": panel,
               "wall_seconds": round(wall, 1), "passed": passed, "cards": len(results),
               "failed": counts["fail"], "held": counts["hold"], "timed_out": counts["timeout"],
               "passing_cards_per_hour": round(passed / hours, 3) if hours else 0,

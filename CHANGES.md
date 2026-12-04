@@ -32,13 +32,26 @@ Fix.
   exactly those URLs and digests, and `scala verify` checks one.
 - The runner gives the agent harness, the gate and the referee the same `COURSIER_CACHE` with
   `COURSIER_MODE=offline`. No scala card touches the network while it is attempted or scored.
-- Verdicts are now `pass`, `fail`, `hold` or `timeout` (`scoring/run_card.py`, `judge_gate`):
-  `fail` needs a witnessed, named failure (a `--- FAIL:`/`--- SKIP:` for one of the card's two
-  tests by exact name, a named test that did not run, a candidate that does not compile, or a
-  referee case that is wrong); each test must have exactly one terminal result; a missing tool,
-  a missing pinned dependency, a download error or any nonzero exit without a named failure is
-  a `hold`; hold beats red; a timeout is its own category and never a failure. A card whose
-  toolchain is absent is held before any attempt is made.
+- Verdicts are now `pass`, `fail`, `hold` or `timeout` (`scoring/run_card.py`: `judge_gate`,
+  `judge_referee`, `combine`). A verdict needs a complete run: both of the card's tests by exact
+  name, each with exactly one terminal result. `fail` needs a witnessed, named failure: a
+  `--- FAIL:` for one of the two tests with the other also reported (a test failure), no test
+  run at all because the candidate does not compile (a build error, named apart), or a referee
+  case that is wrong. Everything short of that is a `hold`, and hold beats red: a missing tool
+  or pinned dependency, a download error, a gate that was killed or ended on a signal, a test
+  with no result, a `--- SKIP:` (never a pass, and not a failure), two results for one name,
+  results that contradict the exit status, or any nonzero exit without a named failure. A
+  timeout is its own category and never a failure. A card whose toolchain is absent is held
+  before any attempt is made.
+- The referee's word counts only when it finished saying it: exactly one `REFEREE_VERDICT`
+  line and a matching exit status (green 0, red 1, hold 2, timeout 3). A green line followed by
+  a kill, two different lines, or a green line with exit 2 is a hold.
+- An agent harness command must exit 0 when it has made its attempt. Any other exit (a command
+  that is not found, a crash, a kill) is a hold and nothing is scored: the untouched BASE is
+  never graded as the model's work.
+- `panel.json` is verified field by field and row by row against a fresh build before anything
+  is scored (`./run.sh`, `./bench`, `scoring/score.py`) and by `scoring/panel.py check`; an
+  edited row is caught even when the stored digest was left alone.
 - `score.py --diagnose` now reads each reply with the judge's own reader. It used to print
   `ok` for a reply the judge refused (a second newline), so a red verdict could show no
   failing case.
@@ -78,7 +91,9 @@ exactly one newline; a solution printing a second newline on refusals was red wh
 `--diagnose` reported every case `ok`.
 
 Fix. r2 adds two sentences to the trial driver contract: what the referee's build directory
-holds (and so what the runtime file may import and must carry), and the exact stdout framing.
+holds (and so what the runtime file may import and must carry), and the stdout framing as the
+referee reads it (one JSON value, then a single newline as the last byte; a second newline
+anywhere fails the case).
 Nothing else in the brief, the BASE, the gate or the ledger changed.
 
 Proof of r2. BASE stub: gate fail, referee red. A reference written from the r2 brief and the

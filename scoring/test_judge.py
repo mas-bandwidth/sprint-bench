@@ -174,6 +174,10 @@ class HarnessFailureTest(unittest.TestCase):
         self.assertFalse(outcome["passed"])
         self.assertIn("127", outcome["cause"])
         self.assertEqual(scored, [])
+        # the launch failure is recorded on the submission's side; the scorer never ran
+        self.assertEqual(outcome["harness_exit"], 127)
+        self.assertTrue(outcome["submission"].startswith("none: harness"), outcome["submission"])
+        self.assertEqual((outcome["gate"], outcome["referee"]), ("not-run", "not-run"))
 
     def test_harness_that_exits_nonzero_or_is_killed_holds(self):
         for command in ("exit 1", "kill -9 $$"):
@@ -185,6 +189,8 @@ class HarnessFailureTest(unittest.TestCase):
         outcome, scored = self.run_one("true")
         self.assertEqual(outcome["verdict"], "fail")
         self.assertEqual(len(scored), 1)
+        self.assertEqual((outcome["submission"], outcome["harness_exit"]), ("made", 0))
+        self.assertEqual((outcome["gate"], outcome["referee"]), ("fail", "red"))
 
 
 class ToolchainTest(unittest.TestCase):
@@ -234,6 +240,16 @@ class PanelTest(unittest.TestCase):
         finally:
             panel.PANEL = real
 
+    def test_the_digest_is_recomputed_from_the_stored_rows(self):
+        def forge(p):  # a row edited and the digest recomputed over the edit: still not this tree
+            p["cards"][0]["base"] = "0" * 40
+            body = {"version": p["version"], "scoring_sha256": p["scoring_sha256"], "cards": p["cards"]}
+            import json
+            p["digest"] = panel.sha(json.dumps(body, sort_keys=True, separators=(",", ":")).encode())
+        self.assertIn("base", panel.verify(self.tampered(forge)))
+        # rows left alone, digest swapped: the stored rows no longer give the stored digest
+        self.assertIn("the stored rows give", panel.verify(self.tampered(lambda p: p.__setitem__("digest", "0" * 64))))
+
     def test_other_edits_to_the_stored_panel_are_caught(self):
         edits = {
             "revision": lambda p: p["cards"][3].__setitem__("revision", 9),
@@ -241,7 +257,6 @@ class PanelTest(unittest.TestCase):
             "scoring_sha256": lambda p: p.__setitem__("scoring_sha256", "0" * 64),
             "not in panel.json": lambda p: p["cards"].pop(7),
             "does not have": lambda p: p["cards"].append(dict(p["cards"][0], card="zz/extra")),
-            "digest": lambda p: p.__setitem__("digest", "0" * 64),
             "panel": lambda p: p.__setitem__("panel", "sprint-bench-panel-other"),
             "unknown fields": lambda p: p.__setitem__("note", "x"),
         }

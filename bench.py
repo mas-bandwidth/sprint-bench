@@ -121,14 +121,19 @@ def run_one(args, card_path: Path) -> dict:
     lang, slot = meta["language"], meta["slot"]
     body = card_path.read_text(encoding="utf-8").split("\n---\n", 1)[1]
     started = time.time()
+    # Three states are kept apart: whether a submission was made (the harness's
+    # side), what the gate said and what the referee said (the scorer's side).
+    # The verdict is drawn from them; none of them stands in for another.
     outcome = {"card": f"{lang}/{card_path.stem}", "slot": slot,
                "revision": int(meta.get("revision", 1)), "passed": False, "verdict": "hold",
-               "cause": "", "gate_exit": None, "gate": "not-run", "referee": "not-run", "error": ""}
+               "cause": "", "submission": "none", "harness_exit": None,
+               "gate_exit": None, "gate": "not-run", "referee": "not-run", "error": ""}
     limit = args.card_timeout or None  # 0 means no time limit
     held = toolchains.hold_reason(lang)
     if held:
         # never spend an attempt, or a red, on a machine that cannot score the card
         outcome["cause"] = held
+        outcome["submission"] = "none: not attempted, the toolchain is absent"
         outcome["seconds"] = 0.0
         return outcome
     try:
@@ -143,7 +148,9 @@ def run_one(args, card_path: Path) -> dict:
                                          env=run_card.toolchain_env(),
                                          input=card_path.read_text(encoding="utf-8"),
                                          text=True, errors="replace", timeout=limit, capture_output=True)
+                    outcome["harness_exit"] = ran.returncode
                     if ran.returncode != 0:
+                        outcome["submission"] = f"none: harness launch or run failed (exit {ran.returncode})"
                         # a harness that could not start, crashed or was killed made no
                         # attempt: the tree is not scored, and BASE is never graded as the model
                         outcome["cause"] = (f"harness command exited {ran.returncode}; no attempt to score: "
@@ -162,15 +169,18 @@ def run_one(args, card_path: Path) -> dict:
             except (subprocess.TimeoutExpired, TimeoutError):
                 # a timeout is its own category: the attempt is not scored, and it is no failure
                 outcome["verdict"] = "timeout"
+                outcome["submission"] = "none: the attempt ran out of time"
                 outcome["cause"] = f"the attempt exceeded --card-timeout {args.card_timeout}"
                 outcome["seconds"] = round(time.time() - started, 1)
                 return outcome
             except ReplyError as exc:
                 # the stock harness's one rule, witnessed: the model answered, and not with a file map
                 outcome["verdict"] = "fail"
+                outcome["submission"] = "none: the model's reply is not a file map"
                 outcome["cause"] = f"stock harness: {exc}"
                 outcome["seconds"] = round(time.time() - started, 1)
                 return outcome
+            outcome["submission"] = "made"
             # a verdict always carries its reason: the gate's own output and the
             # referee's per-case detail, the last OUTPUT_TAIL characters of each
             scored = run_card.score_candidate(meta, candidate, diagnose=True, gate_timeout=limit,
@@ -187,6 +197,8 @@ def run_one(args, card_path: Path) -> dict:
     except Exception as exc:  # one card's trouble never stops the bench, and is never a red
         outcome["error"] = f"{type(exc).__name__}: {exc}"[:300]
         outcome["cause"] = "runner error: " + outcome["error"]
+        if outcome["submission"] == "none":
+            outcome["submission"] = "none: the runner failed before a submission existed"
     outcome["seconds"] = round(time.time() - started, 1)
     return outcome
 

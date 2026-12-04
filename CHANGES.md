@@ -49,6 +49,11 @@ Fix.
 - An agent harness command must exit 0 when it has made its attempt. Any other exit (a command
   that is not found, a crash, a kill) is a hold and nothing is scored: the untouched BASE is
   never graded as the model's work.
+- Each bench result keeps three states apart: `submission` (made, or none and why, with the
+  harness's exit status), `gate` and `referee`.
+- `scoring/tools/install_scala_cache.py` installs the pinned cache on a host in one idempotent
+  step for a fleet play: fetch by the lock, verify every SHA-256, swap in, read-only, then one
+  real offline `scala-cli test` against it.
 - `panel.json` is verified field by field and row by row against a fresh build before anything
   is scored (`./run.sh`, `./bench`, `scoring/score.py`) and by `scoring/panel.py check`; an
   edited row is caught even when the stored digest was left alone.

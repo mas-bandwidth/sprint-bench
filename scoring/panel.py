@@ -99,6 +99,10 @@ def verify(path: Path | None = None) -> str:
             return f"{row['card']}: unknown fields in its row"
     if rows != fresh["cards"]:
         return "panel.json lists cards this tree does not have, lists one twice, or is out of order"
+    body = {"version": stored["version"], "scoring_sha256": stored["scoring_sha256"], "cards": rows}
+    recomputed = sha(json.dumps(body, sort_keys=True, separators=(",", ":")).encode())
+    if stored.get("digest") != recomputed:
+        return f"digest is {stored.get('digest')!r}; the stored rows give {recomputed!r}"
     if stored.get("digest") != fresh["digest"]:
         return f"digest is {stored.get('digest')!r}; this tree gives {fresh['digest']!r}"
     return ""

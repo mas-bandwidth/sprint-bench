@@ -110,7 +110,7 @@ when it is unset no key is sent, which suits local endpoints — hosted
 endpoints need the variable set. Every verdict carries its reason: each entry in `bench-results.json` has
 `gate_output` (the gate's own stdout and stderr: compiler lines, test
 failures) and `referee_output` (the referee's verdict and, on red, one
-line per scored case), the last 6,000 characters of each. Each card's
+line per scored case), the last 6,000 characters of each. Each entry keeps three states apart: `submission` (`made`, or `none:` and why — with `harness_exit` when a harness command ran), `gate` and `referee`. Each card's
 entry is also appended to `<out>.jsonl` the moment it finishes, so a run
 that is stopped keeps every verdict so far. `--keep-candidates DIR` copies
 each attempt's tree to `DIR/<language>_<slot>`, ready for
@@ -213,7 +213,7 @@ and its gates are Go). Per language, on `PATH`:
 | Language | Also needed |
 |---|---|
 | kotlin | JDK 21, Kotlin 2.4.21, JUnit Platform Console standalone jar (`JUNIT_CONSOLE`) |
-| scala | JDK 21, scala-cli 1.19, and the pinned Scala 3.10.1 / MUnit 1.2.1 artifacts in a coursier cache: run `python3 scoring/toolchains.py scala fetch` once (40 files from Maven Central, each checked against `scoring/toolchains/scala-coursier.lock`). The cache is `$COURSIER_CACHE`, or `~/.cache/sprint-bench/coursier`; the harness, the gate and the referee all get it with `COURSIER_MODE=offline`, so no scala card uses the network |
+| scala | JDK 21, scala-cli 1.19, and the pinned Scala 3.10.1 / MUnit 1.2.1 artifacts in a coursier cache: run `python3 scoring/toolchains.py scala fetch` once (40 files from Maven Central, each checked against `scoring/toolchains/scala-coursier.lock`). The cache is `$COURSIER_CACHE`, or `~/.cache/sprint-bench/coursier`; the harness, the gate and the referee all get it with `COURSIER_MODE=offline`, so no scala card uses the network. `scoring/tools/install_scala_cache.py` installs the same cache on a host in one idempotent step (fetch by the lock, verify every SHA-256, swap in, read-only, then one real offline Scala check) |
 | gdscript | Godot 4.7.2 headless (`GODOT`, or `godot`/`Godot` on PATH) |
 | zig | Zig 0.17.1 |
 | odin | Odin dev-2026-11a, clang |

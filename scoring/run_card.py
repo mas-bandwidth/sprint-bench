@@ -24,10 +24,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import integrity  # noqa: E402
 import toolchains  # noqa: E402
 SCHEMA_URL = "https://github.com/mas-bandwidth/schema.git"
 
@@ -263,7 +265,7 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
                     gate_timeout: float | None = 900, referee_timeout: float | None = 1800) -> dict:
     """Run a card's gate and referee on a prepared candidate tree and judge both."""
     lang, slot = meta["language"], meta["slot"]
-    out = {"gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
+    out = {"submission_sha256": integrity.submission_digest(candidate), "gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
            "gate_output": "", "referee_output": ""}
     held = toolchains.hold_reason(lang)
     if held:
@@ -335,6 +337,8 @@ def main() -> int:
         cases = sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger.is_file() else 0
         result = {
             "card": f"{lang}/{card_path.stem}",
+            "attempt_id": uuid.uuid4().hex, "submission_sha256": scored["submission_sha256"],
+            "score_verdict": scored["verdict"], "integrity": integrity.unassessed(),
             "slot": slot,
             "revision": int(meta.get("revision", 1)),
             "base": meta["base_sha"],

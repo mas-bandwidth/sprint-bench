@@ -145,6 +145,89 @@ class RefereeReadingTest(unittest.TestCase):
         self.assertEqual(got, want)
 
 
+class JudgeProcessTest(unittest.TestCase):
+    """Review finding 5: with every expected reply supplied and clean case exits, a judge that
+    was killed, is missing, or returns no nonce line decides nothing: hold, never red."""
+
+    LANG, SLOT = "python2", "p03-ranged-int"
+
+    def score(self, judge):
+        """Run score.main with the build and every case stood in by the ledger's own expected
+        reply, and the judge process replaced by `judge` (None runs the real judge)."""
+        import contextlib
+        import io
+        import json
+        import tempfile
+        import score
+        sys.path.insert(0, str(Path(score.__file__).parent / "tools"))
+        import compare_cases
+        rows = compare_cases.cases(self.SLOT, panel.ROOT / "scoring" / "cases" / (self.SLOT + ".jsonl"))
+        expected = {payload: want for payload, want in rows}
+        self.assertEqual(len(expected), 10)
+
+        def fake_plain(argv, cwd, env, timeout_sec):
+            request = env.get("SPRINT_BENCH_REQUEST")
+            if not request:  # the build
+                return "0\n", False, b"", b""
+            reply = json.dumps(expected[Path(request).read_bytes()], separators=(",", ":")).encode() + b"\n"
+            return "0\n", False, reply, b""
+
+        real_run = score.subprocess.run
+
+        def fake_run(argv, **kw):
+            if judge is not None and (kw.get("env") or {}).get("SPRINT_BENCH_REFEREE_PHASE") == "judge":
+                return judge(argv)
+            return real_run(argv, **kw)
+
+        saved = (score.run_plain, score.subprocess.run, toolchains.hold_reason, sys.argv)
+        out = io.StringIO()
+        try:
+            score.run_plain, score.subprocess.run = fake_plain, fake_run
+            toolchains.hold_reason = lambda lang: ""
+            with tempfile.TemporaryDirectory() as candidate:
+                sys.argv = ["score.py", self.LANG, self.SLOT, candidate]
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                    code = score.main()
+        finally:
+            score.run_plain, score.subprocess.run, toolchains.hold_reason, sys.argv = saved
+        return code, out.getvalue()
+
+    def done(self, rc, stdout="", stderr=""):
+        return lambda argv: run_card.subprocess.CompletedProcess(argv, rc, stdout, stderr)
+
+    def assert_hold(self, code, text):
+        self.assertEqual(code, 2, text)
+        self.assertIn("REFEREE_VERDICT=hold", text)
+        self.assertNotIn("REFEREE_VERDICT=red", text)
+        self.assertEqual(run_card.judge_referee(text, code)[0], "hold")
+
+    def test_the_stand_in_replies_are_right_so_the_real_judge_says_green(self):
+        code, text = self.score(None)
+        self.assertEqual((code, run_card.judge_referee(text, code)[0]), (0, "green"), text)
+
+    def test_judge_killed_by_a_signal_holds(self):
+        for rc in (-9, -15, 137):
+            self.assert_hold(*self.score(self.done(rc)))
+
+    def test_missing_judge_holds(self):
+        def gone(argv):
+            raise FileNotFoundError(argv[0])
+        self.assert_hold(*self.score(gone))
+        self.assert_hold(*self.score(self.done(127, "", "python3: can't open file 'trial-driver.py'")))
+        self.assert_hold(*self.score(self.done(2, "", "No such file or directory")))
+
+    def test_missing_or_wrong_nonce_holds(self):
+        self.assert_hold(*self.score(self.done(0, "")))
+        self.assert_hold(*self.score(self.done(0, "SPRINT-CARDS-REFEREE-PASS 0123456789abcdef0123456789abcdef\n")))
+
+    def test_judge_that_failed_inside_holds(self):
+        self.assert_hold(*self.score(self.done(1, "", "sprint-bench: phase failed\n")))
+
+    def test_a_clean_red_with_nothing_witnessed_holds(self):
+        # the judge exits 1 cleanly, yet every reply on disk is the expected one
+        self.assert_hold(*self.score(self.done(1)))
+
+
 class HarnessFailureTest(unittest.TestCase):
     """Review finding 2: a harness that could not run is a hold; BASE is never graded as the model."""
 

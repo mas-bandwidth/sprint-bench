@@ -51,6 +51,10 @@ Fix.
 - The referee's word counts only when it finished saying it: exactly one `REFEREE_VERDICT`
   line and a matching exit status (green 0, red 1, hold 2, timeout 3). A green line followed by
   a kill, two different lines, or a green line with exit 2 is a hold.
+- Inside `scoring/score.py`, red is only the judge's own finished word: it exits 1 cleanly and a
+  failing build or case can be shown for it. A judge that was killed or ended on a signal, that
+  could not be started, that failed inside its phase, or that exited 0 without the pass line for
+  this run's nonce is a hold, even when every case output on disk is the expected one.
 - An agent harness command must exit 0 when it has made its attempt. Any other exit (a command
   that is not found, a crash, a kill) is a hold and nothing is scored: the untouched BASE is
   never graded as the model's work.

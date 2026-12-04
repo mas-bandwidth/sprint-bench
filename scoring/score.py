@@ -214,19 +214,48 @@ def main() -> int:
         nonce = secrets.token_hex(16)
         nonce_file = wroot / "nonce"
         nonce_file.write_text(nonce + "\n", encoding="utf-8")
-        r = phase("judge", {"SPRINT_BENCH_NONCE_FILE": str(nonce_file)})
-        if r.returncode == 0 and f"SPRINT-CARDS-REFEREE-PASS {nonce}" in r.stdout.splitlines():
+        try:
+            r = phase("judge", {"SPRINT_BENCH_NONCE_FILE": str(nonce_file)})
+        except OSError as exc:  # the judge could not be started at all
+            print("REFEREE_VERDICT=hold")
+            print(f"REFEREE_HOLD=the judge could not be started ({type(exc).__name__})")
+            return 2
+        said_green = f"SPRINT-CARDS-REFEREE-PASS {nonce}" in (r.stdout or "").splitlines()
+        if r.returncode == 0 and said_green:
             print("REFEREE_VERDICT=green")
             return 0
         if any(e in ("125", "126", "127") for e in case_exits):
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=a case launcher could not start (exit 125, 126 or 127)")
             return 2
-        if case_exits and all(e in ("0", "timeout") for e in case_exits) and "timeout" in case_exits \
-                and not witnessed_mismatch(results, plan_dir, slot):
+        # Red is the judge's own finished word, and only that: it exits 1, cleanly, having
+        # compared the results. A judge that was killed, that is missing, that failed inside
+        # (it says "phase failed"), or that exited 0 without the pass line for this run's
+        # nonce decided nothing, whatever the case outputs look like: that is a hold.
+        judge_finished_red = r.returncode == 1 and "phase failed" not in (r.stderr or "")
+        if not judge_finished_red:
+            print("REFEREE_VERDICT=hold")
+            if r.returncode == 0:
+                why = "the judge exited 0 without the pass line for this run's nonce"
+            elif r.returncode < 0 or r.returncode >= 128:
+                why = f"the judge was killed or ended on a signal (exit {r.returncode})"
+            elif "phase failed" in (r.stderr or ""):
+                why = "the judge failed inside its own phase"
+            else:
+                why = f"the judge exited {r.returncode}, which is not a verdict"
+            print("REFEREE_HOLD=" + why)
+            return 2
+        witnessed = (b_exit != "0\n" or any(e not in ("0", "timeout") for e in case_exits)
+                     or witnessed_mismatch(results, plan_dir, slot))
+        if case_exits and "timeout" in case_exits and not witnessed:
             # nothing was seen to be wrong; some case only ran out of time
             print("REFEREE_VERDICT=timeout")
             return 3
+        if not witnessed:
+            # the judge said red, and no failing build or case can be shown for it
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=the judge reported red but no failing build or case was witnessed")
+            return 2
         print("REFEREE_VERDICT=red")
         if want_diagnose:
             diagnose(results, plan_dir, slot)

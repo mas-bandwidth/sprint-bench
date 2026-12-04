@@ -4,12 +4,13 @@ feature: constants enums and flags
 slot: p01-const-enum-flags
 base: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-f0734034-24d5-4d95-a7e6-dcc4324ba29e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
-PATHS: internal/codegen/js2/slot_p01-const-enum-flags.go, internal/codegen/js2/runtime/slot_p01-const-enum-flags.java, internal/codegen/js2/slot_p01-const-enum-flags_test.go, compiler/carries_js2_p01-const-enum-flags.go
+PATHS: internal/codegen/js2/slot_p01-const-enum-flags.go, internal/codegen/js2/runtime/slot_p01-const-enum-flags.mjs, internal/codegen/js2/slot_p01-const-enum-flags_test.go, compiler/carries_js2_p01-const-enum-flags.go
 NEEDS: none
 TEST: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_P01ConstEnumFlags(|NegativeControl)$" ./internal/codegen/js2/
 DONE-WHEN: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_P01ConstEnumFlags(|NegativeControl)$" ./internal/codegen/js2/

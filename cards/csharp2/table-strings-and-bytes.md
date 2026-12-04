@@ -4,12 +4,13 @@ feature: table strings and bytes
 slot: t04-table-strings-bytes
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-2d9701b2-254a-450e-b10e-3bacc5fd2a8e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
-PATHS: internal/codegen/csharp2/slot_t04-table-strings-bytes.go, internal/codegen/csharp2/runtime/slot_t04-table-strings-bytes.py, internal/codegen/csharp2/slot_t04-table-strings-bytes_test.go, compiler/carries_csharp2_t04-table-strings-bytes.go
+PATHS: internal/codegen/csharp2/slot_t04-table-strings-bytes.go, internal/codegen/csharp2/runtime/slot_t04-table-strings-bytes.cs, internal/codegen/csharp2/slot_t04-table-strings-bytes_test.go, compiler/carries_csharp2_t04-table-strings-bytes.go
 NEEDS: none
 TEST: env DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false go test -tags schema_leg_csharp2 -v -count=1 -run "^TestSlot_Csharp2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/csharp2/
 DONE-WHEN: env DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false go test -tags schema_leg_csharp2 -v -count=1 -run "^TestSlot_Csharp2_T04TableStringsBytes(|NegativeControl)$" ./internal/codegen/csharp2/

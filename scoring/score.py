@@ -7,8 +7,13 @@ applied) against the full case ledger for a (language, slot) pair:
   python3 scoring/score.py <lang> <slot> <candidate-repo-dir>
 
 It runs the vendored trial driver in four phases (stage, plan, build and
-per-case launches, judge) and prints REFEREE_VERDICT=green or =red as the
-last line. Exit status 0 is green, 1 is red, 2 is an infrastructure error.
+per-case launches, judge) and prints one REFEREE_VERDICT line: green, red,
+hold or timeout. Exit status 0 is green, 1 is red, 2 is a hold (an
+infrastructure error: a missing tool or pinned dependency, a launcher that
+could not start; REFEREE_HOLD names it) and 3 is a timeout. Red needs a
+witnessed failure: a case whose reply differs from the ledger or is not one
+line, a case that exits nonzero, or a candidate that does not compile
+against the driver. A timeout is its own category and never a red.
 
 Unlike the original referee, which ran candidate code inside a sandbox
 wall, this runs it directly as your user — there is no sandbox. Only score solutions you trust, ideally in a VM or
@@ -27,6 +32,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MAX_OUT_BYTES = 1 << 20
+sys.path.insert(0, str(ROOT))
+import toolchains  # noqa: E402
 
 
 def run_plain(argv, cwd, env, timeout_sec):
@@ -77,15 +84,35 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
             print(f"{cid}: exit={exit_code} {reason}{stderr_tail}")
             continue
         raw = (result / "stdout").read_bytes()
+        # the judge's own reader, so this line never says ok for a reply the judge refused
         try:
-            actual = compare_cases.parse(raw)
+            actual = compare_cases.response(raw, 512 * 1024)
             if compare_cases.same(actual, expected):
                 print(f"{cid}: exit=0 ok")
             else:
                 print(f"{cid}: exit=0 mismatch: expected {json.dumps(expected)[:300]} "
                       f"got {json.dumps(actual)[:300]}{stderr_tail}")
-        except Exception:
-            print(f"{cid}: exit=0 unparsable output: {raw[:200]!r}{stderr_tail}")
+        except compare_cases.CandidateFailure as exc:
+            print(f"{cid}: exit=0 {exc}: stdout must be exactly one line ending in one newline, "
+                  f"got {raw[-120:]!r}{stderr_tail}")
+
+
+def witnessed_mismatch(results: Path, plan_dir: Path, slot: str) -> bool:
+    """True when some finished case's reply was read and is wrong or malformed."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import compare_cases
+    rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
+    manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
+    for (_, expected), case in zip(rows, manifest["cases"]):
+        result = results / case["id"]
+        if not (result / "exit").is_file() or (result / "exit").read_text().strip() != "0":
+            continue
+        try:
+            if not compare_cases.same(compare_cases.response((result / "stdout").read_bytes(), 512 * 1024), expected):
+                return True
+        except compare_cases.CandidateFailure:
+            return True
+    return False
 
 
 def main() -> int:
@@ -113,7 +140,8 @@ def main() -> int:
         base_env = {
             **os.environ,
             "HOME": str(home),
-            "COURSIER_CACHE": os.environ.get("COURSIER_CACHE", str(Path.home() / ".cache" / "coursier")),
+            "COURSIER_CACHE": str(toolchains.coursier_cache()),
+            "COURSIER_MODE": "offline",
             "TMPDIR": str(tmp),
             "SPRINT_BENCH_TAG_lang": lang,
             "SPRINT_BENCH_TAG_slot": slot,
@@ -129,6 +157,12 @@ def main() -> int:
                 env.update(extra)
             return subprocess.run([sys.executable, "-I", str((ROOT if name == "stage" else staged) / "trial-driver.py")],
                                   cwd=str(wroot), env=env, capture_output=True, text=True)
+
+        held = toolchains.hold_reason(lang)
+        if held:
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=" + held)
+            return 2
 
         r = phase("stage")
         if r.returncode != 0:
@@ -146,6 +180,17 @@ def main() -> int:
             manifest["build"]["argv"], build_repo, base_env, int(manifest["build"]["timeout_seconds"]))
         write_result(results / "build", b_exit, b_trunc, b_out, b_err)
 
+        build_text = (b_out + b_err).decode("utf-8", "replace")
+        if b_exit == "timeout\n":
+            print("REFEREE_VERDICT=timeout")
+            return 3
+        if b_exit.strip() in ("125", "126", "127") or (b_exit != "0\n" and toolchains.infra_signature(build_text)):
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=build " + (toolchains.infra_signature(build_text) or f"exited {b_exit.strip()}: a tool is missing"))
+            sys.stderr.write(build_text[-1000:] + "\n")
+            return 2
+
+        case_exits = []
         if b_exit == "0\n" and not b_trunc:
             for idx, case in enumerate(manifest["cases"]):
                 cid = case["id"]
@@ -157,6 +202,7 @@ def main() -> int:
                 c_exit, c_trunc, c_out, c_err = run_plain(
                     manifest["launch"]["argv"], case_repo, env, int(manifest["case_timeout_seconds"]))
                 write_result(results / cid, c_exit, c_trunc, c_out, c_err)
+                case_exits.append(c_exit.strip())
                 shutil.rmtree(case_repo, ignore_errors=True)
 
         nonce = secrets.token_hex(16)
@@ -166,6 +212,15 @@ def main() -> int:
         if r.returncode == 0 and f"SPRINT-CARDS-REFEREE-PASS {nonce}" in r.stdout.splitlines():
             print("REFEREE_VERDICT=green")
             return 0
+        if any(e in ("125", "126", "127") for e in case_exits):
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=a case launcher could not start (exit 125, 126 or 127)")
+            return 2
+        if case_exits and all(e in ("0", "timeout") for e in case_exits) and "timeout" in case_exits \
+                and not witnessed_mismatch(results, plan_dir, slot):
+            # nothing was seen to be wrong; some case only ran out of time
+            print("REFEREE_VERDICT=timeout")
+            return 3
         print("REFEREE_VERDICT=red")
         if want_diagnose:
             diagnose(results, plan_dir, slot)

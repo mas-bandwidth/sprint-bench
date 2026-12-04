@@ -1,0 +1,124 @@
+# Changes to cards, the scorer and the panel
+
+A card is never changed in place without a trace. Every change to a brief or a case ledger
+raises the card's `revision` (front matter; a card without the field is revision 1), is
+recorded here with the past results it voids, and changes the panel digest in `panel.json`
+(`python3 scoring/panel.py check`). A fixed revision replaces the broken one: the old revision
+is not kept as an alternative, and results on it are not results on the new one.
+
+Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
+after the front matter). `VOID.tsv` is the same void list in machine-readable form.
+
+## Panel 2 — 2026-12-04
+
+`sprint-bench-panel-2` replaces `sprint-bench-panel-1`
+(digest `4019810fa4715c1e359e7b9f8565a28ea07da677f184bc45dbd1477287e184b5`: the tree at
+8ec645f, by the same digest rule). The new digest is in `panel.json`.
+
+### Scorer: the Scala gate needed the network, and infrastructure trouble scored as red
+
+Root cause. The scala cards' gate (`go test` → `runSlotNative` → `scala-cli test`) resolves
+Scala 3.10.1 and MUnit 1.2.1 through coursier. The runner gave the gate no dependency cache, and
+the BASE test helper gives scala-cli a fresh home per test, so every gate run of every scala
+card downloaded the toolchain from Maven Central. At width, Maven Central answered HTTP 429 and
+the gate exited 1 on a correct solution. The referee builds the same solution offline from
+`$COURSIER_CACHE`, so it was green: gate red, referee green, on one tree. On a machine with the
+network but no cache the disagreement reverses (gate green, referee red with "missing pinned
+Scala dependency"). Either way the old runner called it a fail.
+
+Fix.
+- `scoring/toolchains/scala-coursier.lock` pins the 41 Scala artifacts by Maven path and
+  SHA-256; `python3 scoring/toolchains.py scala fetch` fills a cache from Maven Central by
+  exactly those URLs and digests, and `scala verify` checks one.
+- The runner gives the agent harness, the gate and the referee the same `COURSIER_CACHE` with
+  `COURSIER_MODE=offline`. No scala card touches the network while it is attempted or scored.
+- Verdicts are now `pass`, `fail`, `hold` or `timeout` (`scoring/run_card.py`, `judge_gate`):
+  `fail` needs a witnessed, named failure (a `--- FAIL:`/`--- SKIP:` for one of the card's two
+  tests by exact name, a named test that did not run, a candidate that does not compile, or a
+  referee case that is wrong); each test must have exactly one terminal result; a missing tool,
+  a missing pinned dependency, a download error or any nonzero exit without a named failure is
+  a `hold`; hold beats red; a timeout is its own category and never a failure. A card whose
+  toolchain is absent is held before any attempt is made.
+- `score.py --diagnose` now reads each reply with the judge's own reader. It used to print
+  `ok` for a reply the judge refused (a second newline), so a red verdict could show no
+  failing case.
+- `bench.py`: `--card-timeout 0` means no limit; results carry `verdict`, `cause`, the card
+  `revision` and the panel digest.
+
+Card revisions: none (the scala briefs are unchanged; the defect was the scorer's).
+
+Void under panel 1 (all models; scored by this repository's runner at or before 8ec645f):
+
+| card (r1) | model | run | recorded | on re-score with the fixed runner |
+|---|---|---|---|---|
+| scala/fixed-form-core | MiniMax-M4 | amd1-m4-nolimit | gate 1, referee green | pass (gate pass, referee green) |
+| scala/fixed-form-core | deepseek-v4-pro | amd1-dsv4pro-nolimit | gate 1, referee green | pass |
+| scala/floats-and-compressed-floats | MiniMax-M4 | amd1-m4-nolimit | gate 1, referee green | pass |
+| scala/floats-and-compressed-floats | deepseek-v4-pro | amd1-dsv4pro-nolimit | gate 1, referee green | pass |
+
+Also void as failures: any other panel-1 result on any of the 11 scala cards, from any model,
+whose gate output shows `Error downloading`, `HTTP 429` or `No fallback URL found`, or whose
+referee output shows `missing pinned Scala dependency`. Wall times of panel-1 scala attempts
+include Maven downloads and rate-limit waits inside the agent's own gate runs, so panel-1
+scala timings and scala timeouts are not comparable with panel 2.
+
+Not affected: results scored by a harness that already handed the gate a pinned offline
+coursier cache.
+
+### zig/fixed-form-core: revision 2
+
+Root cause. The referee builds its driver in a directory that holds only
+`internal/codegen/zig/runtime/*.zig` and its own `main.zig`; nothing the card's Go hook
+generates exists there, so the runtime file must carry the `Cfg` layout itself. The r1 brief
+said only that the referee "compiles `main.zig`". A solution that emitted the layout from the
+generator and imported it from the runtime (the design the brief's first hook invites) passed
+its gate and failed the referee's build with `unable to load "fixed_form_core.zig"`. The r1
+brief also said "one JSON response line" where the referee enforces exactly one line ending in
+exactly one newline; a solution printing a second newline on refusals was red while
+`--diagnose` reported every case `ok`.
+
+Fix. r2 adds two sentences to the trial driver contract: what the referee's build directory
+holds (and so what the runtime file may import and must carry), and the exact stdout framing.
+Nothing else in the brief, the BASE, the gate or the ledger changed.
+
+Void (r1, brief SHA-256 `512ee1d8d7c8e1f0782da403a758769ed728843d588d6045019237e2c7a660d4`):
+
+| model | run | recorded | cause, reproduced from the recorded session |
+|---|---|---|---|
+| deepseek-v4-pro | amd1-dsv4pro-nolimit | gate green, referee red | referee build: the runtime imports a generated file |
+| deepseek-flash | amd1-dsflash-900s | gate green, referee red | all four replies correct; refusals end in two newlines |
+
+Any other r1 result on this card, from any model, that is gate green and referee red for
+either cause is void for the same reason. r1 passes stay true of r1; they are not r2 results.
+
+### PATHS named files that do not exist at BASE: 17 cards, revision 2
+
+Root cause. The `PATHS` line of these cards named the slot's runtime file with another
+language's extension (`.py` or `.java` for a `.cs`, `.java` or `.mjs` file). The body of each
+brief names the real file. An agent that reads the tree is unaffected; the stock harness
+(`bench-harness v1`) writes exactly the files `PATHS` names, so it wrote the solution to a
+file nothing compiles. Found by `scoring/lint_cards.py`, which now checks every card.
+
+Fix. The one path in each `PATHS` line, nothing else:
+csharp2 128-bit-integers-and-fixed-point, constants-enums-and-flags, packet-arrays,
+packet-structs-and-unions, table-scalars, table-strings-and-bytes; java2
+128-bit-integers-and-fixed-point, packet-arrays, packet-structs-and-unions, table-scalars,
+table-strings-and-bytes; js2 128-bit-integers-and-fixed-point, constants-enums-and-flags,
+packet-arrays, packet-structs-and-unions, table-scalars, table-strings-and-bytes.
+
+Void: every panel-1 result on these 17 cards made with the stock harness, from any model.
+Results from agent harnesses that edit the checked-out tree are not void for this reason.
+
+### Examined and left unchanged (the recorded reds stand)
+
+The 128-bit integer card was suspected because it went gate green, referee red and then passed
+on a re-run. Each red was replayed and is a real error against an explicit line of the brief;
+the gate is the solver's own test, so it cannot catch a solver's misreading of the contract:
+
+| card (r1) | model | run | why the referee is right |
+|---|---|---|---|
+| js2/128-bit-integers-and-fixed-point | deepseek-flash | amd1-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` |
+| rust2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly |
+| lobster2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` |
+
+(The js2 card is at revision 2 for its `PATHS` line only; that did not cause this red.)

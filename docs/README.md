@@ -116,8 +116,10 @@ each attempt's tree to `DIR/<language>_<slot>`, ready for
 `--limit N` takes the first N cards
 in alphabetical order; `--cards lang/feature,lang/feature` names
 specific cards.
-`--card-timeout` (seconds, default 900) bounds one attempt's endpoint
-call and gate; the referee gets four times that.
+`--card-timeout` (seconds, default 900; 0 for no limit) bounds one
+attempt's endpoint call and gate; the referee gets four times that. An
+attempt that runs out of time is reported as `timeout`, never as a
+failure, and the report counts fails, holds and timeouts separately.
 
 ## Running a card
 
@@ -143,12 +145,27 @@ The runner:
 The last line of output is one JSON object:
 
 ```json
-{"card": "python2/ranged-integers", "slot": "p03-ranged-int", "base": "711a162d8021ad1486f554f8e95c0af52dabac31", "gate_exit": 1, "referee": "red", "cases": 14, "verdict": "fail"}
+{"card": "python2/ranged-integers", "slot": "p03-ranged-int", "revision": 1, "base": "711a162d8021ad1486f554f8e95c0af52dabac31", "gate_exit": 1, "gate": "fail", "referee": "red", "cases": 14, "verdict": "fail", "cause": "gate: --- FAIL: TestSlot_Python2_P03RangedInt", "panel": "<panel digest>"}
 ```
 
-`verdict` is `pass` only when the gate exits 0 **and** the referee is
-green. `./run.sh` exits 0 only on `pass`; scripts should read the JSON
-line either way. `cases` is the number of rows in the slot's ledger (the referee
+`verdict` is one of four words, and `cause` says why whenever it is not
+`pass`:
+
+- `pass`: both of the card's tests printed `--- PASS` (exact names, one
+  result each), the gate exited 0, **and** the referee is green.
+- `fail`: a witnessed, named failure — a `--- FAIL:` or `--- SKIP:` line
+  for one of the card's two tests (a skip is never a pass), a named test
+  that did not run, a candidate that does not compile, or a referee case
+  whose reply is wrong.
+- `hold`: the machine, not the solution, stopped the scoring — a missing
+  tool, a missing pinned dependency, a download error, or any nonzero
+  exit without a named failure. Hold beats red, and a held card is not
+  scored: fix the machine and run it again.
+- `timeout`: a time limit ran out. A timeout is its own category and is
+  never a failure.
+
+`./run.sh` exits 0 only on `pass`; scripts should read the JSON line
+either way. `cases` is the number of rows in the slot's ledger (the referee
 judges every scored row; a green verdict means all of them matched,
 including the refusal cases). To run only the referee on a prepared tree:
 `python3 scoring/score.py <language> <slot> <candidate-dir>`.
@@ -166,6 +183,22 @@ verdict line, which stays last.
 every card in `cards/` can be gated and refereed with what is in
 `scoring/`.
 
+## Revisions and the panel
+
+A card's front matter may carry `revision: N` (absent means 1). A brief
+or ledger is never changed in place without raising it, and
+[CHANGES.md](../CHANGES.md) records each change with the past results it
+voids ([VOID.tsv](../VOID.tsv) is the same list for scripts). A fixed
+revision replaces the broken one.
+
+`panel.json` is the panel: every card with its revision, BASE, brief
+SHA-256 and ledger SHA-256, a digest of the scoring code, and one panel
+digest over all of it. Every result names the panel digest; two runs are
+comparable only when they name the same one. `python3 scoring/panel.py
+check` fails when the tree no longer matches `panel.json`, and
+`python3 scoring/lint_cards.py` checks every card's `PATHS` and gate
+line against its pinned BASE.
+
 ## Toolchains
 
 Every card needs `git`, Python 3.11+ and Go 1.26 (the schema repository
@@ -174,7 +207,7 @@ and its gates are Go). Per language, on `PATH`:
 | Language | Also needed |
 |---|---|
 | kotlin | JDK 21, Kotlin 2.4.21, JUnit Platform Console standalone jar (`JUNIT_CONSOLE`) |
-| scala | JDK 21, scala-cli 1.19 (Scala 3.10.1 via a coursier cache, `COURSIER_CACHE`) |
+| scala | JDK 21, scala-cli 1.19, and the pinned Scala 3.10.1 / MUnit 1.2.1 artifacts in a coursier cache: run `python3 scoring/toolchains.py scala fetch` once (41 files from Maven Central, each checked against `scoring/toolchains/scala-coursier.lock`). The cache is `$COURSIER_CACHE`, or `~/.cache/sprint-bench/coursier`; the harness, the gate and the referee all get it with `COURSIER_MODE=offline`, so no scala card uses the network |
 | gdscript | Godot 4.7.2 headless (`GODOT`, or `godot`/`Godot` on PATH) |
 | zig | Zig 0.17.1 |
 | odin | Odin dev-2026-11a, clang |

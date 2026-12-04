@@ -4,12 +4,13 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 70fdd43492804abd52db2d1023b802ead400d023
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-89c0a2ac-1ded-4090-a87b-410ee77f795e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023
-PATHS: internal/codegen/java2/slot_p05-int128-fixed.go, internal/codegen/java2/runtime/slot_p05-int128-fixed.py, internal/codegen/java2/slot_p05-int128-fixed_test.go, compiler/carries_java2_p05-int128-fixed.go
+PATHS: internal/codegen/java2/slot_p05-int128-fixed.go, internal/codegen/java2/runtime/slot_p05-int128-fixed.java, internal/codegen/java2/slot_p05-int128-fixed_test.go, compiler/carries_java2_p05-int128-fixed.go
 NEEDS: none
 TEST: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/java2/
 DONE-WHEN: env JAVA_HOME=$JAVA_HOME go test -tags schema_leg_java2 -v -count=1 -run "^TestSlot_Java2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/java2/

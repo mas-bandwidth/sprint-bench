@@ -9,6 +9,11 @@ the solution directory on it, runs the card's DONE-WHEN gate, then scores
 the result against the slot's full case ledger with scoring/score.py. The
 last line of output is a JSON result object. Exit status 0 means the gate
 passed and the referee is green.
+
+The verdict is one of pass, fail, hold and timeout. fail needs a witnessed,
+named failure (judge_gate, and the referee's per-case comparison); a missing
+toolchain, a dependency that would need the network, or any nonzero exit
+without a named failure is a hold; a timeout is its own category.
 """
 from __future__ import annotations
 
@@ -22,7 +27,15 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import toolchains  # noqa: E402
 SCHEMA_URL = "https://github.com/mas-bandwidth/schema.git"
+
+
+def panel_id() -> dict:
+    """The panel this tree scores: its name and digest, for every result to carry."""
+    panel = json.loads((ROOT / "panel.json").read_text(encoding="utf-8"))
+    return {"panel": panel["panel"], "digest": panel["digest"]}
 
 
 def parse_card(path: Path) -> dict:
@@ -131,7 +144,122 @@ def toolchain_env() -> dict:
     lobster = shutil.which("lobster")
     if lobster and "LOBSTER" not in env:
         env["LOBSTER"] = lobster
+    # One Scala dependency cache for the harness, the gate and the referee,
+    # and never the network: the gate's scala-cli and the referee's compiler
+    # must resolve the same pinned artifacts (scoring/toolchains/scala-coursier.lock).
+    env["COURSIER_CACHE"] = str(toolchains.coursier_cache())
+    env["COURSIER_MODE"] = "offline"
     return env
+
+
+GATE_RESULT = re.compile(r"^--- (PASS|FAIL|SKIP): (\S+) \(", re.M)
+GATE_NAMES = re.compile(r'-run "\^(\w+)\(\|NegativeControl\)\$"')
+
+
+def gate_tests(done_when: str) -> list[str]:
+    """The exact test names a card's DONE-WHEN runs."""
+    m = GATE_NAMES.search(done_when)
+    if not m:
+        raise ValueError(f"DONE-WHEN names no TestSlot pair: {done_when}")
+    return [m.group(1), m.group(1) + "NegativeControl"]
+
+
+def judge_gate(done_when: str, returncode, output: str, timed_out: bool = False) -> tuple[str, str]:
+    """Judge one gate run: ("pass" | "fail" | "hold" | "timeout", cause).
+
+    The rules, in order:
+    - a timeout is its own category, never a failure;
+    - hold beats red: any infrastructure signature in the output (a missing
+      tool, a dependency download, a full disk) holds the verdict, whatever
+      else the output says;
+    - names match exactly, and each of the card's two tests must have exactly
+      one terminal result; two results for one name hold;
+    - red needs a witnessed, named failure: a `--- FAIL:` line for one of the
+      card's tests, a `--- SKIP:` for one (a skip is never a pass), a named
+      test that did not run although the gate exited 0, or a candidate that
+      does not compile (`[build failed]`);
+    - a nonzero exit with none of those is a hold, never a red.
+    """
+    if timed_out:
+        return "timeout", "gate exceeded its time limit"
+    infra = toolchains.infra_signature(output)
+    if infra:
+        return "hold", "gate infrastructure: " + infra
+    names = gate_tests(done_when)
+    seen: dict[str, list[str]] = {n: [] for n in names}
+    for status, name in GATE_RESULT.findall(output):
+        if name in seen:
+            seen[name].append(status)
+    for name, results in seen.items():
+        if len(results) > 1:
+            return "hold", f"{name} has {len(results)} terminal results"
+    failed = [n for n in names if seen[n] == ["FAIL"]]
+    if failed:
+        return "fail", "gate: --- FAIL: " + ", ".join(failed)
+    skipped = [n for n in names if seen[n] == ["SKIP"]]
+    if skipped:
+        return "fail", "gate: --- SKIP: " + ", ".join(skipped) + " (a skip is not a pass)"
+    if "[build failed]" in output:
+        return "fail", "gate: the candidate does not compile ([build failed])"
+    missing = [n for n in names if not seen[n]]
+    if returncode == 0 and not missing:
+        return "pass", ""
+    if returncode == 0:
+        return "fail", "gate: exited 0 without running " + ", ".join(missing)
+    return "hold", f"gate exited {returncode} with no named failure"
+
+
+def combine(gate: str, referee: str) -> str:
+    """One verdict from the gate's and the referee's: hold beats red, a
+    witnessed red beats a timeout, and pass needs both sides."""
+    sides = {gate, {"green": "pass", "red": "fail"}.get(referee, referee)}
+    for verdict in ("hold", "fail", "timeout"):
+        if verdict in sides:
+            return verdict
+    return "pass" if sides == {"pass"} else "hold"
+
+
+def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
+                    gate_timeout: float | None = 900, referee_timeout: float | None = 1800) -> dict:
+    """Run a card's gate and referee on a prepared candidate tree and judge both."""
+    lang, slot = meta["language"], meta["slot"]
+    out = {"gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
+           "gate_output": "", "referee_output": ""}
+    held = toolchains.hold_reason(lang)
+    if held:
+        out["cause"] = held
+        return out
+    env = toolchain_env()
+    try:
+        gate = subprocess.run(["/bin/sh", "-c", meta["done_when"]], cwd=candidate, env=env,
+                              capture_output=True, text=True, errors="replace", timeout=gate_timeout)
+        out["gate_exit"] = gate.returncode
+        out["gate_output"] = (gate.stdout or "") + (gate.stderr or "")
+        out["gate"], cause = judge_gate(meta["done_when"], gate.returncode, out["gate_output"])
+    except subprocess.TimeoutExpired:
+        out["gate"], cause = judge_gate(meta["done_when"], None, "", timed_out=True)
+    score_argv = [sys.executable, str(ROOT / "scoring" / "score.py")]
+    if diagnose:
+        score_argv.append("--diagnose")
+    score_argv += [lang, slot, str(candidate)]
+    try:
+        score = subprocess.run(score_argv, env=env, capture_output=True, text=True,
+                               errors="replace", timeout=referee_timeout)
+        out["referee_output"] = (score.stdout or "") + (score.stderr or "")
+        m = re.search(r"^REFEREE_VERDICT=(green|red|hold|timeout)$", score.stdout or "", re.M)
+        out["referee"] = m.group(1) if m else "hold"
+        if out["referee"] == "hold" and not cause:
+            why = re.search(r"^REFEREE_HOLD=(.+)$", score.stdout or "", re.M)
+            cause = "referee infrastructure: " + (why.group(1) if why else f"exit {score.returncode}")
+    except subprocess.TimeoutExpired:
+        out["referee"] = "timeout"
+    if out["referee"] == "red" and out["gate"] == "pass":
+        # name the first witnessed failure when the referee printed its per-case lines
+        first = re.search(r"^((?:build|case-\d+): (?!exit=0 ok).+)$", out["referee_output"], re.M)
+        cause = "referee: " + (first.group(1)[:240] if first else "red (run with --diagnose for the case)")
+    out["verdict"] = combine(out["gate"], out["referee"])
+    out["cause"] = cause if out["verdict"] != "pass" else ""
+    return out
 
 
 def main() -> int:
@@ -155,31 +283,23 @@ def main() -> int:
         schema_export(meta["base_sha"], lang, candidate)
         overlay(solution_arg, candidate)
 
-        gate = subprocess.run(["/bin/sh", "-c", meta["done_when"]], cwd=candidate,
-                              env=toolchain_env(), capture_output=True, text=True, timeout=900)
-        sys.stdout.write(gate.stdout[-4000:])
-        sys.stderr.write(gate.stderr[-4000:])
-
-        score_argv = [sys.executable, str(ROOT / "scoring" / "score.py")]
-        if diagnose:
-            score_argv.append("--diagnose")
-        score_argv += [lang, slot, str(candidate)]
-        score = subprocess.run(score_argv, env=toolchain_env(),
-                               capture_output=True, text=True, timeout=1800)
-        sys.stdout.write(score.stdout)
-        sys.stderr.write(score.stderr)
-        referee = "green" if "REFEREE_VERDICT=green" in score.stdout else (
-            "unsupported" if score.returncode == 2 else "red")
+        scored = score_candidate(meta, candidate, diagnose=diagnose)
+        sys.stdout.write(scored["gate_output"][-4000:])
+        sys.stdout.write(scored["referee_output"])
         ledger = ROOT / "scoring" / "cases" / (slot + ".jsonl")
         cases = sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger.is_file() else 0
         result = {
             "card": f"{lang}/{card_path.stem}",
             "slot": slot,
+            "revision": int(meta.get("revision", 1)),
             "base": meta["base_sha"],
-            "gate_exit": gate.returncode,
-            "referee": referee,
+            "gate_exit": scored["gate_exit"],
+            "gate": scored["gate"],
+            "referee": scored["referee"],
             "cases": cases,
-            "verdict": "pass" if gate.returncode == 0 and referee == "green" else "fail",
+            "verdict": scored["verdict"],
+            "cause": scored["cause"],
+            "panel": panel_id()["digest"],
         }
         print(json.dumps(result))
         return 0 if result["verdict"] == "pass" else 1

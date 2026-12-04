@@ -4,12 +4,13 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-15a1abf5-9dac-4f44-9166-9d3a0e19b6a7
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
-PATHS: internal/codegen/js2/slot_p05-int128-fixed.go, internal/codegen/js2/runtime/slot_p05-int128-fixed.py, internal/codegen/js2/slot_p05-int128-fixed_test.go, compiler/carries_js2_p05-int128-fixed.go
+PATHS: internal/codegen/js2/slot_p05-int128-fixed.go, internal/codegen/js2/runtime/slot_p05-int128-fixed.mjs, internal/codegen/js2/slot_p05-int128-fixed_test.go, compiler/carries_js2_p05-int128-fixed.go
 NEEDS: none
 TEST: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/js2/
 DONE-WHEN: go test -tags schema_leg_js2 -v -count=1 -run "^TestSlot_Js2_P05Int128Fixed(|NegativeControl)$" ./internal/codegen/js2/

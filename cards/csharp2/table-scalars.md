@@ -4,12 +4,13 @@ feature: table scalars
 slot: t01-table-scalars
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-63262900-7049-42b8-8388-0f506d665487
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
 tier: pro
 BASE: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
-PATHS: internal/codegen/csharp2/slot_t01-table-scalars.go, internal/codegen/csharp2/runtime/slot_t01-table-scalars.py, internal/codegen/csharp2/slot_t01-table-scalars_test.go, compiler/carries_csharp2_t01-table-scalars.go
+PATHS: internal/codegen/csharp2/slot_t01-table-scalars.go, internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs, internal/codegen/csharp2/slot_t01-table-scalars_test.go, compiler/carries_csharp2_t01-table-scalars.go
 NEEDS: none
 TEST: env DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false go test -tags schema_leg_csharp2 -v -count=1 -run "^TestSlot_Csharp2_T01TableScalars(|NegativeControl)$" ./internal/codegen/csharp2/
 DONE-WHEN: env DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 UseSharedCompilation=false go test -tags schema_leg_csharp2 -v -count=1 -run "^TestSlot_Csharp2_T01TableScalars(|NegativeControl)$" ./internal/codegen/csharp2/

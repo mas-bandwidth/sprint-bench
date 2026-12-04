@@ -20,6 +20,13 @@ after the front matter). `VOID.tsv` is the same void list in machine-readable fo
 (digest `4019810fa4715c1e359e7b9f8565a28ea07da677f184bc45dbd1477287e184b5`: the tree at
 8ec645f, by the same digest rule). The new digest is in `panel.json`.
 
+### Linux isolation for submitted code
+
+The public gate, referee build and each case now run in a fresh bubblewrap
+namespace. The referee compares the captured responses in its own process
+after rechecking the scoring digest. Setup failures hold the attempt. This
+change updates the scorer digest and leaves the card revisions intact.
+
 ### Scorer: the Scala gate needed the network, and infrastructure trouble scored as red
 
 Root cause. The scala cards' gate (`go test` → `runSlotNative` → `scala-cli test`) resolves

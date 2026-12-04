@@ -176,9 +176,21 @@ judges every scored row; a green verdict means all of them matched,
 including the refusal cases). To run only the referee on a prepared tree:
 `python3 scoring/score.py <language> <slot> <candidate-dir>`.
 
-**No sandbox.** The original version of this referee ran candidate code
-inside a sandbox wall; this public runner runs it as your user. Only
-score solutions you trust, ideally in a VM or container.
+**Scoring on Linux.** Install bubblewrap at `/usr/bin/bwrap` on a host that
+permits user, mount, PID and network namespaces. The gate, referee build and
+each referee case get separate namespaces with a writable copy of the
+submission, private temporary storage and read-only system tools. Each case
+gets its own input. The parent keeps expectations, captured outputs and the
+verdict. A wall setup failure produces a hold.
+
+For toolchains installed outside the system directories, set
+`SPRINT_BENCH_TOOLCHAINS` to a colon-separated list of dedicated tool
+directories and put their executables on PATH. Each listed directory is
+visible to submitted code. Use installations containing only public tools.
+For Scala, prepare the locked offline Coursier cache before scoring.
+A custom `--harness-command` is an operator-supplied solver launcher. Run
+the solver and any tests it invokes in their own isolated environment.
+The scoring wall starts when the launcher hands back the submission.
 
 **Diagnosing a red referee.** `./run.sh --diagnose <card> <solution>`
 prints one line per scored case (its exit code, the mismatch or the

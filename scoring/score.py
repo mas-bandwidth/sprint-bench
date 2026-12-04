@@ -15,9 +15,8 @@ witnessed failure: a case whose reply differs from the ledger or is not one
 line, a case that exits nonzero, or a candidate that does not compile
 against the driver. A timeout is its own category and never a red.
 
-Unlike the original referee, which ran candidate code inside a sandbox
-wall, this runs it directly as your user — there is no sandbox. Only score solutions you trust, ideally in a VM or
-container. Toolchains are found on PATH (see README.md, Toolchains).
+The build and cases run in separate Linux namespaces. The trusted scorer
+retains the expectations, result files and final verdict on the host.
 """
 from __future__ import annotations
 
@@ -34,12 +33,14 @@ ROOT = Path(__file__).resolve().parent
 MAX_OUT_BYTES = 1 << 20
 sys.path.insert(0, str(ROOT))
 import toolchains  # noqa: E402
+import candidate_wall
+from run_card import copy_submission
 
 
-def run_plain(argv, cwd, env, timeout_sec):
+def run_case(argv, cwd, env, timeout_sec, request=None, protected=()):
     try:
-        cp = subprocess.run(argv, cwd=str(cwd), env=env, capture_output=True, timeout=timeout_sec)
-        return f"{cp.returncode}\n", False, cp.stdout[:MAX_OUT_BYTES], cp.stderr[:MAX_OUT_BYTES]
+        cp = candidate_wall.run(argv, cwd, env, timeout_sec, request, protected=protected)
+        return f"{cp.returncode}\n", False, cp.stdout, cp.stderr
     except subprocess.TimeoutExpired as te:
         return "timeout\n", True, (te.stdout or b"")[:MAX_OUT_BYTES], (te.stderr or b"")[:MAX_OUT_BYTES]
 
@@ -116,6 +117,15 @@ def witnessed_mismatch(results: Path, plan_dir: Path, slot: str) -> bool:
 
 
 def main() -> int:
+    try:
+        return grade()
+    except (candidate_wall.WallError, OSError, ValueError, RecursionError, shutil.Error) as exc:
+        print("REFEREE_VERDICT=hold")
+        print("REFEREE_HOLD=" + str(exc).partition("\n")[0][:300])
+        return 2
+
+
+def grade() -> int:
     argv = sys.argv[1:]
     want_diagnose = "--diagnose" in argv
     argv = [a for a in argv if a != "--diagnose"]
@@ -123,7 +133,7 @@ def main() -> int:
         print("usage: score.py [--diagnose] <lang> <slot> <candidate-repo-dir>", file=sys.stderr)
         return 2
     lang, slot, cand_arg = argv
-    cand_src = Path(cand_arg).resolve()
+    cand_src = Path(cand_arg).absolute()
     if not cand_src.is_dir():
         print(f"missing candidate dir {cand_src}", file=sys.stderr)
         return 2
@@ -131,7 +141,8 @@ def main() -> int:
         print(f"no case ledger for slot {slot}", file=sys.stderr)
         return 2
 
-    with tempfile.TemporaryDirectory(prefix=f"sprint-bench-ref-{lang}-{slot}-") as td:
+    with (tempfile.TemporaryDirectory(prefix="sprint-bench-judge-") as td,
+          tempfile.TemporaryDirectory(prefix="sprint-bench-exec-") as execution):
         wroot = Path(td)
         staged, plan_dir, results = wroot / "staged", wroot / "plan", wroot / "results"
         home, tmp = wroot / "home", wroot / "tmp"
@@ -164,6 +175,7 @@ def main() -> int:
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=panel.json does not match this tree: " + stale)
             return 2
+        trusted_digest = panel.load()["scoring_sha256"]
         held = toolchains.hold_reason(lang)
         if held:
             print("REFEREE_VERDICT=hold")
@@ -180,10 +192,10 @@ def main() -> int:
             return 2
         manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
 
-        build_repo = wroot / "build-repo"
-        shutil.copytree(cand_src, build_repo, symlinks=True, ignore=shutil.ignore_patterns(".git"))
-        b_exit, b_trunc, b_out, b_err = run_plain(
-            manifest["build"]["argv"], build_repo, base_env, int(manifest["build"]["timeout_seconds"]))
+        build_repo = Path(execution) / "build-repo"
+        copy_submission(cand_src, build_repo)
+        b_exit, b_trunc, b_out, b_err = run_case(
+            manifest["build"]["argv"], build_repo, base_env, int(manifest["build"]["timeout_seconds"]), protected=(wroot,))
         write_result(results / "build", b_exit, b_trunc, b_out, b_err)
 
         build_text = (b_out + b_err).decode("utf-8", "replace")
@@ -200,17 +212,26 @@ def main() -> int:
         if b_exit == "0\n" and not b_trunc:
             for idx, case in enumerate(manifest["cases"]):
                 cid = case["id"]
-                case_repo = wroot / f"case-repo-{idx}"
-                shutil.copytree(build_repo, case_repo, symlinks=True)
+                case_repo = Path(execution) / f"case-repo-{idx}"
+                copy_submission(build_repo, case_repo)
                 req_file = wroot / f"request-{idx}.json"
                 shutil.copyfile(plan_dir / case["request"], req_file)
-                env = {**base_env, "SPRINT_BENCH_REQUEST": str(req_file)}
-                c_exit, c_trunc, c_out, c_err = run_plain(
-                    manifest["launch"]["argv"], case_repo, env, int(manifest["case_timeout_seconds"]))
+                c_exit, c_trunc, c_out, c_err = run_case(
+                    manifest["launch"]["argv"], case_repo, base_env, int(manifest["case_timeout_seconds"]),
+                    request=req_file, protected=(wroot,))
                 write_result(results / cid, c_exit, c_trunc, c_out, c_err)
                 case_exits.append(c_exit.strip())
                 shutil.rmtree(case_repo, ignore_errors=True)
 
+        # Rebuild judge code and ledger from the frozen scorer after all submitted
+        # processes have exited. No writable candidate path participates in the judge.
+        if panel.scoring_digest() != trusted_digest or panel.verify():
+            raise candidate_wall.WallError("scorer or panel changed during grading")
+        staged = wroot / "final-judge"
+        staged.mkdir()
+        base_env["SPRINT_BENCH_STAGED"] = str(staged)
+        if phase("stage").returncode != 0:
+            raise candidate_wall.WallError("could not restage trusted judge")
         nonce = secrets.token_hex(16)
         nonce_file = wroot / "nonce"
         nonce_file.write_text(nonce + "\n", encoding="utf-8")

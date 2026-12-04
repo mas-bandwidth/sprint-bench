@@ -207,7 +207,7 @@ and its gates are Go). Per language, on `PATH`:
 | Language | Also needed |
 |---|---|
 | kotlin | JDK 21, Kotlin 2.4.21, JUnit Platform Console standalone jar (`JUNIT_CONSOLE`) |
-| scala | JDK 21, scala-cli 1.19, and the pinned Scala 3.10.1 / MUnit 1.2.1 artifacts in a coursier cache: run `python3 scoring/toolchains.py scala fetch` once (41 files from Maven Central, each checked against `scoring/toolchains/scala-coursier.lock`). The cache is `$COURSIER_CACHE`, or `~/.cache/sprint-bench/coursier`; the harness, the gate and the referee all get it with `COURSIER_MODE=offline`, so no scala card uses the network |
+| scala | JDK 21, scala-cli 1.19, and the pinned Scala 3.10.1 / MUnit 1.2.1 artifacts in a coursier cache: run `python3 scoring/toolchains.py scala fetch` once (40 files from Maven Central, each checked against `scoring/toolchains/scala-coursier.lock`). The cache is `$COURSIER_CACHE`, or `~/.cache/sprint-bench/coursier`; the harness, the gate and the referee all get it with `COURSIER_MODE=offline`, so no scala card uses the network |
 | gdscript | Godot 4.7.2 headless (`GODOT`, or `godot`/`Godot` on PATH) |
 | zig | Zig 0.17.1 |
 | odin | Odin dev-2026-11a, clang |

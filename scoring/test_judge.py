@@ -76,7 +76,7 @@ class GateJudgeTest(unittest.TestCase):
 class ToolchainTest(unittest.TestCase):
     def test_lock_is_well_formed(self):
         rows = toolchains.scala_lock()
-        self.assertEqual(len(rows), 41)
+        self.assertEqual(len(rows), 40)
         for digest, rel in rows:
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
             self.assertFalse(rel.startswith(("/", "http")))

@@ -27,7 +27,7 @@ network but no cache the disagreement reverses (gate green, referee red with "mi
 Scala dependency"). Either way the old runner called it a fail.
 
 Fix.
-- `scoring/toolchains/scala-coursier.lock` pins the 41 Scala artifacts by Maven path and
+- `scoring/toolchains/scala-coursier.lock` pins the 40 Scala artifacts by Maven path and
   SHA-256; `python3 scoring/toolchains.py scala fetch` fills a cache from Maven Central by
   exactly those URLs and digests, and `scala verify` checks one.
 - The runner gives the agent harness, the gate and the referee the same `COURSIER_CACHE` with
@@ -81,6 +81,20 @@ Fix. r2 adds two sentences to the trial driver contract: what the referee's buil
 holds (and so what the runtime file may import and must carry), and the exact stdout framing.
 Nothing else in the brief, the BASE, the gate or the ledger changed.
 
+Proof of r2. BASE stub: gate fail, referee red. A reference written from the r2 brief and the
+BASE tree alone (a separate solver that saw no cases and no other solution): gate pass, referee
+green at first scoring. The recorded r1 pass re-scores as pass; the two r1 reds re-score as
+fail with the cause named, and both causes are now stated in the brief.
+
+Still open on this card (found by the reference solve; none touches a scored case, so r2
+stands, and they are the work list for a revision 3): the brief tells the test to run
+`internal/fixedvector` vectors, but that package does not build at BASE (it imports
+`internal/slowtest`, absent from the tree) and its vector files are build output that is not
+committed; "SPEC-TABLES §18" is cited for decode invariants that live in §3.4 and §6.5 and in
+FIXED-FORM-ALGORITHM §4–§5; the contract names three refusal classes without saying which of
+the spec's other classes map to `wire_damaged`, or what an encode refusal is called; and
+`runtime/root.zig` carries a BASE test that expects every slot to stay unimplemented.
+
 Void (r1, brief SHA-256 `512ee1d8d7c8e1f0782da403a758769ed728843d588d6045019237e2c7a660d4`):
 
 | model | run | recorded | cause, reproduced from the recorded session |
@@ -122,3 +136,11 @@ the gate is the solver's own test, so it cannot catch a solver's misreading of t
 | lobster2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` |
 
 (The js2 card is at revision 2 for its `PATHS` line only; that did not cause this red.)
+
+### Leads examined, not card defects (left unchanged)
+
+| card (r1) | model | run | finding |
+|---|---|---|---|
+| scala/integer-bits | deepseek-v4-pro | amd1-dsv4pro-900s | Every case exits 1: the solution's hand-written JSON reader has no array case and the request's `params` holds one. The brief promises "one UTF-8 JSON request line" and shows `"params":...`; a reader of JSON must read JSON. Two other models pass from the same brief. The red stands. A later revision could show the `params` shape. |
+| gdscript/strings-and-bytes | deepseek-v4-pro | amd1-dsv4pro-900s | 16 of 19 cases wrong, starting with the decode of `hello`; the brief states the request and reply shapes these cases use, and two other models pass from it. No brief or gate fault was found. The red stands. |
+| lua2/ranged-integers | — | — | Proven in the ledger, two recorded passes, no gap on record for the current text. Unchanged. |

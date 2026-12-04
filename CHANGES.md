@@ -6,6 +6,11 @@ recorded here with the past results it voids, and changes the panel digest in `p
 (`python3 scoring/panel.py check`). A fixed revision replaces the broken one: the old revision
 is not kept as an alternative, and results on it are not results on the new one.
 
+A revision that is replaced for a defect is void for every outcome, from every model and every
+harness: its passes, its fails, its holds and its timeouts. A fail on a defective revision is
+void even when the solution's own error was real, and a pass on it is not a pass on the fixed
+card.
+
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
@@ -115,15 +120,15 @@ FIXED-FORM-ALGORITHM §4–§5; the contract names three refusal classes without
 the spec's other classes map to `wire_damaged`, or what an encode refusal is called; and
 `runtime/root.zig` carries a BASE test that expects every slot to stay unimplemented.
 
-Void (r1, brief SHA-256 `512ee1d8d7c8e1f0782da403a758769ed728843d588d6045019237e2c7a660d4`):
+Void: revision 1 (brief SHA-256 `512ee1d8d7c8e1f0782da403a758769ed728843d588d6045019237e2c7a660d4`)
+for every outcome, from every model. The results recorded on it in the runs examined:
 
-| model | run | recorded | cause, reproduced from the recorded session |
+| model | run | recorded | note |
 |---|---|---|---|
-| deepseek-v4-pro | amd1-dsv4pro-nolimit | gate green, referee red | referee build: the runtime imports a generated file |
-| deepseek-flash | amd1-dsflash-900s | gate green, referee red | all four replies correct; refusals end in two newlines |
-
-Any other r1 result on this card, from any model, that is gate green and referee red for
-either cause is void for the same reason. r1 passes stay true of r1; they are not r2 results.
+| deepseek-v4-pro | amd1-dsv4pro-nolimit | gate green, referee red | the defect itself: the runtime imports a generated file |
+| deepseek-flash | amd1-dsflash-900s | gate green, referee red | the defect itself: all four replies correct, refusals end in two newlines |
+| deepseek-flash | amd1-dsflash-diag | pass | void with the revision; it is not a revision 2 pass |
+| MiniMax-M4, deepseek-flash, deepseek-v4-pro | four timed-out or stopped runs | timeout | void with the revision |
 
 ### PATHS named files that do not exist at BASE: 17 cards, revision 2
 
@@ -140,22 +145,25 @@ packet-structs-and-unions, table-scalars, table-strings-and-bytes; java2
 table-strings-and-bytes; js2 128-bit-integers-and-fixed-point, constants-enums-and-flags,
 packet-arrays, packet-structs-and-unions, table-scalars, table-strings-and-bytes.
 
-Void: every panel-1 result on these 17 cards made with the stock harness, from any model.
-Results from agent harnesses that edit the checked-out tree are not void for this reason.
+Void: revision 1 of each of these 17 cards for every outcome, from every model and every
+harness. A stock-harness attempt wrote its solution to a file nothing compiles; an agent that
+reads the tree was not misled, but the revision it ran is defective and is replaced, so its
+results do not carry over. `VOID.tsv` lists the 19 results recorded on them in the runs
+examined (16 passes, 2 timeouts, 1 fail), among them all results on js2, csharp2 and java2
+128-bit integers and on csharp2 and js2 constants, enums and flags.
 
-### Examined and left unchanged (the recorded reds stand)
+### The 128-bit integer reds: real solution errors
 
 The 128-bit integer card was suspected because it went gate green, referee red and then passed
 on a re-run. Each red was replayed and is a real error against an explicit line of the brief;
-the gate is the solver's own test, so it cannot catch a solver's misreading of the contract:
+the gate is the solver's own test, so it cannot catch a solver's misreading of the contract.
+No brief or ledger change came out of this.
 
-| card (r1) | model | run | why the referee is right |
-|---|---|---|---|
-| js2/128-bit-integers-and-fixed-point | deepseek-flash | amd1-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` |
-| rust2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly |
-| lobster2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` |
-
-(The js2 card is at revision 2 for its `PATHS` line only; that did not cause this red.)
+| card | model | run | what the solution got wrong | standing |
+|---|---|---|---|---|
+| rust2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | amd1-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly | the red stands |
+| lobster2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` | the red stands |
+| js2/128-bit-integers-and-fixed-point r1 | deepseek-flash | amd1-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` | **void**: revision 1 of this card is void for every outcome (its `PATHS` line, above). The error was real; the result does not count |
 
 ### Leads examined, not card defects (left unchanged)
 

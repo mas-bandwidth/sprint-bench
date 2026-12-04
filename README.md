@@ -22,6 +22,9 @@ not comparable.
 
 ## Run the whole benchmark
 
+Scoring requires Linux with bubblewrap and the card’s toolchain. See the
+[scoring setup](docs/README.md) for offline dependencies and tool locations.
+
 ```sh
 ./bench --width 8 --api openai --base-url https://your-endpoint --model your-model
 ```

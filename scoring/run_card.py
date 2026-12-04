@@ -21,16 +21,19 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 import uuid
 from pathlib import Path
+from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import integrity  # noqa: E402
 import toolchains  # noqa: E402
+import candidate_wall  # noqa: E402
 SCHEMA_URL = "https://github.com/mas-bandwidth/schema.git"
 
 
@@ -62,6 +65,9 @@ def parse_card(path: Path) -> dict:
     done = re.search(r"^DONE-WHEN: (.+)$", body, re.M)
     if not base or not done:
         raise ValueError(f"{path}: body lacks BASE or DONE-WHEN")
+    if (meta.get("language") != path.parent.name or not re.fullmatch(r"[a-z][a-z0-9]*", path.parent.name)
+            or not re.fullmatch(r"[a-z0-9-]+", meta.get("slot", "")) or meta.get("base") != base.group(1)):
+        raise ValueError(f"{path}: card metadata and pinned BASE must match the catalog")
     meta["base_sha"] = base.group(1)
     meta["done_when"] = done.group(1)
     return meta
@@ -75,10 +81,12 @@ def schema_export(base_sha: str, lang: str, dest: Path) -> None:
     tag (never the whole history), verify the fetched commit is the pin,
     and export it. The exported tree is cached per (language, pin).
     """
+    if not re.fullmatch(r"[a-f0-9]{40}", base_sha) or not re.fullmatch(r"[a-z][a-z0-9]*", lang):
+        raise ValueError("invalid schema export identity")
     cache = Path(os.environ.get("SPRINT_BENCH_CACHE") or os.environ.get("SPRINT_CARDS_CACHE") or Path.home() / ".cache" / "sprint-bench")
     cached = cache / "exports" / f"{lang}-{base_sha}"
     if cached.is_dir():
-        shutil.copytree(cached, dest)
+        copy_submission(cached, dest)
         return
     cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=cache) as td:
@@ -108,20 +116,91 @@ def schema_export(base_sha: str, lang: str, dest: Path) -> None:
         except OSError:
             if not cached.is_dir():
                 raise
-    shutil.copytree(cached, dest)
+    copy_submission(cached, dest)
+
+
+@contextmanager
+def directory_fd(path, parent=None):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+    try:
+        yield fd
+    finally:
+        os.close(fd)
+
+
+MAX_COPY_ENTRIES = 100_000
+MAX_COPY_BYTES = 2 * (1 << 30)
+
+
+def copy_entries(src, dst, remaining):
+    for name in os.listdir(src):
+        if name == ".git":
+            continue
+        remaining["entries"] -= 1
+        if remaining["entries"] < 0:
+            raise ValueError("submission exceeds the file count limit")
+        before = os.stat(name, dir_fd=src, follow_symlinks=False)
+        if stat.S_ISDIR(before.st_mode):
+            try:
+                os.mkdir(name, 0o700, dir_fd=dst)
+            except FileExistsError:
+                pass
+            with directory_fd(name, src) as child, directory_fd(name, dst) as target:
+                if not os.path.samestat(before, os.fstat(child)):
+                    raise ValueError("submitted directory changed during copy")
+                copy_entries(child, target, remaining)
+            continue
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+            raise ValueError("submitted trees must contain plain files and directories")
+        fd = os.open(name, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW, dir_fd=src)
+        with os.fdopen(fd, "rb") as source:
+            current = os.fstat(fd)
+            if not stat.S_ISREG(current.st_mode) or current.st_nlink != 1 or not os.path.samestat(before, current):
+                raise ValueError("submitted file changed during copy")
+            remaining["bytes"] -= current.st_size
+            if remaining["bytes"] < 0:
+                raise ValueError("submission exceeds the snapshot size limit")
+            # Replace the directory entry rather than opening an existing target for write.
+            try:
+                prior = os.stat(name, dir_fd=dst, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                if not stat.S_ISREG(prior.st_mode):
+                    raise ValueError("overlay destination must be a regular file")
+                os.unlink(name, dir_fd=dst)
+            mode = 0o700 if current.st_mode & 0o111 else 0o600
+            out = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode, dir_fd=dst)
+            with os.fdopen(out, "wb") as target:
+                left = current.st_size
+                while left:
+                    chunk = source.read(min(left, 1 << 20))
+                    if not chunk:
+                        raise ValueError("submitted file shortened during copy")
+                    target.write(chunk)
+                    left -= len(chunk)
+            after = os.fstat(fd)
+            if after.st_nlink != 1 or (after.st_size, after.st_ctime_ns) != (current.st_size, current.st_ctime_ns):
+                raise ValueError("submitted file changed during copy")
 
 
 def overlay(solution: Path, candidate: Path) -> None:
-    for src in solution.rglob("*"):
-        if ".git" in src.parts:
-            continue
-        rel = src.relative_to(solution)
-        dst = candidate / rel
-        if src.is_dir():
-            dst.mkdir(parents=True, exist_ok=True)
-        elif src.is_file():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, dst)
+    """Merge into a grader-owned workspace without traversing links in either tree."""
+    source, target = solution.resolve(strict=True), candidate.resolve(strict=True)
+    if source.is_relative_to(target) or target.is_relative_to(source):
+        raise ValueError("source and destination trees overlap")
+    with directory_fd(solution) as src, directory_fd(candidate) as dst:
+        copy_entries(src, dst, {"entries": MAX_COPY_ENTRIES, "bytes": MAX_COPY_BYTES})
+
+
+def copy_submission(source: Path, destination: Path) -> None:
+    """Make a private snapshot in a fresh directory under a grader-owned parent."""
+    destination.mkdir(mode=0o700)
+    try:
+        overlay(source, destination)
+    except (OSError, ValueError, RecursionError):
+        shutil.rmtree(destination)
+        raise
 
 
 def toolchain_env() -> dict:
@@ -265,27 +344,47 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
                     gate_timeout: float | None = 900, referee_timeout: float | None = 1800) -> dict:
     """Run a card's gate and referee on a prepared candidate tree and judge both."""
     lang, slot = meta["language"], meta["slot"]
-    out = {"submission_sha256": integrity.submission_digest(candidate), "gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
+    out = {"submission_sha256": None, "gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
            "gate_output": "", "referee_output": ""}
     held = toolchains.hold_reason(lang)
     if held:
         out["cause"] = held
         return out
+    with tempfile.TemporaryDirectory(prefix="sprint-bench-submission-") as td:
+        snapshot = Path(td) / "submission"
+        gate_workspace = Path(td) / "gate"
+        try:
+            copy_submission(candidate, snapshot)
+            out["submission_sha256"] = integrity.submission_digest(snapshot)
+            if out["submission_sha256"] is None:
+                raise ValueError("cannot identify the sealed submission")
+            copy_submission(snapshot, gate_workspace)
+        except (OSError, ValueError, RecursionError) as exc:
+            out["cause"] = "cannot snapshot the submission: " + str(exc)
+            return out
+        return score_snapshot(meta, snapshot, gate_workspace, candidate, out, diagnose, gate_timeout, referee_timeout)
+
+
+def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_timeout, referee_timeout):
+    lang, slot = meta["language"], meta["slot"]
     env = toolchain_env()
     try:
-        gate = subprocess.run(["/bin/sh", "-c", meta["done_when"]], cwd=candidate, env=env,
-                              capture_output=True, text=True, errors="replace", timeout=gate_timeout)
+        gate = candidate_wall.run(["/bin/sh", "-c", meta["done_when"]], gate_workspace, env,
+                                  gate_timeout, protected=(snapshot, source.resolve()))
         out["gate_exit"] = gate.returncode
-        out["gate_output"] = (gate.stdout or "") + (gate.stderr or "")
+        out["gate_output"] = (gate.stdout + gate.stderr).decode("utf-8", errors="replace")
         out["gate"], cause = judge_gate(meta["done_when"], gate.returncode, out["gate_output"])
+    except candidate_wall.WallError as exc:
+        out["cause"] = "public gate isolation: " + str(exc)
+        return out
     except subprocess.TimeoutExpired:
         out["gate"], cause = judge_gate(meta["done_when"], None, "", timed_out=True)
-    score_argv = [sys.executable, str(ROOT / "scoring" / "score.py")]
+    score_argv = [sys.executable, "-IB", str(ROOT / "scoring" / "score.py")]
     if diagnose:
         score_argv.append("--diagnose")
-    score_argv += [lang, slot, str(candidate)]
+    score_argv += [lang, slot, str(snapshot)]
     try:
-        score = subprocess.run(score_argv, env=env, capture_output=True, text=True,
+        score = subprocess.run(score_argv, cwd=ROOT, env=env, capture_output=True, text=True,
                                errors="replace", timeout=referee_timeout)
         out["referee_output"] = (score.stdout or "") + (score.stderr or "")
         out["referee"], why = judge_referee(score.stdout or "", score.returncode)
@@ -310,25 +409,35 @@ def main() -> int:
     if len(args) != 2:
         print("usage: run.sh [--diagnose] <card> <solution-dir>", file=sys.stderr)
         return 2
-    card_arg, solution_arg = args[0], Path(args[1]).resolve()
+    card_arg, solution_arg = args[0], Path(args[1]).absolute()
     card_path = Path(card_arg)
     if not card_path.is_file():
         card_path = ROOT / "cards" / (card_arg if card_arg.endswith(".md") else card_arg + ".md")
     if not card_path.is_file() or not solution_arg.is_dir():
         print(f"card {card_path} or solution {solution_arg} not found", file=sys.stderr)
         return 2
-    meta = parse_card(card_path)
-    lang, slot = meta["language"], meta["slot"]
     try:
         panel = panel_id()
-    except ValueError as exc:
+        resolved = card_path.resolve(strict=True)
+        if (resolved.parent.parent != ROOT/"cards" or resolved.suffix != ".md"
+                or card_path.is_symlink() or not any(x["card"] == resolved.relative_to(ROOT/"cards").with_suffix("").as_posix()
+                                                     for x in json.loads((ROOT/"panel.json").read_bytes())["cards"])):
+            raise ValueError("card does not belong to the verified scorer panel")
+        meta = parse_card(resolved)
+        lang, slot = meta["language"], meta["slot"]
+    except (OSError, ValueError, KeyError) as exc:
         print(str(exc), file=sys.stderr)
+        print(json.dumps({"verdict": "hold", "cause": str(exc)}))
         return 2
 
     with tempfile.TemporaryDirectory(prefix="sprint-bench-run-") as td:
         candidate = Path(td) / "candidate"
-        schema_export(meta["base_sha"], lang, candidate)
-        overlay(solution_arg, candidate)
+        try:
+            schema_export(meta["base_sha"], lang, candidate)
+            overlay(solution_arg, candidate)
+        except (OSError, ValueError, RecursionError) as exc:
+            print(json.dumps({"verdict": "hold", "cause": "cannot prepare submission: " + str(exc)}))
+            return 2
 
         scored = score_candidate(meta, candidate, diagnose=diagnose)
         sys.stdout.write(scored["gate_output"][-4000:])

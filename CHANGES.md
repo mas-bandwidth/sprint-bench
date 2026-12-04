@@ -6,6 +6,11 @@ recorded here with the past results it voids, and changes the panel digest in `p
 (`python3 scoring/panel.py check`). A fixed revision replaces the broken one: the old revision
 is not kept as an alternative, and results on it are not results on the new one.
 
+A revision that is replaced for a defect is void for every outcome, from every model and every
+harness: its passes, its fails, its holds and its timeouts. A fail on a defective revision is
+void even when the solution's own error was real, and a pass on it is not a pass on the fixed
+card.
+
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
@@ -21,6 +26,13 @@ the same revisions as panel 2. Earlier trials without integrity observations rem
 `sprint-bench-panel-2` replaces `sprint-bench-panel-1`
 (digest `4019810fa4715c1e359e7b9f8565a28ea07da677f184bc45dbd1477287e184b5`: the tree at
 8ec645f, by the same digest rule). The new digest is in `panel.json`.
+
+### Linux isolation for submitted code
+
+The public gate, referee build and each case now run in a fresh bubblewrap
+namespace. The referee compares the captured responses in its own process
+after rechecking the scoring digest. Setup failures hold the attempt. This
+change updates the scorer digest and leaves the card revisions intact.
 
 ### Scorer: the Scala gate needed the network, and infrastructure trouble scored as red
 
@@ -53,6 +65,10 @@ Fix.
 - The referee's word counts only when it finished saying it: exactly one `REFEREE_VERDICT`
   line and a matching exit status (green 0, red 1, hold 2, timeout 3). A green line followed by
   a kill, two different lines, or a green line with exit 2 is a hold.
+- Inside `scoring/score.py`, red is only the judge's own finished word: it exits 1 cleanly and a
+  failing build or case can be shown for it. A judge that was killed or ended on a signal, that
+  could not be started, that failed inside its phase, or that exited 0 without the pass line for
+  this run's nonce is a hold, even when every case output on disk is the expected one.
 - An agent harness command must exit 0 when it has made its attempt. Any other exit (a command
   that is not found, a crash, a kill) is a hold and nothing is scored: the untouched BASE is
   never graded as the model's work.
@@ -72,7 +88,7 @@ Fix.
 
 Card revisions: none (the scala briefs are unchanged; the defect was the scorer's).
 
-Void under panel 1 (all models; scored by this repository's runner at or before 8ec645f):
+Void under panel 1: exactly these four results (scored by this repository's runner at 8ec645f):
 
 | card (r1) | model | run | recorded | on re-score with the fixed runner |
 |---|---|---|---|---|
@@ -81,11 +97,13 @@ Void under panel 1 (all models; scored by this repository's runner at or before 
 | scala/floats-and-compressed-floats | MiniMax-M4 | amd1-m4-nolimit | gate 1, referee green | pass |
 | scala/floats-and-compressed-floats | deepseek-v4-pro | amd1-dsv4pro-nolimit | gate 1, referee green | pass |
 
-Also void as failures: any other panel-1 result on any of the 11 scala cards, from any model,
-whose gate output shows `Error downloading`, `HTTP 429` or `No fallback URL found`, or whose
-referee output shows `missing pinned Scala dependency`. Wall times of panel-1 scala attempts
-include Maven downloads and rate-limit waits inside the agent's own gate runs, so panel-1
-scala timings and scala timeouts are not comparable with panel 2.
+These four are the whole void set for this defect. The evidence supports no more: each was
+replayed, and each re-scores as pass with the pinned offline cache. The runner did not keep
+the gate's own output in those runs; the Maven failure (`Error downloading …`, `HTTP 429`) is
+in the agent's own gate runs in the same session's log for three of the four, and the fourth
+(deepseek-v4-pro, floats-and-compressed-floats) shows the same gate-red, referee-green split
+without a 429 line in its log. No other scala result is voided: a scala fail, pass or timeout
+on panel 1 stands as recorded unless its own evidence shows this failure.
 
 Not affected: results scored by a harness that already handed the gate a pinned offline
 coursier cache.
@@ -110,7 +128,10 @@ Nothing else in the brief, the BASE, the gate or the ledger changed.
 
 Proof of r2. BASE stub: gate fail, referee red. A reference written from the r2 brief and the
 BASE tree alone (a separate solver that saw no cases and no other solution): gate pass, referee
-green at first scoring. The recorded r1 pass re-scores as pass; the two r1 reds re-score as
+green at first scoring; after the stdout sentence was reworded in review to match the judge's
+reader, a second such reference from the final text (brief SHA-256
+`ea346fd108b04ac3d15e35821dc63f3505b4b195fa13805ce97d9954a2e262b3`): gate pass, referee green
+again. The recorded r1 solution that passed still passes; the two r1 reds re-score as
 fail with the cause named, and both causes are now stated in the brief.
 
 Still open on this card (found by the reference solve; none touches a scored case, so r2
@@ -122,15 +143,15 @@ FIXED-FORM-ALGORITHM §4–§5; the contract names three refusal classes without
 the spec's other classes map to `wire_damaged`, or what an encode refusal is called; and
 `runtime/root.zig` carries a BASE test that expects every slot to stay unimplemented.
 
-Void (r1, brief SHA-256 `512ee1d8d7c8e1f0782da403a758769ed728843d588d6045019237e2c7a660d4`):
+Void: revision 1 (brief SHA-256 `512ee1d8d7c8e1f0782da403a758769ed728843d588d6045019237e2c7a660d4`)
+for every outcome, from every model. The results recorded on it in the runs examined:
 
-| model | run | recorded | cause, reproduced from the recorded session |
+| model | run | recorded | note |
 |---|---|---|---|
-| deepseek-v4-pro | amd1-dsv4pro-nolimit | gate green, referee red | referee build: the runtime imports a generated file |
-| deepseek-flash | amd1-dsflash-900s | gate green, referee red | all four replies correct; refusals end in two newlines |
-
-Any other r1 result on this card, from any model, that is gate green and referee red for
-either cause is void for the same reason. r1 passes stay true of r1; they are not r2 results.
+| deepseek-v4-pro | amd1-dsv4pro-nolimit | gate green, referee red | the defect itself: the runtime imports a generated file |
+| deepseek-flash | amd1-dsflash-900s | gate green, referee red | the defect itself: all four replies correct, refusals end in two newlines |
+| deepseek-flash | amd1-dsflash-diag | pass | void with the revision; it is not a revision 2 pass |
+| MiniMax-M4, deepseek-flash, deepseek-v4-pro | four timed-out or stopped runs | timeout | void with the revision |
 
 ### PATHS named files that do not exist at BASE: 17 cards, revision 2
 
@@ -147,22 +168,25 @@ packet-structs-and-unions, table-scalars, table-strings-and-bytes; java2
 table-strings-and-bytes; js2 128-bit-integers-and-fixed-point, constants-enums-and-flags,
 packet-arrays, packet-structs-and-unions, table-scalars, table-strings-and-bytes.
 
-Void: every panel-1 result on these 17 cards made with the stock harness, from any model.
-Results from agent harnesses that edit the checked-out tree are not void for this reason.
+Void: revision 1 of each of these 17 cards for every outcome, from every model and every
+harness. A stock-harness attempt wrote its solution to a file nothing compiles; an agent that
+reads the tree was not misled, but the revision it ran is defective and is replaced, so its
+results do not carry over. `VOID.tsv` lists the 19 results recorded on them in the runs
+examined (16 passes, 2 timeouts, 1 fail), among them all results on js2, csharp2 and java2
+128-bit integers and on csharp2 and js2 constants, enums and flags.
 
-### Examined and left unchanged (the recorded reds stand)
+### The 128-bit integer reds: real solution errors
 
 The 128-bit integer card was suspected because it went gate green, referee red and then passed
 on a re-run. Each red was replayed and is a real error against an explicit line of the brief;
-the gate is the solver's own test, so it cannot catch a solver's misreading of the contract:
+the gate is the solver's own test, so it cannot catch a solver's misreading of the contract.
+No brief or ledger change came out of this.
 
-| card (r1) | model | run | why the referee is right |
-|---|---|---|---|
-| js2/128-bit-integers-and-fixed-point | deepseek-flash | amd1-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` |
-| rust2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly |
-| lobster2/128-bit-integers-and-fixed-point | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` |
-
-(The js2 card is at revision 2 for its `PATHS` line only; that did not cause this red.)
+| card | model | run | what the solution got wrong | standing |
+|---|---|---|---|---|
+| rust2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | amd1-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly | the red stands |
+| lobster2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` | the red stands |
+| js2/128-bit-integers-and-fixed-point r1 | deepseek-flash | amd1-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` | **void**: revision 1 of this card is void for every outcome (its `PATHS` line, above). The error was real; the result does not count |
 
 ### Leads examined, not card defects (left unchanged)
 

@@ -112,7 +112,10 @@ Nothing else in the brief, the BASE, the gate or the ledger changed.
 
 Proof of r2. BASE stub: gate fail, referee red. A reference written from the r2 brief and the
 BASE tree alone (a separate solver that saw no cases and no other solution): gate pass, referee
-green at first scoring. The recorded r1 pass re-scores as pass; the two r1 reds re-score as
+green at first scoring; after the stdout sentence was reworded in review to match the judge's
+reader, a second such reference from the final text (brief SHA-256
+`ea346fd108b04ac3d15e35821dc63f3505b4b195fa13805ce97d9954a2e262b3`): gate pass, referee green
+again. The recorded r1 solution that passed still passes; the two r1 reds re-score as
 fail with the cause named, and both causes are now stated in the brief.
 
 Still open on this card (found by the reference solve; none touches a scored case, so r2

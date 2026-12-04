@@ -14,6 +14,13 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Panel 3 — scoring integrity evidence
+
+The scorer records submission identity and monitoring coverage. A separately pinned external
+coordinator can issue a fifth verdict, `cheat`, backed by a correlated protocol or supervisor
+witness. The original grading outcome remains visible. Card briefs and case ledgers have
+the same revisions as panel 2. Earlier trials without integrity observations remain unassessed.
+
 ## Panel 2 — 2026-12-04
 
 `sprint-bench-panel-2` replaces `sprint-bench-panel-1`

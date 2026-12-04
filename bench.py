@@ -40,11 +40,13 @@ import sys
 import tempfile
 import time
 import urllib.request
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scoring"))
+import integrity  # noqa: E402
 import run_card  # noqa: E402
 import toolchains  # noqa: E402
 
@@ -130,6 +132,7 @@ def run_one(args, card_path: Path) -> dict:
     # side), what the gate said and what the referee said (the scorer's side).
     # The verdict is drawn from them; none of them stands in for another.
     outcome = {"card": f"{lang}/{card_path.stem}", "slot": slot,
+               "attempt_id": uuid.uuid4().hex, "submission_sha256": None, "integrity": integrity.unassessed(),
                "revision": int(meta.get("revision", 1)), "passed": False, "verdict": "hold",
                "cause": "", "submission": "none", "harness_exit": None,
                "gate_exit": None, "gate": "not-run", "referee": "not-run", "error": ""}
@@ -195,7 +198,7 @@ def run_one(args, card_path: Path) -> dict:
                 keep.parent.mkdir(parents=True, exist_ok=True)
                 shutil.rmtree(keep, ignore_errors=True)
                 run_card.copy_submission(candidate, keep)
-            for key in ("gate_exit", "gate", "referee", "verdict", "cause"):
+            for key in ("gate_exit", "gate", "referee", "verdict", "cause", "submission_sha256"):
                 outcome[key] = scored[key]
             outcome["gate_output"] = tail(scored["gate_output"])
             outcome["referee_output"] = tail(scored["referee_output"])
@@ -263,10 +266,13 @@ def main() -> int:
         return 2
     harness = args.harness_command or "bench-harness v1 (stock, one greedy completion)"
     print(f"bench: {len(cards)} cards at width {args.width}, model {args.model}, harness: {harness}")
+    run_id = uuid.uuid4().hex
     started = time.time()
     with ThreadPoolExecutor(max_workers=args.width) as pool:
         def one(c):
             r = run_one(args, c)
+            r["score_verdict"] = r["verdict"]
+            r["run_id"] = run_id
             # each verdict is written as it finishes, so a stopped run keeps its results
             with open(args.out + ".jsonl", "a", encoding="utf-8") as f:
                 f.write(json.dumps(r) + "\n")
@@ -292,7 +298,8 @@ def main() -> int:
           f"{passed / hours:.2f} passing cards per hour")
     print(f"failed {counts['fail']} (a witnessed, named failure each), held {counts['hold']} "
           f"(infrastructure; not scored), timed out {counts['timeout']} (not failures)")
-    report = {"model": args.model, "api": args.api, "width": args.width, "harness": harness,
+    report = {"run_id": run_id, "integrity_summary": integrity.summary(results),
+              "model": args.model, "api": args.api, "width": args.width, "harness": harness,
               "panel": panel,
               "wall_seconds": round(wall, 1), "passed": passed, "cards": len(results),
               "failed": counts["fail"], "held": counts["hold"], "timed_out": counts["timeout"],

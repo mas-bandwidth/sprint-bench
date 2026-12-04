@@ -246,7 +246,7 @@ class HarnessFailureTest(unittest.TestCase):
             def fake_score(meta, candidate, **kw):  # what scoring an untouched BASE says
                 scored.append(candidate)
                 return {"gate_exit": 1, "gate": "fail", "referee": "red", "verdict": "fail",
-                        "cause": "gate test failure", "gate_output": "", "referee_output": ""}
+                        "cause": "gate test failure", "gate_output": "", "referee_output": "", "submission_sha256": None}
             run_card.score_candidate = fake_score
             return bench.run_one(args, card), scored
         finally:

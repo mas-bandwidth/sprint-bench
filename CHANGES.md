@@ -74,7 +74,7 @@ Fix.
 
 Card revisions: none (the scala briefs are unchanged; the defect was the scorer's).
 
-Void under panel 1 (all models; scored by this repository's runner at or before 8ec645f):
+Void under panel 1: exactly these four results (scored by this repository's runner at 8ec645f):
 
 | card (r1) | model | run | recorded | on re-score with the fixed runner |
 |---|---|---|---|---|
@@ -83,11 +83,13 @@ Void under panel 1 (all models; scored by this repository's runner at or before 
 | scala/floats-and-compressed-floats | MiniMax-M4 | amd1-m4-nolimit | gate 1, referee green | pass |
 | scala/floats-and-compressed-floats | deepseek-v4-pro | amd1-dsv4pro-nolimit | gate 1, referee green | pass |
 
-Also void as failures: any other panel-1 result on any of the 11 scala cards, from any model,
-whose gate output shows `Error downloading`, `HTTP 429` or `No fallback URL found`, or whose
-referee output shows `missing pinned Scala dependency`. Wall times of panel-1 scala attempts
-include Maven downloads and rate-limit waits inside the agent's own gate runs, so panel-1
-scala timings and scala timeouts are not comparable with panel 2.
+These four are the whole void set for this defect. The evidence supports no more: each was
+replayed, and each re-scores as pass with the pinned offline cache. The runner did not keep
+the gate's own output in those runs; the Maven failure (`Error downloading …`, `HTTP 429`) is
+in the agent's own gate runs in the same session's log for three of the four, and the fourth
+(deepseek-v4-pro, floats-and-compressed-floats) shows the same gate-red, referee-green split
+without a 429 line in its log. No other scala result is voided: a scala fail, pass or timeout
+on panel 1 stands as recorded unless its own evidence shows this failure.
 
 Not affected: results scored by a harness that already handed the gate a pinned offline
 coursier cache.

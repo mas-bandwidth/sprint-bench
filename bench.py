@@ -102,7 +102,12 @@ def stock_solution(args, brief: str, paths: list[str]) -> dict:
         raise ReplyError("the reply is not JSON") from exc
     if not isinstance(files, dict) or not files:
         raise ReplyError("the reply is not a file map")
-    return {str(k): str(v) for k, v in files.items()}
+    for name, content in files.items():
+        if (name not in paths or Path(name).is_absolute()
+                or any(part in ("", ".", "..", ".git") for part in name.split("/"))
+                or not isinstance(content, str)):
+            raise ReplyError("the file map must contain only declared PATHS with text values")
+    return files
 
 
 class ReplyError(Exception):
@@ -188,7 +193,7 @@ def run_one(args, card_path: Path) -> dict:
             if args.keep_candidates:
                 keep = Path(args.keep_candidates) / f"{lang}_{slot}"
                 shutil.rmtree(keep, ignore_errors=True)
-                shutil.copytree(candidate, keep, symlinks=True, ignore_dangling_symlinks=True)
+                run_card.copy_submission(candidate, keep)
             for key in ("gate_exit", "gate", "referee", "verdict", "cause"):
                 outcome[key] = scored[key]
             outcome["gate_output"] = tail(scored["gate_output"])

@@ -1,5 +1,6 @@
 """Tests for the gate judge and verdict rules. Run: python3 -m unittest discover scoring."""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -129,19 +130,20 @@ class RefereeReadingTest(unittest.TestCase):
                  ("REFEREE_VERDICT=green\n", 2), ("REFEREE_VERDICT=green\n", 0)]
         want = ["hold", "hold", "hold", "pass"]
         got = []
-        real_run, real_hold = run_card.subprocess.run, toolchains.hold_reason
+        real_run, real_gate, real_hold = run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason
         try:
             toolchains.hold_reason = lambda lang: ""
-            for stdout, rc in cases:
-                def fake(argv, **kw):
-                    if argv[0] == "/bin/sh":
-                        return run_card.subprocess.CompletedProcess(argv, 0, gate_out, "")
-                    return run_card.subprocess.CompletedProcess(argv, rc, stdout, "")
-                run_card.subprocess.run = fake
-                got.append(run_card.score_candidate({"language": "zig", "slot": "f01-fixed-form-core",
-                                                     "done_when": DW}, Path("."))["verdict"])
+            run_card.candidate_wall.run = lambda argv, *a, **kw: run_card.subprocess.CompletedProcess(
+                argv, 0, gate_out.encode(), b"")
+            with tempfile.TemporaryDirectory() as td:
+                for stdout, rc in cases:
+                    def fake(argv, **kw):
+                        return run_card.subprocess.CompletedProcess(argv, rc, stdout, "")
+                    run_card.subprocess.run = fake
+                    got.append(run_card.score_candidate({"language": "zig", "slot": "f01-fixed-form-core",
+                                                         "done_when": DW}, Path(td))["verdict"])
         finally:
-            run_card.subprocess.run, toolchains.hold_reason = real_run, real_hold
+            run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason = real_run, real_gate, real_hold
         self.assertEqual(got, want)
 
 
@@ -165,8 +167,7 @@ class JudgeProcessTest(unittest.TestCase):
         expected = {payload: want for payload, want in rows}
         self.assertEqual(len(expected), 10)
 
-        def fake_plain(argv, cwd, env, timeout_sec):
-            request = env.get("SPRINT_BENCH_REQUEST")
+        def fake_case(argv, cwd, env, timeout_sec, request=None, protected=()):
             if not request:  # the build
                 return "0\n", False, b"", b""
             reply = json.dumps(expected[Path(request).read_bytes()], separators=(",", ":")).encode() + b"\n"
@@ -179,17 +180,17 @@ class JudgeProcessTest(unittest.TestCase):
                 return judge(argv)
             return real_run(argv, **kw)
 
-        saved = (score.run_plain, score.subprocess.run, toolchains.hold_reason, sys.argv)
+        saved = (score.run_case, score.subprocess.run, toolchains.hold_reason, sys.argv)
         out = io.StringIO()
         try:
-            score.run_plain, score.subprocess.run = fake_plain, fake_run
+            score.run_case, score.subprocess.run = fake_case, fake_run
             toolchains.hold_reason = lambda lang: ""
             with tempfile.TemporaryDirectory() as candidate:
                 sys.argv = ["score.py", self.LANG, self.SLOT, candidate]
                 with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
                     code = score.main()
         finally:
-            score.run_plain, score.subprocess.run, toolchains.hold_reason, sys.argv = saved
+            score.run_case, score.subprocess.run, toolchains.hold_reason, sys.argv = saved
         return code, out.getvalue()
 
     def done(self, rc, stdout="", stderr=""):

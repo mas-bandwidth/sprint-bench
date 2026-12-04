@@ -192,6 +192,7 @@ def run_one(args, card_path: Path) -> dict:
                                               referee_timeout=limit * 4 if limit else None)
             if args.keep_candidates:
                 keep = Path(args.keep_candidates) / f"{lang}_{slot}"
+                keep.parent.mkdir(parents=True, exist_ok=True)
                 shutil.rmtree(keep, ignore_errors=True)
                 run_card.copy_submission(candidate, keep)
             for key in ("gate_exit", "gate", "referee", "verdict", "cause"):

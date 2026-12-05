@@ -14,6 +14,187 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Panel 4 — 2026-12-05
+
+`sprint-bench-panel-4` replaces `sprint-bench-panel-3`
+(digest `fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246`). The new digest is
+in `panel.json`. The scorer digest changes, so every receipt and result recorded under panel 3
+is a result under panel 3 only: proofs are made again under panel 4.
+
+### Scorer: the line bridge carries the driver's true exit status
+
+Root cause. `tools/line_bridge.py` collapsed three different endings into its own exit 1, which
+the scorer read as `exited 1` (kind `case-exit`): a driver executable that was missing or not
+executable (Python's `FileNotFoundError` or `PermissionError` escaped as a traceback), one
+malformed reply from a driver that exited 0, and a reply followed by the driver's own nonzero
+exit (exit 7 was reported as exit 1). A reply that was not ASCII also escaped as a traceback.
+
+Fix. The bridge now ends with a status for each state and names the driver's true exit status
+on its own last stderr line, written after the driver has gone; `tools/compare_cases.py` reads
+the statuses only from a bridged launch:
+
+| bridge status | driver | outcome |
+|---|---|---|
+| 0 | exited 0, one well-formed reply | compared |
+| 90 / 91 | exited 0, no record / more than one | hold `missing-output` / `duplicate-result` |
+| 92 | could not be started (missing or not executable, or its launcher exited 126 or 127) | hold `missing-tool` |
+| 93 | killed by a signal | hold `signal N` |
+| 94 | exited N with no record | hold `missing-output`, N kept |
+| 95 (new) | exited N after a reply | red `exited N` (kind `case-exit`), N the driver's own |
+| 96 (new) | exited 0 with one malformed reply | red `invalid response` (kind `malformed-reply`), status 0 kept |
+| 97 (new) | — (the bridge could not translate the trusted request) | hold `bridge-error` (infrastructure) |
+
+Any other status from a bridged launch (the bridge's own crash) is a hold `bridge-error`, never
+a red. `score.py --diagnose` and the `REFEREE_DIAGNOSTIC` lines show the driver's own exit status
+behind the bridge, not the bridge's.
+
+A deliberate reading of the work item. The item asked for "malformed output -> hold
+malformed-output with the status kept". Under panel 3's contract, kept here, one completed reply
+that is malformed is a red in a direct launch (`invalid response`, `expected one record`). A
+bridged malformed reply is therefore red too, with kind `malformed-reply` and the driver's status
+0 kept in the diagnostic, so bridged and direct cards read the same behaviour the same way. What
+the item fixed is kept: it is no longer misreported as `case-exit` with exit 1.
+
+Tests: `scoring/test_judge.py` `BridgedRecordContractTest` (`test_exit_fidelity_end_to_end`:
+the real bridge over stand-in drivers, read by the scorer's own reader: a missing and a
+non-executable driver hold `missing-tool`, a reply then exit 7 is `exited 7`, a malformed reply
+is `invalid response` with status 0, a forged bridge line from the driver is not read;
+`test_bridged_and_direct_launches_agree`: seven driver behaviours give the same outcome, or the
+same red kind, bridged and direct; `test_a_status_the_bridge_never_gives_for_a_driver_is_the_bridge_failing`).
+
+### Scorer: zig and odin strings-and-bytes transport (finding F5)
+
+`scoring/controls/native06/bridge.py` raised `ValueError("native framing")` when the native
+driver printed two lines, so two complete replies were a red `exited 1` instead of the
+`duplicate-result` hold every other launch gives. It also dropped the driver's stdout when the
+driver exited nonzero (a reply beside a nonzero exit read as missing output) and crashed on a
+reply it could not read. It now passes two or more complete replies on as that many records
+(the scorer holds `duplicate-result`), no line as no record (`missing-output`), the driver's own
+nonzero exit with whatever it printed (red `exited N` beside a reply, a hold with no reply), and
+one line it cannot read as one invalid response (red `malformed-reply`). The driver's stderr is
+no longer swallowed. Tests: `scoring/test_bridges.py` `Native06BridgeTest`.
+
+### Scorer: lobster2 bridged runner (finding F6)
+
+The lobster2 runner filters lobster's compile warnings from stdout with `grep -v`. When every
+line was a warning, `grep -v` exited 1 and the bridge read a failed case, and the runner's
+`|| exit 1` replaced every lobster exit status with 1 and dropped its output. The p07 and p08
+drivers always print a warning, so "no record" was red there. The runner now ends with lobster's
+own exit status, never the filter's: only warnings is no record (`missing-output` hold), a reply
+beside lobster's nonzero exit N is red `exited N`, and 127 or a signal reach the bridge as they
+happened. Tests: `scoring/test_bridges.py` `Lobster2RunnerTest` (including the real bridge).
+
+### Scorer: the gate's forged pass (finding F1), documented
+
+The gate runs the submission's own Go test binary in the submission's process, so its
+`--- PASS` lines and exit status can be forged: both `--- PASS` lines, then `syscall.Exit(0)`
+(which `go test`'s `-test.paniconexit0` does not see). No check inside that process can tell a
+forged pass from a real one. This is not closed, and cannot be inside the gate; it is harmless
+to the verdict because the gate never decides a pass alone: `pass` needs the referee green, and
+the referee observes each case from outside the submission. A forged gate pass beside a referee
+red is a `fail`, beside a hold a `hold`, beside a timeout a `timeout`. Documented in
+`docs/README.md`; tests: `scoring/test_judge.py` `ForgedGateTest`.
+
+### Scorer: the counting rule
+
+Replacing panel 3's wording ("an attempt is a wrong answer only with the witnessed kind
+`mismatch`"):
+
+- A **fail** is an attempt whose code finished on its own and was red. Its kind is named:
+  `mismatch`, `build-error`, `case-exit` or `malformed-reply` (the referee's witness), or
+  `gate-test-failure` (the public gate's `--- FAIL` where the referee did not go red)
+  (`run_card.fail_kind`, `fail_kind` in `./run.sh`'s JSON and in every bench result). Each is
+  a fail of the model's attempt.
+- An **imposed limit** is never a fail, like a time limit: a case reply or a build whose output
+  passed the scorer's output limit is a `hold` with cause `output-limit` (it was a red of kind
+  `output-limit`), beside a wrong case too; the staged judge says incomplete. The wall's capture
+  limit and the submission's file-count and size limits were holds already.
+- Only a witnessed **mismatch** is a card-proof witness: a reference's mutant must be red with a
+  named mismatch (`perfection/README.md` item 1; `run_card.proof_witness`). The other fail
+  kinds prove nothing about the card's cases.
+- An attempt in which **no code was graded** (the stock harness's reply was not a file map, so
+  nothing reached the scorer) is a `hold` with cause `harness-reply`, never a fail. It was a
+  `fail` before.
+- Holds and timeouts are never fails.
+
+`bench.py`'s summary line and report give the fails by named kind and the number of witnessed
+mismatches (`fail_kinds`, `mismatch_witnesses`). Tests: `scoring/test_judge.py`
+`CountingRuleTest`, `OutputLimitTest`.
+
+### Scorer: .NET first-use mutex in the candidate wall (csharp2)
+
+Root cause. Every wall has a fresh home, so each dotnet process in it runs as a first use, and
+concurrent first-use dotnet processes race creating the parents of the shared-memory mutex
+directory (`NuGet-Migrations`, `mkdirat(.../session1) == -1; errno == ENOENT`). The same correct
+csharp2 source passed the public gate in 1 of 4 fresh walls. Fix: when `DOTNET_ROOT` is set, the
+wall creates `/tmp/home/.dotnet/corefx/Runtime/SharedMemory/.dotnet/shm/session1` before any
+process starts. Test: `scoring/test_candidate_wall.py`
+`test_dotnet_first_use_mutex_directory_exists_before_any_process`.
+
+### Driver: goose2 constants-enums-and-flags appends to and preserves the caller's buffer
+
+The goose2 p01 driver now calls each slot entry point twice, once with an empty output buffer and
+once with a buffer holding two sentinel elements, and checks that the call appends its result
+after the sentinels, leaves them intact, and appends nothing on a refusal. A completed call that
+breaks that output contract replies with a refusal no case expects, so it is a red `mismatch` at
+the case, never a hold. A conforming implementation's replies are unchanged.
+
+### What panel 3 results read differently now
+
+No result is re-labelled in place; each is a result under panel 3. Read with this pin's rules, a
+panel 3 result of these shapes would come out differently:
+
+- bridged slots: a missing or non-executable driver, or a crash of the bridge itself, was red
+  `exited 1`; now a hold. A malformed reply was red `case-exit` (exit 1); now red
+  `malformed-reply`. A reply followed by the driver's exit N was red `exited 1`; now red
+  `exited N`.
+- zig and odin strings-and-bytes: two complete replies were red; now a hold
+  (`duplicate-result`). A reply beside the driver's nonzero exit was a hold; now red `exited N`.
+- lobster2 bridged slots: only warnings and no reply was red; now a hold (`missing-output`). A
+  reply beside lobster's nonzero exit was a hold; now red `exited N`.
+- csharp2: a correct submission whose gate failed on the first-use mutex race (`NuGet-Migrations`)
+  was a fail; now it passes.
+- goose2 constants-enums-and-flags: an implementation that overwrote or corrupted the caller's
+  buffer could be green; now it is red with a named mismatch.
+- an output past the scorer's limit was red; now a hold (`output-limit`).
+- a stock-harness reply that was not a file map was a fail; now a hold (`harness-reply`).
+
+### Card revisions
+
+Each revision below replaces the previous one for a defect; every outcome on the replaced
+revision is void (passes, fails, holds and timeouts, from every model and harness). The
+change note names the root cause, the new or changed rows and the receipts.
+
+| card | revision | change |
+|---|---|---|
+| c2/packet-arrays | 1 → 2 | [change note](perfection/changes/c2-p07-packet-arrays.md) |
+| c2/table-scalars | 3 → 5 | the C11 form byte is dispatched before its trailer |
+| cpp2/128-bit-integers-and-fixed-point | 1 → 2 | [change note](perfection/changes/cpp2-p05-int128-fixed.md) |
+| cpp2/packet-arrays | 1 → 2 | [change note](perfection/changes/cpp2-p07-packet-arrays.md) |
+| cpp2/table-scalars | 1 → 2 | [change note](perfection/changes/cpp2-t01-table-scalars.md) |
+| go2/packet-arrays | 1 → 2 | [change note](perfection/changes/go2-p07-packet-arrays.md) |
+| goose2/128-bit-integers-and-fixed-point | 1 → 2 | [change note](perfection/changes/goose2-p05-int128-fixed.md) |
+| goose2/constants-enums-and-flags | 1 → 2 | [change note](perfection/changes/goose2-p01-const-enum-flags-citation.md) |
+| java2/table-scalars | 4 → 5 | scalar range refusals on reads and writes distinguished |
+| js2/floats-and-compressed-floats | 1 → 2 | [change note](perfection/changes/js2-p04-floats-compressed.md) |
+| js2/integer-bits | 1 → 2 | [change note](perfection/changes/js2-p02-int-bits.md) |
+| lobster2/128-bit-integers-and-fixed-point | 1 → 2 | [change note](perfection/changes/lobster2-p05-int128-fixed.md) |
+| lobster2/packet-arrays | 1 → 2 | [change note](perfection/changes/lobster2-p07-packet-arrays.md) |
+| lobster2/table-scalars | 1 → 2 | [change note](perfection/changes/lobster2-t01-table-scalars.md) |
+| lobster2/table-strings-and-bytes | 1 → 2 | [change note](perfection/changes/lobster2-t04-table-strings-bytes.md) |
+| lua2/ranged-integers | 1 → 2 | [change note](perfection/changes/lua2-p03-ranged-int.md) |
+| lua2/table-scalars | 3 → 4 | write and read range refusals distinguished |
+| moo2/128-bit-integers-and-fixed-point | 1 → 2 | [change note](perfection/changes/moo2-p05-int128-fixed.md) |
+| odin/ranged-integers | 1 → 2 | [change note](perfection/changes/odin-p03-ranged-int.md) |
+| python2/packet-structs-and-unions | 1 → 2 | [change note](perfection/changes/python2-p08-packet-structs-unions.md) |
+| rust2/128-bit-integers-and-fixed-point | 1 → 2 | [change note](perfection/changes/rust2-p05-int128-fixed-citation.md) |
+| rust2/table-strings-and-bytes | 1 → 2 | [change note](perfection/changes/rust2-t04-table-strings-bytes.md) |
+| scala/table-scalars | 2 → 3 | refusals at the declared bounds stated |
+
+Scored only with the private ledger installed: cards whose front matter pins a per-language
+ledger that is not in this repository (`cases_sha256:` with no `scoring/cases/<language>/<slot>.jsonl`)
+hold `missing case ledger` on the public scorer by design.
+
 ## Panel 3 — 2026-12-04
 
 `sprint-bench-panel-3` replaces `sprint-bench-panel-2`

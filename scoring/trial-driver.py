@@ -25,7 +25,8 @@ def stage(lang, slot, staged):
     else:
         from trial_other import recipe
     build, launch = recipe(lang, slot, ROOT)
-    ledger = ROOT / "cases" / (slot + ".jsonl")
+    from case_ledger import ledger_path
+    ledger = ledger_path(ROOT, lang, slot)
     comparator.cases(slot, ledger)
     (staged / "tools").mkdir(exist_ok=True)
     shutil.copyfile(__file__, staged / "trial-driver.py")

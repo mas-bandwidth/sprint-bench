@@ -64,6 +64,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "scoring" / "tools"))
+from case_ledger import ledger_path
 from controls import mutants, transforms  # noqa: E402
 
 TAIL = 6000
@@ -112,7 +114,7 @@ def load_card(root: Path, card: str) -> dict:
     names = re.search(r'-run "\^(\w+)\(\|NegativeControl\)\$"', done)
     panel = json.loads((root / "panel.json").read_text(encoding="utf-8"))
     row = next(r for r in panel["cards"] if r["card"] == card)
-    ledger = root / "scoring" / "cases" / (meta["slot"] + ".jsonl")
+    ledger = ledger_path(root / "scoring", lang, meta["slot"])
     reasons = []
     for line in ledger.read_text(encoding="utf-8").splitlines():
         if line.strip():

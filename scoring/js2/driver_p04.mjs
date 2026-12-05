@@ -55,7 +55,7 @@ try {
 }
 
 const FLOAT_REASONS = ["non_finite_float", "past_end", "trailing_data"];
-const COMPRESSED_REASONS = ["value_out_of_range", "past_end", "nonzero_padding", "trailing_data"];
+const COMPRESSED_REASONS = ["value_out_of_range", "non_finite_float", "past_end", "nonzero_padding", "trailing_data"];
 
 if (layout === "float32" || layout === "float64") {
   if (args.length !== 4) fail();

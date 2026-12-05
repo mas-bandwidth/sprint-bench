@@ -2,6 +2,7 @@
 language: odin
 feature: table blobs
 slot: t05-table-blobs
+revision: 2
 base: d636f55229b9fd50b23d5ec573b9b0f99f6a6357
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-c6ca98d0-5bf6-433b-bed7-c4a62651c8a2

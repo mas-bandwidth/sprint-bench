@@ -2,6 +2,7 @@
 language: kotlin
 feature: table blobs
 slot: t05-table-blobs
+revision: 2
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-1d7599cb-e429-4d84-9895-155a9c9db866

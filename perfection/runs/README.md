@@ -42,7 +42,7 @@ beside the first, never replacing it.
 
 ## Results (2026-12-05 02:51Z)
 
-Spend: $15.75 at registry prices of the $45 ceiling for all arms together (3165 calls; proxy refusals at the cap: 0).
+Spend: $15.80 at registry prices of the $45 ceiling for all arms together (3167 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -56,7 +56,7 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 |---|---|---|---|---|---|---|---|---|
 | c2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cpp2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| csharp2 | 1 | 5 | 0 | 0 | 5 | 0 | 0 | 0 |
+| csharp2 | 1 | 7 | 0 | 0 | 3 | 0 | 0 | 0 |
 | gdscript | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | go2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | goose2 | 1 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -67,7 +67,7 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | moo2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | python2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rust2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **all** | 1 | **115** | **1** | **0** | **5** | **0** | **0** | **1** |
+| **all** | 1 | **117** | **1** | **0** | **3** | **0** | **0** | **1** |
 
 ### stock-dsflash, spend $8.32
 

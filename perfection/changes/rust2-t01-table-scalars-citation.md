@@ -14,4 +14,5 @@ requirement changed.
 
 **Proof.** `perfection/receipts/rust2/table-scalars/`: the unmodified BASE is not
 green, a reference is green at gate and referee on every row, and a mutant of the reference is
-red at the referee with a named case.
+red at the referee with a named case (`case-0001`, a mismatch). The change of words changes no
+behaviour.

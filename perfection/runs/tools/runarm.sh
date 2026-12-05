@@ -14,7 +14,7 @@ case "$sel" in
   @*) cards=$(paste -sd, "${sel#@}") ;;
   *) cards=$(for l in $(echo "$sel" | tr , ' '); do for c in cards/$l/*.md; do f=${c#cards/}; echo "${f%.md}"; done; done | paste -sd,) ;;
 esac
-export P100_ARM=$arm P100_MODEL=$model
+export P100_ARM=$arm P100_MODEL=$model P100_RUN=$out
 case "$arm" in
   agent-*) set -- --harness-command "$P100/tools/harness.sh" ;;
   stock-*) P100_KEY="$(cat "$P100/private/proxy.token"):$arm"; export P100_KEY; set -- ;;

@@ -72,7 +72,10 @@ def rows(arm, host, model, harness, files, root: Path, keep: Path, rescore_file=
         run = Path(f).name.removesuffix(".json.jsonl")
         for n, line in enumerate(open(f, encoding="utf-8"), 1):
             if line.strip():
-                entries.append((run, n, json.loads(line), False))
+                e = json.loads(line)
+                if "deferred: this card's attempt runs in" in str(e.get("cause") or ""):
+                    continue  # handed to another run before any model call: not an attempt
+                entries.append((run, n, e, False))
     if rescore_file and Path(rescore_file).is_file():
         for n, line in enumerate(open(rescore_file, encoding="utf-8"), 1):
             if line.strip():

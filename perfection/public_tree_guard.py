@@ -44,7 +44,7 @@ def allowlist(root: Path) -> dict[str, str]:
     path = root / ALLOWLIST
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
+            if line.strip() and not line.startswith("#"):
                 digest, name = line.split("  ", 1)
                 allowed[name] = digest
     return allowed

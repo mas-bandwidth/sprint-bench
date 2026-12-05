@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'tools'))
-import compare_cases
+import case_ledger
 import trial_jvm
 
 SLOT='t01-table-scalars'
@@ -16,10 +16,10 @@ SLOT='t01-table-scalars'
 
 class ScalaT01(unittest.TestCase):
     def test_public_examples_and_language_scope(self):
-        originals=compare_cases.cases(SLOT,ROOT/'cases'/(SLOT+'.jsonl'))
-        extended=compare_cases.cases(SLOT,ROOT/'cases/scala'/(SLOT+'.jsonl'))
-        self.assertEqual(extended[:len(originals)],originals)
-        self.assertEqual(len(extended),len(originals)+4)
+        # The language's own ledger (the public rows plus the alternate-declaration rows) is held by the
+        # private referee: the card pins its digest, and the public tree never falls back to the shared suite.
+        problem=case_ledger.pin_problem(ROOT.parent/'cards',ROOT,'scala',SLOT)
+        self.assertTrue(problem.startswith('missing case ledger'),problem)
         for lang in ('kotlin','scala'):
             build,launch=trial_jvm.recipe(lang,SLOT,ROOT)
             self.assertEqual(list(json.loads(build[-3])),['t01pilot','t01alternate'])

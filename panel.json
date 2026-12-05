@@ -1,8 +1,8 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+ "digest": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc",
  "version": "3",
- "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+ "scoring_sha256": "4c6dea7695403ceaf5c478a10a5af59227f2ce55a44467b9caaa74da219ad0b1",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -784,9 +784,9 @@
    "card": "lobster2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-   "revision": 1,
-   "brief_sha256": "8a1af75afe1487474074fd09c260a31ecf3a80e932f291ef0ec6039868672ab7",
-   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc"
+   "revision": 2,
+   "brief_sha256": "0fd51c9633e7aca3e699502d070e94fbe30a75eb5a1ecaa0f60a775f6c18cc05",
+   "cases_sha256": "988f6ed6edc9aaeba6b3ce7d04f5c81d84a1739b7b91da2a4cb0b816310a7e63"
   },
   {
    "card": "lobster2/packet-structs-and-unions",

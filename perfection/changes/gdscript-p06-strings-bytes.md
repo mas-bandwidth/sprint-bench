@@ -64,3 +64,7 @@ two content refusals swapped (`mutants-new-rows.json`).
 ## Revision 3
 
 The earlier generated-carrier cases always started with a new holder and stopped when a read refused. They could accept a reader that cleared a populated member on refusal. The revised adapter initializes a holder with a valid packet, calls the generated reader a second time, then serializes that same holder. The parent checks the reported read result, bytes and bit count. This exercises both field kinds and allows the implementation to choose its storage. The updated brief pins the private ledger required for this revision. Earlier grades apply to revision 2 only.
+
+## Revision 4
+
+The public witness takes the Chat and Block bounds from the pinned example declarations and uses their integer values in an isolated two-type unit. The pinned generator requires a separate slot to emit named constants. The referee cases carry over from revision 3.

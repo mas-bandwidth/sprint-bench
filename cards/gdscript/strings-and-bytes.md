@@ -4,7 +4,7 @@ feature: strings and bytes
 slot: p06-strings-bytes
 base: 9c9067e00273ecbff7c62822594b9cd88437d872
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
+revision: 4
 cases_sha256: 8b1f1f6713d2668b32c59addf34322cd46ec3f348b252cebdc900a1c221c78c0
 canary: sprint-cards-69c0f5a8-d01d-4ac5-9d62-44a318334ada
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -31,7 +31,7 @@ THE TASK (p06-strings-bytes: strings bytes).
   1. `internal/codegen/gdscript/slot_p06-strings-bytes.go`: `slotP06StringsBytes() (*Carrier, error)` — implement the Carrier codegen hook for this slot.
   2. `internal/codegen/gdscript/runtime/slot_p06-strings-bytes.gd`: `status()`, `vector_ops()`, and the runtime codec over `internal/codegen/gdscript/runtime` (pre-wired in `runtime/schema_slots.gd`).
 - Shared corpus vectors to execute via `gdscriptrun (headless Godot 4.7.2)` in `slot_p06-strings-bytes_test.go`:
-  - Positive round-trip (`TestSlot_GDScript_P06StringsBytes` — decode -> verify fields -> re-encode byte-identical): isolate Chat and Block from examples/Wire.schema in a unit of your own (the two types and the two constants they name from examples/Constants.schema; the other types of that file need other slots). Check testdata/wire/chat.bin and testdata/wire/chat.bits, and run the records in third_party/serialize.py/conformance/string.txt and third_party/serialize.py/conformance/bytes.txt, including every refusal.
+  - Positive round-trip (`TestSlot_GDScript_P06StringsBytes` — decode -> verify fields -> re-encode byte-identical): isolate Chat and Block from examples/Wire.schema in a unit of your own. Read MaxChatLength and MaxBlockSize from examples/Constants.schema and use their integer values as the bounds of the two fields. Include only the two types in the generated unit; emitting constants is a separate slot. Check testdata/wire/chat.bin and testdata/wire/chat.bits, and run the records in third_party/serialize.py/conformance/string.txt and third_party/serialize.py/conformance/bytes.txt, including every refusal.
   - Refusal cases (`TestSlot_GDScript_P06StringsBytes`): interior 0x00 in used bytes;overlong UTF-8 0xC0 0xAF;length one above N.
   - NegativeControl (`TestSlot_GDScript_P06StringsBytesNegativeControl`): Insert 0x00 into used string bytes in temp copy; refused as interior null. Run in a `t.TempDir()` copy and require failure.
 

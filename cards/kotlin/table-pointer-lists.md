@@ -4,6 +4,8 @@ feature: table pointer lists
 slot: t09-table-pointer-lists
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: f18c4f19d189209d41031b15fe933337982f4e349060585b8aebb43009d56153
 canary: sprint-cards-523c54cf-26a7-4497-a782-42a61727ca86
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -23,7 +25,7 @@ Read docs/PACKET-WIRE-ALGORITHM.md and docs/FIXED-FORM-ALGORITHM.md. This card f
 
 THE TASK
 Emit list-of-pointer traversal and stable first-encounter numbering. Verify shared elements preserve identity and the list preceding a scalar pointer determines its index.
-Shared inputs: testdata/wire/tables/list_shared.bin testdata/wire/tables/list_before_pointer.bin testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin.
+Shared inputs: testdata/wire/tables/list_shared.bin testdata/wire/tables/list_before_pointer.bin testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin. The last is a `graphdemo` Scene wire (`tables/pointers/Graph.schema`): an Album reader meets its fields as unknown fields and still refuses it, because a pointer index in an unknown field is held to the node table too (SPEC-TABLES §6.5).
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Reject an index beyond the node table.
 NegativeControl: Number the scalar pointer first and detect the index mismatch against the shared pin.
@@ -31,10 +33,11 @@ Replace both failing witnesses in the owned Go test file. Call runSlotNative wit
 
 TRIAL DRIVER CONTRACT (PUBLIC FORM-1 TABLE TRANSPORT).
 - Read `test/conformance/kotlin/TRIAL.md`, `test/conformance/kotlin/trial-driver`, `docs/FIXED-FORM-ALGORITHM.md`, and `docs/SPEC-TABLES.md` §§2–4, §16, §22.
-- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"listdemo","root":"Album"}` from `tables/lists/Shared.schema`), compiles `emitted/*.kt` into `trial.jar`, and invokes `trial.T09TablePointerLists` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. Mark handled `ir.Table` declarations in `feature.Output.Complete` so `Generate` succeeds on table units.
+- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on each target Form-1 schema unit, compiles that unit's `emitted/*.kt` into its own `trial.jar`, and invokes `trial.T09TablePointerLists` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. `params.unit` names the unit and `params.root` its root table. The units are `listdemo` (root `Album`, from `tables/lists/Shared.schema`) and a second unit the referee supplies, not in BASE, with other package, table and field names: variable tables whose fields are signed or unsigned integers of 8 to 32 bits (some with a declared default and a declared `min`/`max` range), `*T` pointer fields and `[]*T` lists, in any declaration order (a pointer field may precede the lists, one table may hold two `[]*T` fields, and a node may point onward to another node). So the emitted codec must follow the checked IR, not one schema. Mark handled `ir.Table` declarations in `feature.Output.Complete` so `Generate` succeeds on table units.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (SPEC-TABLES §§2–4) and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` field on table decode; base64 for `bytes`; decimal strings for 64/128-bit integers per §16; `{"&node":k,...}` / `{"&node":k}` when a `*T` target is shared across multiple pointer slots in pre-order walk; materialize declared scalar defaults on read).
 - On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding non-optional fields equal to their §22.2 elision condition) and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
-- On refusal, emit `{"ok":false,"reason":"<class>"}` using SPEC-TABLES §4 refusal classes (`wire_damaged`).
+- A structurally valid field whose id the unit does not declare is skipped on `decode`, never refused (SPEC-TABLES §4).
+- On refusal, emit `{"ok":false,"reason":"<class>"}` with the SPEC-TABLES class: on `decode`, `out_of_range` for an integer outside its field's declared range (§4), and `wire_damaged` for damage (the frame, the id table and its first-use order, references, canonical LEB128, repeated fields, the node table and its place, pointer indices and their targets, and the pointer graph: §3, §3.1, §4, §6.5); on `encode`, `invalid_value` for a value outside its field's declared range (§22.2).
 
 PUBLIC TEXT
 Keep committed names and comments about the declared format and its observable behavior. Keep bench paths and sprint correspondence out of generated code.

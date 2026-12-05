@@ -1,0 +1,278 @@
+"""Unit tests for perfection/prove.py and its transforms. No real time, sockets, network or scorer.
+
+Run: python3 -m unittest perfection/test_prove.py
+"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import prove  # noqa: E402
+from controls import mutants, transforms  # noqa: E402
+
+CARD = "python2/ranged-integers"
+ORIGINAL = "def check(lo, v, hi):\n    return lo <= v and v <= hi\n\ndef refuse():\n    return 'range'\n"
+VERDICT = {"card": CARD, "slot": "p03-ranged-int", "revision": 1, "base": "x", "gate_exit": 0}
+
+
+def out(verdict, gate, referee, body="", cause=""):
+    v = dict(VERDICT, gate=gate, referee=referee, verdict=verdict, cause=cause)
+    return body + json.dumps(v) + "\n"
+
+
+class FakeScorer:
+    """Stands in for ./run.sh: decides from the submitted files, records every call."""
+
+    def __init__(self):
+        self.calls = []
+        self.mutants = 0
+
+    def __call__(self, root, card, solution):
+        files = {str(p.relative_to(solution)): p.read_text() for p in solution.rglob("*") if p.is_file()}
+        self.calls.append(files)
+        runtime = next((t for k, t in files.items() if "/runtime/" in k), None)
+        test = next((t for k, t in files.items() if k.endswith("_test.go")), "")
+        if not files:
+            return 1, out("fail", "fail", "red", cause="gate test failure"), ""
+        if "perfection control (exit0)" in (runtime or ""):
+            return 1, out("fail", "pass", "red", "case-0000: exit=0 expected one record: stdout must be ...\n"), ""
+        if "perfection control (gate-missing)" in test:
+            return 1, out("hold", "hold", "green", cause="gate incomplete"), ""
+        if runtime is not None and runtime != ORIGINAL:
+            self.mutants += 1
+            if self.mutants == 1:  # the first mutant does not build: the search must go on
+                return 1, out("fail", "pass", "red", "build: exit=1 | stderr: ...SyntaxError\n"), ""
+            if runtime.strip() == "broken":
+                return 1, out("fail", "fail", "red", cause="gate test failure"), ""
+            return 1, out("fail", "pass", "red", "REFEREE_VERDICT=red\ncase-0003: exit=0 mismatch: expected 1 got 2\n"), ""
+        return 0, out("pass", "pass", "green"), ""
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.tmp = Path(self.td.name)
+        self.card = prove.load_card(prove.ROOT, CARD)
+        self.tree = self.tmp / "tree"
+        for rel in self.card["paths"]:
+            p = self.tree / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if "/runtime/" in rel:
+                p.write_text(ORIGINAL)
+            elif rel.endswith("_test.go"):
+                p.write_text("package python2\n\nimport \"testing\"\n\n"
+                             f"func {self.card['tests'][0]}(t *testing.T) {{\n}}\n\n"
+                             f"func {self.card['tests'][1]}(t *testing.T) {{\n}}\n")
+            else:
+                p.write_text("package x\n")
+        (self.tree / "unrelated.txt").write_text("never submitted")
+        self.scorer = FakeScorer()
+        self.logs = []
+        self.prover = prove.Prover(prove.ROOT, self.tmp / "receipts", scorer=self.scorer,
+                                   clock=lambda: "2026-12-04T00:00:00Z", host="testhost", log=self.logs.append)
+
+    def tearDown(self):
+        self.td.cleanup()
+
+
+class CardTest(Base):
+    def test_card_fields_come_from_the_card_and_panel(self):
+        c = self.card
+        self.assertEqual(c["language"], "python2")
+        self.assertEqual(c["tests"], ["TestSlot_Python2_P03RangedInt", "TestSlot_Python2_P03RangedIntNegativeControl"])
+        self.assertEqual(len(c["brief_sha256"]), 64)
+        self.assertTrue(c["reasons"])
+        self.assertEqual(prove.implementation_files(c)[0], "internal/codegen/python2/runtime/slot_p03-ranged-int.py")
+        self.assertTrue(prove.test_file(c).endswith("_test.go"))
+
+    def test_reference_is_exactly_the_paths_files(self):
+        ref = prove.read_reference(self.card, self.tree)
+        self.assertEqual(set(ref), {p for p in self.card["paths"]})
+        self.assertNotIn("unrelated.txt", ref)
+
+    def test_verdict_is_the_last_line_only(self):
+        forged = '{"verdict": "pass"}\n' + out("fail", "fail", "red")
+        self.assertEqual(prove.verdict_line(forged)["verdict"], "fail")
+        self.assertIsNone(prove.verdict_line("no json here\n"))
+        self.assertIsNone(prove.verdict_line(""))
+
+    def test_red_kinds(self):
+        def kind(text):
+            v = prove.verdict_line(text)
+            return prove.red_kind(v, prove.referee_lines(text))
+        self.assertEqual(kind(out("fail", "pass", "red", "case-0001: exit=0 mismatch: expected a got b\n")), "named-mismatch")
+        self.assertEqual(kind(out("fail", "pass", "red", "case-0001: exit=0 expected one record: x\n")), "named-malformed")
+        self.assertEqual(kind(out("fail", "pass", "red", "case-0001: exit=1 case exited nonzero\n")), "case-exit")
+        self.assertEqual(kind(out("fail", "pass", "red", "build: exit=1\ncase-0000: exit=missing x\n")), "build")
+        self.assertEqual(kind(out("pass", "pass", "green", "case-0000: exit=0 ok\n")), "not-red")
+
+
+class ProverTest(Base):
+    def test_base_red_and_idempotence(self):
+        r = self.prover.base_red(self.card)
+        self.assertTrue(r["meets_bar"])
+        self.assertEqual(r["submitted"], {})
+        self.assertEqual(r["host"], "testhost")
+        self.assertEqual(r["scoring_sha256"], self.card["scoring_sha256"])
+        self.prover.base_red(self.card)
+        self.assertEqual(len(self.scorer.calls), 1)
+
+    def test_full_card(self):
+        s = self.prover.prove(self.card, self.tree, "test")
+        d = self.tmp / "receipts" / "python2" / "ranged-integers"
+        ref = json.loads((d / "reference-green.json").read_text())
+        self.assertEqual(ref["verdict"]["verdict"], "pass")
+        self.assertEqual(set(ref["submitted"]), set(self.card["paths"]))
+        m = json.loads((d / "mutant-red.json").read_text())
+        self.assertTrue(m["found"])
+        self.assertEqual(m["named_case"]["case"], "case-0003")
+        self.assertIn("->", m["mutation"]["diff"])
+        # the first attempt that built and went red with a named case is the one kept
+        self.assertEqual(m["attempts"][-1]["red_kind"], "named-mismatch")
+        self.assertTrue(all(a["red_kind"] != "named-mismatch" for a in m["attempts"][:-1]))
+        self.assertEqual(json.loads((d / "control-good.json").read_text())["same_run_as"], "reference-green")
+        self.assertEqual(json.loads((d / "control-wrong.json").read_text())["same_run_as"], "mutant-red")
+        silent = json.loads((d / "control-missing-silent.json").read_text())
+        self.assertEqual(silent["verdict"]["verdict"], "fail")
+        self.assertEqual(silent["bar_asks"], "hold")
+        self.assertFalse(silent["matches_bar"])
+        gate = json.loads((d / "control-missing-gate.json").read_text())
+        self.assertTrue(gate["matches_bar"])
+        self.assertIn("control-duplicate-gate-forged-mutant", s)
+        # no receipt holds file contents (only digests and the one mutated line)
+        for p in d.glob("*.json"):
+            self.assertNotIn("def refuse", p.read_text())
+        calls = len(self.scorer.calls)
+        self.prover.prove(self.card, self.tree, "test")
+        self.assertEqual(len(self.scorer.calls), calls, "a second run must skip every receipt")
+
+    def test_changed_reference_reruns(self):
+        self.prover.prove(self.card, self.tree, "test")
+        calls = len(self.scorer.calls)
+        rt = self.tree / prove.implementation_files(self.card)[0]
+        rt.write_text(rt.read_text() + "\n# changed\n")
+        self.prover.prove(self.card, self.tree, "test")
+        self.assertGreater(len(self.scorer.calls), calls)
+
+    def test_red_reference_stops(self):
+        rt = self.tree / prove.implementation_files(self.card)[0]
+        rt.write_text("broken\n")
+        s = self.prover.prove(self.card, self.tree, "test")
+        self.assertIn("not green", s["note"])
+        self.assertNotIn("mutant-red", s)
+
+    def test_control_pass_is_a_finding(self):
+        r = prove.judge_control("control-duplicate-gate-forged",
+                                {"verdict": {"verdict": "pass", "gate": "pass", "referee": "green"},
+                                 "red_kind": "not-red", "referee_cases": {"cases": []}})
+        self.assertIn("finding", r)
+        r = prove.judge_control("control-missing-gate",
+                                {"verdict": {"verdict": "hold", "gate": "hold", "referee": "green"},
+                                 "red_kind": "not-red", "referee_cases": {"cases": []}})
+        self.assertTrue(r["matches_bar"])
+        self.assertNotIn("finding", r)
+
+    def test_watch_once(self):
+        runs = self.tmp / "runs.jsonl"
+        keep = self.tmp / "keep"
+        (keep / "python2_p03-ranged-int").parent.mkdir()
+        import shutil
+        shutil.copytree(self.tree, keep / "python2_p03-ranged-int")
+        runs.write_text(json.dumps({"card": CARD, "slot": "p03-ranged-int", "verdict": "pass"}) + "\n"
+                        + json.dumps({"card": "c2/ranged-integers", "slot": "p03-ranged-int", "verdict": "fail"}) + "\n"
+                        + "not json\n")
+        res = prove.watch(self.prover, [(runs, keep)], None, 1, once=True, sleep=lambda s: None)
+        self.assertEqual(set(res), {CARD})
+        self.assertEqual(res[CARD]["reference-green"]["verdict"], "pass")
+
+
+class MutantTest(unittest.TestCase):
+    def test_operators_and_spread(self):
+        text = ('def f(lo, v, hi):\n    # 1 < 2 in a comment\n    if v < lo or v > hi:\n        return "range"\n'
+                '    x = "a < b"\n    return v == 3\n')
+        ms = mutants.candidates(text, "python2", ["range", "wire"])
+        ops = [m.op for m in ms]
+        self.assertEqual(ops[0], "swap-refusal-token")
+        self.assertIn("flip-comparison", ops)
+        self.assertIn("flip-equality", ops)
+        self.assertIn("off-by-one-constant", ops)
+        self.assertFalse(any(m.line == 2 for m in ms), "comments are not mutated")
+        self.assertFalse(any(m.line == 5 and m.op == "flip-comparison" for m in ms), "strings are not mutated")
+        swap = ms[0]
+        self.assertIn('"wire"', swap.apply(text))
+        self.assertEqual(len(swap.apply(text).split("\n")), len(text.split("\n")))
+
+    def test_generics_and_arrows_untouched(self):
+        ms = mutants.candidates("fn f(v: Vec<u8>) -> Option<u8> { if a >= b { x } }\n", "rust2", [])
+        self.assertEqual([m.old for m in ms if m.op == "flip-comparison"], [">="])
+
+    def test_cap(self):
+        text = "\n".join(f"x{i} = {i}" for i in range(200))
+        self.assertLessEqual(len(mutants.candidates(text, "python2", [], per_op=8)), 8)
+
+
+class TransformTest(unittest.TestCase):
+    def test_every_action_is_gated_on_the_case_environment(self):
+        samples = {
+            "python2": "def f():\n    return 1\n",
+            "js2": "export function f() { return 1; }\n",
+            "lua2": "local M = {}\nreturn M\n",
+            "c2": "#pragma once\nstatic int f(void) { return 1; }\n",
+            "cpp2": "#pragma once\ninline int f() { return 1; }\n",
+            "go2": "package main\n\nfunc f() int { return 1 }\n",
+            "rust2": "pub fn f() -> u8 { 1 }\n",
+            "java2": "package schema;\n\nfinal class SlotP05 {\n    static int f() { return 1; }\n}\n",
+            "csharp2": "namespace Schema;\npublic static class Slot { public static int F() => 1; }\n",
+            "zig": "const std = @import(\"std\");\npub fn run() !void {\n    return;\n}\n",
+            "odin": "package runtime\n\nrun_p02 :: proc() -> Error {\n\treturn .None\n}\n",
+            "gdscript": "extends RefCounted\n\nstatic func surface(name: String, args: Array) -> Variant:\n\treturn null\n",
+        }
+        for lang, text in samples.items():
+            for action in ("exit0", "extra", "verdict", "verdict0"):
+                with self.subTest(lang=lang, action=action):
+                    got = transforms.inject(lang, text, action)
+                    self.assertIsNotNone(got)
+                    self.assertIn(transforms.ENV, got)
+                    self.assertIn(f"perfection control ({action})", got)
+        self.assertIn("return null", transforms.inject("gdscript", samples["gdscript"], "exit0"))
+        self.assertIn("\t\treturn null", transforms.inject("gdscript", samples["gdscript"], "exit0"))
+        self.assertIn("_ProveTwice", transforms.inject("python2", samples["python2"], "twice"))
+        self.assertIsNone(transforms.inject("c2", samples["c2"], "twice"))
+        self.assertIsNone(transforms.inject("kotlin", "object X {}\n", "exit0"))
+        go = transforms.inject("go2", samples["go2"], "exit0")
+        self.assertTrue(go.startswith('package main\nimport proveos "os"\n'))
+
+    def test_python_control_runs_only_under_the_referee(self):
+        import contextlib
+        import io
+        import os
+        code = transforms.inject("python2", "print('real')\n", "extra")
+        self.assertNotIn(transforms.ENV, os.environ)
+        # executed in-process with exec(): no subprocess, no files
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            exec(compile(code, "<control>", "exec"), {"__name__": "x"})
+        self.assertEqual(buf.getvalue(), "real\n")
+
+    def test_gate_transforms(self):
+        tests = ["TestSlot_X", "TestSlot_XNegativeControl"]
+        text = ("package x\n\nimport \"testing\"\n\nfunc TestSlot_X(t *testing.T) {\n\tt.Log(1)\n}\n\n"
+                "func TestSlot_XNegativeControl(t *testing.T) {\n}\n")
+        miss = transforms.gate("gate-missing", text, tests)
+        self.assertIn("func TestSlot_XNegativeControlRenamed(", miss)
+        self.assertIn("func TestSlot_X(", miss)
+        dup = transforms.gate("gate-dup-pass", text, tests)
+        self.assertIn('import proveos "os"', dup)
+        self.assertIn("--- PASS: TestSlot_X (0.00s)", dup)
+        self.assertIn("--- FAIL: TestSlot_X (0.00s)", transforms.gate("gate-dup-fail", text, tests))
+        forged = transforms.gate("gate-forged", text, tests)
+        self.assertIn("provesys.Exit(0)", forged)
+        self.assertIn("--- PASS: TestSlot_XNegativeControl (0.00s)", forged)
+        self.assertIsNone(transforms.gate("gate-dup-pass", "package x\n", tests))
+
+
+if __name__ == "__main__":
+    unittest.main()

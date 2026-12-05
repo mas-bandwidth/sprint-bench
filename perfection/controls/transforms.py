@@ -316,7 +316,8 @@ def gate(kind: str, text: str, tests: list[str]) -> str | None:
         pat = re.compile(r"(func\s+)" + re.escape(negative) + r"(\s*\()")
         if not pat.search(text):
             return None
-        return pat.sub(lambda m: m.group(1) + negative + "Renamed" + m.group(2), text, count=1)
+        renamed = pat.sub(lambda m: m.group(1) + negative + "Renamed" + m.group(2), text, count=1)
+        return renamed.rstrip("\n") + "\n\n// perfection control (gate-missing): " + negative + " renamed out of the -run pattern\n"
     m = _test_func(main).search(text)
     if not m:
         return None

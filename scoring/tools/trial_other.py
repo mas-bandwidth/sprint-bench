@@ -152,7 +152,8 @@ CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_t
         assets += [(name, root / lang / name) for name in ("NuGet.Config", "global.json", "driver.csproj")]
     probe_assets = []
     if hook_go_jvm_cs.applies(lang, slot):
-        # The brief keeps the slot registered and requires its hook to return nil.
+        # The brief keeps the slot registered and requires its hook to return nil:
+        # the build also compiles the hook observation (tools/hook_go_jvm_cs.py).
         probe, probe_assets = hook_go_jvm_cs.step(lang, slot)
         compiler += probe
 
@@ -186,4 +187,7 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         build.extend(["line_bridge.py", (root / "tools" / "line_bridge.py").read_text(encoding="utf-8")])
         launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {slot} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_BENCH_REQUEST"',
                   "trial-launch", runner]
+    if probe_assets:
+        # The op "registered-slot" request reads the hook observation; every other request is unchanged.
+        launch = hook_go_jvm_cs.launch(slot, launch)
     return build, launch

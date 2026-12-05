@@ -3,9 +3,11 @@ language: python2
 feature: constants enums and flags
 slot: p01-const-enum-flags
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-17382336-4379-4802-9184-bb5433d0ff1e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: eb9273e21f940954d35f8245bc0433764a55ae702e720d3be9c5650c159d8963
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31

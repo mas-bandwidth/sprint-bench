@@ -3,9 +3,11 @@ language: csharp2
 feature: ranged integers
 slot: p03-ranged-int
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-a234ded5-5c8b-4e4e-8aeb-239579c36ccc
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 351541df845a12f78d6d2c01d1467b8b0aa3cf3ce0daa7c3aa6b75aaaf0d871b
 ---
 tier: pro
 BASE: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb

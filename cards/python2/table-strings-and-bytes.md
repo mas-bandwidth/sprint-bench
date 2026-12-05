@@ -3,9 +3,11 @@ language: python2
 feature: table strings and bytes
 slot: t04-table-strings-bytes
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-0782dec7-f18f-4b8b-8506-3fd7f93e9351
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 37df9e4b238de76b478147a635ba5d55987478929e68c58e89976e616e78076a
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31

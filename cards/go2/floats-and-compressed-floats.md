@@ -3,9 +3,11 @@ language: go2
 feature: floats and compressed floats
 slot: p04-floats-compressed
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-b3c160bd-89cb-48fd-9d16-1db1f3ac77c3
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 36d84620e33fef8699e614784bee0d6c62e491054e005ddc900739ee06079007
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

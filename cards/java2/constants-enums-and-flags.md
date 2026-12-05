@@ -3,9 +3,11 @@ language: java2
 feature: constants enums and flags
 slot: p01-const-enum-flags
 base: 70fdd43492804abd52db2d1023b802ead400d023
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-9c626352-5e88-4a9f-9570-ccecc5c45ea1
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: eb9273e21f940954d35f8245bc0433764a55ae702e720d3be9c5650c159d8963
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023

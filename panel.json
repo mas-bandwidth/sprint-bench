@@ -1,7 +1,7 @@
 {
- "panel": "sprint-bench-panel-r02-scala-t01-r7",
- "digest": "9c4f94252574e93e055730bf0860dffff385987ae6baa9820c419707fdfa2b3f",
- "version": "r02-scala-t01-r7",
+ "panel": "sprint-bench-panel-r02-scala-t01-r7-reviewed",
+ "digest": "74ac035e5f736a1a2446e340ec36dae714eb3ea94fc90e0446e9859b334933bf",
+ "version": "r02-scala-t01-r7-reviewed",
  "scoring_sha256": "98c298a706f8d4289f70bca4773a3d97d1abfd5f1e4ca63dda4e41ee451113b2",
  "cards": [
   {
@@ -1398,7 +1398,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-scala-t01-r7",
-  "digest": "c57d33263d18f97b9d515e18fd640d9755b7ff1d7e6d2cc8156d39117fcd8f8b"
+  "panel": "sprint-bench-panel-r02-scala-t01-r7",
+  "digest": "9c4f94252574e93e055730bf0860dffff385987ae6baa9820c419707fdfa2b3f"
  }
 }

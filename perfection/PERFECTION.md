@@ -4,9 +4,9 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 
 - cards considered: 174
 - **perfected: 0**
-- **approved (three reviews on the exact revision + development proof): 7**
-- three passing reviews, proof pending: 4
-- batch 1 (agreed selection): 10 to admit once proved, 7 approved so far; 1 held
+- **approved (three reviews on the exact revision + development proof): 10**
+- three passing reviews, proof pending: 1
+- batch 1 (agreed selection): 10 to admit once proved, 10 approved so far; 1 held
 
 | card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -14,12 +14,12 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | go2/128-bit-integers-and-fixed-point [batch 1: admit] | 56 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | goose2/constants-enums-and-flags [batch 1: admit] | 20 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
-| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | open | open | pass | pass | pass | none |  | yes |  |
+| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | pass | open | pass | pass | pass | none |  | yes |  |
+| lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
+| python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
+| python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | rust2/128-bit-integers-and-fixed-point [batch 1: admit] | 77 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | scala/integer-bits [batch 1: admit] | 31 | 1 | pass | open | open | pass | pass | pass | none |  | yes |  |
-| lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
 | scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
 | c2/floats-and-compressed-floats | 55 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/integer-bits | 39 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |

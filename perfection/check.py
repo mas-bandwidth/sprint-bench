@@ -100,7 +100,11 @@ def external_proof(ev: dict, card: str, briefs: set) -> dict:
     def ok(r):
         c = r["control"]
         if c == "base":
-            return r.get("outcome") in ("fail", "hold") and r.get("reason_kind") in ("build-error", "missing-output", "mismatch")
+            # BASE is not green, for its own reason: the gate fails, and the referee reds (the stub
+            # does not build, or answers wrongly) or holds (an interpreted stub raises and prints nothing)
+            return (r.get("gate") == "fail" and (
+                (r.get("outcome") == "fail" and r.get("referee") == "red" and r.get("reason_kind") in ("build-error", "mismatch"))
+                or (r.get("outcome") == "hold" and r.get("referee") == "hold")))
         if c == "reference":
             return r.get("outcome") == "pass" and r.get("gate") == "pass" and r.get("referee") == "green"
         if c == "wrong":

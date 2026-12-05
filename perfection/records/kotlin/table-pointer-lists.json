@@ -29,28 +29,15 @@
    "reference_model": ""
   },
   "judge_isolation": {
-   "status": "open",
+   "status": "pass",
    "source": "prove.py",
    "evidence": {
     "control-good": "perfection/receipts/kotlin/table-pointer-lists/control-good.json",
     "control-wrong": "perfection/receipts/kotlin/table-pointer-lists/control-wrong.json",
-    "control-missing-silent": "perfection/receipts/kotlin/table-pointer-lists/control-missing-silent.json"
+    "control-missing-silent": "perfection/receipts/kotlin/table-pointer-lists/control-missing-silent.json",
+    "control-duplicate-reply-twice": "perfection/receipts/kotlin/table-pointer-lists/control-duplicate-reply-twice.json"
    },
-   "missing": [
-    "control-duplicate-reply-twice"
-   ],
-   "other": {
-    "status": "open",
-    "source": "stella-w24",
-    "evidence": {
-     "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/074-kotlin-table-pointer-lists/reference-9acbd161e9df89a1.json",
-     "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/074-kotlin-table-pointer-lists/wrong-3c8af92761bbaac1.json"
-    },
-    "missing": [
-     "control-missing-silent",
-     "control-duplicate-reply-twice"
-    ]
-   }
+   "missing": []
   },
   "completable": {
    "status": "open",

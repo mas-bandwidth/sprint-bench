@@ -172,8 +172,8 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     for name, source in assets:
         build.extend([name, source.read_text(encoding="utf-8")])
     if hook_native.applies(lang, slot):
-        # The brief's slot hook contract, checked under the BASE package (tools/hook_native.py).
-        build[2] += hook_native.step(lang, slot, '"${runtime%/runtime}"', ".trial-other/hookprobe")
+        # The brief's slot hook contract, observed under the BASE package (tools/hook_native.py).
+        build[2] += hook_native.build_step(lang, slot, '"${runtime%/runtime}"')
         for name, text in hook_native.sources(lang, slot):
             build.extend([name, text])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
@@ -184,4 +184,6 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         build.extend(["line_bridge.py", (root / "tools" / "line_bridge.py").read_text(encoding="utf-8")])
         launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {slot} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_BENCH_REQUEST"',
                   "trial-launch", runner]
+    if hook_native.applies(lang, slot):
+        launch = hook_native.wrap_launch(lang, slot, launch)
     return build, launch

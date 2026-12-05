@@ -1,0 +1,26 @@
+// A second unit for the emitter observation: a block table with two arrays
+// of different row types, scalars around their triples, and a row table.
+package f03shelf
+
+const MaxBins = 8
+const MaxTags = 3
+
+fixed table Bin
+{
+    weight float32
+    code   uint16
+    full   bool
+}
+
+fixed table Tag
+{
+    id uint64
+}
+
+fixed table Shelf
+{
+    level uint16
+    bins  [..MaxBins]Bin
+    depth float64
+    tags  [..MaxTags]Tag
+}

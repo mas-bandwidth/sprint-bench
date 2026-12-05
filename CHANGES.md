@@ -552,3 +552,7 @@ Install the ledger matching the card digest into the grading package and regener
 ### Scala table blobs revision 3
 
 The referee runs independently generated artifacts for two declarations. The revised contract names reader evolution and distinguishes incompatible field kinds from damaged pointers and shared blobs. Earlier results remain bound to their earlier revisions.
+
+### Scala table blobs revision 4
+
+The brief and native controls cover unsigned widening of the Asset format tag and distinguish an incompatible signed representation. The prior revision remains a separate result.

@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-4",
- "digest": "f376beb639e7341c6fb8592584fd51207a91c0e10d0477e75689b6e553cb7080",
+ "digest": "b34b4354d10321fdac330c119141c1fed33ecfa8b14163ae221ed3334c1338f1",
  "version": "4",
  "scoring_sha256": "66a5eb6f611feca6c4c41cf57f89f47d2b9aeac14c493cf5ca3f1534cc0d9a3a",
  "cards": [
@@ -1439,10 +1439,10 @@
    "card": "scala/table-blobs",
    "slot": "t05-table-blobs",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 3,
-   "brief_sha256": "c1485dc304bca8a9314035948190d2f03440d46760caeb91a1ebed8eecab43d1",
+   "revision": 4,
+   "brief_sha256": "5143c4b8b06bc3797d0e12de58c030dafe9a2d9ff67432c48787219982fb1745",
    "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
-   "pinned_cases_sha256": "3467a98f370897bc6b564abb9e4f430dc3b55bbf1a03130ee98d3d3c221c328b"
+   "pinned_cases_sha256": "924653bcc971add13a732726b4f675e174ba9d8a64588066fbbb86765afcf288"
   },
   {
    "card": "scala/table-pointer-lists",

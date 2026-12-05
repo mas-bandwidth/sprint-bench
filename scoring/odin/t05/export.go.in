@@ -1,0 +1,6 @@
+package odin
+
+import "github.com/mas-bandwidth/schema/v3/ir"
+
+func ObserveBlobHook(unit *ir.Unit) error             { return emitTableBlobs(unit) }
+func ObserveBlobSource(unit *ir.Unit) (string, error) { return tableBlobMembersSource(unit) }

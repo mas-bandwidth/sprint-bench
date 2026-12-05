@@ -1,0 +1,40 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"github.com/mas-bandwidth/schema/v3/compiler"
+	"github.com/mas-bandwidth/schema/v3/internal/codegen/odin"
+	"os"
+)
+
+func run() error {
+	unit, err := compiler.New().Load([]string{os.Args[2]})
+	if err != nil {
+		return err
+	}
+	switch os.Args[1] {
+	case "hook":
+		observation := struct {
+			Accepted   bool `json:"accepted"`
+			NilRefused bool `json:"nil_refused"`
+		}{odin.ObserveBlobHook(unit) == nil, odin.ObserveBlobHook(nil) != nil}
+		return json.NewEncoder(os.Stdout).Encode(map[string]any{"ok": true, "value": observation})
+	case "emit":
+		src, err := odin.ObserveBlobSource(unit)
+		if err != nil {
+			return err
+		}
+		_, err = fmt.Fprint(os.Stdout, src)
+		return err
+	default:
+		return fmt.Errorf("unknown probe operation")
+	}
+}
+
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}

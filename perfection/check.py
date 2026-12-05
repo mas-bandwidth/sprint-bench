@@ -131,14 +131,15 @@ def fail_kind(cause: str) -> str:
 def external_proof(ev: dict, card: str, briefs: set) -> dict:
     """What the external receipts prove for this card on this exact revision and scorer.
 
-    A receipt counts only when it names this tree's scorer digest, panel digest, BASE, revision,
-    ledger and (public or served) brief. base: not green. reference: pass. wrong: fail with the
+    A receipt counts only when it names this tree's scorer digest, BASE, revision, ledger and
+    (public or served) brief: the card's own row, not the whole panel digest, so a fix to another
+    card's brief or ledger does not void this card's receipts (coordinator, 2026-12-05). base: not green. reference: pass. wrong: fail with the
     witnessed kind `mismatch` and a named case. missing / duplicate: hold with that cause and a
     named case. reference, wrong, missing and duplicate must name ONE reference digest.
     """
     row = ev["rows"][card]
     mine = [r for r in ev.get("external", {}).get(card, [])
-            if r.get("scoring_sha256") == ev["scoring"] and r.get("panel") == ev["panel"]
+            if r.get("scoring_sha256") == ev["scoring"]
             and r.get("base") == row["base"] and r.get("revision") == row["revision"]
             and r.get("ledger_sha256") in (row["cases_sha256"], row["pinned_cases_sha256"])
             and r.get("brief_sha256") in briefs and r.get("route") == "public-stock-development"]

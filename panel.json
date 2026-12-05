@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-4",
- "digest": "72e2bdfc7012e474c480e6992199e5b8ec153cbd5e66527a2661213f333e8342",
+ "digest": "244b141da2519d2dc24199f65edd9173803334eef034813386489456e34596ba",
  "version": "4",
  "scoring_sha256": "14e387ed024bd2468b4d2330ef54d69eab3fe200b03009f265e4283e52f3ed01",
  "cards": [
@@ -1286,8 +1286,8 @@
    "card": "python2/table-strings-and-bytes",
    "slot": "t04-table-strings-bytes",
    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-   "revision": 1,
-   "brief_sha256": "2f7ec0ff6b4dcf48416cd1911310b80279a13f6616ae2fab57271f7b626d9406",
+   "revision": 2,
+   "brief_sha256": "97d7d40998c212fd939273e011a6e21ac064663222aea94d68b8eedf61e4fb94",
    "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
    "pinned_cases_sha256": ""
   },

@@ -525,3 +525,7 @@ The native referee now observes exact packet-end status codes, decoded bit count
 The previous six cases used one packet layout and merged three distinct end-of-packet refusal names. Revision 2 tests other layouts, exact refusal names and the rendered template helpers. It specifies the helper signatures so a fresh implementation has the same call contract as the grader. All outcomes on Go integer-bits revision 1 are superseded.
 
 Go integer bits revision 3 corrects the explanation of a negative signed value and of partial progress during a failed wide-field read. The callable interfaces and observations are identical to revision 2. Receipts continue to identify their original brief revision.
+
+### Python table strings and bytes (revision 2)
+
+The revision-1 brief named the table-scalars slot in its Go registration instructions. BASE registers `t04-table-strings-bytes` and the referee checks that name. All outcomes recorded against the earlier brief are void. The BASE and case ledger are unchanged.

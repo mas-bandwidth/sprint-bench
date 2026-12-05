@@ -2,6 +2,7 @@
 language: python2
 feature: table strings and bytes
 slot: t04-table-strings-bytes
+revision: 2
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-0782dec7-f18f-4b8b-8506-3fd7f93e9351
@@ -43,7 +44,7 @@ A Form-1 packet is the form byte `1`, then one entry per field whose value diffe
 ## THE TASK
 
 - `internal/codegen/python2/runtime/slot_t04-table-strings-bytes.py`: the Note codec, with the trial function below. The referee loads this one file by path (`importlib` `SourceFileLoader`) with nothing beside it, so it must use the Python standard library only and must not import `_schema_runtime`. It must also still run cleanly as a script (`TestRuntimeSlotStubs` in `runtime_stubs_test.go` runs every slot file with `python3 <file>` and requires exactly 36 slot files, so add no new file under `runtime/`).
-- `internal/codegen/python2/slot_t04-table-strings-bytes.go` registers `Slot{Name: "t01-table-scalars", Hook: func() error}`. Nothing calls a slot hook at this base, so return `nil` from it (the slot is implemented by its runtime); keep the `registerSlot` call.
+- `internal/codegen/python2/slot_t04-table-strings-bytes.go` registers the slot as `t04-table-strings-bytes`. Keep that name and its `registerSlot` call. Implement the hook with the existing `func() error` signature and return `nil`. The codec lives in the runtime file.
 - `compiler/carries_python2_t04-table-strings-bytes.go`: leave it without a registration (it is a `package compiler` file with only its build tag). Registering a carry would claim a generated construct this card does not emit.
 - `internal/codegen/python2/slot_t04-table-strings-bytes_test.go`: replace both failing stubs. Use `python2run(t, files, main)` from `foundation_test.go` with `files` holding `_schema_runtime.py` (`runtimeFile()`) and this slot's runtime file (read it from `slotRuntimeSources()["slot_t04-table-strings-bytes.py"]`). The file name has a hyphen, so `main.py` must load it with `importlib.machinery.SourceFileLoader`, not `import`. `python2run` fails the test on a nonzero exit, so print a marker and assert it in Go.
 

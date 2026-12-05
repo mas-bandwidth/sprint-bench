@@ -1,0 +1,2 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
+java2/table-scalars	johnny	pass	yes	no	no	no	yes	

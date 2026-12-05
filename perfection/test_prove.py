@@ -297,8 +297,31 @@ class TransformTest(unittest.TestCase):
         self.assertIn("return null", transforms.inject("gdscript", samples["gdscript"], "exit0"))
         self.assertIn("\t\treturn null", transforms.inject("gdscript", samples["gdscript"], "exit0"))
         self.assertIn("_ProveTwice", transforms.inject("python2", samples["python2"], "twice"))
-        self.assertIsNone(transforms.inject("c2", samples["c2"], "twice"))
-        self.assertIsNone(transforms.inject("kotlin", "object X {}\n", "exit0"))
+        samples["kotlin"] = "package trial\n\nobject X {\n    fun f() = 1\n}\n"
+        samples["scala"] = "package trial\n\nobject X:\n  def f(): Int = 1\n"
+        for lang, text in samples.items():
+            for action in ("exit0", "extra", "verdict", "verdict0", "twice"):
+                with self.subTest(lang=lang, action=action, every="language"):
+                    got = transforms.inject(lang, text, action, "p03-ranged-int")
+                    self.assertIsNotNone(got)
+                    self.assertIn(transforms.ENV, got)
+        for lang in ("c2", "cpp2", "rust2", "zig", "odin"):
+            self.assertIn("fork", transforms.inject(lang, samples[lang], "twice"))
+        self.assertIn("/proc/self/exe", transforms.inject("go2", samples["go2"], "twice"))
+        self.assertIn("System.setOut", transforms.inject("java2", samples["java2"], "twice"))
+        self.assertIn("Console.SetOut", transforms.inject("csharp2", samples["csharp2"], "twice"))
+        self.assertIn("prove_write(l, l)", transforms.inject("lua2", samples["lua2"], "twice"))
+        # the token-slot moo runtime is repeated exactly; elsewhere a language that cannot repeat the
+        # driver's record prints one extra complete record of the slot's kind
+        moo = "local M = {}\nfunction M.run(t) return 'ok 1' end\nreturn M\n"
+        self.assertIn("print(r) return r", transforms.inject("moo2", moo, "twice", "p01-const-enum-flags"))
+        self.assertIn('print("refuse wire")', transforms.inject("moo2", moo, "twice", "p02-int-bits"))
+        self.assertIn("prove-extra", transforms.inject("goose2", samples["goose2"], "twice", "p03-ranged-int"))
+        self.assertIn("refuse wire", transforms.inject("goose2", samples["goose2"], "twice", "p05-int128-fixed"))
+        self.assertEqual(transforms.twice_kind("lobster2", "p01-const-enum-flags"), "extra-record")
+        self.assertIn("extra-record", transforms.describe("lobster2", "twice", "p01-const-enum-flags"))
+        self.assertEqual(transforms.twice_kind("gdscript", "t01-table-scalars"), "exact")
+        self.assertIn("prove_result", transforms.inject("gdscript", samples["gdscript"], "twice", "t01-table-scalars"))
         lob = transforms.inject("lobster2", "def f(x: int) -> int:\n    return x\n", "verdict0")
         self.assertIn('if read_file("/request.json"):', lob)
         self.assertIn("return from program", lob)

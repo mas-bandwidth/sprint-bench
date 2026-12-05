@@ -412,7 +412,7 @@ class Prover:
         target = next((p for p in implementation_files(card) if "/runtime/" in p and p in ref), None)
         edited = None
         if target:
-            edited = transforms.inject(card["language"], ref[target].decode("utf-8"), action)
+            edited = transforms.inject(card["language"], ref[target].decode("utf-8"), action, card["slot"])
         if self.current(card, name, digest, target, edited):
             return self.current(card, name, digest, target, edited)
         if edited is None:
@@ -425,7 +425,8 @@ class Prover:
         files[target] = edited.encode()
         scored = self.score(card, files)
         r = self.receipt(card, name, digest, files, scored, source, {
-            "control": action, "edited_file": target, **judge_control(name, scored)})
+            "control": action, "transform": transforms.describe(card["language"], action, card["slot"]),
+            "edited_file": target, **judge_control(name, scored)})
         self.log(f"{card['card']} {name}: {r['observed']}")
         self.write(card, name, r)
         return r["verdict"]

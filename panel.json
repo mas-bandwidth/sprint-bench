@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-3",
- "digest": "91bc5209d7822b88574ed5564c154f9b0211fb200ddeabdb48e722f8c2f8b5d6",
- "version": "3",
- "scoring_sha256": "93c5f74092dfb9c5b132cc20443be7a5908346f8ca6260d240e2b676364a15f3",
+ "panel": "sprint-bench-panel-wip-lua2-t01-r2",
+ "digest": "e355ace11841cbe66efa5d48a0babae5e0f9b220a872a9239fcc21a2fa46ac5a",
+ "version": "wip-lua2-t01-r2",
+ "scoring_sha256": "6d54210345778da7a48a6428f8490fd4d64e8e6aec3e2037690fbed1a5023b23",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -896,8 +896,8 @@
    "card": "lua2/table-scalars",
    "slot": "t01-table-scalars",
    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-   "revision": 1,
-   "brief_sha256": "348445da2bb4dfc279894af2b5702d5f89a558e1f0ac3d7c6cbe39466fa8618c",
+   "revision": 2,
+   "brief_sha256": "fc5cbd2062d1d3c102b9231acc922395cb1994a6fd0b075cd473a998c8cddf2e",
    "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4"
   },
   {
@@ -1398,7 +1398,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-2",
-  "digest": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  "panel": "sprint-bench-panel-3",
+  "digest": "91bc5209d7822b88574ed5564c154f9b0211fb200ddeabdb48e722f8c2f8b5d6"
  }
 }

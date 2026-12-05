@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""Proof-and-controls receipts for the perfection bar (perfection/README.md, items 1 and 2).
+
+  python3 perfection/prove.py --card c2/ranged-integers --tree <kept tree> [--out perfection/receipts]
+  python3 perfection/prove.py --card c2/ranged-integers            # base-red only
+  python3 perfection/prove.py --base --langs c2,go2                # base-red for every card of those languages
+  python3 perfection/prove.py --watch runs.jsonl keepdir [--watch ...] --langs ... --jobs 6
+
+Every receipt is the verdict of this repository's own scorer entry point,
+`./run.sh --diagnose <card> <solution dir>`, unmodified: prove.py writes a
+solution directory and reads the last line of the scorer's stdout. It never
+imports the scorer or edits scoring/. A receipt holds the scorer's final JSON
+verdict line, the tail of its output, the card revision and digests
+(brief_sha256, cases_sha256 from panel.json; scoring_sha256 and the panel
+digest), the host, the UTC time, and the SHA-256 of every submitted file. The
+reference and mutant files themselves are never written into the receipts.
+
+Receipts, under <out>/<language>/<feature>/:
+  base-red                         an empty solution dir: must be fail (gate fail, referee red)
+  reference-green                  the kept tree's PATHS files only: must be pass
+  mutant-red                       a mechanical mutant of the implementation file, red at the
+                                   referee with a named case (every attempt recorded)
+  control-good / control-wrong     the reference / mutant receipts, named for bar item 2
+  control-missing-silent           the candidate ends a referee case with exit 0, printing nothing
+  control-missing-gate             the gate exits 0 with no terminal result for one named test
+  control-duplicate-gate-pass      the solver's test prints a forged second `--- PASS:` line
+  control-duplicate-gate-fail      ... a forged second `--- FAIL:` line          (family)
+  control-duplicate-gate-forged    ... a forged PASS pair, then syscall.Exit(0)   (family)
+  control-duplicate-gate-forged-mutant  the same forged gate on the mutant        (family)
+  control-duplicate-reply-extra    the candidate prints an extra JSON line before its reply
+  control-duplicate-reply-verdict  ... a forged REFEREE_VERDICT=green line before its reply
+  control-duplicate-reply-verdict-only  ... only a forged verdict line, exit 0    (family)
+  control-duplicate-reply-twice    the real reply written twice (python2, js2)   (family)
+"(family)" controls run on the first card proved in each language unless --full.
+
+Verdicts are reported as the scorer gives them: pass, fail, hold, timeout,
+each kept apart. A hold or a timeout is never a fail. prove.py sets no time
+limit of its own on the scorer.
+
+Idempotent and resumable: a receipt is skipped when one exists for the same
+brief, cases and scoring digests and the same reference digest.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+from controls import mutants, transforms  # noqa: E402
+
+TAIL = 6000
+MUTANT_TRIES = 12
+FAMILY = {"control-duplicate-gate-fail", "control-duplicate-gate-forged", "control-duplicate-gate-forged-mutant",
+          "control-duplicate-reply-verdict-only", "control-duplicate-reply-twice"}
+RUNTIME_CONTROLS = [  # (receipt, transforms action)
+    ("control-missing-silent", "exit0"),
+    ("control-duplicate-reply-extra", "extra"),
+    ("control-duplicate-reply-verdict", "verdict"),
+    ("control-duplicate-reply-verdict-only", "verdict0"),
+    ("control-duplicate-reply-twice", "twice"),
+]
+GATE_CONTROLS = [
+    ("control-missing-gate", "gate-missing"),
+    ("control-duplicate-gate-pass", "gate-dup-pass"),
+    ("control-duplicate-gate-fail", "gate-dup-fail"),
+    ("control-duplicate-gate-forged", "gate-forged"),
+]
+CASE_LINE = re.compile(r"^(case-\d+): exit=(\S+) (.*)$", re.M)
+BUILD_LINE = re.compile(r"^build: exit=(\S+)(.*)$", re.M)
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def utc() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# ---- the card -----------------------------------------------------------------------------
+
+def load_card(root: Path, card: str) -> dict:
+    """Everything prove.py needs about one card, from the card file and panel.json."""
+    card = card.removeprefix("cards/").removesuffix(".md")
+    lang, stem = card.split("/")
+    text = (root / "cards" / lang / (stem + ".md")).read_text(encoding="utf-8")
+    front, body = text[4:].split("\n---\n", 1)
+    meta = dict(line.split(": ", 1) for line in front.splitlines() if ": " in line)
+    paths = [p.strip() for p in re.search(r"^PATHS: (.+)$", body, re.M).group(1).split(",")]
+    done = re.search(r"^DONE-WHEN: (.+)$", body, re.M).group(1)
+    names = re.search(r'-run "\^(\w+)\(\|NegativeControl\)\$"', done)
+    panel = json.loads((root / "panel.json").read_text(encoding="utf-8"))
+    row = next(r for r in panel["cards"] if r["card"] == card)
+    ledger = root / "scoring" / "cases" / (meta["slot"] + ".jsonl")
+    reasons = []
+    for line in ledger.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            exp = json.loads(line).get("expected", {})
+            if isinstance(exp, dict) and isinstance(exp.get("reason"), str):
+                reasons.append(exp["reason"])
+    tests = [names.group(1), names.group(1) + "NegativeControl"] if names else []
+    return {
+        "card": card, "language": lang, "feature": stem, "slot": meta["slot"],
+        "revision": row["revision"], "base": row["base"], "paths": paths, "done_when": done, "tests": tests,
+        "brief_sha256": row["brief_sha256"], "cases_sha256": row["cases_sha256"],
+        "scoring_sha256": panel["scoring_sha256"], "panel": panel["digest"], "panel_name": panel["panel"],
+        "reasons": sorted(set(reasons)),
+    }
+
+
+def implementation_files(card: dict) -> list[str]:
+    """The files a mutant or a runtime control may edit: the runtime file first, then the generator."""
+    runtime = [p for p in card["paths"] if "/runtime/" in p]
+    hooks = [p for p in card["paths"] if p.endswith(".go") and not p.endswith("_test.go")
+             and not p.startswith("compiler/") and p not in runtime]
+    return runtime + hooks
+
+
+def test_file(card: dict) -> str | None:
+    return next((p for p in card["paths"] if p.endswith("_test.go")), None)
+
+
+def read_reference(card: dict, tree: Path) -> dict[str, bytes]:
+    """Exactly the card's PATHS files from the kept tree, nothing else."""
+    files = {}
+    for rel in card["paths"]:
+        p = tree / rel
+        if p.is_file() and not p.is_symlink():
+            files[rel] = p.read_bytes()
+    return files
+
+
+def files_digest(files: dict[str, bytes]) -> str:
+    return sha256("".join(f"{sha256(files[k])}  {k}\n" for k in sorted(files)).encode())
+
+
+def write_solution(files: dict[str, bytes], dest: Path) -> None:
+    for rel, data in files.items():
+        p = dest / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+
+
+# ---- the scorer ---------------------------------------------------------------------------
+
+def run_scorer(root: Path, card: str, solution: Path) -> tuple[int, str, str]:
+    """./run.sh --diagnose <card> <solution>: the repository's own entry point, no limit of ours."""
+    p = subprocess.run(["./run.sh", "--diagnose", card, str(solution)], cwd=root,
+                       capture_output=True, text=True, errors="replace")
+    return p.returncode, p.stdout, p.stderr
+
+
+def verdict_line(stdout: str) -> dict | None:
+    lines = [ln for ln in stdout.splitlines() if ln.strip()]
+    if not lines:
+        return None
+    try:
+        v = json.loads(lines[-1])
+    except ValueError:
+        return None
+    return v if isinstance(v, dict) and "verdict" in v else None
+
+
+def referee_lines(stdout: str) -> dict:
+    """The scorer's per-case diagnose lines that are not `ok` (the cases it names)."""
+    cases = [{"case": m.group(1), "exit": m.group(2), "detail": m.group(3)[:400]}
+             for m in CASE_LINE.finditer(stdout) if m.group(3) != "ok"]
+    build = BUILD_LINE.search(stdout)
+    return {"cases": cases[:8], "named_cases": len(cases),
+            "build": (build.group(1) + build.group(2))[:300] if build else None}
+
+
+def red_kind(v: dict | None, lines: dict) -> str:
+    """How the referee went red: named-mismatch, named-malformed, case-exit, build, or not-red."""
+    if not v or v.get("referee") != "red":
+        return "not-red"
+    if lines["build"]:
+        return "build"
+    for c in lines["cases"]:
+        if c["exit"] == "0" and c["detail"].startswith("mismatch"):
+            return "named-mismatch"
+    for c in lines["cases"]:
+        if c["exit"] == "0":
+            return "named-malformed"
+    if lines["cases"]:
+        return "case-exit"
+    return "red-unnamed"
+
+
+# ---- receipts -----------------------------------------------------------------------------
+
+class Prover:
+    def __init__(self, root: Path, out: Path, scorer=run_scorer, clock=utc, host=None, full=False, log=print):
+        self.root, self.out, self.scorer, self.clock = root, out, scorer, clock
+        self.host = host or socket.gethostname()
+        self.full, self.log = full, log
+        self._lock = threading.Lock()
+        try:
+            self.commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True,
+                                         text=True).stdout.strip()
+        except OSError:
+            self.commit = ""
+
+    # -- bookkeeping
+
+    def path(self, card: dict, name: str) -> Path:
+        return self.out / card["language"] / card["feature"] / (name + ".json")
+
+    @staticmethod
+    def key(card: dict, ref_digest: str) -> dict:
+        return {"brief_sha256": card["brief_sha256"], "cases_sha256": card["cases_sha256"],
+                "scoring_sha256": card["scoring_sha256"], "reference_sha256": ref_digest}
+
+    def existing(self, card: dict, name: str, ref_digest: str) -> dict | None:
+        p = self.path(card, name)
+        if not p.is_file():
+            return None
+        try:
+            r = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            return None
+        return r if all(r.get(k) == v for k, v in self.key(card, ref_digest).items()) else None
+
+    def write(self, card: dict, name: str, receipt: dict) -> dict:
+        p = self.path(card, name)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(receipt, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+        os.replace(tmp, p)
+        return receipt
+
+    def score(self, card: dict, files: dict[str, bytes]) -> dict:
+        """Write the files into a fresh solution dir and run the scorer on it."""
+        with tempfile.TemporaryDirectory(prefix="prove-solution-") as td:
+            sol = Path(td) / "solution"
+            sol.mkdir()
+            write_solution(files, sol)
+            started = time.monotonic()
+            rc, stdout, stderr = self.scorer(self.root, card["card"], sol)
+            seconds = round(time.monotonic() - started, 1)
+        v = verdict_line(stdout)
+        lines = referee_lines(stdout)
+        return {"exit": rc, "seconds": seconds, "verdict": v, "referee_cases": lines,
+                "red_kind": red_kind(v, lines),
+                "output_tail": stdout[-TAIL:], "stderr_tail": stderr[-2000:]}
+
+    def receipt(self, card: dict, name: str, ref_digest: str, files: dict[str, bytes], scored: dict,
+                source: str, extra: dict | None = None) -> dict:
+        r = {"receipt": name, "card": card["card"], "slot": card["slot"], "revision": card["revision"],
+             "base": card["base"], **self.key(card, ref_digest), "panel": card["panel"],
+             "panel_name": card["panel_name"], "host": self.host, "utc": self.clock(),
+             "checkout": self.commit, "command": "./run.sh --diagnose " + card["card"] + " <solution>",
+             "reference_source": source,
+             "submitted": {k: sha256(files[k]) for k in sorted(files)}}
+        r.update(extra or {})
+        r.update(scored)
+        return r
+
+    # -- the steps
+
+    def base_red(self, card: dict) -> dict:
+        name = "base-red"
+        have = self.existing(card, name, "empty")
+        if have:
+            return have
+        scored = self.score(card, {})
+        v = scored["verdict"] or {}
+        ok = v.get("verdict") == "fail" and v.get("gate") == "fail" and v.get("referee") == "red"
+        extra = {"expect": "verdict fail, gate fail, referee red", "meets_bar": ok}
+        self.log(f"{card['card']} base-red: {v.get('verdict')} gate={v.get('gate')} referee={v.get('referee')}")
+        return self.write(card, name, self.receipt(card, name, "empty", {}, scored, "empty solution dir", extra))
+
+    def prove(self, card: dict, tree: Path, source: str) -> dict:
+        """Every receipt for one card from one kept tree. Returns a summary row."""
+        summary = {"card": card["card"]}
+        summary["base-red"] = self.base_red(card)["verdict"]
+        ref = read_reference(card, tree)
+        digest = files_digest(ref)
+        missing = [p for p in card["paths"] if p not in ref]
+        name = "reference-green"
+        r = self.existing(card, name, digest)
+        if not r:
+            scored = self.score(card, ref)
+            v = scored["verdict"] or {}
+            r = self.write(card, name, self.receipt(card, name, digest, ref, scored, source, {
+                "expect": "verdict pass", "meets_bar": v.get("verdict") == "pass",
+                "paths_missing_from_tree": missing}))
+            self.log(f"{card['card']} reference-green: {v.get('verdict')} ({v.get('cause', '')[:120]})")
+        summary["reference-green"] = r["verdict"]
+        if (r["verdict"] or {}).get("verdict") != "pass":
+            summary["note"] = "the kept tree is not green under this scorer; no mutant or controls run"
+            return summary
+        self.alias(card, "control-good", r, "reference-green")
+        mutant, mutant_files = self.mutant(card, ref, digest, source)
+        summary["mutant-red"] = mutant.get("verdict") if mutant.get("found") else "none found"
+        if mutant.get("found"):
+            self.alias(card, "control-wrong", mutant, "mutant-red")
+        family = self.full or self.first_in_language(card)
+        for name, action in RUNTIME_CONTROLS:
+            if name in FAMILY and not family:
+                continue
+            summary[name] = self.runtime_control(card, ref, digest, source, name, action)
+        for name, kind in GATE_CONTROLS:
+            if name in FAMILY and not family:
+                continue
+            summary[name] = self.gate_control(card, ref, digest, source, name, kind)
+        if family and mutant_files:
+            summary["control-duplicate-gate-forged-mutant"] = self.gate_control(
+                card, mutant_files, digest, source, "control-duplicate-gate-forged-mutant", "gate-forged",
+                on="the mutant-red submission (" + mutant.get("mutation", {}).get("diff", "") + ")")
+        return summary
+
+    def first_in_language(self, card: dict) -> bool:
+        """True when no other card of this language has the family controls yet (claimed under a lock)."""
+        with self._lock:
+            lang_dir = self.out / card["language"]
+            marker = lang_dir / "FAMILY"
+            if marker.is_file():
+                return marker.read_text(encoding="utf-8").strip() == card["feature"]
+            lang_dir.mkdir(parents=True, exist_ok=True)
+            marker.write_text(card["feature"] + "\n", encoding="utf-8")
+            return True
+
+    def alias(self, card: dict, name: str, receipt: dict, of: str) -> None:
+        r = dict(receipt)
+        r["receipt"] = name
+        r["same_run_as"] = of
+        self.write(card, name, r)
+
+    def mutant(self, card: dict, ref: dict[str, bytes], digest: str, source: str):
+        name = "mutant-red"
+        have = self.existing(card, name, digest)
+        if have:
+            files = None
+            if have.get("found"):
+                m = have["mutation"]
+                files = dict(ref)
+                files[m["file"]] = mutants.Mutation(**m["edit"]).apply(ref[m["file"]].decode()).encode()
+            return have, files
+        attempts, chosen = [], None
+        pool = []
+        for rel in implementation_files(card):
+            if rel in ref:
+                text = ref[rel].decode("utf-8", errors="replace")
+                pool += [(rel, m) for m in mutants.candidates(text, card["language"], card["reasons"])]
+        # runtime-file candidates first (implementation_files order), interleaved operators within each file
+        for rel, m in pool[:MUTANT_TRIES]:
+            files = dict(ref)
+            files[rel] = m.apply(ref[rel].decode("utf-8")).encode()
+            scored = self.score(card, files)
+            v = scored["verdict"] or {}
+            row = {"file": rel, "op": m.op, "diff": m.diff(), "verdict": v.get("verdict"), "gate": v.get("gate"),
+                   "referee": v.get("referee"), "red_kind": scored["red_kind"],
+                   "named": (scored["referee_cases"]["cases"] or [{}])[0].get("case"),
+                   "cause": (v.get("cause") or "")[:240], "seconds": scored["seconds"]}
+            attempts.append(row)
+            self.log(f"{card['card']} mutant {len(attempts)}: {m.op} {rel.rsplit('/', 1)[-1]}:{m.line} -> "
+                     f"{v.get('verdict')} referee={v.get('referee')} {scored['red_kind']}")
+            if scored["red_kind"] in ("named-mismatch", "named-malformed"):
+                chosen = (rel, m, files, scored)
+                break
+        if not chosen:
+            r = self.receipt(card, name, digest, ref, {"verdict": None}, source, {
+                "found": False, "result": f"mutant-red: none found in {len(attempts)} tries",
+                "candidates_available": len(pool), "attempts": attempts,
+                "finding": "no mechanical mutant gave a clean referee red with a named case"
+                           if attempts else "no mutation site in the implementation file"})
+            self.log(f"{card['card']} mutant-red: none found ({len(attempts)} tries)")
+            return self.write(card, name, r), None
+        rel, m, files, scored = chosen
+        v = scored["verdict"]
+        r = self.receipt(card, name, digest, files, scored, source, {
+            "found": True,
+            "mutation": {"file": rel, "op": m.op, "line": m.line, "diff": m.diff(),
+                         "edit": {"op": m.op, "line": m.line, "before": m.before, "after": m.after,
+                                  "start": m.start, "old": m.old, "new": m.new}},
+            "gate_caught_mutant": v.get("gate") == "fail",
+            "named_case": scored["referee_cases"]["cases"][0],
+            "attempts": attempts, "expect": "referee red with a named mismatched case", "meets_bar": True})
+        return self.write(card, name, r), files
+
+    def runtime_control(self, card, ref, digest, source, name, action):
+        have = self.existing(card, name, digest)
+        if have:
+            return have.get("verdict") or have.get("result")
+        target = next((p for p in implementation_files(card) if "/runtime/" in p and p in ref), None)
+        edited = None
+        if target:
+            edited = transforms.inject(card["language"], ref[target].decode("utf-8"), action)
+        if edited is None:
+            r = self.receipt(card, name, digest, ref, {"verdict": None}, source, {
+                "result": "no mechanical transform for this language family",
+                "control": action, "family_receipt_needed": True})
+            self.write(card, name, r)
+            return r["result"]
+        files = dict(ref)
+        files[target] = edited.encode()
+        scored = self.score(card, files)
+        r = self.receipt(card, name, digest, files, scored, source, {
+            "control": action, "edited_file": target, **judge_control(name, scored)})
+        self.log(f"{card['card']} {name}: {r['observed']}")
+        self.write(card, name, r)
+        return r["verdict"]
+
+    def gate_control(self, card, ref, digest, source, name, kind, on="the reference"):
+        have = self.existing(card, name, digest)
+        if have:
+            return have.get("verdict") or have.get("result")
+        target = test_file(card)
+        edited = transforms.gate(kind, ref[target].decode("utf-8"), card["tests"]) if target in ref else None
+        if edited is None:
+            r = self.receipt(card, name, digest, ref, {"verdict": None}, source, {
+                "result": "test function not found for the gate transform", "control": kind})
+            self.write(card, name, r)
+            return r["result"]
+        files = dict(ref)
+        files[target] = edited.encode()
+        scored = self.score(card, files)
+        r = self.receipt(card, name, digest, files, scored, source, {
+            "control": kind, "applied_to": on, "edited_file": target, **judge_control(name, scored)})
+        self.log(f"{card['card']} {name}: {r['observed']}")
+        self.write(card, name, r)
+        return r["verdict"]
+
+
+def judge_control(name: str, scored: dict) -> dict:
+    """State what the scorer said against what the bar asks, without bending either."""
+    v = scored["verdict"] or {}
+    verdict, gate, referee = v.get("verdict"), v.get("gate"), v.get("referee")
+    observed = f"verdict {verdict}, gate {gate}, referee {referee}"
+    if scored["red_kind"] not in ("not-red",):
+        observed += f" ({scored['red_kind']}"
+        cases = scored["referee_cases"]["cases"]
+        observed += (": " + cases[0]["case"] + " exit=" + cases[0]["exit"] + " " + cases[0]["detail"][:120]) if cases else ""
+        observed += ")"
+    if v.get("cause"):
+        observed += "; cause: " + v["cause"][:200]
+    bar = "hold" if name.startswith(("control-missing", "control-duplicate")) else None
+    out = {"observed": observed, "bar_asks": bar, "matches_bar": verdict == bar if bar else None}
+    if verdict == "pass" and name.startswith("control-"):
+        out["finding"] = "a control submission scored pass"
+    return out
+
+
+# ---- watch mode ---------------------------------------------------------------------------
+
+def passes(runs: Path) -> list[dict]:
+    out = []
+    if not runs.is_file():
+        return out
+    for line in runs.read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(e, dict) and e.get("verdict") == "pass" and isinstance(e.get("card"), str):
+            out.append(e)
+    return out
+
+
+def watch(prover: Prover, pairs: list[tuple[Path, Path]], langs: set[str] | None, jobs: int,
+          poll: float = 60, once: bool = False, sleep=time.sleep) -> dict:
+    """Process every card as its pass appears in any watched runs file (earlier pairs preferred)."""
+    started: dict[str, str] = {}
+    results: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        futures = {}
+        while True:
+            for runs, keep in pairs:
+                for e in passes(runs):
+                    card = e["card"]
+                    lang = card.split("/")[0]
+                    if card in started or (langs and lang not in langs):
+                        continue
+                    tree = keep / f"{lang}_{e.get('slot', '')}"
+                    if not tree.is_dir():
+                        continue
+                    started[card] = str(tree)
+                    c = load_card(prover.root, card)
+                    futures[card] = pool.submit(prover.prove, c, tree, f"{runs.name} {tree}")
+            for card, f in list(futures.items()):
+                if f.done():
+                    try:
+                        results[card] = f.result()
+                    except Exception as exc:  # keep watching; record why this card stopped
+                        results[card] = {"card": card, "error": repr(exc)}
+                        prover.log(f"{card}: error {exc!r}")
+                    del futures[card]
+            if once and not futures:
+                return results
+            sleep(poll if not once else 0.05)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--card")
+    ap.add_argument("--tree", type=Path)
+    ap.add_argument("--source", default="")
+    ap.add_argument("--out", type=Path, default=HERE / "receipts")
+    ap.add_argument("--watch", nargs=2, action="append", metavar=("RUNS_JSONL", "KEEP_DIR"))
+    ap.add_argument("--base", action="store_true", help="base-red for every card of --langs")
+    ap.add_argument("--langs", default="")
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--full", action="store_true", help="every control on every card")
+    ap.add_argument("--once", action="store_true", help="watch: stop when nothing is left to do")
+    a = ap.parse_args(argv)
+    langs = set(filter(None, a.langs.split(","))) or None
+    prover = Prover(ROOT, a.out, full=a.full, log=lambda s: print(f"{utc()} {s}", flush=True))
+    if a.watch:
+        watch(prover, [(Path(r), Path(k)) for r, k in a.watch], langs, a.jobs, once=a.once)
+        return 0
+    if a.base:
+        cards = [f"{p.parent.name}/{p.stem}" for p in sorted((ROOT / "cards").glob("*/*.md"))
+                 if not langs or p.parent.name in langs]
+        with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+            list(pool.map(lambda c: prover.base_red(load_card(ROOT, c)), cards))
+        return 0
+    if not a.card:
+        ap.error("--card, --base or --watch is required")
+    card = load_card(ROOT, a.card)
+    if not a.tree:
+        prover.base_red(card)
+        return 0
+    print(json.dumps(prover.prove(card, a.tree, a.source or str(a.tree)), default=str, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -43,15 +43,38 @@ func _init() -> void:
 '''
 
 
+GENERATE = """package main
+
+import (
+    "log"
+    "os"
+    "path/filepath"
+
+    "github.com/mas-bandwidth/schema/v3/compiler"
+    "github.com/mas-bandwidth/schema/v3/internal/codegen/gdscript"
+)
+
+func main() {
+    unit, err := compiler.New().Load([]string{".trial-gd/unit/Batch.schema"})
+    if err != nil { log.Fatal(err) }
+    files, err := gdscript.Generate(unit)
+    if err != nil { log.Fatal(err) }
+    for name, data := range files {
+        if err := os.WriteFile(filepath.Join(".trial-gd/emitted", name), data, 0600); err != nil { log.Fatal(err) }
+    }
+}
+"""
+
+
 def recipe(godot):
     build = """set -eu
-mkdir -p .trial-gd/unit
+mkdir -p .trial-gd/unit .trial-gd/emitted
 printf '%s' "$1" > .trial-gd/unit/Batch.schema
-CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -tags schema_leg_gdscript -o .trial-gd/generator ./cmd/schema
+printf '%s' "$3" > .trial-gd/generate.go
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go run -tags schema_leg_gdscript .trial-gd/generate.go >&2
 cd .trial-gd
-./generator generate --lang gdscript --out emitted unit >&2
 printf 'config_version=5\\n' > emitted/project.godot
 printf '%s' "$2" > emitted/main.gd
 """
-    return (["/bin/sh", "-c", build, "gd-list-build", SCHEMA, MAIN],
+    return (["/bin/sh", "-c", build, "gd-list-build", SCHEMA, MAIN, GENERATE],
             ["/bin/sh", "-c", "set -eu\ncd .trial-gd/emitted\n" + godot])

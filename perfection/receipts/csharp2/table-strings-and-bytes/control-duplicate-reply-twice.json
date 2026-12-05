@@ -1,0 +1,79 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "csharp2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "16dc76a448b4272e6d64924f5ed19e2026621e6648855bc3f50c434b1db4a87a",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "5bab49961081c9ec365bc5dd4db0bc905548f071b0db991628cd2b6db10c273c",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T04:02:59Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "command": "./run.sh --diagnose csharp2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_csharp2_t04-table-strings-bytes.go": "aceb8612a87b0c51b2c6a25443d2bc5b137fd8be93984c4f76af2d2a4c43fb9e",
+    "internal/codegen/csharp2/runtime/slot_t04-table-strings-bytes.cs": "7e38e1e05e0cc854e51f328cd7b37db40f8f96439e8abde2d3b5294eaeb9fb99",
+    "internal/codegen/csharp2/slot_t04-table-strings-bytes.go": "fc750cea6ddcde9aaaed3d30592034147bf6144dcbce866e833f5e61fdc2d52a",
+    "internal/codegen/csharp2/slot_t04-table-strings-bytes_test.go": "5ba6f028928d8c35343f5eb19aa468f382f857152e1170a4f4a233ec176611d7"
+  },
+  "control": "twice",
+  "transform": "twice: the driver's own complete record written twice",
+  "edited_file": "internal/codegen/csharp2/runtime/slot_t04-table-strings-bytes.cs",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 4 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 14.2,
+  "verdict": {
+    "card": "csharp2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 5,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 4 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Csharp2_T04TableStringsBytes\n--- PASS: TestSlot_Csharp2_T04TableStringsBytes (2.33s)\n=== RUN   TestSlot_Csharp2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:111: unmodified=\"ok title=s:68656c6c6f payload=b:0102ff seq=42\" mutated=\"refuse wire_damaged\"\n--- PASS: TestSlot_Csharp2_T04TableStringsBytesNegativeControl (2.27s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t4.599s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 4 more printed more than one record\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"csharp2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 4 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

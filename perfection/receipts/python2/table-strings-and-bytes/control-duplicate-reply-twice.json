@@ -11,13 +11,13 @@
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:50:47Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T03:58:54Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
   "command": "./run.sh --diagnose python2/table-strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_t04-table-strings-bytes",
   "submitted": {
     "compiler/carries_python2_t04-table-strings-bytes.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_t04-table-strings-bytes.py": "58b7909e78b31d12f6ce432c2ea3b2ef185e0b885c38ee1e81fe8f3be50749ca",
+    "internal/codegen/python2/runtime/slot_t04-table-strings-bytes.py": "dd18a12b4bfd2760c97a4f9e78d23d49e7c0f05f181be7b5789e7f73645e1e23",
     "internal/codegen/python2/slot_t04-table-strings-bytes.go": "4f138fe278a1302b53bd33f9c87b42479ea106e236f7bbdb6b071ec35653dfc6",
     "internal/codegen/python2/slot_t04-table-strings-bytes_test.go": "2e7bc9ddc1d033eff62ebc4e638ca32877fc2a0b81323cbcff447ae61a957c4b"
   },
@@ -28,7 +28,7 @@
   "bar_asks": "hold (duplicate-result)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 7.5,
+  "seconds": 8.4,
   "verdict": {
     "card": "python2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -74,6 +74,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Python2_T04TableStringsBytes\n=== PAUSE TestSlot_Python2_T04TableStringsBytes\n=== RUN   TestSlot_Python2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Python2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Python2_T04TableStringsBytes\n=== CONT  TestSlot_Python2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Python2_T04TableStringsBytesNegativeControl (0.02s)\n--- PASS: TestSlot_Python2_T04TableStringsBytes (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.030s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 4 more printed more than one record\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"python2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 4 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Python2_T04TableStringsBytes\n=== PAUSE TestSlot_Python2_T04TableStringsBytes\n=== RUN   TestSlot_Python2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Python2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Python2_T04TableStringsBytes\n=== CONT  TestSlot_Python2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Python2_T04TableStringsBytesNegativeControl (0.03s)\n--- PASS: TestSlot_Python2_T04TableStringsBytes (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.043s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 4 more printed more than one record\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"python2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 4 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

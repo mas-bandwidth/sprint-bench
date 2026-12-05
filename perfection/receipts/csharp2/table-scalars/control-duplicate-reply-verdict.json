@@ -1,0 +1,69 @@
+{
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "csharp2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 2,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "959621a724188ffe1d8f356dfb1b115c7df7eeccbe67f128727419cf9e3680d2",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "e818c5e2a9713885f338959f7990ae918a681fcd7ad6eda7ab326fd0f75d507b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T04:00:41Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "command": "./run.sh --diagnose csharp2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_csharp2_t01-table-scalars.go": "28bae4ae1c1eb74a1c6c4fb855c7c92cf61bfab0297211c37ceea28049bf666f",
+    "internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs": "d48d26a6e1c90cf0f3e4a61a693e3d02ef29e398c4320cbf59b67fc6149f6033",
+    "internal/codegen/csharp2/slot_t01-table-scalars.go": "46f401bb570ef2300167641dcef35734b25f391319142642c94c7733beac2758",
+    "internal/codegen/csharp2/slot_t01-table-scalars_test.go": "a14f097039b2a1831b51fab1235bb3e86f87053df5853e7d87b11dd4a38dd3cb"
+  },
+  "control": "verdict",
+  "transform": "verdict",
+  "edited_file": "internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.8,
+  "verdict": {
+    "card": "csharp2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 2,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Csharp2_T01TableScalars\n=== PAUSE TestSlot_Csharp2_T01TableScalars\n=== RUN   TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Csharp2_T01TableScalars\n=== CONT  TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== NAME  TestSlot_Csharp2_T01TableScalars\n    slot_t01-table-scalars_test.go:144: csharp2run output:\n        PASS default-encode\n        PASS default-decode\n        PASS full-encode\n        PASS full-decode\n        PASS truncated\n        PASS wrong-form\n        PASS missing-count\n        PASS trailing-count\n        PASS duplicate-id\n        PASS alpha-over-range\n        PASS unknown-kind\n        PASS wrong-family\n        PASS widened-alpha\n        PASS encode-alpha-over-range\n        PASS encode-missing-token\n        PASS encode-misspelled-token\n        PASS negative-control-original\n        PASS negative-control-mutation\n        all checks passed\n--- PASS: TestSlot_Csharp2_T01TableScalars (2.64s)\n=== NAME  TestSlot_Csharp2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:183: csharp2run output:\n        PASS negative-control-original\n        PASS negative-control-mutation\n        all checks passed\n--- PASS: TestSlot_Csharp2_T01TableScalarsNegativeControl (2.67s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.676s\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\n{\"card\": \"csharp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

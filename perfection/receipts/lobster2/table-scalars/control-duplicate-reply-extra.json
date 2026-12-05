@@ -11,59 +11,59 @@
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:34:01Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T03:58:03Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
   "command": "./run.sh --diagnose lobster2/table-scalars <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_t01-table-scalars",
   "submitted": {
     "compiler/carries_lobster2_t01-table-scalars.go": "ffdd7ae8c928761d4a184998ac4a96a43580a2624b374047993d61a9b697aca7",
-    "internal/codegen/lobster2/runtime/slot_t01-table-scalars.lobster": "417f18ef804f8dd012cabdab7c470cc6e8a50bf5f4fca3da47e749df2c9e0419",
+    "internal/codegen/lobster2/runtime/slot_t01-table-scalars.lobster": "a71d9bc9148c41207818d96c68c8f3fa539d70965ef509264caf464bd1e4d3f0",
     "internal/codegen/lobster2/slot_t01-table-scalars.go": "6d936fe61e27d5806f9c0ae9f5427fdbc7460b9c9ab659702aeb4a109aea21ea",
     "internal/codegen/lobster2/slot_t01-table-scalars_test.go": "58fb96bd332626f28b69ea63da5175f6e2cd8aa8461b12b5673e87a5f5e6aeac"
   },
   "control": "extra",
   "transform": "extra",
   "edited_file": "internal/codegen/lobster2/runtime/slot_t01-table-scalars.lobster",
-  "observed": "verdict fail, gate fail, referee red (build: case-0000 exit=missing build failed; case not run); cause: gate test failure: --- FAIL: TestSlot_Lobster2_T01TableScalars, TestSlot_Lobster2_T01TableScalarsNegativeControl",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
   "bar_asks": "hold (duplicate-result) or fail",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 6.3,
+  "seconds": 7.7,
   "verdict": {
     "card": "lobster2/table-scalars",
     "slot": "t01-table-scalars",
     "revision": 1,
     "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 1,
-    "gate": "fail",
+    "gate_exit": 0,
+    "gate": "pass",
     "referee": "red",
     "cases": 3,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_T01TableScalars, TestSlot_Lobster2_T01TableScalarsNegativeControl",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
     "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       }
     ],
     "named_cases": 3,
-    "build": "1"
+    "build": null
   },
-  "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Lobster2_T01TableScalars\n=== PAUSE TestSlot_Lobster2_T01TableScalars\n=== RUN   TestSlot_Lobster2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Lobster2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Lobster2_T01TableScalars\n=== CONT  TestSlot_Lobster2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:154: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_t01-table-scalars.lobster(298): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_t01-table-scalars.lobster(298): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_t01-table-scalars.lobster(299): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n=== NAME  TestSlot_Lobster2_T01TableScalars\n    slot_t01-table-scalars_test.go:18: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_t01-table-scalars.lobster(298): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_t01-table-scalars.lobster(298): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_t01-table-scalars.lobster(299): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_T01TableScalarsNegativeControl (0.01s)\n--- FAIL: TestSlot_Lobster2_T01TableScalars (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.015s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"lobster2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_T01TableScalars, TestSlot_Lobster2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Lobster2_T01TableScalars\n=== PAUSE TestSlot_Lobster2_T01TableScalars\n=== RUN   TestSlot_Lobster2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Lobster2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Lobster2_T01TableScalars\n=== CONT  TestSlot_Lobster2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Lobster2_T01TableScalarsNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_T01TableScalars (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.016s\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\n{\"card\": \"lobster2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

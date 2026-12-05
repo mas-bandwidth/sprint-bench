@@ -6,29 +6,29 @@
   "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
   "brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
-  "reference_sha256": "24c7b810fa14b505ad70f0ad16f8af0cc0a9a8e8d5b66e275558c8493a9e94d2",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "09458f805eb07b34f5766eb2642cfe8fb4d218f3bffad1925be14eb85e5ffcaf",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T01:50:58Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:53:36Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose rust2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "amd-1 diag-v4pro (dev)",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p05-int128-fixed",
   "submitted": {
     "compiler/carries_rust2_p05-int128-fixed.go": "5391ce6a2d5c00fd3b3fec1c2193bb2e9a5e59ec0fe0705f06dcd9859d9ed3be",
-    "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs": "437e2959e3efb6b05e7dfaf099d723854e0bb169f68981956918e759537e4251",
-    "internal/codegen/rust2/slot_p05-int128-fixed.go": "a63e1c31be9a7ecfc214bf314c0e0266f29578e139c8d6853956a106f456959c",
-    "internal/codegen/rust2/slot_p05-int128-fixed_test.go": "74b0d27eec802f0e119657847901e5779d25fd0adba491fe77f52ae08cc4e086"
+    "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs": "10e0ce1f76490dd46e74b7a7d3d2c4a4896cd6c506053c9fdb0b01513661f9d9",
+    "internal/codegen/rust2/slot_p05-int128-fixed.go": "1658a9f98d95f9bfa139218b996f393b6aa29ad6588cc16d0095a182073412ff",
+    "internal/codegen/rust2/slot_p05-int128-fixed_test.go": "4ac38546ae4cd77450e2350f364000711e50142102322fa7b400935bb9444243"
   },
   "control": "gate-dup-pass",
   "applied_to": "the reference",
   "edited_file": "internal/codegen/rust2/slot_p05-int128-fixed_test.go",
   "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Rust2_P05Int128Fixed has 2 terminal results",
-  "bar_asks": "hold",
+  "bar_asks": "hold (terminal results)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 27.9,
+  "seconds": 18.2,
   "verdict": {
     "card": "rust2/128-bit-integers-and-fixed-point",
     "slot": "p05-int128-fixed",
@@ -40,7 +40,7 @@
     "cases": 31,
     "verdict": "hold",
     "cause": "TestSlot_Rust2_P05Int128Fixed has 2 terminal results",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_P05Int128Fixed\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.00s)\n=== PAUSE TestSlot_Rust2_P05Int128Fixed\n=== RUN   TestSlot_Rust2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Rust2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Rust2_P05Int128Fixed\n=== CONT  TestSlot_Rust2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Rust2_P05Int128FixedNegativeControl (0.21s)\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.26s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.272s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"TestSlot_Rust2_P05Int128Fixed has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Rust2_P05Int128Fixed\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.00s)\n=== PAUSE TestSlot_Rust2_P05Int128Fixed\n=== RUN   TestSlot_Rust2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Rust2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Rust2_P05Int128Fixed\n=== CONT  TestSlot_Rust2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Rust2_P05Int128FixedNegativeControl (0.12s)\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.164s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"TestSlot_Rust2_P05Int128Fixed has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

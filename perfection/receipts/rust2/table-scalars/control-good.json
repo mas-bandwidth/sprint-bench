@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "rust2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "fe07f85d12fc1aa0f02272ccb4fd11f6287e0867be93b7244a64f6d897c31ff8",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b3a409bf81d2e7e7e696ccc4ab12f3c2e975f1ec0ef592aab3e72481071dca26",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:52:21Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_rust2_t01-table-scalars.go": "578b28f6905c495fe68c36416c2a9f5e734a3f3acf5d6b66b1a3aa46d04cce00",
+    "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs": "72ea9a5a9c3abb8e73daabb3dd38d931398f90bcbf257bdd21e1f641848e9e62",
+    "internal/codegen/rust2/slot_t01-table-scalars.go": "1890ce4ce995f5aa3a257612e5c3e787f9ba3ce1b17cb46865854eefed88c183",
+    "internal/codegen/rust2/slot_t01-table-scalars_test.go": "73fbd97389f30460130b27173469ef42438816e101df81579b3549cb8093a6ff"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 7.9,
+  "verdict": {
+    "card": "rust2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 3,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_T01TableScalars\n=== PAUSE TestSlot_Rust2_T01TableScalars\n=== RUN   TestSlot_Rust2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Rust2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Rust2_T01TableScalars\n=== CONT  TestSlot_Rust2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Rust2_T01TableScalarsNegativeControl (0.12s)\n--- PASS: TestSlot_Rust2_T01TableScalars (0.14s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.139s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

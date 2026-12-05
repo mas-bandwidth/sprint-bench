@@ -6,20 +6,20 @@
   "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
   "brief_sha256": "aeb5d7b864bc9b8e5f1eb4754ed2811e27762bf61cd19e6174960c8faeee70b4",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T01:55:06Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:53:43Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose csharp2/integer-bits <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": false,
+  "meets_bar": true,
   "exit": 1,
-  "seconds": 250.5,
+  "seconds": 7.6,
   "verdict": {
     "card": "csharp2/integer-bits",
     "slot": "p02-int-bits",
@@ -27,18 +27,49 @@
     "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
     "gate_exit": 1,
     "gate": "fail",
-    "referee": "timeout",
+    "referee": "red",
     "cases": 6,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P02IntBits, TestSlot_Csharp2_P02IntBitsNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0003",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0004",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 6,
+    "build": "1"
   },
-  "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P02IntBits\n=== PAUSE TestSlot_Csharp2_P02IntBits\n=== RUN   TestSlot_Csharp2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Csharp2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Csharp2_P02IntBits\n    slot_p02-int-bits_test.go:9: unimplemented: csharp2-p02-int-bits\n--- FAIL: TestSlot_Csharp2_P02IntBits (0.00s)\n=== CONT  TestSlot_Csharp2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:14: unimplemented: csharp2-p02-int-bits\n--- FAIL: TestSlot_Csharp2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t0.002s\nFAIL\nREFEREE_VERDICT=timeout\n{\"card\": \"csharp2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"timeout\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P02IntBits, TestSlot_Csharp2_P02IntBitsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_Csharp2_P02IntBits\n=== PAUSE TestSlot_Csharp2_P02IntBits\n=== RUN   TestSlot_Csharp2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Csharp2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Csharp2_P02IntBits\n    slot_p02-int-bits_test.go:9: unimplemented: csharp2-p02-int-bits\n--- FAIL: TestSlot_Csharp2_P02IntBits (0.00s)\n=== CONT  TestSlot_Csharp2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:14: unimplemented: csharp2-p02-int-bits\n--- FAIL: TestSlot_Csharp2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"csharp2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P02IntBits, TestSlot_Csharp2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

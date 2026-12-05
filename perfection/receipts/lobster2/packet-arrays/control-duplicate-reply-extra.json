@@ -11,84 +11,84 @@
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:31:38Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T03:57:45Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
   "command": "./run.sh --diagnose lobster2/packet-arrays <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p07-packet-arrays",
   "submitted": {
     "compiler/carries_lobster2_p07-packet-arrays.go": "288acc642d4647832e03aef6dbda134745a377cbee1470cd377ad4b6acac7c4a",
-    "internal/codegen/lobster2/runtime/slot_p07-packet-arrays.lobster": "2f47629fec4073eb182a478f595713434efbf2438e21797300045eee030cf370",
+    "internal/codegen/lobster2/runtime/slot_p07-packet-arrays.lobster": "9ab16b21c4dbf22adf516913305fb6bc38b6da86dd4368c410f4dd2625168bc1",
     "internal/codegen/lobster2/slot_p07-packet-arrays.go": "2ee891c4010d6bd315090999412ff4e36ca4ccf2ae71c897f6e7f02e1f0ed47b",
     "internal/codegen/lobster2/slot_p07-packet-arrays_test.go": "800780a8264b28e52ec8175fc354b0f6dbc1e91fe29211fbf30a2e0463be5d70"
   },
   "control": "extra",
   "transform": "extra",
   "edited_file": "internal/codegen/lobster2/runtime/slot_p07-packet-arrays.lobster",
-  "observed": "verdict fail, gate fail, referee red (build: case-0000 exit=missing build failed; case not run); cause: gate test failure: --- FAIL: TestSlot_Lobster2_P07PacketArrays, TestSlot_Lobster2_P07PacketArraysNegativeControl",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
   "bar_asks": "hold (duplicate-result) or fail",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 6.9,
+  "seconds": 18.1,
   "verdict": {
     "card": "lobster2/packet-arrays",
     "slot": "p07-packet-arrays",
     "revision": 1,
     "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 1,
-    "gate": "fail",
+    "gate_exit": 0,
+    "gate": "pass",
     "referee": "red",
     "cases": 21,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P07PacketArrays, TestSlot_Lobster2_P07PacketArraysNegativeControl",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
     "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       }
     ],
     "named_cases": 21,
-    "build": "1"
+    "build": null
   },
-  "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P07PacketArrays\n=== PAUSE TestSlot_Lobster2_P07PacketArrays\n=== RUN   TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Lobster2_P07PacketArrays\n=== CONT  TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== NAME  TestSlot_Lobster2_P07PacketArrays\n    slot_p07-packet-arrays_test.go:69: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p07-packet-arrays.lobster(153): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p07-packet-arrays.lobster(153): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p07-packet-arrays.lobster(154): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P07PacketArrays (0.00s)\n=== NAME  TestSlot_Lobster2_P07PacketArraysNegativeControl\n    slot_p07-packet-arrays_test.go:97: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p07-packet-arrays.lobster(153): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p07-packet-arrays.lobster(153): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p07-packet-arrays.lobster(154): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P07PacketArraysNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.011s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\ncase-0016: exit=missing build failed; case not run\ncase-0017: exit=missing build failed; case not run\ncase-0018: exit=missing build failed; case not run\ncase-0019: exit=missing build failed; case not run\ncase-0020: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"lobster2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P07PacketArrays, TestSlot_Lobster2_P07PacketArraysNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P07PacketArrays\n=== PAUSE TestSlot_Lobster2_P07PacketArrays\n=== RUN   TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Lobster2_P07PacketArrays\n=== CONT  TestSlot_Lobster2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Lobster2_P07PacketArraysNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P07PacketArrays (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.013s\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\n{\"card\": \"lobster2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

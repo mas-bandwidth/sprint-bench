@@ -1,0 +1,91 @@
+{
+  "receipt": "mutant-red",
+  "card": "rust2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "d8647fff4eefcd9e63f79b14d3d26fd42e2bc46736a7b5197f214143c42ed780",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9db8793df3a5351c1e84028cea9ec633e614d988690b5445502cb9b2b14a6f7d",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:52:58Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
+    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "8561e9613cec038fe22b49078d667807b9029b490ff1cbe40943b5adba12cae6",
+    "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
+    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "bc589349dafc1175297c813888073bf177f516c7f6c5cd2aa3fb6399499d1c82"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs",
+    "op": "flip-comparison",
+    "line": 75,
+    "diff": "line 75: if payload == 0 && i > 0 { -> if payload == 0 && i >= 0 {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 75,
+      "before": "if payload == 0 && i > 0 {",
+      "after": "if payload == 0 && i >= 0 {",
+      "start": 33,
+      "old": ">",
+      "new": ">="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs",
+      "op": "flip-comparison",
+      "diff": "line 75: if payload == 0 && i > 0 { -> if payload == 0 && i >= 0 {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl",
+      "seconds": 7.6
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.6,
+  "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:261: rust2 foundation binary failed: exit status 101\n        \n        running 1 test\n        test negative_control_id_table_byte ... FAILED\n        \n        failures:\n        \n        ---- negative_control_id_table_byte stdout ----\n        \n        thread 'negative_control_id_table_byte' (3320) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytesNegativeControl1754171279/001/slot_t04_negative_test.rs:50:53:\n        called `Result::unwrap()` on an `Err` value: Wire\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        \n        failures:\n            negative_control_id_table_byte\n        \n        test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.13s)\n=== NAME  TestSlot_Rust2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:250: rust2 foundation binary failed: exit status 101\n        \n        running 6 tests\n        test all_defaults_vector ... FAILED\n        test bounds_and_arbitrary_bytes_roundtrip ... FAILED\n        test damaged_frames_refuse ... ok\n        test encode_domain_refusals ... ok\n        test stored_widening_of_seq_is_accepted ... FAILED\n        test text_bytes_seq_roundtrip ... FAILED\n        \n        failures:\n        \n        ---- all_defaults_vector stdout ----\n        \n        thread 'all_defaults_vector' (3322) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes2487295292/001/slot_t04_test.rs:53:57:\n        called `Result::unwrap()` on an `Err` value: Wire\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        ---- bounds_and_arbitrary_bytes_roundtrip stdout ----\n        \n        thread 'bounds_and_arbitrary_bytes_roundtrip' (3323) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes2487295292/001/slot_t04_test.rs:95:37:\n        called `Result::unwrap()` on an `Err` value: Wire\n        \n        ---- stored_widening_of_seq_is_accepted stdout ----\n        \n        thread 'stored_widening_of_seq_is_accepted' (3326) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes2487295292/001/slot_t04_test.rs:119:53:\n        called `Result::unwrap()` on an `Err` value: Wire\n        \n        ---- text_bytes_seq_roundtrip stdout ----\n        \n        thread 'text_bytes_seq_roundtrip' (3327) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes2487295292/001/slot_t04_test.rs:78:57:\n        called `Result::unwrap()` on an `Err` value: Wire\n        \n        \n        failures:\n            all_defaults_vector\n            bounds_and_arbitrary_bytes_roundtrip\n            stored_widening_of_seq_is_accepted\n            text_bytes_seq_roundtrip\n        \n        test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_T04TableStringsBytes (0.15s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.151s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

@@ -11,84 +11,84 @@
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:31:38Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T03:57:43Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
   "command": "./run.sh --diagnose lobster2/packet-structs-and-unions <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p08-packet-structs-unions",
   "submitted": {
     "compiler/carries_lobster2_p08-packet-structs-unions.go": "11ab957b863ff588c3eedd4a642ff659df7ea061e77a83e8b882a63b60e13a86",
-    "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster": "4a0b14d70cce1b14524363f71170067005b256665519cbdc1d7c29a9ba9186ac",
+    "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster": "915b4fb549b85dfaa6c0c98ed19361f10067ae1adc8ed0c8b5ed2a6a24a591fa",
     "internal/codegen/lobster2/slot_p08-packet-structs-unions.go": "2471cf43eb01b3b066df2eeac1972d04c55d34b9999acf0170948d17593ea74e",
     "internal/codegen/lobster2/slot_p08-packet-structs-unions_test.go": "012ed1a958527506dbe9fb9f62855f89694a2edc0c1533f50d5f1fe70b2ea754"
   },
   "control": "extra",
   "transform": "extra",
   "edited_file": "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster",
-  "observed": "verdict fail, gate fail, referee red (build: case-0000 exit=missing build failed; case not run); cause: gate test failure: --- FAIL: TestSlot_Lobster2_P08PacketStructsUnions, TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
   "bar_asks": "hold (duplicate-result) or fail",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 6.9,
+  "seconds": 16.1,
   "verdict": {
     "card": "lobster2/packet-structs-and-unions",
     "slot": "p08-packet-structs-unions",
     "revision": 1,
     "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 1,
-    "gate": "fail",
+    "gate_exit": 0,
+    "gate": "pass",
     "referee": "red",
     "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P08PacketStructsUnions, TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
     "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       },
       {
         "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
+        "exit": "1",
+        "detail": "case exited nonzero"
       }
     ],
     "named_cases": 16,
-    "build": "1"
+    "build": null
   },
-  "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P08PacketStructsUnions\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnions\n=== RUN   TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnions\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== NAME  TestSlot_Lobster2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:19: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p08-packet-structs-unions.lobster(178): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p08-packet-structs-unions.lobster(178): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p08-packet-structs-unions.lobster(179): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P08PacketStructsUnions (0.00s)\n=== NAME  TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n    slot_p08-packet-structs-unions_test.go:184: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p08-packet-structs-unions.lobster(178): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p08-packet-structs-unions.lobster(178): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p08-packet-structs-unions.lobster(179): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.010s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"lobster2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P08PacketStructsUnions, TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P08PacketStructsUnions\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnions\n=== RUN   TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnions\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P08PacketStructsUnions (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.014s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"lobster2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

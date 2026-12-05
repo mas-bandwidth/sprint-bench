@@ -1,0 +1,94 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "rust2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "7f63165743b9a170f5f74f33b18a34e2959b0d858a69eb37d263492168e68d1b",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "a3bf38ed216af7afab86255e27fb9279d84b67767a94177aa468637a783b393a",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:51:35Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_rust2_p08-packet-structs-unions.go": "a5470c38d1eaa6f87166d169b323792210f497b544d89661a6583da585c3fdd3",
+    "internal/codegen/rust2/runtime/slot_p08-packet-structs-unions.rs": "964efe25573ad5d70e90a89949f19fea4a9202aa48fdacfbf95342623c01187c",
+    "internal/codegen/rust2/slot_p08-packet-structs-unions.go": "d73c360e237e9affe639006adcce294859223ae215f528e025c5f8d8d79392a7",
+    "internal/codegen/rust2/slot_p08-packet-structs-unions_test.go": "32864240ed12ebe99be9164d34b0047e8004979b7da377366c3a6391fbb6138f"
+  },
+  "control": "exit0",
+  "transform": "exit0",
+  "edited_file": "internal/codegen/rust2/runtime/slot_p08-packet-structs-unions.rs",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 15 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 13.6,
+  "verdict": {
+    "card": "rust2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 16,
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 15 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0006",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0007",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_P08PacketStructsUnions\n=== PAUSE TestSlot_Rust2_P08PacketStructsUnions\n=== RUN   TestSlot_Rust2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Rust2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Rust2_P08PacketStructsUnions\n=== CONT  TestSlot_Rust2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Rust2_P08PacketStructsUnionsNegativeControl (0.12s)\n--- PASS: TestSlot_Rust2_P08PacketStructsUnions (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.157s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 15 more printed no record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\ncase-0012: exit=90 missing-output: the driver exited 0 with no record\ncase-0013: exit=90 missing-output: the driver exited 0 with no record\ncase-0014: exit=90 missing-output: the driver exited 0 with no record\ncase-0015: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"rust2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 15 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

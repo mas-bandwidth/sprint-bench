@@ -51,3 +51,20 @@ is no longer the card's.
 
 ## Proof
 
+Through `./run.sh --diagnose odin/ranged-integers <solution>` on this revision (receipts in
+`perfection/receipts/odin/ranged-integers/`):
+
+- BASE (an empty solution): fail; gate fail, referee red.
+- A reference written from the brief and BASE: pass; gate pass, referee green on all 48 cases. Every
+  expected value was also computed independently from the spec's pseudocode, and the two agree on every row.
+- The mechanical mutant (a flipped comparison in `read_ranged`): fail, referee red, case-0009 (the scored
+  singleton decode, a row revision 1 did not have).
+- Four hand-made mutants of the reference, each a fail with a named case on a new row:
+  - cursor procedures right only at bit 0: case-0033 (and every two-field accept row);
+  - `encode_p03` never refuses a short `out`: case-0032;
+  - a zero-bit read that ignores a failed stream: case-0038;
+  - `read_ranged` answering `.Range` for an offset above the span: case-0038 and case-0039.
+- Controls: a gate with a missing terminal result and a gate with a duplicated one both hold. The two
+  reply controls (silent exit, reply written twice) are inert on this card and scored pass: they hook
+  `run_p03`, which this slot's driver never calls. The reply is printed by the driver, outside the
+  submission, so a submission cannot leave it out or double it.

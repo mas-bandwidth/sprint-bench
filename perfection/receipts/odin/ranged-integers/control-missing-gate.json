@@ -1,0 +1,52 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "odin/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 2,
+  "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+  "brief_sha256": "6c130d541b6f77f12188db7689cc6ca683a2bd68a436681cd5c1a81996b6c062",
+  "cases_sha256": "bafd2e2fb6a2674a3422097353b5c9f311c371dd88c0cbe249a0a3a239402b96",
+  "scoring_sha256": "5fc205642d818eb12e7a0977ac1121e6c4e42644f046f8692486b83f47b88120",
+  "reference_sha256": "49b47b86df729d43b95d01901799d36c88fc982b36ddabd93cdfb59cb6e5b4d6",
+  "panel": "d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "b1",
+  "utc": "2026-12-05T05:22:19Z",
+  "checkout": "122aa5444101fb70588eac820a3d7c7409fe538a",
+  "command": "./run.sh --diagnose odin/ranged-integers <solution>",
+  "reference_source": "reference written from the brief and BASE",
+  "submitted": {
+    "internal/codegen/odin/runtime/slot_p03-ranged-int.odin": "b15c33813432989834456efa105bade2a0fdbbb3243efac30af50fcbc9d149e2",
+    "internal/codegen/odin/slot_p03-ranged-int.go": "7960423c1317d04fe21c8a3312d6a13e2fd00f43258a73ba7d43e55c6fe32711",
+    "internal/codegen/odin/slot_p03-ranged-int_test.go": "7a6f71af4d3aed38f6e9f6f37501aca18b57f43407c3572c406f883f3bcb45af"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/odin/slot_p03-ranged-int_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Odin_P03RangedIntNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 28.8,
+  "verdict": {
+    "card": "odin/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 2,
+    "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 48,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Odin_P03RangedIntNegativeControl",
+    "panel": "d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Odin_P03RangedInt\n=== PAUSE TestSlot_Odin_P03RangedInt\n=== CONT  TestSlot_Odin_P03RangedInt\n--- PASS: TestSlot_Odin_P03RangedInt (0.70s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/odin\t0.700s\nREFEREE_VERDICT=green\n{\"card\": \"odin/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 2, \"base\": \"d636f55229b9fd50b23d5ec573b9b0f99f6a6357\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 48, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Odin_P03RangedIntNegativeControl\", \"panel\": \"d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff\"}\n",
+  "stderr_tail": ""
+}

@@ -37,6 +37,7 @@ MAX_OUT_BYTES = 1 << 20
 sys.path.insert(0, str(ROOT))
 import toolchains  # noqa: E402
 import candidate_wall
+from tools.case_ledger import ledger_path
 from run_card import copy_submission
 
 
@@ -56,13 +57,13 @@ def write_result(res_dir, exit_str, trunc, out, err):
     (res_dir / "stderr").write_bytes(err)
 
 
-def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
+def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
     """Per-case detail for a red verdict: which cases failed, and how."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
+    rows = compare_cases.cases(slot, ledger)
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
-    total = sum(1 for line in (ROOT / "cases" / (slot + ".jsonl")).read_text().splitlines() if line.strip())
+    total = sum(1 for line in ledger.read_text().splitlines() if line.strip())
     print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
           "the rest are smoke controls the judge skips)")
     build = results / "build"
@@ -143,11 +144,11 @@ def record_holds(results: Path, manifest: dict) -> list[tuple[str, str]]:
     return held
 
 
-def witnessed_mismatch(results: Path, plan_dir: Path, slot: str) -> bool:
+def witnessed_mismatch(results: Path, plan_dir: Path, slot: str, ledger: Path) -> bool:
     """True when some finished case's reply was read and is wrong or malformed."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
+    rows = compare_cases.cases(slot, ledger)
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
     for (_, expected), case in zip(rows, manifest["cases"]):
         result = results / case["id"]
@@ -182,7 +183,7 @@ def grade() -> int:
     if not cand_src.is_dir():
         print(f"missing candidate dir {cand_src}", file=sys.stderr)
         return 2
-    if not (ROOT / "cases" / (slot + ".jsonl")).is_file():
+    if not ledger_path(ROOT, lang, slot).is_file():
         print(f"no case ledger for slot {slot}", file=sys.stderr)
         return 2
 
@@ -322,10 +323,10 @@ def grade() -> int:
             print(f"REFEREE_HOLD={state}: {ids[0]}" + (f" and {len(ids) - 1} more" if len(ids) > 1 else "")
                   + (" printed no record" if state == "missing-output" else " printed more than one record"))
             if want_diagnose:
-                diagnose(results, plan_dir, slot)
+                diagnose(results, plan_dir, slot, staged / "ledger.jsonl")
             return 2
         witnessed = (b_exit != "0\n" or any(e not in ("0", "timeout") for e in case_exits)
-                     or witnessed_mismatch(results, plan_dir, slot))
+                     or witnessed_mismatch(results, plan_dir, slot, staged / "ledger.jsonl"))
         if case_exits and "timeout" in case_exits and not witnessed:
             # nothing was seen to be wrong; some case only ran out of time
             print("REFEREE_VERDICT=timeout")
@@ -337,7 +338,7 @@ def grade() -> int:
             return 2
         print("REFEREE_VERDICT=red")
         if want_diagnose:
-            diagnose(results, plan_dir, slot)
+            diagnose(results, plan_dir, slot, staged / "ledger.jsonl")
         if b_exit != "0\n":
             sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
         if r.stderr:

@@ -91,7 +91,8 @@ int main(int argc, char **argv) {
     if (argc < 4) die();
     std::string op = argv[1];
     const bool native = op == "decode-abi" || op == "encode-abi";
-    if (argc != (op == "encode-abi" ? 5 : 4)) die();
+    const bool inspect_buffer = op == "encode-abi" && argc == 6;
+    if (!inspect_buffer && argc != (op == "encode-abi" ? 5 : 4)) die();
     std::vector<int> widths;
     for (const std::string &w : split(argv[2])) {
         if (native && std::string(argv[2]) == "-") break;
@@ -137,6 +138,11 @@ int main(int argc, char **argv) {
         if (native && (parse_u64(argv[4], &cap) != 0 || cap > 1048576)) die();
         // Back the claimed capacity, including when a faulty encoder ignores a short cap.
         std::vector<unsigned char> out(std::max<size_t>(cap, total / 8 + 16), native ? 0xff : 0);
+        if (inspect_buffer) {
+            const auto initial = unhex(argv[5]);
+            if (initial.size() != cap) die();
+            std::copy(initial.begin(), initial.end(), out.begin());
+        }
         size_t nout = SIZE_MAX;
         int bits = -1;
         int rc = p02_encode(widths.data(), widths.size(), values.data(), out.data(), (size_t)cap, &nout, &bits);
@@ -145,6 +151,10 @@ int main(int argc, char **argv) {
             if (rc == 0) {
                 std::printf(" %d %zu ", bits, nout);
                 put_hex(out.data(), std::min<size_t>(nout, cap));
+                if (inspect_buffer) {
+                    std::putchar(' ');
+                    put_hex(out.data(), cap);
+                }
             }
             std::puts("");
             return 0;

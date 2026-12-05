@@ -37,7 +37,7 @@ MAX_OUT_BYTES = 1 << 20
 sys.path.insert(0, str(ROOT))
 import toolchains  # noqa: E402
 import candidate_wall
-from tools.case_ledger import ledger_path
+from tools.case_ledger import ledger_path, pin_problem
 from run_card import copy_submission
 
 
@@ -222,7 +222,7 @@ def grade() -> int:
             print("REFEREE_HOLD=panel.json does not match this tree: " + stale)
             return 2
         trusted_digest = panel.load()["scoring_sha256"]
-        held = toolchains.hold_reason(lang)
+        held = pin_problem(ROOT.parent / "cards", ROOT, lang, slot) or toolchains.hold_reason(lang)
         if held:
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=" + held)

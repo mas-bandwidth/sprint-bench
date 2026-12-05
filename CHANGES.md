@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## C++ integer bits revision 4
+
+This revision observes the caller’s entire declared buffer on successful encoding with spare capacity, including when the packet is empty. The private case pin and the scorer changed. Revision 3 results are void for revision 4.
+
 ## Panel 3 — 2026-12-04
 
 `sprint-bench-panel-3` replaces `sprint-bench-panel-2`

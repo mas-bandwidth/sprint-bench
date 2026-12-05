@@ -286,7 +286,10 @@ def tokens(slot, req):
             if op == "decode":
                 return ["decode-abi", widths or "-", hexarg(inp["bytes"])]
             values = ",".join(str(inp[f["name"]]) for f in fields)
-            return ["encode-abi", widths or "-", values or "-", str(p["capacity"])]
+            argv = ["encode-abi", widths or "-", values or "-", str(p["capacity"])]
+            if "initial_buffer" in p:
+                argv.append(hexarg(p["initial_buffer"]))
+            return argv
         if op == "decode":
             return [op, widths, hexarg(inp["bytes"])]
         return [op, widths, ",".join(str(inp[f["name"]]) for f in fields)]
@@ -316,9 +319,12 @@ def answer(slot, req, line):
             if len(parts) != 2:
                 raise ValueError("refusal payload")
         elif req["op"] == "encode":
-            if len(parts) != 5:
+            inspect_buffer = "initial_buffer" in req["params"]
+            if len(parts) != (6 if inspect_buffer else 5):
                 raise ValueError("native encode result")
             value.update(bits=int(parts[2]), nout=int(parts[3]), bytes=unhex(parts[4]))
+            if inspect_buffer:
+                value["buffer"] = unhex(parts[5])
         else:
             fields = req["params"]["schema"]["fields"]
             if len(parts) != 3 + len(fields) or not all(DEC.fullmatch(x) for x in parts[3:]):

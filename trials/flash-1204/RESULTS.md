@@ -1,19 +1,18 @@
 # Flash trial 2026-12-04: results
 
-Written 2026-12-04 21:46 EST. Model `deepseek-flash` at api.deepseek.com (the endpoint's name for it: DeepSeek-V4.1-Flash; model names the answers carried: deepseek-flash). Harness: opencode 1.18.20 (opencode run), prompt bc-harness v1, inside nova-sandbox --net-deny. Width: bench-a 6, bench-b 3. One attempt per card, no time limit on an attempt. `in-process` marks a card whose judge runs inside the submitted code's process: its green is not trusted evidence.
+Written 2026-12-04 22:37 EST. Model `deepseek-flash` at api.deepseek.com (the endpoint's name for it: DeepSeek-V4.1-Flash; model names the answers carried: deepseek-flash). Harness: opencode 1.18.20 (opencode run), prompt bc-harness v1, inside nova-sandbox --net-deny. Width: bench-a 6, bench-b 3. One attempt per card, no time limit on an attempt. `in-process` marks a card whose judge runs inside the submitted code's process: its green is not trusted evidence.
 
 ## Counts
 
 | verdict | cards |
 |---|---:|
 | fail (mismatch) | 1 |
-| not-run | 10 |
-| pass | 44 |
-| running | 2 |
+| not-run | 7 |
+| pass | 49 |
 
 ## Spend
 
-639 completed calls; 23,924,339 input tokens (22,292,096 cached), 305,011 output tokens. $1.24 at the registry's prices; $7.79 as the upper bound that prices all input as uncached. Ceiling $75.
+728 completed calls; 29,424,374 input tokens (27,633,408 cached), 354,728 output tokens. $1.38 at the registry's prices; $9.50 as the upper bound that prices all input as uncached. Ceiling $75.
 
 ## Re-proof and results
 
@@ -70,12 +69,12 @@ Written 2026-12-04 21:46 EST. Model `deepseek-flash` at api.deepseek.com (the en
 | reimpl-yojimbo-source-reliableorderedchannel-processack | cpp | pro | in-process | bench-a | red/red | green/green | red | yes | not-run | - |  | 0.000 | its gate does not run green in the agent's wall (the tests open sockets) |
 | reimpl-yojimbo-source-unreliableunorderedchannel-sendmessage | cpp | pro | in-process | bench-a | red/red | green/green | red | yes | not-run | - |  | 0.000 | its gate does not run green in the agent's wall (the tests open sockets) |
 | reimpl-yojimbo-source-server-disconnectclient | cpp | flash | in-process | bench-a | red/red | green/green | red | yes | not-run | - |  | 0.000 | its gate does not run green in the agent's wall (the tests open sockets) |
-| reimpl-nova-tools-cmd-nova-cairn-frontmatter | go | pro | in-process | bench-b | red/red | green/green | red | yes | not-run | - |  | 0.000 |  |
-| reimpl-nova-tools-cmd-nova-reserve-taker-mark | go | pro | in-process | bench-b | red/red | green/green | red | yes | running | - |  | 0.071 | the attempt had not finished when this was written |
-| reimpl-nova-tools-cmd-nova-bus-newwaker | go | flash | in-process | bench-b | red/red | green/green | red | yes | running | - |  | 0.057 | the attempt had not finished when this was written |
+| reimpl-nova-tools-cmd-nova-cairn-frontmatter | go | pro | in-process | bench-b | red/red | green/green | red | yes | pass | green/green | 1405 | 0.054 |  |
+| reimpl-nova-tools-cmd-nova-reserve-taker-mark | go | pro | in-process | bench-b | red/red | green/green | red | yes | pass | green/green | 2795 | 0.114 |  |
+| reimpl-nova-tools-cmd-nova-bus-newwaker | go | flash | in-process | bench-b | red/red | green/green | red | yes | pass | green/green | 2234 | 0.063 |  |
 | synth-nova-tools-2822f6019e67 | go | flash | in-process | bench-b | red/red | red/red | - | no | not-run | - |  | 0.000 | not re-proved: ref_gate: red (gate: exit 1, a named mismatch); ref_referee: red (referee: exit 1, a named mismatch) |
-| synth-nova-tools-3f931484c721 | go | flash | in-process | bench-b | red/red | green/green | - | yes | not-run | - |  | 0.000 |  |
-| synth-nova-sprint-301ce93f2f9b | go | flash | in-process | bench-b | red/red | green/green | - | yes | not-run | - |  | 0.000 |  |
+| synth-nova-tools-3f931484c721 | go | flash | in-process | bench-b | red/red | green/green | - | yes | pass | green/green | 1250 | 0.026 |  |
+| synth-nova-sprint-301ce93f2f9b | go | flash | in-process | bench-b | red/red | green/green | - | yes | pass | green/green | 876 | 0.011 |  |
 
 ## Files changed outside PATHS
 
@@ -145,9 +144,9 @@ promote: sound on this trial's evidence (re-proved here, external judge, solved 
 | reimpl-yojimbo-source-reliableorderedchannel-processack | drop | re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process |
 | reimpl-yojimbo-source-unreliableunorderedchannel-sendmessage | drop | re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process |
 | reimpl-yojimbo-source-server-disconnectclient | drop | re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process |
-| reimpl-nova-tools-cmd-nova-cairn-frontmatter | fix | re-proved, not run |
-| reimpl-nova-tools-cmd-nova-reserve-taker-mark | fix | re-proved, not run |
-| reimpl-nova-tools-cmd-nova-bus-newwaker | fix | re-proved, not run |
+| reimpl-nova-tools-cmd-nova-cairn-frontmatter | fix | passed in one attempt (1405 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. Its BASE needs the vendored modules this trial added, or a module cache, to build with no network. |
+| reimpl-nova-tools-cmd-nova-reserve-taker-mark | fix | passed in one attempt (2795 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. Its BASE needs the vendored modules this trial added, or a module cache, to build with no network. |
+| reimpl-nova-tools-cmd-nova-bus-newwaker | fix | passed in one attempt (2234 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. Its BASE needs the vendored modules this trial added, or a module cache, to build with no network. |
 | synth-nova-tools-2822f6019e67 | drop | not re-proved, not run: with the card's own fix applied, TestGrantRefusals/no_--pins fails in sprint-bench's wall on bench-b, so the reference is red. The package's tests depend on the machine |
-| synth-nova-tools-3f931484c721 | fix | re-proved, not run |
-| synth-nova-sprint-301ce93f2f9b | fix | re-proved, not run |
+| synth-nova-tools-3f931484c721 | fix | passed in one attempt (1250 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. Its BASE needs the vendored modules this trial added, or a module cache, to build with no network. No held-back test at all: the referee is the public gate. |
+| synth-nova-sprint-301ce93f2f9b | fix | passed in one attempt (876 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. Its BASE needs the vendored modules this trial added, or a module cache, to build with no network. No held-back test at all: the referee is the public gate. |

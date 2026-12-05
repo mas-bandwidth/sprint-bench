@@ -46,3 +46,7 @@ Receipts in `perfection/receipts/js2/integer-bits/` (all on revision 2, 48 cases
 Every expected value was derived twice: by an independent bit-list encoder and decoder written
 from `docs/PACKET-WIRE-ALGORITHM.md` §1.1, §1.4 and §3 at BASE (it reproduces both public vectors
 and the six shared rows byte for byte), and by the reference solution run through the scorer.
+
+## Revision 3
+
+The native decoder receives its own copy of the request widths. It may consume that array while reading. The driver checks the returned field values, bit count and refusal against the layout in the original request. This fixes a false rejection of a decoder that consumed both widths in the public two-field example. The 48 case records and the brief body are unchanged.

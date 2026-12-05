@@ -68,3 +68,7 @@ The earlier generated-carrier cases always started with a new holder and stopped
 ## Revision 4
 
 The public witness takes the Chat and Block bounds from the pinned example declarations and uses their integer values in an isolated two-type unit. The pinned generator requires a separate slot to emit named constants. The referee cases carry over from revision 3.
+
+## Revision 5
+
+The generated-unit adapter accepts the full decimal range of bounds allowed by BASE for each field kind. The private suite checks valid and refused reads using small payloads with ten-digit bounds.

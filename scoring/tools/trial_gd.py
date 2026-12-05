@@ -67,8 +67,11 @@ from pathlib import Path
 request = json.loads(Path(os.environ["SPRINT_BENCH_REQUEST"]).read_bytes())
 if request["op"] in ("roundtrip", "read-again"):
     layout, size = request["params"]["layout"], request["params"]["max"]
-    if layout not in ("string", "bytes") or not isinstance(size, str) or not re.fullmatch(r"[1-9][0-9]{0,8}", size):
+    if layout not in ("string", "bytes") or not isinstance(size, str) or not re.fullmatch(r"[1-9][0-9]{0,9}", size):
         raise ValueError("invalid field")
+    minimum = 2 if layout == "string" else 1
+    if not minimum <= int(size) <= 2147483647:
+        raise ValueError("field bound outside schema range")
     fields = ("bytes", "next_bytes") if request["op"] == "read-again" else ("bytes",)
     for field in fields:
         if not re.fullmatch(r"(?:[0-9a-f]{2})*", request["input"][field]):

@@ -1,0 +1,16 @@
+// A second Wide unit for the table unbounded-lists trial: the same package,
+// root and field names as tables/widelist/Wides.schema, with Wide's fields
+// reordered and each list given a different element width.
+package widelistdemo
+
+table WideTail
+{
+    wides []uint32
+}
+
+table Wide
+{
+    tags  []int16
+    wides []uint64
+    tail  *WideTail
+}

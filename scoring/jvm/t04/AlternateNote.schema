@@ -1,0 +1,12 @@
+// A second Note declaration for the table strings-and-bytes trial: the same
+// package, root and field names as tables/t04pilot/Note.schema, with the
+// fields reordered, narrower text and byte bounds, and a different integer
+// kind, range and default.
+package t04pilot
+
+table Note
+{
+    seq     int16 = 3 | min = -40, max = 500
+    payload bytes(6)
+    title   string(10)
+}

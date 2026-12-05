@@ -1,0 +1,91 @@
+{
+ "card": "lobster2/packet-arrays",
+ "command": "./run.sh --diagnose lobster2/packet-arrays <mutant of the reference>",
+ "mutants": [
+  {
+   "mutant": "m-width3",
+   "change": "count prefix always three bits (right only for spans 2..6 and 0..6)",
+   "result": {
+    "card": "lobster2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 79,
+    "verdict": "fail",
+    "cause": "referee: case-0049: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 1, \"bytes\": \"00\"}} got {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 3}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":3}}",
+    "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc"
+   }
+  },
+  {
+   "mutant": "m-swap",
+   "change": "a short packet's element refusal reported as trailing_data and a whole spare byte as past_end",
+   "result": {
+    "card": "lobster2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 79,
+    "verdict": "fail",
+    "cause": "referee: case-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}",
+    "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc"
+   }
+  },
+  {
+   "mutant": "m-padfirst",
+   "change": "padding bits checked before the spare byte (nonzero_padding where trailing_data is due)",
+   "result": {
+    "card": "lobster2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 79,
+    "verdict": "fail",
+    "cause": "referee: case-0005: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"trailing_data\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}",
+    "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc"
+   }
+  },
+  {
+   "mutant": "m-rangelate",
+   "change": "a count code above the span on a packet too short for its elements reported as past_end instead of value_out_of_range",
+   "result": {
+    "card": "lobster2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 79,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P07PacketArrays, TestSlot_Lobster2_P07PacketArraysNegativeControl",
+    "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc"
+   }
+  },
+  {
+   "mutant": "m-negmask",
+   "change": "a negative element masked to 16 bits instead of refused as invalid_value",
+   "result": {
+    "card": "lobster2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 79,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P07PacketArrays",
+    "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc"
+   }
+  }
+ ]
+}

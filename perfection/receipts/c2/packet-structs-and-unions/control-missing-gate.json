@@ -6,13 +6,13 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "26cc6058f0533bf0a73ac5915b8c268780fdf90e6c98337d93058c5ebd9a42ab",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "89fcf1e9cc56f9d8fc30dd4274a0734d3ea072c31e51f8f58d3e77afe07b5ad5",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:05:11Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:55:11Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/packet-structs-and-unions <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p08-packet-structs-unions",
   "submitted": {
@@ -25,10 +25,10 @@
   "applied_to": "the reference",
   "edited_file": "internal/codegen/c2/slot_p08-packet-structs-unions_test.go",
   "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_C2_P08PacketStructsUnionsNegativeControl",
-  "bar_asks": "hold",
+  "bar_asks": "hold (gate incomplete)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 11.4,
+  "seconds": 12.0,
   "verdict": {
     "card": "c2/packet-structs-and-unions",
     "slot": "p08-packet-structs-unions",
@@ -40,7 +40,7 @@
     "cases": 16,
     "verdict": "hold",
     "cause": "gate incomplete (exit 0): no terminal result for TestSlot_C2_P08PacketStructsUnionsNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_C2_P08PacketStructsUnions\n=== PAUSE TestSlot_C2_P08PacketStructsUnions\n=== CONT  TestSlot_C2_P08PacketStructsUnions\n--- PASS: TestSlot_C2_P08PacketStructsUnions (0.17s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.172s\nREFEREE_VERDICT=green\n{\"card\": \"c2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_C2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P08PacketStructsUnions\n=== PAUSE TestSlot_C2_P08PacketStructsUnions\n=== CONT  TestSlot_C2_P08PacketStructsUnions\n--- PASS: TestSlot_C2_P08PacketStructsUnions (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.168s\nREFEREE_VERDICT=green\n{\"card\": \"c2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_C2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

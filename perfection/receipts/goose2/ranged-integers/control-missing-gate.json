@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "goose2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a1fd74cb67f312e0aee6ffd82defdbc942b0e9cb565191a8f82cfc416536f10b",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "36fce0c9c8bd46c49b4d69bf184b8ad8b21a03cbd3a85147ab70061110343a02",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:14:16Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_goose2_p03-ranged-int.go": "86f3e05c71a5ebf5e36095257e4063ca05f3ff142036ff07dd77a5204d2ada82",
+    "internal/codegen/goose2/runtime/slot_p03-ranged-int.goose": "c1e180817b72666be18c5a01a59f04d892f76c24e04203af076bab4dbd9e70ff",
+    "internal/codegen/goose2/slot_p03-ranged-int.go": "8727af2d77ee003c93d527775d96512f951ae0b1aa5d03f760b565bddd4e88a1",
+    "internal/codegen/goose2/slot_p03-ranged-int_test.go": "8e41c31fb578196871112a562d5ca4ad4981d1b5c90e6774029969a83c3a8b6b"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/goose2/slot_p03-ranged-int_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P03RangedIntNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 10.4,
+  "verdict": {
+    "card": "goose2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P03RangedIntNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P03RangedInt\n=== PAUSE TestSlot_Goose2_P03RangedInt\n=== CONT  TestSlot_Goose2_P03RangedInt\n--- PASS: TestSlot_Goose2_P03RangedInt (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.039s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

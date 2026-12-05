@@ -6,13 +6,13 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "0127b99bbaa12cf4c1f3d3ffce7bc6363fbd5c2a0a5b056276df2d012cc3a37b",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "c4ed8572b05467450767c5db582fa0fb838fb84c91ff28b1af0fe6b0edd9c7ba",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:07:52Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:57:40Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose cpp2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p01-const-enum-flags",
   "submitted": {
@@ -25,10 +25,10 @@
   "applied_to": "the reference",
   "edited_file": "internal/codegen/cpp2/slot_p01-const-enum-flags_test.go",
   "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results",
-  "bar_asks": "hold",
+  "bar_asks": "hold (terminal results)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 17.8,
+  "seconds": 14.1,
   "verdict": {
     "card": "cpp2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -40,7 +40,7 @@
     "cases": 16,
     "verdict": "hold",
     "cause": "TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P01ConstEnumFlags\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlags (0.00s)\n=== PAUSE TestSlot_Cpp2_P01ConstEnumFlags\n=== RUN   TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Cpp2_P01ConstEnumFlags\n=== CONT  TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlags (0.67s)\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl (0.69s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.696s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P01ConstEnumFlags\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlags (0.00s)\n=== PAUSE TestSlot_Cpp2_P01ConstEnumFlags\n=== RUN   TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Cpp2_P01ConstEnumFlags\n=== CONT  TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl (0.78s)\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlags (0.79s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.792s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

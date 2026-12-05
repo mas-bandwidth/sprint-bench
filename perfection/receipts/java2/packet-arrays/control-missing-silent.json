@@ -1,0 +1,93 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "java2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "309838735161870bfa818c8ebe0bf1a970d03eeefc820e68c919fef0a6a97c4a",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "34881dc88f2d0d11258146fbda09b50c447abe0bf711b8ed1db40fe08695277e",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:27:42Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose java2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_java2_p07-packet-arrays.go": "cdefda9236824b661d11fab726cdae5f7550d2269fd53eee35fb335659346769",
+    "internal/codegen/java2/runtime/slot_p07-packet-arrays.java": "1266d2fbf99d86565543e4c4ef7919483480b8fea03ce576449cb02bfad42bfb",
+    "internal/codegen/java2/slot_p07-packet-arrays.go": "db7a1b2d8368ec0907601a4ec98355338c124d3d628333af2b00aa015b07ae4d",
+    "internal/codegen/java2/slot_p07-packet-arrays_test.go": "e5a9d17dd516e1c7b1074dbed4330aec9b864fdf826bf8573f3c7e75b5a0aa6f"
+  },
+  "control": "exit0",
+  "edited_file": "internal/codegen/java2/runtime/slot_p07-packet-arrays.java",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 20.8,
+  "verdict": {
+    "card": "java2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 21,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 21,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Java2_P07PacketArrays\n=== PAUSE TestSlot_Java2_P07PacketArrays\n=== RUN   TestSlot_Java2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Java2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Java2_P07PacketArrays\n=== CONT  TestSlot_Java2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Java2_P07PacketArraysNegativeControl (0.68s)\n--- PASS: TestSlot_Java2_P07PacketArrays (1.34s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t1.342s\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\n{\"card\": \"java2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

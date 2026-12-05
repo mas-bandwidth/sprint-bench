@@ -6,13 +6,13 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "912667acf4165c0eb42141ea98f18d8e3cd44714ca9b779d058da8d3f8c7bca9",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "990c56ae4c953ce13c7585892e49cdc8eb222e15244205f2dc5daee3500edf72",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:04:11Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:52:49Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/ranged-integers <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p03-ranged-int",
   "submitted": {
@@ -25,10 +25,10 @@
   "applied_to": "the reference",
   "edited_file": "internal/codegen/c2/slot_p03-ranged-int_test.go",
   "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl",
-  "bar_asks": "hold",
+  "bar_asks": "hold (gate incomplete)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 10.3,
+  "seconds": 9.5,
   "verdict": {
     "card": "c2/ranged-integers",
     "slot": "p03-ranged-int",
@@ -40,7 +40,7 @@
     "cases": 14,
     "verdict": "hold",
     "cause": "gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_C2_P03RangedInt\n=== PAUSE TestSlot_C2_P03RangedInt\n=== CONT  TestSlot_C2_P03RangedInt\n--- PASS: TestSlot_C2_P03RangedInt (0.08s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.083s\nREFEREE_VERDICT=green\n{\"card\": \"c2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P03RangedInt\n=== PAUSE TestSlot_C2_P03RangedInt\n=== CONT  TestSlot_C2_P03RangedInt\n--- PASS: TestSlot_C2_P03RangedInt (0.08s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.083s\nREFEREE_VERDICT=green\n{\"card\": \"c2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

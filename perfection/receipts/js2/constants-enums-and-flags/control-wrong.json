@@ -1,0 +1,112 @@
+{
+  "receipt": "control-wrong",
+  "card": "js2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "009fc0223c9093e656b97f8858a29221016127ac6447f5052b619b6a9fe7de97",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "12c7ca28b2f96cc6a774e11a8f6dcae66740022c915bbe8a633b13863d34ee32",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:28:41Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose js2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_js2_p01-const-enum-flags.go": "7a01d08090c4267626ec0baab7a38a14f78113d733453f625f2b78ca4dcc8943",
+    "internal/codegen/js2/runtime/slot_p01-const-enum-flags.mjs": "fd1aa99ee2b34a6fe67caa4cd8ff910b269a88a5892d726f10ac8f88bbca4281",
+    "internal/codegen/js2/slot_p01-const-enum-flags.go": "f2d2881b48ffd9e73719f272aff4ad41803816a5dd8319b1ce4311551646c692",
+    "internal/codegen/js2/slot_p01-const-enum-flags_test.go": "978f0f52bd353d2b3e47a4e2d335c35010b4094bbb96a7aee0fa8ff51d43fde5"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/js2/runtime/slot_p01-const-enum-flags.mjs",
+    "op": "flip-comparison",
+    "line": 27,
+    "diff": "line 27: for (let i = 0; i < text.length; i += 2) { -> for (let i = 0; i <= text.length; i += 2) {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 27,
+      "before": "for (let i = 0; i < text.length; i += 2) {",
+      "after": "for (let i = 0; i <= text.length; i += 2) {",
+      "start": 22,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"state\": \"2\", \"mask\": \"25\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/js2/runtime/slot_p01-const-enum-flags.mjs",
+      "op": "flip-comparison",
+      "diff": "line 27: for (let i = 0; i < text.length; i += 2) { -> for (let i = 0; i <= text.length; i += 2) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P01ConstEnumFlags, TestSlot_Js2_P01ConstEnumFlagsNegativeControl",
+      "seconds": 18.1
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 18.1,
+  "verdict": {
+    "card": "js2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P01ConstEnumFlags, TestSlot_Js2_P01ConstEnumFlagsNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"state\": \"2\", \"mask\": \"25\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"state\": \"4\", \"mask\": \"27\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0005",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"state\": \"0\", \"mask\": \"21\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"state\": \"1\", \"mask\": \"31\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0013",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"state\": \"2\", \"mask\": \"0\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"state\":\"2\",\"mask\":\"0\"}}"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "  slot_p01-const-enum-flags_test.go:67: request \"decode Sample 651d\": got \"refuse wire\" want \"ok 13 3 29\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 651e\": got \"refuse wire\" want \"ok 13 3 30\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 651f\": got \"refuse wire\" want \"ok 13 3 31\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8500\": got \"refuse wire\" want \"ok 13 4 0\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8501\": got \"refuse wire\" want \"ok 13 4 1\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8502\": got \"refuse wire\" want \"ok 13 4 2\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8503\": got \"refuse wire\" want \"ok 13 4 3\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8504\": got \"refuse wire\" want \"ok 13 4 4\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8505\": got \"refuse wire\" want \"ok 13 4 5\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8506\": got \"refuse wire\" want \"ok 13 4 6\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8507\": got \"refuse wire\" want \"ok 13 4 7\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8508\": got \"refuse wire\" want \"ok 13 4 8\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8509\": got \"refuse wire\" want \"ok 13 4 9\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 850a\": got \"refuse wire\" want \"ok 13 4 10\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 850b\": got \"refuse wire\" want \"ok 13 4 11\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 850c\": got \"refuse wire\" want \"ok 13 4 12\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 850d\": got \"refuse wire\" want \"ok 13 4 13\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 850e\": got \"refuse wire\" want \"ok 13 4 14\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 850f\": got \"refuse wire\" want \"ok 13 4 15\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8510\": got \"refuse wire\" want \"ok 13 4 16\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8511\": got \"refuse wire\" want \"ok 13 4 17\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8512\": got \"refuse wire\" want \"ok 13 4 18\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8513\": got \"refuse wire\" want \"ok 13 4 19\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8514\": got \"refuse wire\" want \"ok 13 4 20\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8515\": got \"refuse wire\" want \"ok 13 4 21\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8516\": got \"refuse wire\" want \"ok 13 4 22\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8517\": got \"refuse wire\" want \"ok 13 4 23\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8518\": got \"refuse wire\" want \"ok 13 4 24\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 8519\": got \"refuse wire\" want \"ok 13 4 25\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 851a\": got \"refuse wire\" want \"ok 13 4 26\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 851b\": got \"refuse wire\" want \"ok 13 4 27\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 851c\": got \"refuse wire\" want \"ok 13 4 28\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 851d\": got \"refuse wire\" want \"ok 13 4 29\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 851e\": got \"refuse wire\" want \"ok 13 4 30\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 851f\": got \"refuse wire\" want \"ok 13 4 31\"\n    slot_p01-const-enum-flags_test.go:67: request \"decode Sample 05\": got \"ok 13 0 0\" want \"refuse wire\"\n--- FAIL: TestSlot_Js2_P01ConstEnumFlags (0.04s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.039s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"state\": \"2\", \"mask\": \"25\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"state\": \"4\", \"mask\": \"27\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0004: exit=0 ok\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"state\": \"0\", \"mask\": \"21\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0006: exit=0 ok\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"state\": \"1\", \"mask\": \"31\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"state\": \"2\", \"mask\": \"0\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"state\":\"2\",\"mask\":\"0\"}}\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"js2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_P01ConstEnumFlags, TestSlot_Js2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

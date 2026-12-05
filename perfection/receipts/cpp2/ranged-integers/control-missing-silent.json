@@ -6,13 +6,13 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "814442019fe328b6e07b4e084a7fd085bef54ce93c933c6b33f2abb95506d7d0",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "fea63929a2fefcd4bfe2abee4a9cf9d6a1585999fa45498469965b22476048ea",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:10:28Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:01:48Z",
+  "checkout": "9ffbd4a01d1665117b5a57d3dbaa1df2b344c273",
   "command": "./run.sh --diagnose cpp2/ranged-integers <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p03-ranged-int",
   "submitted": {
@@ -22,12 +22,13 @@
     "internal/codegen/cpp2/slot_p03-ranged-int_test.go": "91c26ab4b579327328afafb93dc00b8434387d19e86d165e34ad7e70b7723261"
   },
   "control": "exit0",
+  "transform": "exit0",
   "edited_file": "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp",
-  "observed": "verdict fail, gate pass, referee red (named-malformed: case-0000 exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''); cause: referee: case-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''",
-  "bar_asks": "hold",
-  "matches_bar": false,
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 9 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
   "exit": 1,
-  "seconds": 13.2,
+  "seconds": 10.0,
   "verdict": {
     "card": "cpp2/ranged-integers",
     "slot": "p03-ranged-int",
@@ -35,59 +36,59 @@
     "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
     "gate_exit": 0,
     "gate": "pass",
-    "referee": "red",
+    "referee": "hold",
     "cases": 14,
-    "verdict": "fail",
-    "cause": "referee: case-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 9 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0001",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0002",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0003",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0004",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0005",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0006",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       },
       {
         "case": "case-0007",
         "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b''"
+        "detail": "missing-output: stdout holds no record, got b''"
       }
     ],
     "named_cases": 10,
     "build": null
   },
-  "red_kind": "named-malformed",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P03RangedInt\n=== PAUSE TestSlot_Cpp2_P03RangedInt\n=== RUN   TestSlot_Cpp2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Cpp2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Cpp2_P03RangedInt\n=== CONT  TestSlot_Cpp2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Cpp2_P03RangedIntNegativeControl (0.66s)\n--- PASS: TestSlot_Cpp2_P03RangedInt (0.67s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.675s\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0001: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0002: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0003: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0004: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0005: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0006: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0007: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0008: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\ncase-0009: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\n{\"card\": \"cpp2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b''\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P03RangedInt\n=== PAUSE TestSlot_Cpp2_P03RangedInt\n=== RUN   TestSlot_Cpp2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Cpp2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Cpp2_P03RangedInt\n=== CONT  TestSlot_Cpp2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Cpp2_P03RangedInt (0.51s)\n--- PASS: TestSlot_Cpp2_P03RangedIntNegativeControl (0.52s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.529s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 9 more printed no record\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 missing-output: stdout holds no record, got b''\ncase-0001: exit=0 missing-output: stdout holds no record, got b''\ncase-0002: exit=0 missing-output: stdout holds no record, got b''\ncase-0003: exit=0 missing-output: stdout holds no record, got b''\ncase-0004: exit=0 missing-output: stdout holds no record, got b''\ncase-0005: exit=0 missing-output: stdout holds no record, got b''\ncase-0006: exit=0 missing-output: stdout holds no record, got b''\ncase-0007: exit=0 missing-output: stdout holds no record, got b''\ncase-0008: exit=0 missing-output: stdout holds no record, got b''\ncase-0009: exit=0 missing-output: stdout holds no record, got b''\n{\"card\": \"cpp2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 9 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "goose2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a436103c8ea339c671eb93b57108a2c912cd54e310573af809262524cbd1b147",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "15ba9569c48403f7c48f5152faa626eb69d6e413cd055d55555a2fdd556004fd",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:26:54Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose goose2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_goose2_t04-table-strings-bytes.go": "231f486d07cf6b8c44b87ac98142aba70d86502e31c9fc073331e33de0d1184b",
+    "internal/codegen/goose2/runtime/slot_t04-table-strings-bytes.goose": "fdc65c1d0b74acf914d2bece96d90a1d0874acbbbbe4a5131d70a3a3f7cb9720",
+    "internal/codegen/goose2/slot_t04-table-strings-bytes.go": "6063add8621f76bc3821d988ac3ad5cb3b0217f0ce7a711d9fd2001224fe113d",
+    "internal/codegen/goose2/slot_t04-table-strings-bytes_test.go": "d13894a4ead5818bcec08066682c8644ef144d998fd0b0704e64261b05084b9f"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 9.4,
+  "verdict": {
+    "card": "goose2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 5,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_T04TableStringsBytes\n=== PAUSE TestSlot_Goose2_T04TableStringsBytes\n=== RUN   TestSlot_Goose2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_T04TableStringsBytes\n=== CONT  TestSlot_Goose2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Goose2_T04TableStringsBytesNegativeControl (0.03s)\n--- PASS: TestSlot_Goose2_T04TableStringsBytes (0.06s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.062s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

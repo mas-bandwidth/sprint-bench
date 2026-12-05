@@ -6,23 +6,79 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "323a10c0fdfe3b692e921d052af9e7ac9b1c6a06efc5e26493c929453dea20ac",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "c5477f30c0cd0cd44b17e34affac25459ae25abc55db577751736297f7b57fd7",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:02:16Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:02:01Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose c2/integer-bits <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p02-int-bits",
   "submitted": {
     "compiler/carries_c2_p02-int-bits.go": "0250fe8ac5c2955bed754a24f1c43208af6aac64771d8660bff8bb287c162620",
-    "internal/codegen/c2/runtime/slot_p02-int-bits.h": "602015bd8ab37a46ca26c4456f505a3eb0e8462adb882defc69b32977fc66012",
+    "internal/codegen/c2/runtime/slot_p02-int-bits.h": "53f5fe34cfc4ab6ea53a8565b05fb7513ac1d3ae3e39994c1f614af432d6655c",
     "internal/codegen/c2/slot_p02-int-bits.go": "a275438710f2876e370a1e94640d8e0ff82ce3f3842022e98fd5466e1b574815",
     "internal/codegen/c2/slot_p02-int-bits_test.go": "1c924e066b42b0cc5e15f5df0f0dbf979a7d08672e9de8f7320c1cb252148eec"
   },
-  "result": "no mechanical transform for this language family",
   "control": "twice",
-  "family_receipt_needed": true,
-  "verdict": null
+  "transform": "twice: the driver's own complete record written twice",
+  "edited_file": "internal/codegen/c2/runtime/slot_p02-int-bits.h",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 5 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 9.2,
+  "verdict": {
+    "card": "c2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 6,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 5 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 6,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_C2_P02IntBits\n=== PAUSE TestSlot_C2_P02IntBits\n=== RUN   TestSlot_C2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_C2_P02IntBitsNegativeControl\n=== CONT  TestSlot_C2_P02IntBits\n=== CONT  TestSlot_C2_P02IntBitsNegativeControl\n--- PASS: TestSlot_C2_P02IntBitsNegativeControl (0.06s)\n--- PASS: TestSlot_C2_P02IntBits (0.08s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.087s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 5 more printed more than one record\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"c2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 5 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
 }

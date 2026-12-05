@@ -1,0 +1,112 @@
+{
+  "receipt": "control-wrong",
+  "card": "goose2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "309efff1a93720c88fd5d0108bcba455e466cec2fb7cd91f33a9c150dadcfc3a",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "03c459c6cea8a97a8dde451d40a9f1b3a74ddf1202bf98da6f2e68c663630b8b",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:24:35Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose goose2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_goose2_p07-packet-arrays.go": "dace79398b966948b1e8aea344424520313cb2e5b4c37c7f75984a0766441c9a",
+    "internal/codegen/goose2/runtime/slot_p07-packet-arrays.goose": "b33da983d878ce19b1afdc4bf3d42281e5f5f27f285ca77a5ad692d25e394b4b",
+    "internal/codegen/goose2/slot_p07-packet-arrays.go": "13bf5efb448876073276662b701dbebfe541ebbdba25318d7aec46ce39ddd660",
+    "internal/codegen/goose2/slot_p07-packet-arrays_test.go": "6474e0d432a4c9d004983b47451a38ae128f3780fc5f423bbd9f06cb6cc93c7e"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/goose2/runtime/slot_p07-packet-arrays.goose",
+    "op": "flip-comparison",
+    "line": 24,
+    "diff": "line 24: while i < n { -> while i <= n {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 24,
+      "before": "while i < n {",
+      "after": "while i <= n {",
+      "start": 12,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "1",
+    "detail": "case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/goose2/runtime/slot_p07-packet-arrays.goose",
+      "op": "flip-comparison",
+      "diff": "line 24: while i < n { -> while i <= n {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P07PacketArrays",
+      "seconds": 20.3
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 20.3,
+  "verdict": {
+    "card": "goose2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 21,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P07PacketArrays",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
+      },
+      {
+        "case": "case-0008",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 35, \"bytes\": \"68e2fd0604\"}} got {\"ok\": true, \"value\": {\"bytes\": \"d0c4eb1b10\", \"bits\": 35}} | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
+      },
+      {
+        "case": "case-0010",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
+      },
+      {
+        "case": "case-0012",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 51, \"bytes\": \"3955390fbf5302\"}} got {\"ok\": true, \"value\": {\"bytes\": \"71aae23cdc9d12\", \"bits\": 51}} | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Goose2_P07PacketArrays\n=== PAUSE TestSlot_Goose2_P07PacketArrays\n=== RUN   TestSlot_Goose2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Goose2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Goose2_P07PacketArrays\n=== CONT  TestSlot_Goose2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Goose2_P07PacketArraysNegativeControl (0.01s)\n=== NAME  TestSlot_Goose2_P07PacketArrays\n    slot_p07-packet-arrays_test.go:156: output missing \"fixed_encode 0 64 0100020003000400\":\n        fixed_encode 0 64 010004000c00200000\n        fixed_decode 3 0 []\n        counted_encode 0 35 1000400000\n        counted_decode 0 35 [2, 8]\n        counted_zero 0 3 00\n        counted_short 5 0\n        spare_count 4 0 []\n        fixed_wrong_count 5 0\n        counted_below 5 0\n        counted_above 5 0\n        element_out_of_range 5 0\n        past_end 1 0\n        trailing_data 3 0\n        nonzero_padding 2 0\n--- FAIL: TestSlot_Goose2_P07PacketArrays (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.024s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=1 case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 35, \"bytes\": \"68e2fd0604\"}} got {\"ok\": true, \"value\": {\"bytes\": \"d0c4eb1b10\", \"bits\": 35}} | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0009: exit=0 ok\ncase-0010: exit=1 case exited nonzero | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 51, \"bytes\": \"3955390fbf5302\"}} got {\"ok\": true, \"value\": {\"bytes\": \"71aae23cdc9d12\", \"bits\": 51}} | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\n{\"card\": \"goose2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P07PacketArrays\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

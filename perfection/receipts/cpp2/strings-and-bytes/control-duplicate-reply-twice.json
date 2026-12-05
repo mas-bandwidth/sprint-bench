@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "cpp2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "04f9538f5ff6c709c4c4849acdb1ef5d8434ed4223fba6e703067caeff7d19c1",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "e5aafc6328eb894739242c8923a6a9cdcf8bf40cd89d9ceda2d79d38a53baa1f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:04:59Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose cpp2/strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_cpp2_p06-strings-bytes.go": "e3b3a65d7da4c01f1107e35ed721adf0c20da28fc92d20f6bbf3cdf52b23f3c4",
+    "internal/codegen/cpp2/runtime/slot_p06-strings-bytes.hpp": "928b305ae62911c62a0b53a291b022e2e0f4e6fe589c10777af3c75531e14c36",
+    "internal/codegen/cpp2/slot_p06-strings-bytes.go": "8470005cec624b9925d8b80b8785a3533217bb664f68cbcf4260ed5dc27f3404",
+    "internal/codegen/cpp2/slot_p06-strings-bytes_test.go": "5d3edf3419257b058a7c8bcf0e1ef0ea904cf4338fbfdbc951c260a5c4e42505"
+  },
+  "control": "twice",
+  "transform": "twice: the driver's own complete record written twice",
+  "edited_file": "internal/codegen/cpp2/runtime/slot_p06-strings-bytes.hpp",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 11 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 13.0,
+  "verdict": {
+    "card": "cpp2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 19,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 11 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0006",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0007",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 12,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== RUN   TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n=== CONT  TestSlot_Cpp2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Cpp2_P06StringsBytes (0.87s)\n--- PASS: TestSlot_Cpp2_P06StringsBytesNegativeControl (0.87s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.873s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 11 more printed more than one record\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 11 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

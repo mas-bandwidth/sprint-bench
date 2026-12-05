@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "js2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "21671e1f420a28362a94e6a5a5eadebae85d07ba9e2b5157d9fe1aec0df7318b",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "38ed0109825446bbc3db8c04f6139a4e5973f67563ef4540d6900ebeb167b808",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:34:45Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose js2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_js2_t04-table-strings-bytes.go": "5a78efb845d1e9d9ffdcbb7b43612b20f7aa9c5b098ffe3c0dab0f09ddc74441",
+    "internal/codegen/js2/runtime/slot_t04-table-strings-bytes.mjs": "df2f34e2e06a4da63b4598ddea36db758c481855d3a5dcf35eaa0cfddb98016f",
+    "internal/codegen/js2/slot_t04-table-strings-bytes.go": "9e07f207ad8b5f3ad5961db20c2efb1ed337578215df3da791f7f803fca777ff",
+    "internal/codegen/js2/slot_t04-table-strings-bytes_test.go": "95b76e47bfaafaf40a7022f2f2f5a5186b04fe2acdb3b4172363091199a7b79d"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 10.4,
+  "verdict": {
+    "card": "js2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 5,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Js2_T04TableStringsBytes\n=== PAUSE TestSlot_Js2_T04TableStringsBytes\n=== RUN   TestSlot_Js2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Js2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Js2_T04TableStringsBytes\n=== CONT  TestSlot_Js2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Js2_T04TableStringsBytesNegativeControl (0.04s)\n--- PASS: TestSlot_Js2_T04TableStringsBytes (0.05s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.050s\nREFEREE_VERDICT=green\n{\"card\": \"js2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

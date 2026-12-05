@@ -6,20 +6,20 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "a30f2e6b15e8203fdd41560698fc828a67a909394bd3c4d05d6a3d311373ce33",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:00:04Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:13:06Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/floats-and-compressed-floats <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 7.2,
+  "seconds": 6.9,
   "verdict": {
     "card": "goose2/floats-and-compressed-floats",
     "slot": "p04-floats-compressed",
@@ -31,7 +31,7 @@
     "cases": 20,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P04FloatsCompressed, TestSlot_Goose2_P04FloatsCompressedNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -80,6 +80,6 @@
     "build": "1 | stderr: ...  in fn main() instantiated from driver.goose:110"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Goose2_P04FloatsCompressed\n=== PAUSE TestSlot_Goose2_P04FloatsCompressed\n=== RUN   TestSlot_Goose2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Goose2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Goose2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:9: unimplemented: goose2-p04-floats-compressed\n--- FAIL: TestSlot_Goose2_P04FloatsCompressed (0.00s)\n=== CONT  TestSlot_Goose2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:14: unimplemented: goose2-p04-floats-compressed\n--- FAIL: TestSlot_Goose2_P04FloatsCompressedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...  in fn main() instantiated from driver.goose:110\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\nbuild exited 1:\nparsed ok: 0 top-level declarations, 1 file(s)\ntypechecked ok: 0 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nparsed ok: 168 top-level declarations, 4 file(s)\ndriver.goose:130: error: unknown function: p04_float64_decode\n                let s, b = p04_float64_decode(raw[..]);\n  in fn main() instantiated from driver.goose:110\n\n{\"card\": \"goose2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P04FloatsCompressed, TestSlot_Goose2_P04FloatsCompressedNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P04FloatsCompressed\n=== PAUSE TestSlot_Goose2_P04FloatsCompressed\n=== RUN   TestSlot_Goose2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Goose2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Goose2_P04FloatsCompressed\n=== CONT  TestSlot_Goose2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:14: unimplemented: goose2-p04-floats-compressed\n--- FAIL: TestSlot_Goose2_P04FloatsCompressedNegativeControl (0.00s)\n=== NAME  TestSlot_Goose2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:9: unimplemented: goose2-p04-floats-compressed\n--- FAIL: TestSlot_Goose2_P04FloatsCompressed (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.008s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...  in fn main() instantiated from driver.goose:110\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\nbuild exited 1:\nparsed ok: 0 top-level declarations, 1 file(s)\ntypechecked ok: 0 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nparsed ok: 168 top-level declarations, 4 file(s)\ndriver.goose:130: error: unknown function: p04_float64_decode\n                let s, b = p04_float64_decode(raw[..]);\n  in fn main() instantiated from driver.goose:110\n\n{\"card\": \"goose2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P04FloatsCompressed, TestSlot_Goose2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

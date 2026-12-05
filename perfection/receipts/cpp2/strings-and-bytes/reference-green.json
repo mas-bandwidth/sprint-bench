@@ -6,13 +6,13 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "04f9538f5ff6c709c4c4849acdb1ef5d8434ed4223fba6e703067caeff7d19c1",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "e5aafc6328eb894739242c8923a6a9cdcf8bf40cd89d9ceda2d79d38a53baa1f",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:09:20Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:01:20Z",
+  "checkout": "9ffbd4a01d1665117b5a57d3dbaa1df2b344c273",
   "command": "./run.sh --diagnose cpp2/strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p06-strings-bytes",
   "submitted": {
@@ -25,7 +25,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 14.5,
+  "seconds": 12.1,
   "verdict": {
     "card": "cpp2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -37,7 +37,7 @@
     "cases": 19,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,6 +45,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== RUN   TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n=== CONT  TestSlot_Cpp2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Cpp2_P06StringsBytesNegativeControl (0.90s)\n--- PASS: TestSlot_Cpp2_P06StringsBytes (0.94s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.948s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== RUN   TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n=== CONT  TestSlot_Cpp2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Cpp2_P06StringsBytesNegativeControl (1.03s)\n--- PASS: TestSlot_Cpp2_P06StringsBytes (1.06s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.067s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

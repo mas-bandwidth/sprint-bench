@@ -6,13 +6,13 @@
   "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
   "brief_sha256": "77442ab5f4da4b7c1d836581d50a70294fbbcbb62ab54cc2ab147356050694e2",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "470c6948fa9bc3dc2ba69788f1cbe3cccaf0ac2f776cb4f0df816baf9344e906",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:18:42Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:06:18Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose go2/integer-bits <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p02-int-bits",
   "submitted": {
@@ -23,12 +23,13 @@
     "internal/codegen/go2/slot_p02-int-bits_test.go": "7b10c799fe4fb626cdd563dedc163d8286ed417fe2f959c631687441c3085871"
   },
   "control": "exit0",
+  "transform": "exit0",
   "edited_file": "internal/codegen/go2/runtime/slot_p02-int-bits.go",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold",
-  "matches_bar": false,
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 5 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
   "exit": 1,
-  "seconds": 15.9,
+  "seconds": 11.4,
   "verdict": {
     "card": "go2/integer-bits",
     "slot": "p02-int-bits",
@@ -36,49 +37,49 @@
     "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
     "gate_exit": 0,
     "gate": "pass",
-    "referee": "red",
+    "referee": "hold",
     "cases": 6,
-    "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 5 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       }
     ],
     "named_cases": 6,
     "build": null
   },
-  "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Go2_P02IntBits\n=== PAUSE TestSlot_Go2_P02IntBits\n=== RUN   TestSlot_Go2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Go2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Go2_P02IntBits\n=== CONT  TestSlot_Go2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Go2_P02IntBitsNegativeControl (0.24s)\n--- PASS: TestSlot_Go2_P02IntBits (0.51s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.518s\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\n{\"card\": \"go2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Go2_P02IntBits\n=== PAUSE TestSlot_Go2_P02IntBits\n=== RUN   TestSlot_Go2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Go2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Go2_P02IntBits\n=== CONT  TestSlot_Go2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Go2_P02IntBitsNegativeControl (0.20s)\n--- PASS: TestSlot_Go2_P02IntBits (0.41s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.412s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 5 more printed no record\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"go2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 5 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

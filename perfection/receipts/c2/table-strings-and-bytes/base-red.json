@@ -6,20 +6,20 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "096bf1e394c2ade8a4f61b0efcf08d4527410b15490210229fa549da42f27fff",
   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T01:50:27Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:57:20Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/table-strings-and-bytes <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 7.0,
+  "seconds": 5.7,
   "verdict": {
     "card": "c2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -31,7 +31,7 @@
     "cases": 5,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_C2_T04TableStringsBytes, TestSlot_C2_T04TableStringsBytesNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -65,6 +65,6 @@
     "build": "1 | stderr: ...      |                         ^~~~~~~~"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_C2_T04TableStringsBytes\n=== PAUSE TestSlot_C2_T04TableStringsBytes\n=== RUN   TestSlot_C2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_C2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_C2_T04TableStringsBytes\n=== CONT  TestSlot_C2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:17: unimplemented: c2-t04-table-strings-bytes\n--- FAIL: TestSlot_C2_T04TableStringsBytesNegativeControl (0.00s)\n=== NAME  TestSlot_C2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:12: unimplemented: c2-t04-table-strings-bytes\n--- FAIL: TestSlot_C2_T04TableStringsBytes (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...      |                         ^~~~~~~~\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\nbuild exited 1:\ndriver.c: In function \u2018main\u2019:\n<command-line>: error: implicit declaration of function \u2018c2_t04_run\u2019 [-Wimplicit-function-declaration]\ndriver.c:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n<command-line>: error: initialization of \u2018const char *\u2019 from \u2018int\u2019 makes pointer from integer without a cast [-Wint-conversion]\ndriver.c:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n\n{\"card\": \"c2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_T04TableStringsBytes, TestSlot_C2_T04TableStringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_T04TableStringsBytes\n=== PAUSE TestSlot_C2_T04TableStringsBytes\n=== RUN   TestSlot_C2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_C2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_C2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:12: unimplemented: c2-t04-table-strings-bytes\n--- FAIL: TestSlot_C2_T04TableStringsBytes (0.00s)\n=== CONT  TestSlot_C2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:17: unimplemented: c2-t04-table-strings-bytes\n--- FAIL: TestSlot_C2_T04TableStringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...      |                         ^~~~~~~~\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\nbuild exited 1:\ndriver.c: In function \u2018main\u2019:\n<command-line>: error: implicit declaration of function \u2018c2_t04_run\u2019 [-Wimplicit-function-declaration]\ndriver.c:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n<command-line>: error: initialization of \u2018const char *\u2019 from \u2018int\u2019 makes pointer from integer without a cast [-Wint-conversion]\ndriver.c:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n\n{\"card\": \"c2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_T04TableStringsBytes, TestSlot_C2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

@@ -1,0 +1,108 @@
+{
+  "receipt": "mutant-red",
+  "card": "java2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "e12453e4c245794b73f28af2a1486c19bb94b6a0af1c9c5da06ebc4c9fdf244d",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "c11be0d9d325da3b03354e67dfc6bf9799ccf98616b0a9936d2cf516d3c0b807",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:32:35Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose java2/strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_java2_p06-strings-bytes.go": "1fa49528e46a38fbb520efd1211f3240b6b92e656e1cf6a0eb9505d860237ad2",
+    "internal/codegen/java2/runtime/slot_p06-strings-bytes.java": "4ce6cbb15528bc54bfc61c7c0b32bf019d7cb3ed2aa16997499958a12bc8506f",
+    "internal/codegen/java2/slot_p06-strings-bytes.go": "a7d3436c7acb7ced08899557ac1f57acbb8afbfaccef3c43921f518d22740891",
+    "internal/codegen/java2/slot_p06-strings-bytes_test.go": "be19dbe4890c41659b5f71f4797b0c2f518963c54420541281464df64bffe9f8"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/java2/runtime/slot_p06-strings-bytes.java",
+    "op": "flip-equality",
+    "line": 40,
+    "diff": "line 40: if (rem != 0) { -> if (rem == 0) {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 40,
+      "before": "if (rem != 0) {",
+      "after": "if (rem == 0) {",
+      "start": 16,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/java2/runtime/slot_p06-strings-bytes.java",
+      "op": "flip-comparison",
+      "diff": "line 30: if (pos + lengthBits > totalBits) { -> if (pos + lengthBits >= totalBits) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Java2_P06StringsBytes",
+      "seconds": 13.5
+    },
+    {
+      "file": "internal/codegen/java2/runtime/slot_p06-strings-bytes.java",
+      "op": "flip-equality",
+      "diff": "line 40: if (rem != 0) { -> if (rem == 0) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Java2_P06StringsBytes, TestSlot_Java2_P06StringsBytesNegativeControl",
+      "seconds": 14.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 14.9,
+  "verdict": {
+    "card": "java2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 19,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Java2_P06StringsBytes, TestSlot_Java2_P06StringsBytesNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Java2_P06StringsBytes\n=== PAUSE TestSlot_Java2_P06StringsBytes\n=== RUN   TestSlot_Java2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Java2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Java2_P06StringsBytes\n=== CONT  TestSlot_Java2_P06StringsBytesNegativeControl\n=== NAME  TestSlot_Java2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:298: java failed: exit status 1\n        Exception in thread \"main\" java.lang.RuntimeException: decode refused 4: A|1|15|06676f6c64656e|676f6c64656e|56\n        \tat schema.SlotMain.expectAccept(SlotMain.java:34)\n        \tat schema.SlotMain.main(SlotMain.java:9)\n--- FAIL: TestSlot_Java2_P06StringsBytes (0.70s)\n=== NAME  TestSlot_Java2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:335: java failed: exit status 1\n        Exception in thread \"main\" java.lang.RuntimeException: negative control good copy refused 6\n        \tat schema.SlotMain.expectNegativeControl(SlotMain.java:89)\n        \tat schema.SlotMain.main(SlotMain.java:15)\n--- FAIL: TestSlot_Java2_P06StringsBytesNegativeControl (0.72s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.723s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\n{\"card\": \"java2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_P06StringsBytes, TestSlot_Java2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

@@ -6,13 +6,13 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "1fc088fd32ebd719007cde654cc628de68115f3230c8a0f74a664b6db7a896ac",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "2f3b47c1e600466a6c30794d6554cec83584f7ef4927cbd3ff41c4883088a5e6",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:23:28Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:13:03Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/packet-structs-and-unions <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p08-packet-structs-unions",
   "submitted": {
@@ -22,12 +22,13 @@
     "internal/codegen/goose2/slot_p08-packet-structs-unions_test.go": "753f6f6a1321a1b4c94de6f43ac6353ca8d8fea92b8f5985edc9353732e8eca6"
   },
   "control": "exit0",
+  "transform": "exit0",
   "edited_file": "internal/codegen/goose2/runtime/slot_p08-packet-structs-unions.goose",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 bas); cause: referee: case-0000: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 ",
-  "bar_asks": "hold",
-  "matches_bar": false,
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 15 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
   "exit": 1,
-  "seconds": 22.5,
+  "seconds": 14.0,
   "verdict": {
     "card": "goose2/packet-structs-and-unions",
     "slot": "p08-packet-structs-unions",
@@ -35,59 +36,59 @@
     "base": "e35229aaec013b5878b1445d450708ff95cf1378",
     "gate_exit": 0,
     "gate": "pass",
-    "referee": "red",
+    "referee": "hold",
     "cases": 16,
-    "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 sl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 15 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       },
       {
         "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks"
       }
     ],
     "named_cases": 16,
     "build": null
   },
-  "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Goose2_P08PacketStructsUnions\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnions\n=== RUN   TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Goose2_P08PacketStructsUnions\n=== CONT  TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Goose2_P08PacketStructsUnionsNegativeControl (0.02s)\n--- PASS: TestSlot_Goose2_P08PacketStructsUnions (0.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.045s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0001: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0002: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0003: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0004: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0005: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0006: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0007: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0008: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0009: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0010: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0011: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0012: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0013: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0014: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0015: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\n{\"card\": \"goose2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 sl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P08PacketStructsUnions\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnions\n=== RUN   TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Goose2_P08PacketStructsUnions\n=== CONT  TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Goose2_P08PacketStructsUnionsNegativeControl (0.02s)\n--- PASS: TestSlot_Goose2_P08PacketStructsUnions (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.034s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 15 more printed no record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0001: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0002: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0003: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0004: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0005: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0006: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0007: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0008: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0009: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0010: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0011: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0012: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0013: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0014: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\ncase-0015: exit=90 missing-output: the driver exited 0 with no record | stderr: ...k: 106 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 11 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 21/30 index and 10/11 slice checks\n{\"card\": \"goose2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 15 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

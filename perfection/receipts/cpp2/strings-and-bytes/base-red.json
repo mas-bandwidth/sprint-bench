@@ -6,20 +6,20 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "04f9538f5ff6c709c4c4849acdb1ef5d8434ed4223fba6e703067caeff7d19c1",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T01:50:52Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:01:08Z",
+  "checkout": "9ffbd4a01d1665117b5a57d3dbaa1df2b344c273",
   "command": "./run.sh --diagnose cpp2/strings-and-bytes <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 11.9,
+  "seconds": 7.5,
   "verdict": {
     "card": "cpp2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -31,7 +31,7 @@
     "cases": 19,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P06StringsBytes, TestSlot_Cpp2_P06StringsBytesNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -80,6 +80,6 @@
     "build": "1 | stderr: ...collect2: error: ld returned 1 exit status"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== RUN   TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:11: unimplemented: cpp2-p06-strings-bytes\n--- FAIL: TestSlot_Cpp2_P06StringsBytes (0.00s)\n=== CONT  TestSlot_Cpp2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:18: unimplemented: cpp2-p06-strings-bytes\n--- FAIL: TestSlot_Cpp2_P06StringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.035s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\nbuild exited 1:\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccPcJbG5.o: in function `main':\ndriver.cpp:(.text+0x55c): undefined reference to `p06_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.cpp:(.text+0x654): undefined reference to `p06_encode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P06StringsBytes, TestSlot_Cpp2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== RUN   TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Cpp2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:11: unimplemented: cpp2-p06-strings-bytes\n--- FAIL: TestSlot_Cpp2_P06StringsBytes (0.00s)\n=== CONT  TestSlot_Cpp2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:18: unimplemented: cpp2-p06-strings-bytes\n--- FAIL: TestSlot_Cpp2_P06StringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\nbuild exited 1:\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccGlznXA.o: in function `main':\ndriver.cpp:(.text+0x55c): undefined reference to `p06_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.cpp:(.text+0x654): undefined reference to `p06_encode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P06StringsBytes, TestSlot_Cpp2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

@@ -6,13 +6,13 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "1fc088fd32ebd719007cde654cc628de68115f3230c8a0f74a664b6db7a896ac",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "2f3b47c1e600466a6c30794d6554cec83584f7ef4927cbd3ff41c4883088a5e6",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:22:45Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:12:35Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/packet-structs-and-unions <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p08-packet-structs-unions",
   "submitted": {
@@ -25,7 +25,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 35.9,
+  "seconds": 13.5,
   "verdict": {
     "card": "goose2/packet-structs-and-unions",
     "slot": "p08-packet-structs-unions",
@@ -37,7 +37,7 @@
     "cases": 16,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,6 +45,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Goose2_P08PacketStructsUnions\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnions\n=== RUN   TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Goose2_P08PacketStructsUnions\n=== CONT  TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Goose2_P08PacketStructsUnions (0.10s)\n--- PASS: TestSlot_Goose2_P08PacketStructsUnionsNegativeControl (0.15s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.164s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P08PacketStructsUnions\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnions\n=== RUN   TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Goose2_P08PacketStructsUnions\n=== CONT  TestSlot_Goose2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Goose2_P08PacketStructsUnionsNegativeControl (0.02s)\n--- PASS: TestSlot_Goose2_P08PacketStructsUnions (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.032s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

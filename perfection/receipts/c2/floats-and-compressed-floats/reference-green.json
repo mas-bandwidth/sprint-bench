@@ -6,13 +6,13 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "27b2b74e2aecf99961531df0cc666f933184c54c6d07d6fec27f968791cc9ead",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "666cf250a606f8a4221e96bd11d027e54c42cd881afd8d63562d65cef93915fb",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:05:52Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:55:40Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/floats-and-compressed-floats <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p04-floats-compressed",
   "submitted": {
@@ -25,7 +25,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 14.8,
+  "seconds": 11.4,
   "verdict": {
     "card": "c2/floats-and-compressed-floats",
     "slot": "p04-floats-compressed",
@@ -37,7 +37,7 @@
     "cases": 20,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,6 +45,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== RUN   TestSlot_C2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_C2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_C2_P04FloatsCompressed\n=== CONT  TestSlot_C2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_C2_P04FloatsCompressedNegativeControl (0.08s)\n--- PASS: TestSlot_C2_P04FloatsCompressed (0.15s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.178s\nREFEREE_VERDICT=green\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== RUN   TestSlot_C2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_C2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_C2_P04FloatsCompressed\n=== CONT  TestSlot_C2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_C2_P04FloatsCompressedNegativeControl (0.05s)\n--- PASS: TestSlot_C2_P04FloatsCompressed (0.09s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.096s\nREFEREE_VERDICT=green\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

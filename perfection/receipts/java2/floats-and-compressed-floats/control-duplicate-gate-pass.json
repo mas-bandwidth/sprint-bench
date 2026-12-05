@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "java2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "0930ce920adb5694b32da84adba390d08c32ea1c7a278bc5bcd84bb864a31bde",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "d1696b34054347e0c2ce16d5d270eb8ab55294b8c3e6993be41390b960003a1e",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:30:13Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose java2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_java2_p04-floats-compressed.go": "32b154abb559f8fe65215a85a131c34d8a5ac2ea8b578ffa2716932ed1b083fb",
+    "internal/codegen/java2/runtime/slot_p04-floats-compressed.java": "5377c94fecf0c55606afe0434386105225bb09256cdc7600c05be84aa9a69e2d",
+    "internal/codegen/java2/slot_p04-floats-compressed.go": "6a2c530d49c3d7137a73d8b2fbc2d290d3e45656c8ee358e289a8cfd504a84c9",
+    "internal/codegen/java2/slot_p04-floats-compressed_test.go": "0214ddd5f95242921fd50f0fb5bb5474bfe74edb4bef8ff95fa6e0bbe77bb226"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/java2/slot_p04-floats-compressed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Java2_P04FloatsCompressed has 2 terminal results",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 18.9,
+  "verdict": {
+    "card": "java2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "TestSlot_Java2_P04FloatsCompressed has 2 terminal results",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Java2_P04FloatsCompressed\n--- PASS: TestSlot_Java2_P04FloatsCompressed (0.00s)\n=== PAUSE TestSlot_Java2_P04FloatsCompressed\n=== RUN   TestSlot_Java2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Java2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Java2_P04FloatsCompressed\n=== CONT  TestSlot_Java2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Java2_P04FloatsCompressedNegativeControl (0.67s)\n--- PASS: TestSlot_Java2_P04FloatsCompressed (0.77s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.768s\nREFEREE_VERDICT=green\n{\"card\": \"java2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"TestSlot_Java2_P04FloatsCompressed has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

@@ -6,13 +6,13 @@
   "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
   "brief_sha256": "9c789ed7e5c9eac678531a3c4f8600105e1723909cc6dc2dad5fea480dc7c854",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "9b4201fcf2e3e0cf2fd81fa1d921da86d26406bcd0b6fd0d455f4d5fd66db5f9",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:19:54Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:07:13Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose go2/floats-and-compressed-floats <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p04-floats-compressed",
   "submitted": {
@@ -55,7 +55,7 @@
       "red_kind": "case-exit",
       "named": "case-0008",
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed",
-      "seconds": 25.6
+      "seconds": 15.2
     },
     {
       "file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
@@ -67,7 +67,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed",
-      "seconds": 22.2
+      "seconds": 14.8
     },
     {
       "file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
@@ -79,7 +79,7 @@
       "red_kind": "case-exit",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed",
-      "seconds": 19.5
+      "seconds": 14.7
     },
     {
       "file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
@@ -91,7 +91,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 20.7
+      "seconds": 14.8
     },
     {
       "file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
@@ -103,7 +103,7 @@
       "red_kind": "case-exit",
       "named": "case-0009",
       "cause": "referee: case-0009: exit=1 case exited nonzero",
-      "seconds": 19.3
+      "seconds": 15.3
     },
     {
       "file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
@@ -115,13 +115,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0002",
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed",
-      "seconds": 19.3
+      "seconds": 14.2
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 19.3,
+  "seconds": 14.2,
   "verdict": {
     "card": "go2/floats-and-compressed-floats",
     "slot": "p04-floats-compressed",
@@ -133,7 +133,7 @@
     "cases": 20,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -152,6 +152,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "y (0.00s)\n                oracle_test.go:180: double-high-half-only: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-smallest-positive-denormal (0.00s)\n                oracle_test.go:180: double-smallest-positive-denormal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-largest-denormal (0.00s)\n                oracle_test.go:180: double-largest-denormal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-negative-denormal (0.00s)\n                oracle_test.go:180: double-negative-denormal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-smallest-positive-normal (0.00s)\n                oracle_test.go:180: double-smallest-positive-normal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-largest-finite (0.00s)\n                oracle_test.go:180: double-largest-finite: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-most-negative-finite (0.00s)\n                oracle_test.go:180: double-most-negative-finite: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-positive-infinity (0.00s)\n                oracle_test.go:175: double-refuse-positive-infinity: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-negative-infinity (0.00s)\n                oracle_test.go:175: double-refuse-negative-infinity: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-quiet-nan (0.00s)\n                oracle_test.go:175: double-refuse-quiet-nan: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-negative-quiet-nan (0.00s)\n                oracle_test.go:175: double-refuse-negative-quiet-nan: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-signaling-nan (0.00s)\n                oracle_test.go:175: double-refuse-signaling-nan: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-nan-with-payload (0.00s)\n                oracle_test.go:175: double-refuse-nan-with-payload: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-negative-nan-all-payload-bits (0.00s)\n                oracle_test.go:175: double-refuse-negative-nan-all-payload-bits: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-nan-payload-in-low-group-only (0.00s)\n                oracle_test.go:175: double-refuse-nan-payload-in-low-group-only: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-high-half-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-high-half-snan-shaped: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-high-half-snan-shaped-low-half-zero (0.00s)\n                oracle_test.go:180: double-finite-high-half-snan-shaped-low-half-zero: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-low-half-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-low-half-snan-shaped: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-both-halves-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-both-halves-snan-shaped: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-negative-both-halves-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-negative-both-halves-snan-shaped: refused \"past_end\"\n        FAIL\n        FAIL\ttrial\t0.006s\n        FAIL\n--- FAIL: TestSlot_Go2_P04FloatsCompressed (0.63s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.636s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"c004000000000000\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"41cd6f34588fcd6e\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0013: exit=0 ok\n{\"card\": \"go2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "y (0.00s)\n                oracle_test.go:180: double-high-half-only: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-smallest-positive-denormal (0.00s)\n                oracle_test.go:180: double-smallest-positive-denormal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-largest-denormal (0.00s)\n                oracle_test.go:180: double-largest-denormal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-negative-denormal (0.00s)\n                oracle_test.go:180: double-negative-denormal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-smallest-positive-normal (0.00s)\n                oracle_test.go:180: double-smallest-positive-normal: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-largest-finite (0.00s)\n                oracle_test.go:180: double-largest-finite: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-most-negative-finite (0.00s)\n                oracle_test.go:180: double-most-negative-finite: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-positive-infinity (0.00s)\n                oracle_test.go:175: double-refuse-positive-infinity: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-negative-infinity (0.00s)\n                oracle_test.go:175: double-refuse-negative-infinity: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-quiet-nan (0.00s)\n                oracle_test.go:175: double-refuse-quiet-nan: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-negative-quiet-nan (0.00s)\n                oracle_test.go:175: double-refuse-negative-quiet-nan: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-signaling-nan (0.00s)\n                oracle_test.go:175: double-refuse-signaling-nan: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-nan-with-payload (0.00s)\n                oracle_test.go:175: double-refuse-nan-with-payload: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-negative-nan-all-payload-bits (0.00s)\n                oracle_test.go:175: double-refuse-negative-nan-all-payload-bits: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-refuse-nan-payload-in-low-group-only (0.00s)\n                oracle_test.go:175: double-refuse-nan-payload-in-low-group-only: reason \"past_end\", want \"non_finite_float\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-high-half-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-high-half-snan-shaped: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-high-half-snan-shaped-low-half-zero (0.00s)\n                oracle_test.go:180: double-finite-high-half-snan-shaped-low-half-zero: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-low-half-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-low-half-snan-shaped: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-both-halves-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-both-halves-snan-shaped: refused \"past_end\"\n            --- FAIL: TestStandaloneFloatDouble/double/double-finite-negative-both-halves-snan-shaped (0.00s)\n                oracle_test.go:180: double-finite-negative-both-halves-snan-shaped: refused \"past_end\"\n        FAIL\n        FAIL\ttrial\t0.003s\n        FAIL\n--- FAIL: TestSlot_Go2_P04FloatsCompressed (0.41s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.411s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"c004000000000000\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"41cd6f34588fcd6e\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0013: exit=0 ok\n{\"card\": \"go2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P04FloatsCompressed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

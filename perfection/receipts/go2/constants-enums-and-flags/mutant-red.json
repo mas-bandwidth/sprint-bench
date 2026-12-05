@@ -6,13 +6,13 @@
   "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
   "brief_sha256": "718bdcdd231e8e8d49eb96886fb3e5da33b2535023757ca09c0cf7c4ded0b67b",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:18:13Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:05:17Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
   "submitted": {
@@ -55,13 +55,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P01ConstEnumFlags",
-      "seconds": 26.4
+      "seconds": 15.1
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 26.4,
+  "seconds": 15.1,
   "verdict": {
     "card": "go2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -73,7 +73,7 @@
     "cases": 16,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Go2_P01ConstEnumFlags",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -102,6 +102,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== RUN   TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Go2_P01ConstEnumFlagsNegativeControl (0.57s)\n=== NAME  TestSlot_Go2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:193: standalone go test failed: exit status 1\n        --- FAIL: TestRunVectors (0.00s)\n            driver_test.go:17: run = \"ok 13 050000\", want \"ok 13 0500\"\n        FAIL\n        FAIL\ttrial\t0.002s\n        FAIL\n--- FAIL: TestSlot_Go2_P01ConstEnumFlags (0.57s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.576s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"05c900\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"05c900\",\"bits\":13}}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"05da00\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"05da00\",\"bits\":13}}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"05a800\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"05a800\",\"bits\":13}}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"85f800\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"85f800\",\"bits\":13}}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P01ConstEnumFlags\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== RUN   TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== NAME  TestSlot_Go2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:193: standalone go test failed: exit status 1\n        --- FAIL: TestRunVectors (0.00s)\n            driver_test.go:17: run = \"ok 13 050000\", want \"ok 13 0500\"\n        FAIL\n        FAIL\ttrial\t0.002s\n        FAIL\n--- FAIL: TestSlot_Go2_P01ConstEnumFlags (0.41s)\n--- PASS: TestSlot_Go2_P01ConstEnumFlagsNegativeControl (0.42s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.420s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"05c900\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"05c900\",\"bits\":13}}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"05da00\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"05da00\",\"bits\":13}}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"05a800\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"05a800\",\"bits\":13}}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": true, \"value\": {\"bytes\": \"85f800\", \"bits\": 13}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"85f800\",\"bits\":13}}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P01ConstEnumFlags\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

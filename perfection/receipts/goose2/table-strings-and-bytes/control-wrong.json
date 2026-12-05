@@ -1,0 +1,124 @@
+{
+  "receipt": "control-wrong",
+  "card": "goose2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a436103c8ea339c671eb93b57108a2c912cd54e310573af809262524cbd1b147",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "15ba9569c48403f7c48f5152faa626eb69d6e413cd055d55555a2fdd556004fd",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:27:13Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose goose2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_goose2_t04-table-strings-bytes.go": "231f486d07cf6b8c44b87ac98142aba70d86502e31c9fc073331e33de0d1184b",
+    "internal/codegen/goose2/runtime/slot_t04-table-strings-bytes.goose": "c365ff9914783375f4a15cd1d98c69ae4e1f1bc1bfce56ce55bc677862395599",
+    "internal/codegen/goose2/slot_t04-table-strings-bytes.go": "6063add8621f76bc3821d988ac3ad5cb3b0217f0ce7a711d9fd2001224fe113d",
+    "internal/codegen/goose2/slot_t04-table-strings-bytes_test.go": "d13894a4ead5818bcec08066682c8644ef144d998fd0b0704e64261b05084b9f"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/goose2/runtime/slot_t04-table-strings-bytes.goose",
+    "op": "flip-equality",
+    "line": 9,
+    "diff": "line 9: if a.len != b.len { return false; } -> if a.len == b.len { return false; }",
+    "edit": {
+      "op": "flip-equality",
+      "line": 9,
+      "before": "if a.len != b.len { return false; }",
+      "after": "if a.len == b.len { return false; }",
+      "start": 13,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/goose2/runtime/slot_t04-table-strings-bytes.goose",
+      "op": "flip-comparison",
+      "diff": "line 11: while i < a.len { -> while i <= a.len {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T04TableStringsBytes, TestSlot_Goose2_T04TableStringsBytesNegativeControl",
+      "seconds": 9.4
+    },
+    {
+      "file": "internal/codegen/goose2/runtime/slot_t04-table-strings-bytes.goose",
+      "op": "flip-equality",
+      "diff": "line 9: if a.len != b.len { return false; } -> if a.len == b.len { return false; }",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T04TableStringsBytes, TestSlot_Goose2_T04TableStringsBytesNegativeControl",
+      "seconds": 9.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 9.9,
+  "verdict": {
+    "card": "goose2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T04TableStringsBytes, TestSlot_Goose2_T04TableStringsBytesNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 r"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Goose2_T04TableStringsBytes\n=== PAUSE TestSlot_Goose2_T04TableStringsBytes\n=== RUN   TestSlot_Goose2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_T04TableStringsBytes\n=== CONT  TestSlot_Goose2_T04TableStringsBytesNegativeControl\n=== NAME  TestSlot_Goose2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:106: missing \"empty_encode true 26 ok 80 01000000000000000000\\n\" in output:\n        empty_encode true 20 refuse invalid_value\n        empty_decode true 20 refuse invalid_value\n        nondefault_encode true 20 refuse invalid_value\n        nondefault_decode true 20 refuse invalid_value\n        title24_encode true 20 refuse invalid_value\n        title24_decode true 20 refuse invalid_value\n        payload24_encode true 20 refuse invalid_value\n        payload24_decode true 20 refuse invalid_value\n        seq1000_encode true 20 refuse invalid_value\n        seq1000_decode true 20 refuse invalid_value\n        oversized_title true 20 refuse invalid_value\n        invalid_seq true 20 refuse invalid_value\n        short_frame true 20 refuse invalid_value\n        noncanonical_len true 20 refuse invalid_value\n--- FAIL: TestSlot_Goose2_T04TableStringsBytes (0.03s)\n=== NAME  TestSlot_Goose2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:143: missing \"original true 46 ok title=s:6f616b20cf80 payload=b:00ff1a seq=7\\n\" in output:\n        original true 20 refuse invalid_value\n        zero_title true 20 refuse invalid_value\n        overlong_title true 20 refuse invalid_value\n        payload_bytes_encode true 20 refuse invalid_value\n        payload_bytes_decode true 20 refuse invalid_value\n        payload_zero_decode true 20 refuse invalid_value\n--- FAIL: TestSlot_Goose2_T04TableStringsBytesNegativeControl (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.054s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stderr: ...k: 118 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 42 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 64/84 index and 14/16 slice checks\n{\"card\": \"goose2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_T04TableStringsBytes, TestSlot_Goose2_T04TableStringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

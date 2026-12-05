@@ -1,0 +1,177 @@
+{
+  "receipt": "control-wrong",
+  "card": "go2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "d1a3e7b629b22668e146a96662fc8263b6b1a13265a6ec0fff1f80bb48d4b53f",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "31442f988cbf68e1aefce6ee7d33ab0b1e1beea5052292dbac3ba8571798d6d0",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:13:32Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_go2_t01-table-scalars.go": "6af47af9582086c7bba36c037ad38e9efbf2d771483f4fafa8a4644d85db7403",
+    "internal/codegen/go2/runtime/slot_t01-table-scalars.go": "fede57a30c4aa8635e17f0d9280d594e35589170bb20e7cedef2675ab0e7cf78",
+    "internal/codegen/go2/runtime/slot_t01-table-scalars.go.tmpl": "77e80563e1fa56a096d8a17d0db4025311bdbdccef793ccaa1157a82fd48d56c",
+    "internal/codegen/go2/slot_t01-table-scalars.go": "6835e8fc161a28840cbb3ec43a9af46f4958fe796c766ad982c1ad074f926636",
+    "internal/codegen/go2/slot_t01-table-scalars_test.go": "4ee94e7bfefd30c200721cdcac742f5138a2bb3d439c1eb607500d1cc9d0e5bb"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+    "op": "flip-equality",
+    "line": 87,
+    "diff": "line 87: if buf[i] != src[start+i] { -> if buf[i] == src[start+i] {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 87,
+      "before": "if buf[i] != src[start+i] {",
+      "after": "if buf[i] == src[start+i] {",
+      "start": 14,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "flip-comparison",
+      "diff": "line 40: for i := 0; i < len(name); i++ { -> for i := 0; i <= len(name); i++ {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars, TestSlot_Go2_T01TableScalarsNegativeControl",
+      "seconds": 11.4
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "flip-equality",
+      "diff": "line 51: if v != 0 { -> if v == 0 {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "timeout",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars, TestSlot_Go2_T01TableScalarsNegativeControl",
+      "seconds": 100.9
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "off-by-one-constant",
+      "diff": "line 17: t01AlphaDefault int16  = -7 -> t01AlphaDefault int16  = -8",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars",
+      "seconds": 11.2
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "flip-comparison",
+      "diff": "line 154: for i := 0; i < count; i++ { -> for i := 0; i <= count; i++ {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 10.2
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "flip-equality",
+      "diff": "line 72: if b&0x7e != 0 { -> if b&0x7e == 0 {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 10.7
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "off-by-one-constant",
+      "diff": "line 52: dst = append(dst, b|0x80) -> dst = append(dst, b|0x81)",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 10.8
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "flip-comparison",
+      "diff": "line 193: return int64(v.alpha) >= t01fields[0].min && int64(v.alpha) <= t01fields[0].max && -> return int64(v.alpha) >= t01fields[0].min && int64(v.alpha) < t01fields[0].max &&",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars",
+      "seconds": 10.5
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_t01-table-scalars.go",
+      "op": "flip-equality",
+      "diff": "line 87: if buf[i] != src[start+i] { -> if buf[i] == src[start+i] {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars, TestSlot_Go2_T01TableScalarsNegativeControl",
+      "seconds": 9.8
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 9.8,
+  "verdict": {
+    "card": "go2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars, TestSlot_Go2_T01TableScalarsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Go2_T01TableScalars\n=== PAUSE TestSlot_Go2_T01TableScalars\n=== RUN   TestSlot_Go2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Go2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Go2_T01TableScalars\n=== CONT  TestSlot_Go2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:274: standalone go test failed: exit status 1\n        --- FAIL: TestT01StandaloneNegativeControl (0.00s)\n            oracle_test.go:13: unmodified decode = \"refuse wire_damaged\"\n        FAIL\n        FAIL\ttrial\t0.003s\n        FAIL\n--- FAIL: TestSlot_Go2_T01TableScalarsNegativeControl (0.43s)\n=== NAME  TestSlot_Go2_T01TableScalars\n    slot_t01-table-scalars_test.go:268: standalone go test failed: exit status 1\n        --- FAIL: TestT01StandaloneCodec (0.00s)\n            oracle_test.go:24: defaults decode = \"refuse wire_damaged\"\n        --- FAIL: TestT01StandaloneNegativeControl (0.00s)\n            oracle_test.go:84: unmodified decode = \"refuse wire_damaged\"\n        FAIL\n        FAIL\ttrial\t0.002s\n        FAIL\n--- FAIL: TestSlot_Go2_T01TableScalars (0.44s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.438s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\n{\"card\": \"go2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_T01TableScalars, TestSlot_Go2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

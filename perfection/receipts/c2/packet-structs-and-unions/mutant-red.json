@@ -6,13 +6,13 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "26cc6058f0533bf0a73ac5915b8c268780fdf90e6c98337d93058c5ebd9a42ab",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "89fcf1e9cc56f9d8fc30dd4274a0734d3ea072c31e51f8f58d3e77afe07b5ad5",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:04:20Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:54:22Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/packet-structs-and-unions <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p08-packet-structs-unions",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 13.7
+      "seconds": 13.3
     },
     {
       "file": "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h",
@@ -66,7 +66,7 @@
       "red_kind": "case-exit",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_C2_P08PacketStructsUnions, TestSlot_C2_P08PacketStructsUnionsNegativeControl",
-      "seconds": 14.1
+      "seconds": 12.5
     },
     {
       "file": "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h",
@@ -78,7 +78,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 14.4
+      "seconds": 12.7
     },
     {
       "file": "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h",
@@ -90,7 +90,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 14.4
+      "seconds": 12.3
     },
     {
       "file": "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h",
@@ -102,13 +102,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_C2_P08PacketStructsUnions",
-      "seconds": 14.1
+      "seconds": 12.0
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 14.1,
+  "seconds": 12.0,
   "verdict": {
     "card": "c2/packet-structs-and-unions",
     "slot": "p08-packet-structs-unions",
@@ -120,7 +120,7 @@
     "cases": 16,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_C2_P08PacketStructsUnions",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -154,6 +154,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "nge' (len 25) want 'ok 21 b57217' (len 12)\n        FAIL holds-wide encode: got 'refuse value_out_of_range' (len 25) want 'ok 55 550a8d4c5fce5d' (len 20)\n        5 failure(s)\n        \n        --- driver ---\n        #include <stdio.h>\n        #include <string.h>\n        #include <stdint.h>\n        \n        #include \"c2_runtime.h\"\n        #include \"slot_p08-packet-structs-unions.h\"\n        \n        static int failures = 0;\n        \n        static void expect_reply(const char *label, const char *want, int argc,\n                                 const char *const *argv)\n        {\n            size_t len = 0;\n            const char *reply = c2_p08_run(argc, argv, &len);\n            size_t want_len = strlen(want);\n            size_t i;\n            if (reply == NULL || len == 0) {\n                fprintf(stderr, \"FAIL %s: transport\\n\", label);\n                failures++;\n                return;\n            }\n            if (strlen(reply) != len || len != want_len || memcmp(reply, want, len) != 0) {\n                fprintf(stderr, \"FAIL %s: got '%.*s' (len %zu) want '%s' (len %zu)\\n\",\n                        label, (int)len, reply, len, want, want_len);\n                failures++;\n                return;\n            }\n            for (i = 0; i < len; i++) {\n                unsigned char c = (unsigned char)reply[i];\n                if (c < 0x20 || c > 0x7e) {\n                    fprintf(stderr, \"FAIL %s: nonprintable reply\\n\", label);\n                    failures++;\n                    return;\n                }\n            }\n        }\n        \n        static void check_arms_zero(void)\n        {\n            const char *enc[] = {\"encode\", \"ArmsDisagree\", \"21\", \"0\", \"1234\", \"5\", \"99\"};\n            expect_reply(\"arms-zero encode\", \"ok 16 55c7\", 2 + 5, enc);\n            const char *dec[] = {\"decode\", \"ArmsDisagree\", \"55c7\"};\n            expect_reply(\"arms-zero decode\", \"ok 16 21 0 0 5 99\", 3, dec);\n        }\n        \n        static void check_arms_one(void)\n        {\n            const char *enc[] = {\"encode\", \"ArmsDisagree\", \"21\", \"1\", \"1234\", \"5\", \"99\"};\n            expect_reply(\"arms-one encode\", \"ok 24 b534c7\", 2 + 5, enc);\n            const char *dec[] = {\"decode\", \"ArmsDisagree\", \"b534c7\"};\n            expect_reply(\"arms-one decode\", \"ok 24 21 1 1234 0 99\", 3, dec);\n        }\n        \n        static void check_holds_none(void)\n        {\n            const char *enc[] = {\"encode\", \"HoldsUneven\", \"21\", \"0\", \"0\", \"1500\"};\n            expect_reply(\"holds-none encode\", \"ok 18 15ee02\", 2 + 4, enc);\n            const char *dec[] = {\"decode\", \"HoldsUneven\", \"15ee02\"};\n            expect_reply(\"holds-none decode\", \"ok 18 21 0 0 1500\", 3, dec);\n        }\n        \n        static void check_holds_narrow(void)\n        {\n            const char *enc[] = {\"encode\", \"HoldsUneven\", \"21\", \"1\", \"5\", \"1500\"};\n            expect_reply(\"holds-narrow encode\", \"ok 21 b57217\", 2 + 4, enc);\n            const char *dec[] = {\"decode\", \"HoldsUneven\", \"b57217\"};\n            expect_reply(\"holds-narrow decode\", \"ok 21 21 1 5 1500\", 3, dec);\n        }\n        \n        static void check_holds_wide(void)\n        {\n            const char *enc[] = {\"encode\", \"HoldsUneven\", \"21\", \"2\", \"123456789012\", \"1500\"};\n            expect_reply(\"holds-wide encode\", \"ok 55 550a8d4c5fce5d\", 2 + 4, enc);\n            const char *dec[] = {\"decode\", \"HoldsUneven\", \"550a8d4c5fce5d\"};\n            expect_reply(\"holds-wide decode\", \"ok 55 21 2 123456789012 1500\", 3, dec);\n        }\n        \n        int main(void)\n        {\n            check_arms_zero();\n            check_arms_one();\n            check_holds_none();\n            check_holds_narrow();\n            check_holds_wide();\n            if (failures != 0) {\n                fprintf(stderr, \"%d failure(s)\\n\", failures);\n                return 1;\n            }\n            printf(\"ok\\n\");\n            return 0;\n        }\n--- FAIL: TestSlot_C2_P08PacketStructsUnions (0.14s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.147s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"2bf711\", \"bits\": 21}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9b3f03\", \"bits\": 18}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"e9b8e5\", \"bits\": 24}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"c2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P08PacketStructsUnions\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "nge' (len 25) want 'ok 21 b57217' (len 12)\n        FAIL holds-wide encode: got 'refuse value_out_of_range' (len 25) want 'ok 55 550a8d4c5fce5d' (len 20)\n        5 failure(s)\n        \n        --- driver ---\n        #include <stdio.h>\n        #include <string.h>\n        #include <stdint.h>\n        \n        #include \"c2_runtime.h\"\n        #include \"slot_p08-packet-structs-unions.h\"\n        \n        static int failures = 0;\n        \n        static void expect_reply(const char *label, const char *want, int argc,\n                                 const char *const *argv)\n        {\n            size_t len = 0;\n            const char *reply = c2_p08_run(argc, argv, &len);\n            size_t want_len = strlen(want);\n            size_t i;\n            if (reply == NULL || len == 0) {\n                fprintf(stderr, \"FAIL %s: transport\\n\", label);\n                failures++;\n                return;\n            }\n            if (strlen(reply) != len || len != want_len || memcmp(reply, want, len) != 0) {\n                fprintf(stderr, \"FAIL %s: got '%.*s' (len %zu) want '%s' (len %zu)\\n\",\n                        label, (int)len, reply, len, want, want_len);\n                failures++;\n                return;\n            }\n            for (i = 0; i < len; i++) {\n                unsigned char c = (unsigned char)reply[i];\n                if (c < 0x20 || c > 0x7e) {\n                    fprintf(stderr, \"FAIL %s: nonprintable reply\\n\", label);\n                    failures++;\n                    return;\n                }\n            }\n        }\n        \n        static void check_arms_zero(void)\n        {\n            const char *enc[] = {\"encode\", \"ArmsDisagree\", \"21\", \"0\", \"1234\", \"5\", \"99\"};\n            expect_reply(\"arms-zero encode\", \"ok 16 55c7\", 2 + 5, enc);\n            const char *dec[] = {\"decode\", \"ArmsDisagree\", \"55c7\"};\n            expect_reply(\"arms-zero decode\", \"ok 16 21 0 0 5 99\", 3, dec);\n        }\n        \n        static void check_arms_one(void)\n        {\n            const char *enc[] = {\"encode\", \"ArmsDisagree\", \"21\", \"1\", \"1234\", \"5\", \"99\"};\n            expect_reply(\"arms-one encode\", \"ok 24 b534c7\", 2 + 5, enc);\n            const char *dec[] = {\"decode\", \"ArmsDisagree\", \"b534c7\"};\n            expect_reply(\"arms-one decode\", \"ok 24 21 1 1234 0 99\", 3, dec);\n        }\n        \n        static void check_holds_none(void)\n        {\n            const char *enc[] = {\"encode\", \"HoldsUneven\", \"21\", \"0\", \"0\", \"1500\"};\n            expect_reply(\"holds-none encode\", \"ok 18 15ee02\", 2 + 4, enc);\n            const char *dec[] = {\"decode\", \"HoldsUneven\", \"15ee02\"};\n            expect_reply(\"holds-none decode\", \"ok 18 21 0 0 1500\", 3, dec);\n        }\n        \n        static void check_holds_narrow(void)\n        {\n            const char *enc[] = {\"encode\", \"HoldsUneven\", \"21\", \"1\", \"5\", \"1500\"};\n            expect_reply(\"holds-narrow encode\", \"ok 21 b57217\", 2 + 4, enc);\n            const char *dec[] = {\"decode\", \"HoldsUneven\", \"b57217\"};\n            expect_reply(\"holds-narrow decode\", \"ok 21 21 1 5 1500\", 3, dec);\n        }\n        \n        static void check_holds_wide(void)\n        {\n            const char *enc[] = {\"encode\", \"HoldsUneven\", \"21\", \"2\", \"123456789012\", \"1500\"};\n            expect_reply(\"holds-wide encode\", \"ok 55 550a8d4c5fce5d\", 2 + 4, enc);\n            const char *dec[] = {\"decode\", \"HoldsUneven\", \"550a8d4c5fce5d\"};\n            expect_reply(\"holds-wide decode\", \"ok 55 21 2 123456789012 1500\", 3, dec);\n        }\n        \n        int main(void)\n        {\n            check_arms_zero();\n            check_arms_one();\n            check_holds_none();\n            check_holds_narrow();\n            check_holds_wide();\n            if (failures != 0) {\n                fprintf(stderr, \"%d failure(s)\\n\", failures);\n                return 1;\n            }\n            printf(\"ok\\n\");\n            return 0;\n        }\n--- FAIL: TestSlot_C2_P08PacketStructsUnions (0.14s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.141s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"2bf711\", \"bits\": 21}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9b3f03\", \"bits\": 18}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"e9b8e5\", \"bits\": 24}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"c2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P08PacketStructsUnions\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

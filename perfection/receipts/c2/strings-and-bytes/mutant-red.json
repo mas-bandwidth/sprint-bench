@@ -6,13 +6,13 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "f3a522305ecc650cb6e7f2007bf6e3e8d0c271f743a13a8b10090e4eeaf05cbd",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "ce81470c5441fe9ad91ed61c29659cb77c2a482b8575c55b28d2ffbf0a419b21",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:07:05Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:54:51Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p06-strings-bytes",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes",
-      "seconds": 14.8
+      "seconds": 10.6
     },
     {
       "file": "internal/codegen/c2/runtime/slot_p06-strings-bytes.h",
@@ -66,13 +66,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes, TestSlot_C2_P06StringsBytesNegativeControl",
-      "seconds": 72.9
+      "seconds": 70.8
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 72.9,
+  "seconds": 70.8,
   "verdict": {
     "card": "c2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -84,7 +84,7 @@
     "cases": 19,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes, TestSlot_C2_P06StringsBytesNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -133,6 +133,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_C2_P06StringsBytes\n=== PAUSE TestSlot_C2_P06StringsBytes\n=== RUN   TestSlot_C2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_C2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_C2_P06StringsBytes\n=== CONT  TestSlot_C2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:105: test binary failed: exit status 1\n        FAIL negative control: rc=3 len=0\n        \n        --- stdout ---\n        FAIL negative control: rc=3 len=0\n--- FAIL: TestSlot_C2_P06StringsBytesNegativeControl (0.05s)\n=== NAME  TestSlot_C2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:42: test binary failed: timed out after 1m0s\n        \n        --- stdout ---\n--- FAIL: TestSlot_C2_P06StringsBytes (60.16s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t60.165s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 40}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f\",\"bits\":40}}\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0300ff10\", \"bits\": 32}} got {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 24}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00ff10\",\"bits\":24}}\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\n{\"card\": \"c2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes, TestSlot_C2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P06StringsBytes\n=== PAUSE TestSlot_C2_P06StringsBytes\n=== RUN   TestSlot_C2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_C2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_C2_P06StringsBytes\n=== CONT  TestSlot_C2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:105: test binary failed: exit status 1\n        FAIL negative control: rc=3 len=0\n        \n        --- stdout ---\n        FAIL negative control: rc=3 len=0\n--- FAIL: TestSlot_C2_P06StringsBytesNegativeControl (0.04s)\n=== NAME  TestSlot_C2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:42: test binary failed: timed out after 1m0s\n        \n        --- stdout ---\n--- FAIL: TestSlot_C2_P06StringsBytes (60.14s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t60.146s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 40}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f\",\"bits\":40}}\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0300ff10\", \"bits\": 32}} got {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 24}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00ff10\",\"bits\":24}}\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\n{\"card\": \"c2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes, TestSlot_C2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

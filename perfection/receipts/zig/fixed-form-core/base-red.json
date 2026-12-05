@@ -6,20 +6,20 @@
   "base": "e5cd8c88a2265139e890ded32ccb7a58a1e231d3",
   "brief_sha256": "ea346fd108b04ac3d15e35821dc63f3505b4b195fa13805ce97d9954a2e262b3",
   "cases_sha256": "dffb48463fbb63332b624c54e79072226cfcdef07239919b2b883bc2a1fef04f",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "hulk",
-  "utc": "2026-12-05T02:22:14Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:13:47Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose zig/fixed-form-core <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": false,
   "exit": 1,
-  "seconds": 755.2,
+  "seconds": 678.8,
   "verdict": {
     "card": "zig/fixed-form-core",
     "slot": "f01-fixed-form-core",
@@ -31,7 +31,7 @@
     "cases": 4,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Zig_F01FixedFormCore, TestSlot_Zig_F01FixedFormCoreNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -39,6 +39,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Zig_F01FixedFormCore\n    slot_f01-fixed-form-core_test.go:9: unimplemented: zig-f01-fixed-form-core\n--- FAIL: TestSlot_Zig_F01FixedFormCore (0.00s)\n=== RUN   TestSlot_Zig_F01FixedFormCoreNegativeControl\n    slot_f01-fixed-form-core_test.go:13: unimplemented: zig-f01-fixed-form-core negative control\n--- FAIL: TestSlot_Zig_F01FixedFormCoreNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/zig\t0.346s\nFAIL\nREFEREE_VERDICT=timeout\n{\"card\": \"zig/fixed-form-core\", \"slot\": \"f01-fixed-form-core\", \"revision\": 2, \"base\": \"e5cd8c88a2265139e890ded32ccb7a58a1e231d3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"timeout\", \"cases\": 4, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Zig_F01FixedFormCore, TestSlot_Zig_F01FixedFormCoreNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Zig_F01FixedFormCore\n    slot_f01-fixed-form-core_test.go:9: unimplemented: zig-f01-fixed-form-core\n--- FAIL: TestSlot_Zig_F01FixedFormCore (0.00s)\n=== RUN   TestSlot_Zig_F01FixedFormCoreNegativeControl\n    slot_f01-fixed-form-core_test.go:13: unimplemented: zig-f01-fixed-form-core negative control\n--- FAIL: TestSlot_Zig_F01FixedFormCoreNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/zig\t0.374s\nFAIL\nREFEREE_VERDICT=timeout\n{\"card\": \"zig/fixed-form-core\", \"slot\": \"f01-fixed-form-core\", \"revision\": 2, \"base\": \"e5cd8c88a2265139e890ded32ccb7a58a1e231d3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"timeout\", \"cases\": 4, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Zig_F01FixedFormCore, TestSlot_Zig_F01FixedFormCoreNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

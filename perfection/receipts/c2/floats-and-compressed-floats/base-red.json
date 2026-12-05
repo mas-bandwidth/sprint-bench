@@ -6,20 +6,20 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "27b2b74e2aecf99961531df0cc666f933184c54c6d07d6fec27f968791cc9ead",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T01:50:13Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T02:55:29Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
   "command": "./run.sh --diagnose c2/floats-and-compressed-floats <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 11.7,
+  "seconds": 5.4,
   "verdict": {
     "card": "c2/floats-and-compressed-floats",
     "slot": "p04-floats-compressed",
@@ -31,7 +31,7 @@
     "cases": 20,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_C2_P04FloatsCompressed, TestSlot_C2_P04FloatsCompressedNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -80,6 +80,6 @@
     "build": "1 | stderr: ...collect2: error: ld returned 1 exit status"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== RUN   TestSlot_C2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_C2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_C2_P04FloatsCompressed\n=== CONT  TestSlot_C2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:17: unimplemented: c2-p04-floats-compressed\n--- FAIL: TestSlot_C2_P04FloatsCompressedNegativeControl (0.00s)\n=== NAME  TestSlot_C2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:12: unimplemented: c2-p04-floats-compressed\n--- FAIL: TestSlot_C2_P04FloatsCompressed (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\nbuild exited 1:\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccTqkxjP.o: in function `main':\ndriver.c:(.text+0x363): undefined reference to `p04_f32_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x3e5): undefined reference to `p04_f32_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x427): undefined reference to `p04_f64_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x485): undefined reference to `p04_f64_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x560): undefined reference to `p04_compressed_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x602): undefined reference to `p04_compressed_encode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P04FloatsCompressed, TestSlot_C2_P04FloatsCompressedNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== RUN   TestSlot_C2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_C2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_C2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:12: unimplemented: c2-p04-floats-compressed\n--- FAIL: TestSlot_C2_P04FloatsCompressed (0.00s)\n=== CONT  TestSlot_C2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:17: unimplemented: c2-p04-floats-compressed\n--- FAIL: TestSlot_C2_P04FloatsCompressedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.004s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\nbuild exited 1:\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccmlA4KQ.o: in function `main':\ndriver.c:(.text+0x363): undefined reference to `p04_f32_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x3e5): undefined reference to `p04_f32_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x427): undefined reference to `p04_f64_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x485): undefined reference to `p04_f64_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x560): undefined reference to `p04_compressed_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x602): undefined reference to `p04_compressed_encode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P04FloatsCompressed, TestSlot_C2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

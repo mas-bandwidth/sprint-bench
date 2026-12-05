@@ -6,13 +6,13 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "e83b71e8ce92acebb889e0ee0d0116958f458ed8718e1276d4ac115e6b7028c5",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "e18acd057c9b809fa1bcb925cecfb1de37adfd803b53c1481f2d2dd588159d69",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:22:09Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:11:10Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/integer-bits <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p02-int-bits",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "case-exit",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P02IntBits",
-      "seconds": 12.1
+      "seconds": 9.2
     },
     {
       "file": "internal/codegen/goose2/runtime/slot_p02-int-bits.goose",
@@ -66,13 +66,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P02IntBits",
-      "seconds": 12.9
+      "seconds": 8.6
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 12.9,
+  "seconds": 8.6,
   "verdict": {
     "card": "goose2/integer-bits",
     "slot": "p02-int-bits",
@@ -84,7 +84,7 @@
     "cases": 6,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P02IntBits",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -103,7 +103,7 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Goose2_P02IntBits\n=== PAUSE TestSlot_Goose2_P02IntBits\n=== RUN   TestSlot_Goose2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Goose2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Goose2_P02IntBits\n=== CONT  TestSlot_Goose2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Goose2_P02IntBitsNegativeControl (0.02s)\n=== NAME  TestSlot_Goose2_P02IntBits\n    slot_p02-int-bits_test.go:130: output missing \"bench_decode 0 8\":\n        bench_decode 2 8\n        bench_values 97 5000 1234567 5 3735928559 1024 333333 280223976814164\n        bench_sum 156\n        bench_encode 0 156 20\n        bench_equal true\n        probe_decode 2 5\n        probe_values 511 8589934591 18364758544493064720 4294967295 18446744073709551615\n        probe_encode 0 202 26\n        probe_equal true\n        refuse_trunc 1\n        refuse_trailing 3\n        refuse_padding 0\n        refuse_encode_fit 4 0\n        refuse_encode_width 4 0\n        refuse_decode_width 4\n--- FAIL: TestSlot_Goose2_P02IntBits (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.037s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"goose2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P02IntBits\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P02IntBits\n=== PAUSE TestSlot_Goose2_P02IntBits\n=== RUN   TestSlot_Goose2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Goose2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Goose2_P02IntBits\n=== CONT  TestSlot_Goose2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Goose2_P02IntBitsNegativeControl (0.01s)\n=== NAME  TestSlot_Goose2_P02IntBits\n    slot_p02-int-bits_test.go:130: output missing \"bench_decode 0 8\":\n        bench_decode 2 8\n        bench_values 97 5000 1234567 5 3735928559 1024 333333 280223976814164\n        bench_sum 156\n        bench_encode 0 156 20\n        bench_equal true\n        probe_decode 2 5\n        probe_values 511 8589934591 18364758544493064720 4294967295 18446744073709551615\n        probe_encode 0 202 26\n        probe_equal true\n        refuse_trunc 1\n        refuse_trailing 3\n        refuse_padding 0\n        refuse_encode_fit 4 0\n        refuse_encode_width 4 0\n        refuse_decode_width 4\n--- FAIL: TestSlot_Goose2_P02IntBits (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.024s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"goose2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P02IntBits\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

@@ -1,0 +1,78 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "java2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "f174d10d5cd1f084615e4f01a3bde2650e1e3fe3fcd98f14f94f53fd831f1555",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "d2af94e04f0725eb39af9e6676879e921d1b40c9b89007b693d037dceb404781",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:35:02Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose java2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_java2_t04-table-strings-bytes.go": "b6b4e70fe8c27ed610b2ce14d58793027412ca23bffb97ddab262acc5111cc6b",
+    "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java": "00781a79058a4e0a79b7389d9c183c37b4cf2ab3dd64b17f49711cee92cdc17a",
+    "internal/codegen/java2/slot_t04-table-strings-bytes.go": "02ab7adf89897690d56cf0cce1f1c92f7b4c62af6a814f51a56c1d14a6ef9850",
+    "internal/codegen/java2/slot_t04-table-strings-bytes_test.go": "2f6df4f3c052ccd387cc3060e226b16f7c21df7569f0140264609ef3fa3e9638"
+  },
+  "control": "exit0",
+  "edited_file": "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 31.7,
+  "verdict": {
+    "card": "java2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Java2_T04TableStringsBytes\n--- PASS: TestSlot_Java2_T04TableStringsBytes (19.74s)\n=== RUN   TestSlot_Java2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Java2_T04TableStringsBytesNegativeControl (1.42s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t21.162s\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\n{\"card\": \"java2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

@@ -6,20 +6,20 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "e7707d227ab0ce141a3979f84ea5be464ea4ffc998ea63a2facb747df598e011",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T01:50:55Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:03:31Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose cpp2/table-scalars <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 11.0,
+  "seconds": 6.0,
   "verdict": {
     "card": "cpp2/table-scalars",
     "slot": "t01-table-scalars",
@@ -31,7 +31,7 @@
     "cases": 3,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_T01TableScalars, TestSlot_Cpp2_T01TableScalarsNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -55,6 +55,6 @@
     "build": "1 | stderr: ...      |                         ^~~~~~~~"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== RUN   TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Cpp2_T01TableScalars\n=== CONT  TestSlot_Cpp2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:18: unimplemented: cpp2-t01-table-scalars\n=== NAME  TestSlot_Cpp2_T01TableScalars\n    slot_t01-table-scalars_test.go:11: unimplemented: cpp2-t01-table-scalars\n--- FAIL: TestSlot_Cpp2_T01TableScalarsNegativeControl (0.00s)\n--- FAIL: TestSlot_Cpp2_T01TableScalars (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.011s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...      |                         ^~~~~~~~\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\ndriver.cpp: In function \u2018int main(int, char**)\u2019:\n<command-line>: error: \u2018t01_run\u2019 is not a member of \u2018cpp2rt\u2019\ndriver.cpp:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_T01TableScalars, TestSlot_Cpp2_T01TableScalarsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== RUN   TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Cpp2_T01TableScalars\n    slot_t01-table-scalars_test.go:11: unimplemented: cpp2-t01-table-scalars\n--- FAIL: TestSlot_Cpp2_T01TableScalars (0.00s)\n=== CONT  TestSlot_Cpp2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:18: unimplemented: cpp2-t01-table-scalars\n--- FAIL: TestSlot_Cpp2_T01TableScalarsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...      |                         ^~~~~~~~\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\ndriver.cpp: In function \u2018int main(int, char**)\u2019:\n<command-line>: error: \u2018t01_run\u2019 is not a member of \u2018cpp2rt\u2019\ndriver.cpp:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_T01TableScalars, TestSlot_Cpp2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

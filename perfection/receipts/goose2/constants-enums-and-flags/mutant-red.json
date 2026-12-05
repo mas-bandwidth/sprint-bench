@@ -6,13 +6,13 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "99ade44e1c6ac78691f9c7cc62ad96f06b6de6c39a0088274cabecc267292e01",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:21:26Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:10:16Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p01-const-enum-flags",
   "submitted": {
@@ -54,13 +54,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0002",
       "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P01ConstEnumFlags",
-      "seconds": 20.0
+      "seconds": 13.4
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 20.0,
+  "seconds": 13.4,
   "verdict": {
     "card": "goose2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -72,7 +72,7 @@
     "cases": 16,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P01ConstEnumFlags",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -86,6 +86,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Goose2_P01ConstEnumFlags\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlags\n=== RUN   TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Goose2_P01ConstEnumFlags\n=== CONT  TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Goose2_P01ConstEnumFlagsNegativeControl (0.02s)\n=== NAME  TestSlot_Goose2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:119: goose main.goose failed: exit status 1\n        stderr:\n        parsed ok: 3 top-level declarations, 2 file(s)\n        p01.goose:18: warning: redundant `as u64`: a u8 converts to u64 implicitly here\n        typechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\n        bce: elided 2/10 index and 8/8 slice checks\n        goose runtime error: index 0 out of bounds (length 0) (main.goose:15)\n--- FAIL: TestSlot_Goose2_P01ConstEnumFlags (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.033s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"goose2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P01ConstEnumFlags\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P01ConstEnumFlags\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlags\n=== RUN   TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Goose2_P01ConstEnumFlags\n=== CONT  TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Goose2_P01ConstEnumFlagsNegativeControl (0.01s)\n=== NAME  TestSlot_Goose2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:119: goose main.goose failed: exit status 1\n        stderr:\n        parsed ok: 3 top-level declarations, 2 file(s)\n        p01.goose:18: warning: redundant `as u64`: a u8 converts to u64 implicitly here\n        typechecked ok: 3 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\n        bce: elided 2/10 index and 8/8 slice checks\n        goose runtime error: index 0 out of bounds (length 0) (main.goose:15)\n--- FAIL: TestSlot_Goose2_P01ConstEnumFlags (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.024s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"goose2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P01ConstEnumFlags\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

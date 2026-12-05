@@ -1,0 +1,68 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "goose2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a7fb9ec009e1fa52bf4363b11da97c5c4945b944bc663c6b63e3f7efce54a253",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "9dec1f6c8db860e12b60b3302590d602f82cf56c9371e31223734d214a46de4b",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:28:51Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose goose2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_goose2_t01-table-scalars.go": "6f510adc2dbe8577ade3977286bd65298dde9d8005e76924e1881676f9c76f1a",
+    "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose": "a37e881396735d4a795f7e9a23c09edb186714da7b492de70c83d93fbb2a2c0a",
+    "internal/codegen/goose2/slot_t01-table-scalars.go": "5c9c88864d3df559628b4c42c54b4adc8b016c641c1d7fc8d83056ca3cd1f12a",
+    "internal/codegen/goose2/slot_t01-table-scalars_test.go": "f71831d27fe838d793a095a67bb270f83be454eb6a5cbc4473e4934bf56e961f"
+  },
+  "control": "exit0",
+  "edited_file": "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base c); cause: referee: case-0000: exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 r",
+  "bar_asks": "hold",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 10.1,
+  "verdict": {
+    "card": "goose2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 sli",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Goose2_T01TableScalars\n=== PAUSE TestSlot_Goose2_T01TableScalars\n=== RUN   TestSlot_Goose2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Goose2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Goose2_T01TableScalars\n=== CONT  TestSlot_Goose2_T01TableScalarsNegativeControl\n=== RUN   TestSlot_Goose2_T01TableScalars/native\n=== PAUSE TestSlot_Goose2_T01TableScalars/native\n=== RUN   TestSlot_Goose2_T01TableScalars/appended\n=== PAUSE TestSlot_Goose2_T01TableScalars/appended\n=== CONT  TestSlot_Goose2_T01TableScalars/native\n=== CONT  TestSlot_Goose2_T01TableScalars/appended\n--- PASS: TestSlot_Goose2_T01TableScalarsNegativeControl (0.03s)\n--- PASS: TestSlot_Goose2_T01TableScalars (0.00s)\n    --- PASS: TestSlot_Goose2_T01TableScalars/native (0.03s)\n    --- PASS: TestSlot_Goose2_T01TableScalars/appended (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.039s\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks\ncase-0001: exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks\ncase-0002: exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks\n{\"card\": \"goose2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 sli\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

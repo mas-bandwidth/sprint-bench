@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "js2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "1b13c7d4884646fce475a7698dd21bfc86179d45a673cd5e6567b7bdaee7b89a",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "879a822e6bdabd704ff588f392a7c02703646e523fe9a51774c849836d473174",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:31:53Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose js2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_js2_p08-packet-structs-unions.go": "b3e0b67a57143378a9a62c1cfba0e5424764a45ec1bb69fd5841297839822f84",
+    "internal/codegen/js2/runtime/slot_p08-packet-structs-unions.mjs": "b386cd2aeee3534ba617dddedd3f59e20d14ca303ef442f3f81ac92131525445",
+    "internal/codegen/js2/slot_p08-packet-structs-unions.go": "1601d2295427f48777beebb54918eba66bdefe01cbd982df2f39185ff47ef77b",
+    "internal/codegen/js2/slot_p08-packet-structs-unions_test.go": "fac059bce5f072e5d604c5a950eee5eb1785f50f359e965f422a7a7b00466990"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/js2/slot_p08-packet-structs-unions_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Js2_P08PacketStructsUnions has 2 terminal results",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 13.8,
+  "verdict": {
+    "card": "js2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 16,
+    "verdict": "hold",
+    "cause": "TestSlot_Js2_P08PacketStructsUnions has 2 terminal results",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "s2_P08PacketStructsUnions/encode_taken_arm_past_width\n=== RUN   TestSlot_Js2_P08PacketStructsUnions/encode_union_tag_past_max\n=== PAUSE TestSlot_Js2_P08PacketStructsUnions/encode_union_tag_past_max\n=== RUN   TestSlot_Js2_P08PacketStructsUnions/encode_narrow_arm_past_width\n=== PAUSE TestSlot_Js2_P08PacketStructsUnions/encode_narrow_arm_past_width\n=== RUN   TestSlot_Js2_P08PacketStructsUnions/encode_wide_arm_past_width\n=== PAUSE TestSlot_Js2_P08PacketStructsUnions/encode_wide_arm_past_width\n=== RUN   TestSlot_Js2_P08PacketStructsUnions/encode_tail_past_width\n=== PAUSE TestSlot_Js2_P08PacketStructsUnions/encode_tail_past_width\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_arms_disagree_flag_off\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_bad_union_tag\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_holds_uneven_narrow\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_holds_uneven_wide\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_holds_uneven_wide\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_taken_arm_past_width\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_holds_uneven_none\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_arms_disagree_flag_on\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_tail_past_width\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_wide_arm_past_width\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_lead_past_width\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_union_tag_past_max\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_trailing_whole_byte_beats_padding\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_narrow_arm_past_width\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_nonzero_terminal_padding\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_holds_uneven_none\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_arms_disagree_flag_on\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_short_wide_field\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/decode_arms_disagree_flag_off\n=== CONT  TestSlot_Js2_P08PacketStructsUnions/encode_holds_uneven_narrow\n--- PASS: TestSlot_Js2_P08PacketStructsUnions (0.00s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_holds_uneven_wide (0.03s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_trailing_whole_byte_beats_padding (0.03s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_bad_union_tag (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_holds_uneven_narrow (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_narrow_arm_past_width (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_taken_arm_past_width (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_arms_disagree_flag_off (0.03s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_wide_arm_past_width (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_holds_uneven_none (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_union_tag_past_max (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_arms_disagree_flag_off (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_arms_disagree_flag_on (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_lead_past_width (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_tail_past_width (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_holds_uneven_none (0.05s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_holds_uneven_wide (0.05s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_short_wide_field (0.04s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/encode_holds_uneven_narrow (0.05s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_arms_disagree_flag_on (0.05s)\n    --- PASS: TestSlot_Js2_P08PacketStructsUnions/decode_nonzero_terminal_padding (0.05s)\n--- PASS: TestSlot_Js2_P08PacketStructsUnionsNegativeControl (0.07s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.071s\nREFEREE_VERDICT=green\n{\"card\": \"js2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Js2_P08PacketStructsUnions has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

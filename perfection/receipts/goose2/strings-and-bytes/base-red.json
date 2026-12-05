@@ -6,20 +6,20 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "2ff67ec867c3ac7a4d4eee1c58e29070655b61d6ecf062365547c21a8c406243",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:00:18Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:14:33Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/strings-and-bytes <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 7.3,
+  "seconds": 6.7,
   "verdict": {
     "card": "goose2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -31,7 +31,7 @@
     "cases": 19,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -80,6 +80,6 @@
     "build": "1 | stderr: ...  in fn main() instantiated from driver.goose:58"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Goose2_P06StringsBytes\n=== PAUSE TestSlot_Goose2_P06StringsBytes\n=== RUN   TestSlot_Goose2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:9: unimplemented: goose2-p06-strings-bytes\n--- FAIL: TestSlot_Goose2_P06StringsBytes (0.00s)\n=== CONT  TestSlot_Goose2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:14: unimplemented: goose2-p06-strings-bytes\n--- FAIL: TestSlot_Goose2_P06StringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...  in fn main() instantiated from driver.goose:58\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\nbuild exited 1:\nparsed ok: 0 top-level declarations, 1 file(s)\ntypechecked ok: 0 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nparsed ok: 163 top-level declarations, 4 file(s)\ndriver.goose:76: error: unknown function: p06_decode\n        let s, b = p06_decode(text, max, input[..], out);\n  in fn main() instantiated from driver.goose:58\n\n{\"card\": \"goose2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P06StringsBytes\n=== PAUSE TestSlot_Goose2_P06StringsBytes\n=== RUN   TestSlot_Goose2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:9: unimplemented: goose2-p06-strings-bytes\n=== CONT  TestSlot_Goose2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:14: unimplemented: goose2-p06-strings-bytes\n--- FAIL: TestSlot_Goose2_P06StringsBytes (0.00s)\n--- FAIL: TestSlot_Goose2_P06StringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...  in fn main() instantiated from driver.goose:58\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\nbuild exited 1:\nparsed ok: 0 top-level declarations, 1 file(s)\ntypechecked ok: 0 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nparsed ok: 163 top-level declarations, 4 file(s)\ndriver.goose:76: error: unknown function: p06_decode\n        let s, b = p06_decode(text, max, input[..], out);\n  in fn main() instantiated from driver.goose:58\n\n{\"card\": \"goose2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

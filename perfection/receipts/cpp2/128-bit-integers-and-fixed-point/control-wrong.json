@@ -6,13 +6,13 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "71029f2d14e50b9366d0639a3a5d62b92791d19aa424fcbcb95c6980c4f39742",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "3422389f76c6039a93ba00737d62cc1252e222c13b343c96a87fc9bc31d4403f",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:10:09Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:00:58Z",
+  "checkout": "9ffbd4a01d1665117b5a57d3dbaa1df2b344c273",
   "command": "./run.sh --diagnose cpp2/128-bit-integers-and-fixed-point <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p05-int128-fixed",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 25.7
+      "seconds": 23.7
     },
     {
       "file": "internal/codegen/cpp2/runtime/slot_p05-int128-fixed.hpp",
@@ -66,13 +66,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0019",
       "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P05Int128Fixed",
-      "seconds": 22.7
+      "seconds": 21.3
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 22.7,
+  "seconds": 21.3,
   "verdict": {
     "card": "cpp2/128-bit-integers-and-fixed-point",
     "slot": "p05-int128-fixed",
@@ -84,7 +84,7 @@
     "cases": 31,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P05Int128Fixed",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -123,7 +123,7 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P05Int128Fixed\n=== PAUSE TestSlot_Cpp2_P05Int128Fixed\n=== RUN   TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Cpp2_P05Int128Fixed\n=== CONT  TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== NAME  TestSlot_Cpp2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:361: test binary failed: exit status 1\n        FAIL request 78: expected 'ok 3 05' got 'refuse invalid_value' len=20\n        FAIL request 79: expected 'ok 3 5' got 'refuse invalid_value' len=20\n        FAIL request 80: expected 'ok 3 05' got 'refuse invalid_value' len=20\n        FAIL request 81: expected 'ok 3 5' got 'refuse invalid_value' len=20\n        FAIL request 82: expected 'refuse value_out_of_range' got 'refuse invalid_value' len=20\n        5 of 140 requests failed\n--- FAIL: TestSlot_Cpp2_P05Int128Fixed (0.80s)\n--- PASS: TestSlot_Cpp2_P05Int128FixedNegativeControl (0.84s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.848s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 63, \"bytes\": \"11edb81400000000\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0020: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 63, \"integer\": \"18446744070320529212\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"e05602\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0028: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 120, \"integer\": \"915385710232007190125879334948009296\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0029: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 120, \"bytes\": \"e34d64771103000000000000001286\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0030: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\n{\"card\": \"cpp2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P05Int128Fixed\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P05Int128Fixed\n=== PAUSE TestSlot_Cpp2_P05Int128Fixed\n=== RUN   TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Cpp2_P05Int128Fixed\n=== CONT  TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== NAME  TestSlot_Cpp2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:361: test binary failed: exit status 1\n        FAIL request 78: expected 'ok 3 05' got 'refuse invalid_value' len=20\n        FAIL request 79: expected 'ok 3 5' got 'refuse invalid_value' len=20\n        FAIL request 80: expected 'ok 3 05' got 'refuse invalid_value' len=20\n        FAIL request 81: expected 'ok 3 5' got 'refuse invalid_value' len=20\n        FAIL request 82: expected 'refuse value_out_of_range' got 'refuse invalid_value' len=20\n        5 of 140 requests failed\n--- FAIL: TestSlot_Cpp2_P05Int128Fixed (0.72s)\n--- PASS: TestSlot_Cpp2_P05Int128FixedNegativeControl (0.74s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.746s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 63, \"bytes\": \"11edb81400000000\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0020: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 63, \"integer\": \"18446744070320529212\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"e05602\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0028: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 120, \"integer\": \"915385710232007190125879334948009296\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0029: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 120, \"bytes\": \"e34d64771103000000000000001286\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0030: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\n{\"card\": \"cpp2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P05Int128Fixed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

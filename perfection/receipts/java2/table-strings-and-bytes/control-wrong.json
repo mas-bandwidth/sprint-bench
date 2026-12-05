@@ -1,0 +1,109 @@
+{
+  "receipt": "control-wrong",
+  "card": "java2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "f174d10d5cd1f084615e4f01a3bde2650e1e3fe3fcd98f14f94f53fd831f1555",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "d2af94e04f0725eb39af9e6676879e921d1b40c9b89007b693d037dceb404781",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:34:30Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose java2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_java2_t04-table-strings-bytes.go": "b6b4e70fe8c27ed610b2ce14d58793027412ca23bffb97ddab262acc5111cc6b",
+    "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java": "db8d1fd337a246e5177363cf648666f35b8621c781810d9b6c13a197915838d1",
+    "internal/codegen/java2/slot_t04-table-strings-bytes.go": "02ab7adf89897690d56cf0cce1f1c92f7b4c62af6a814f51a56c1d14a6ef9850",
+    "internal/codegen/java2/slot_t04-table-strings-bytes_test.go": "2f6df4f3c052ccd387cc3060e226b16f7c21df7569f0140264609ef3fa3e9638"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java",
+    "op": "flip-equality",
+    "line": 40,
+    "diff": "line 40: if (tokens == null || tokens.length == 0) { -> if (tokens != null || tokens.length == 0) {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 40,
+      "before": "if (tokens == null || tokens.length == 0) {",
+      "after": "if (tokens != null || tokens.length == 0) {",
+      "start": 23,
+      "old": "==",
+      "new": "!="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java",
+      "op": "flip-comparison",
+      "diff": "line 74: if (payload.length > PAYLOAD_MAX) { -> if (payload.length >= PAYLOAD_MAX) {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 29.3
+    },
+    {
+      "file": "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java",
+      "op": "flip-equality",
+      "diff": "line 40: if (tokens == null || tokens.length == 0) { -> if (tokens != null || tokens.length == 0) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Java2_T04TableStringsBytes, TestSlot_Java2_T04TableStringsBytesNegativeControl",
+      "seconds": 12.7
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 12.7,
+  "verdict": {
+    "card": "java2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Java2_T04TableStringsBytes, TestSlot_Java2_T04TableStringsBytesNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Java2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:145: argv [\"encode\" \"Note\" \"title=s:\" \"payload=b:\" \"seq=7\"]:\n         got \"refuse wire_damaged\"\n        want \"ok 80 01000000000000000000\"\n--- FAIL: TestSlot_Java2_T04TableStringsBytes (0.74s)\n=== RUN   TestSlot_Java2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:232: argv [\"decode\" \"Note\" \"01010c0568656c6c6f020e05060300ff1003042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\"]:\n         got \"refuse wire_damaged\"\n        want \"ok title=s:68656c6c6f payload=b:00ff10 seq=42\"\n--- FAIL: TestSlot_Java2_T04TableStringsBytesNegativeControl (0.74s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t1.485s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\n{\"card\": \"java2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_T04TableStringsBytes, TestSlot_Java2_T04TableStringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

@@ -180,7 +180,10 @@ def p07_tokens(req):
         payload = data["bytes"]
     else:
         raise ValueError("p07 operation")
-    return [op, *bounds, payload or "-"]
+    out = [op, *bounds, payload or "-"]
+    if params.get("surface") == "template":
+        out.append("template")
+    return out
 
 
 def p07_answer(req, line):
@@ -188,6 +191,11 @@ def p07_answer(req, line):
     parts = line.split(" ")
     decode = req["op"] == "decode"
     if len(parts) == 2 and parts[0] == "refuse":
+        if req["params"].get("native_reason") is True:
+            variants = {"past_end", "nonzero_padding", "trailing_data", "value_out_of_range", "invalid_value"}
+            if parts[1] not in variants:
+                raise ValueError("unknown p07 native reason")
+            return {"ok": False, "reason": parts[1]}
         reasons = ({"past_end": "wire", "trailing_data": "wire", "nonzero_padding": "wire",
                     "value_out_of_range": "count_out_of_range"} if decode else {"invalid_value": "range"})
         if parts[1] not in reasons:

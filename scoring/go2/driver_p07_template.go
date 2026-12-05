@@ -1,0 +1,120 @@
+// Trial driver for the go2 p07-packet-arrays template helpers. It is built in
+// its own package with the rendered shared runtime and the rendered slot
+// template (package main), apart from the standalone file, and answers the
+// token line that ends in "template":
+//
+//	encode|decode fixed|counted MIN MAX PAYLOAD template
+//
+// encode calls p07WriteFixedU16 or p07WriteCountedU16 on a fresh BitWriter and
+// replies "ok BITS HEX" (BitsWritten before Finish); decode calls
+// p07ReadFixedU16 or p07ReadCountedU16 on a BitReader over the packet, then the
+// shared read-side END (Finish), and replies "ok BITS VALUES" (BitsRead after
+// the helper). A write error must be *InvalidValue; a read error must be
+// *Refused with Reason value_out_of_range or past_end; any other error is
+// passed on as a reply the bridge does not accept.
+package main
+
+import (
+	"encoding/hex"
+	"os"
+	"strconv"
+	"strings"
+)
+
+func trialDie() { os.Exit(1) }
+
+func trialSay(s string) {
+	_, _ = os.Stdout.WriteString(s + "\n")
+	os.Exit(0)
+}
+
+func trialDecimal(s string) uint64 {
+	if s == "" || (s[0] == '0' && len(s) > 1) {
+		trialDie()
+	}
+	v, err := strconv.ParseUint(s, 10, 64)
+	if err != nil {
+		trialDie()
+	}
+	return v
+}
+
+func main() {
+	args := os.Args[1:]
+	if len(args) != 6 || args[5] != "template" || (args[1] != "fixed" && args[1] != "counted") {
+		trialDie()
+	}
+	lo, hi := trialDecimal(args[2]), trialDecimal(args[3])
+	if lo > hi || hi > 1<<20 || (args[1] == "fixed" && lo != hi) {
+		trialDie()
+	}
+	switch args[0] {
+	case "encode":
+		var values []uint64
+		if args[4] != "-" {
+			for _, s := range strings.Split(args[4], ",") {
+				values = append(values, trialDecimal(s))
+			}
+		}
+		writer := NewBitWriter(make([]byte, (len(values)/4+3)*8))
+		var err error
+		if args[1] == "fixed" {
+			err = p07WriteFixedU16(writer, int(lo), values)
+		} else {
+			err = p07WriteCountedU16(writer, int(lo), int(hi), values)
+		}
+		if err != nil {
+			if _, ok := err.(*InvalidValue); ok {
+				trialSay("refuse invalid_value")
+			}
+			trialSay("refuse other_error")
+		}
+		bits := writer.BitsWritten()
+		out := writer.Finish()
+		text := "-"
+		if len(out) > 0 {
+			text = hex.EncodeToString(out)
+		}
+		trialSay("ok " + strconv.FormatInt(bits, 10) + " " + text)
+	case "decode":
+		data := []byte{}
+		if args[4] != "-" {
+			b, err := hex.DecodeString(args[4])
+			if err != nil || strings.ToLower(args[4]) != args[4] {
+				trialDie()
+			}
+			data = b
+		}
+		reader := NewBitReader(data)
+		var values []uint64
+		var err error
+		if args[1] == "fixed" {
+			values, err = p07ReadFixedU16(reader, int(lo))
+		} else {
+			values, err = p07ReadCountedU16(reader, int(lo), int(hi))
+		}
+		if err != nil {
+			if r, ok := err.(*Refused); ok && (r.Reason == "value_out_of_range" || r.Reason == "past_end") {
+				trialSay("refuse " + r.Reason)
+			}
+			trialSay("refuse other_error")
+		}
+		bits := reader.BitsRead()
+		if !reader.Finish() {
+			trialSay("refuse end_not_met")
+		}
+		parts := make([]string, len(values))
+		for i, v := range values {
+			if v > 0xffff {
+				trialSay("refuse element_not_uint16")
+			}
+			parts[i] = strconv.FormatUint(v, 10)
+		}
+		text := "-"
+		if len(parts) > 0 {
+			text = strings.Join(parts, ",")
+		}
+		trialSay("ok " + strconv.FormatInt(bits, 10) + " " + text)
+	}
+	trialDie()
+}

@@ -1,0 +1,70 @@
+{
+ "card": "cpp2/packet-arrays",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "9f94f1e8344962f991fa37c39de09c4ff364f181",
+ "revision": 2,
+ "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+ "brief_sha256": "91197752a4c583e8dc81af787eec8676eccea23887760a950cf8e3d609125360",
+ "cases_file": "scoring/cases/cpp2/p07-packet-arrays.jsonl",
+ "cases_sha256": "be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief names three distinct read refusals (past_end, trailing_data, nonzero_padding) but the referee folds all three into one ledger reason, so a decoder that detects the damage but answers the wrong one of the three (e.g. past_end for a trailing byte) still passes every row. Only the damage detection and the spare-count-before-elements order are scored.",
+   "evidence": "scoring/tools/line_bridge.py p07_answer lines 190-191: {\"past_end\": \"wire\", \"trailing_data\": \"wire\", \"nonzero_padding\": \"wire\", ...}; ledger rows fixed-short, fixed-extra, counted-pad all expect {\"ok\":false,\"reason\":\"wire\"}",
+   "suggested_fix": "Keep the three tokens apart in p07_answer and in the card's own ledger (reason past_end / trailing_data / nonzero_padding per row), or say in the brief that the three are scored as one class."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "Row counted-element sends a negative element token (-1) and expects refuse invalid_value. The brief defines elements as decimal tokens checked against 0-65535 and never says what a non-decimal or signed token gets; invalid_value is the natural reading, but a strict digit parser could pick another reply and fail one row.",
+   "evidence": "ledger row counted-element: values [\"40312\",\"-1\",\"25841\"] => {\"ok\":false,\"reason\":\"range\"}; brief: 'On write check the count and every element (0-65535), returning `refuse invalid_value` for violations.'",
+   "suggested_fix": "Add to the brief: an element token that is not a decimal integer in 0-65535 (a sign included) is `refuse invalid_value`."
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The sentence about separate destination storage (the tail rule) cannot be observed through the token protocol and is not scored; it adds a requirement with no check.",
+   "evidence": "brief: 'With separate destination storage, writes into a counted array affect only its used prefix.'; no ledger row or reply field can show storage past the used count",
+   "suggested_fix": "Drop the sentence or mark it as background."
+  }
+ ],
+ "unverified": [
+  "Reading review only: the referee build (scoring/tools/trial_other.py cpp2 TOKEN_SLOTS recipe, c2/driver_tokens.c compiled as C++20 -Wall -Werror with -DSLOT_RUN=cpp2rt::p07_run) was not compiled or run.",
+  "cpp2run (internal/codegen/cpp2/foundation_test.go:158) calls t.Skipf when c++ is absent, so on a host without c++ a solver's gate would pass without running; assumed the scoring host has c++ since the referee uses /usr/bin/c++.",
+  "All 56 ledger rows were recomputed with an independent Python encoder/decoder written from the brief alone and matched (0 mismatches); the reference C++ solution itself was not seen."
+ ],
+ "inputs_read": [
+  "cards/cpp2/packet-arrays.md @9f94f1e8",
+  "scoring/cases/cpp2/p07-packet-arrays.jsonl @9f94f1e8",
+  "scoring/trial-driver.py",
+  "scoring/tools/trial_other.py",
+  "scoring/tools/trial_native.py",
+  "scoring/tools/line_bridge.py",
+  "scoring/tools/compare_cases.py",
+  "scoring/tools/case_ledger.py",
+  "scoring/c2/driver_tokens.c",
+  "canaries.json",
+  "BASE:internal/codegen/cpp2/slot_p07-packet-arrays.go",
+  "BASE:internal/codegen/cpp2/runtime/slot_p07-packet-arrays.hpp",
+  "BASE:internal/codegen/cpp2/slot_p07-packet-arrays_test.go",
+  "BASE:compiler/carries_cpp2_p07-packet-arrays.go",
+  "BASE:internal/codegen/cpp2/slots.go",
+  "BASE:internal/codegen/cpp2/cpp2_runtime.hpp",
+  "BASE:internal/codegen/cpp2/foundation_test.go",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md sections 2-3",
+  "BASE:docs/SPEC.md section 4.6 (array and count passages)"
+ ]
+}

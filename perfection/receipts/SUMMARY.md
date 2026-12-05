@@ -120,7 +120,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-fixed-and-counted-arrays |  |  |  |  |  |  |  |  |  |  |  |
-| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output |  |  |  |  |  |
+| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output |  |  |  | hold duplicate-result | fail named |
 | kotlin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |
@@ -223,6 +223,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | java2/constants-enums-and-flags | stale | stale | stale | stale |
 | js2/128-bit-integers-and-fixed-point | stale | stale | stale | stale |
 | js2/integer-bits | stale | stale | stale | stale |
+| kotlin/table-pointer-lists |  |  |  | fail named |
 | lobster2/constants-enums-and-flags | stale | stale | stale | stale |
 | lua2/128-bit-integers-and-fixed-point |  |  |  | stale |
 | lua2/integer-bits | stale | stale | stale | stale |
@@ -232,4 +233,4 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | python2/constants-enums-and-flags | stale | stale | stale | stale |
 | rust2/128-bit-integers-and-fixed-point | stale | stale | stale | stale |
 | rust2/strings-and-bytes | stale | stale | stale | stale |
-| scala/integer-bits | hold terminal results | pass |  | fail named |
+| scala/integer-bits | hold terminal results | pass | fail named | fail named |

@@ -298,8 +298,16 @@ class Prover:
             return have
         scored = self.score(card, {})
         v = scored["verdict"] or {}
-        ok = v.get("verdict") == "fail" and v.get("gate") == "fail" and v.get("referee") == "red"
-        extra = {"expect": "verdict fail, gate fail, referee red", "meets_bar": ok}
+        # BASE must not pass, and for its own reason: the gate fails with a named test, and the
+        # referee either reds (the stub does not build against the driver, or answers wrongly) or
+        # holds as missing-output because the stub ends with its own nonzero exit and no reply
+        # (the interpreted languages' stubs raise). Any other hold, or a timeout, is not a BASE proof.
+        silent_stub = (v.get("referee") == "hold" and v.get("verdict") == "hold"
+                       and "missing-output" in (v.get("referee_cause") or v.get("cause") or "")
+                       and " exited " in (v.get("referee_cause") or v.get("cause") or ""))
+        ok = v.get("gate") == "fail" and ((v.get("verdict") == "fail" and v.get("referee") == "red") or silent_stub)
+        extra = {"expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
+                 "meets_bar": ok, "base_kind": "silent-stub" if silent_stub else ("red" if ok else "other")}
         self.log(f"{card['card']} base-red: {v.get('verdict')} gate={v.get('gate')} referee={v.get('referee')}")
         return self.write(card, name, self.receipt(card, name, "empty", {}, scored, "empty solution dir", extra))
 

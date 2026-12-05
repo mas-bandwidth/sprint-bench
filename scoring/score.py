@@ -129,16 +129,30 @@ def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
     rows = compare_cases.cases(slot, ledger)
     ids = [case["id"] for case in manifest["cases"]]
     verdict, cause, outcomes = compare_cases.suite(rows, results, bridged(manifest), ids)
-    if verdict in ("red", "timeout"):
-        # a missing tool is a hold whatever else happened: it outranks a timeout elsewhere
-        # in the suite as well as a red (hold beats timeout beats red)
+    if verdict != "green":
+        # a missing tool is named as such whatever else happened: it outranks a timeout
+        # elsewhere in the suite, a red, and the plain missing-output of the same case
         for cid, what, detail in outcomes:
-            if what == "wrong" and detail.startswith("exited "):
+            if "exited " in detail:
                 text = (results / cid / "stderr").read_bytes().decode("utf-8", "replace")
                 signature = toolchains.infra_signature(text)
                 if signature:
-                    return "hold", f"missing-tool: {cid} {detail} with: {signature}"
-    return verdict, cause
+                    return "hold", f"missing-tool: {cid} {detail} with: {signature}", outcomes
+    return verdict, cause, outcomes
+
+
+def diagnostics(results: Path, outcomes, limit: int = 3) -> str:
+    """The candidate's own stderr for the cases that did not come out ok, so the reason a case
+    held or failed is never lost (exit status and the tail of its stderr; never an expected value)."""
+    lines = []
+    for cid, what, detail in outcomes:
+        if what == "ok" or len(lines) >= limit:
+            continue
+        result = results / cid
+        code = (result / "exit").read_text().strip() if (result / "exit").is_file() else "missing"
+        tail = (result / "stderr").read_bytes()[-600:].decode("utf-8", "replace").strip() if (result / "stderr").is_file() else ""
+        lines.append(f"REFEREE_DIAGNOSTIC {cid} exit={code} {what} {detail}" + (f"\n{tail}" if tail else ""))
+    return "\n".join(lines) + ("\n" if lines else "")
 
 
 def main() -> int:
@@ -273,10 +287,13 @@ def grade() -> int:
             return 2
         said_green = f"SPRINT-CARDS-REFEREE-PASS {nonce}" in (r.stdout or "").splitlines()
         final_ledger = staged / "ledger.jsonl"
+        outcomes = []
         if b_exit != "0\n" or b_trunc:
-            own, own_cause = "red", "build: the candidate does not build against the driver"
+            own, own_cause = "red", "build: build-error (the candidate does not build against the driver)"
         else:
-            own, own_cause = referee_suite(results, manifest, slot, final_ledger)
+            own, own_cause, outcomes = referee_suite(results, manifest, slot, final_ledger)
+        if own != "green":
+            sys.stderr.write(diagnostics(results, outcomes))
         # Two readers must agree before anything but a hold is said: the staged judge (its exit
         # status and, for green, this run's nonce) and the parent's own reading of the results.
         if r.returncode == 0 and said_green:
@@ -322,7 +339,9 @@ def grade() -> int:
             if want_diagnose:
                 diagnose(results, plan_dir, slot, final_ledger)
             if b_exit != "0\n":
-                sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
+                # the compiler's own words, kept with the verdict
+                sys.stderr.write(f"REFEREE_DIAGNOSTIC build exit={b_exit.strip()} build-error\n"
+                                 f"{(b_out + b_err).decode('utf-8', 'replace')[-2000:]}\n")
             if r.stderr:
                 sys.stderr.write(r.stderr)
             return 1

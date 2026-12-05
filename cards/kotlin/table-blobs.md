@@ -6,8 +6,8 @@ base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-1d7599cb-e429-4d84-9895-155a9c9db866
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-revision: 2
-cases_sha256: 01119f6a34b86f079874ad10d144433eba11ed1fa35eb858da87f4f4abfd9cc7
+revision: 3
+cases_sha256: 3467a98f370897bc6b564abb9e4f430dc3b55bbf1a03130ee98d3d3c221c328b
 ---
 tier: pro
 BASE: 6fdf1beabd6d540e61db226adebfa034dd6805fd
@@ -18,28 +18,30 @@ DONE-WHEN: env JAVA_HOME=$JAVA_HOME JUNIT_CONSOLE=$JUNIT_CONSOLE go test -tags s
 TAGS: lang=kotlin slot=t05-table-blobs surface=table wave=1 base_sha=6fdf1beabd6d540e61db226adebfa034dd6805fd
 
 THE REPOSITORY
-mas-bandwidth/schema, at exact commit 6fdf1beabd6d540e61db226adebfa034dd6805fd (trial-clean/kotlin). The tagged compiler already calls emitT05TableBlobs with checked ir.Unit. Return uniquely named emitted sources and include nativeT05TableBlobs when used. Claim Complete only for a fully implemented declaration. For a field-level operation, exercise the emitted helper independently. Use the shipped wire runtime and the JDK. No sibling slot is required or available.
 
-THE STANDARD
-Read docs/PACKET-WIRE-ALGORITHM.md and docs/FIXED-FORM-ALGORITHM.md. This card follows SPEC-TABLES §§2.5,3.1. For wire cases, testdata/conformance/tables/MANIFEST.txt maps case IDs to schemas. Keep compiler-computed layout and digest values from IR. Follow docs/SPEC-CONFORMANCE.md and docs/SPEC-TESTS.md, including docs/SPEC-TESTS-UNIT.md, docs/SPEC-TESTS-FUNCTIONAL.md and docs/SPEC-TESTS-NIGHTLY.md. This native gate is functional.
+Use the three Kotlin slot paths at the pinned BASE. The tagged compiler calls emitT05TableBlobs with a checked ir.Unit. Emit the Kotlin implementation from that hook, include nativeT05TableBlobs if used, and append the original *ir.Struct pointer from ir.File.Tables to feature.Output.Complete for each table this slot handles. Generate reads those same pointers. The foundation runtime, JDK, and compiler are supplied by BASE and the pinned toolchain.
 
 THE TASK
-Generate blob-node lookup by wire reference, preserving null and present-empty nodes. Follow the manifest verdicts: two distinct nodes with equal bytes are accepted and preserve separate identity; two wire references sharing one blob node are refused.
-Shared inputs: testdata/wire/tables/blob_empty.bin testdata/wire/tables/blob_shared.bin testdata/wire/tables/blob_equal_bytes.bin.
-Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
-Refusal: Reject an out-of-range blob reference and the wire-refused blob_shared fixture.
-NegativeControl: Deduplicate by byte content and detect the lost identity in the equal-bytes fixture.
-Replace both failing witnesses in the owned Go test file. Call runSlotNative with emitted sources (include the foundation runtime) and a suite named sprint.SlotSuite. Run Kotlin 2.4.21, kotlin-test and JUnit Console on JDK 21. Assert actual behavior on both accepted and refused input. Read fixtures from the repo, keeping expected bytes separate from the implementation. Returning a fixture unchanged cannot establish a round-trip.
 
-TRIAL DRIVER CONTRACT (PUBLIC FORM-1 TABLE TRANSPORT).
-- Read `test/conformance/kotlin/TRIAL.md`, `test/conformance/kotlin/trial-driver`, `docs/FIXED-FORM-ALGORITHM.md`, and `docs/SPEC-TABLES.md` §§2–4, §16, §22.
-- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"blobdemo","root":"Catalog"}` from `tables/blobs/Assets.schema`), compiles `emitted/*.kt` into `trial.jar`, and invokes `trial.T05TableBlobs` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. For each table this slot fully handles, append its original `*ir.Struct` pointer from `ir.File.Tables` to `feature.Output.Complete` (a `[]ir.Decl`). The generator checks completion using that same pointer.
-- On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (SPEC-TABLES §§2–4) and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` field on table decode; base64 for `bytes`; decimal strings for 64/128-bit integers per §16; `{"&node":k,...}` / `{"&node":k}` when a `*T` target is shared across multiple pointer slots in pre-order walk; materialize declared scalar defaults on read).
-- On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding non-optional fields equal to their §22.2 elision condition) and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
-- On refusal, emit `{"ok":false,"reason":"<class>"}` using SPEC-TABLES §4 refusal classes (`blob_shared`, `wire_damaged`).
+Implement Form-1 blob lookup and canonical writing for the Asset and Catalog declarations in tables/blobs/Assets.schema. The compiler also receives a declaration of the same two tables with Catalog.thumb renamed to preview. All other fields and their kinds stay the same. Read the checked field names, wire IDs, kinds, targets, and declaration order from the compiled unit. Both compiled artifacts receive the same public root and unit names.
 
-PUBLIC TEXT
-Keep committed names and comments about the declared format and its observable behavior. Keep bench paths and sprint correspondence out of generated code.
+Read docs/SPEC-TABLES.md §§2.5, 3–4, 16 and 22 for the directory, node indices, id trailer, JSON values and canonical write order. Inputs cover a Catalog and its optional acyclic Asset chain. A scalar name is a bounded string; kind is a uint32; blob fields are nullable pointers to bytes or string. Values respect declared scalar bounds. Each table node in this task has at most one incoming pointer. A null blob, a present string or byte blob of length zero, and two distinct blobs with equal contents are all distinct cases. Allocate a new blob node for each present pointer when writing; resolve reads by node index, not by the payload bytes. Decode returns the declared default for an absent field.
+
+The reader also encounters an undeclared uint32 or inline string field, or a known string field written as a different kind. Skip an undeclared uint32 at its four-byte wire width and an undeclared string at its framed byte length, validating UTF-8. A truncated undeclared integer or malformed stored string returns wire_damaged. For a single incompatible known field, return kind_mismatch. For a single repeated pointer to one blob node, return blob_shared. A dangling directory reference or a blob node with the wrong target type returns wire_damaged. Inputs include valid Form-1 frames and these single-fault families. The task does not require support for other table forms, shared table objects, unrelated field families or a general compatibility checker.
+
+PUBLIC WITNESSES
+
+The manifest at testdata/conformance/tables/MANIFEST.txt identifies the fixtures testdata/wire/tables/blob_empty.bin, blob_shared.bin and blob_equal_bytes.bin. Replace both failing Go witnesses. Invoke runSlotNative with actual generated sources, including the foundation runtime, and a Kotlin suite named sprint.SlotSuite. Check decoded values, canonical re-encoding and the two distinct equal-content nodes. Include a negative control that would detect a codec coalescing equal blob bytes. Independently assert a refused shared or dangling reference. Run Kotlin 2.4.21 and kotlin-test with JUnit Console on JDK 21. Do not use fixture lookups as an implementation.
+
+TRIAL DRIVER CONTRACT
+
+Read test/conformance/kotlin/TRIAL.md and test/conformance/kotlin/trial-driver. The grader builds ./cmd/schema with the schema_leg_kotlin tag, generates Kotlin sources from each checked schema separately, and compiles each set of sources into a separate jar. Each jar receives one UTF-8 JSON line on stdin via trial.T05TableBlobs and prints one complete UTF-8 JSON reply.
+
+- params is {"unit":"blobdemo","root":"Catalog"} for both compiled declarations.
+- For decode, input is {"bytes":"<lowercase hex>"}. Return {"ok":true,"value":<canonical JSON record>}. Encode byte blobs as base64; return null for absent pointers.
+- For encode, input is the canonical JSON record. Return {"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}.
+- For refusal, return {"ok":false,"reason":"<class>"} using the single-fault classes above.
 
 REPORT
-List the three owned paths changed, actual gate exit, positive and refusal case IDs, and discrepancy detected by NegativeControl.
+
+List the three owned paths, both public test outcomes and which behavior the negative control distinguishes.

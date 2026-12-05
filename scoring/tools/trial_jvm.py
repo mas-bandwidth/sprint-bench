@@ -64,6 +64,7 @@ SLOTS = frozenset(_PACKET_UNITS) | frozenset(_TABLE_UNITS) | {"p03-ranged-int"}
 # the one documented transport and only the compiled declaration differs.
 # (language, slot): (alternate unit, published unit, referee schema, file name)
 _SECOND_UNITS = {
+    ("kotlin", "t05-table-blobs"): ("t05alternate", "blobdemo", "jvm/t05/AlternateAssets.schema", "Assets.schema"),
     ("scala", "t01-table-scalars"): ("t01alternate", "t01pilot", "jvm/t01/ReorderedPilot.schema", "Pilot.schema"),
     ("kotlin", "t01-table-scalars"): ("t01alternate", "t01pilot", "jvm/t01/ReorderedPilot.schema", "Pilot.schema"),
     ("kotlin", "t04-table-strings-bytes"): ("t04alternate", "t04pilot", "jvm/t04/AlternateNote.schema", "Note.schema"),

@@ -19,13 +19,13 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin | 12 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lobster2 | 10 | **8** | 10 | 10 | 10 | 10 | 10 | 8 | 10 |
 | lua2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
-| moo2 | 10 | **0** | 10 | 10 | 10 | 10 | 10 | 0 | 10 |
+| moo2 | 10 | **1** | 10 | 10 | 10 | 10 | 10 | 1 | 10 |
 | odin | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | python2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | rust2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | scala | 11 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | zig | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| total | 174 | **108** | 122 | 121 | 121 | 121 | 121 | 108 | 120 |
+| total | 174 | **109** | 122 | 121 | 121 | 121 | 121 | 109 | 120 |
 
 ## Every card
 
@@ -150,7 +150,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | moo2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | moo2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | moo2/packet-structs-and-unions | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
-| moo2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
+| moo2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
 | moo2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | moo2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | moo2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |

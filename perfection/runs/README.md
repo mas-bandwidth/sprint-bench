@@ -61,9 +61,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 13:57Z)
+## Results (2026-12-05 14:02Z)
 
-Spend: $35.12 at registry prices of the $45 ceiling for all arms together (7066 calls; proxy refusals at the cap: 0).
+Spend: $35.40 at registry prices of the $45 ceiling for all arms together (7120 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -71,7 +71,7 @@ re-run and counted under "re-run holds"; a re-score replaces the verdict of the 
 reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
 by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
 time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
-### agent-dsflash, spend $15.13
+### agent-dsflash, spend $15.19
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
@@ -97,7 +97,7 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | **all** | 1 | **131** | **9** | **0** | **0** | **2** | **19** | **1** |
 | **all** | 2 | **1** | **1** | **0** | **0** | **0** | **0** | **0** |
 
-### agent-dsv4pro, spend $9.98
+### agent-dsv4pro, spend $10.19
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|

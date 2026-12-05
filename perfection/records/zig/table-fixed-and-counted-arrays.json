@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "c723a69724aa3c653e5148825e1cf026a5141cfb5cb405144c0f9fc7aa1eb405",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-zig.tsv",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-zig.tsv",
      "blockers": ""
     },
     "rowan": {

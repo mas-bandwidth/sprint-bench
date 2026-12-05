@@ -1,0 +1,63 @@
+{
+ "card": "python2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "fail"
+ },
+ "revision": 2,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+ "served_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+ "private_referee_revision": "139ce7e27ae87a6c6026a95584496590a888060f",
+ "private_cases_sha256": "3c10bc6992d8c0c117b4ef4fd8a99d510a1960070038af506024d5db08afb6a0",
+ "private_cases_count": 31,
+ "review_standard": "adversarial-v2",
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R4",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R5",
+   "check": "standalone",
+   "severity": "blocker"
+  },
+  {
+   "id": "R6",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R7",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R8",
+   "check": "other",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

@@ -80,10 +80,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "pass",
-     "bound_brief_sha256": "bc1ff43a76efc035cc48317a183b6df7f2f0a05d4f149a635086f5d21969cf9d",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-go2.tsv",
-     "blockers": ""
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": "1 verdict(s) on other bytes: not counted"
     },
     "rowan": {
      "verdict": "none",

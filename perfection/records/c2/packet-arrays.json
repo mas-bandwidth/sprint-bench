@@ -81,10 +81,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "pass",
+     "verdict": "fix",
      "bound_brief_sha256": "130b9959dca0a6500aa24fddc65f53350300d83cb00bd2d6b207e75e4d715923",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-c2.tsv",
-     "blockers": ""
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-c2.tsv",
+     "blockers": "A: body names refuse tokens invalid_value, past_end, value_out_of_range, trailing_data, and nonzero_padding but cites no conformance corpus file:line and does not say the referee scores those tokens"
     },
     "rowan": {
      "verdict": "none",
@@ -107,6 +107,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: body names refuse tokens invalid_value, past_end, value_out_of_range, trailing_data, and nonzero_padding but cites no conformance corpus file:line and does not say the referee scores those tokens"
     }
    ],
    "evidence": []

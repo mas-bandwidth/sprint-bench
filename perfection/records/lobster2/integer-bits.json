@@ -82,7 +82,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-lobster2.tsv",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-lobster2.tsv",
      "blockers": "E: integer-bits.md requires past_end, nonzero_padding, trailing_data, and invalid_value, but the referee scores wire and range."
     },
     "rowan": {

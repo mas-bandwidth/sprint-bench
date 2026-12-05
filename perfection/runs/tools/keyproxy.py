@@ -11,8 +11,9 @@ trial's own placeholder token.
 
 Every request must carry "Authorization: Bearer <token>" or "Bearer <token>:<label>"; the label (a card id) is
 written to the ledger with the call's token counts. Spend is counted at the registry's prices, and once more as an
-upper bound that prices every input token as uncached. A call is refused (HTTP 402) when the upper bound plus a
-reserve for the calls in flight would pass the stop line (--ceiling less --margin), so the ceiling is never passed.
+upper bound that prices every input token as uncached. A call is refused (HTTP 402) when the spend at registry prices
+(cached input at the cached price, from the provider's usage record) plus a reserve for the calls in flight would pass
+the stop line (--ceiling less --margin), so the ceiling is never passed.
 There is no time limit on a call: an attempt is never cut short by this proxy.
 
 GET /bc/spend answers the totals as JSON. The pure parts (prices, usage reading, the stop rule) are tested in
@@ -192,7 +193,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             req.setdefault("stream_options", {})["include_usage"] = True
         body = json.dumps(req).encode()
         with s.lock:  # the stop rule and the count of calls in flight change together
-            ok = may_start(s.upper, s.reserved, reserve, s.a.ceiling, s.a.margin)
+            # the sweep's ceiling is on spend at the registry's prices, cached input at its cached price, as the
+            # provider's usage record reports it ("listed"); the uncached upper bound is kept beside it in the ledger
+            ok = may_start(s.listed, s.reserved, reserve, s.a.ceiling, s.a.margin)
             if ok:
                 s.in_flight += 1
                 s.reserved += reserve

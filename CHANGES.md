@@ -14,6 +14,14 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## C reliable endpoint revision 2
+
+The C endpoint card covers the admission of newly acknowledged sent sequences
+to a bounded notification queue. Its BASE supplies the sequence buffer, caller
+and a single stub. Revision 1 required the complete endpoint and its 19 stub
+entry points. Trial results and reviews of that revision belong to its original
+brief and ledger.
+
 ## Go fixed atan2 revision 3
 
 The brief spells out intermediate and final rounding. The private Go ledger

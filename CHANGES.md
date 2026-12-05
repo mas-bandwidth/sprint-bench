@@ -159,6 +159,47 @@ panel 3 result of these shapes would come out differently:
 - an output past the scorer's limit was red; now a hold (`output-limit`).
 - a stock-harness reply that was not a file map was a fail; now a hold (`harness-reply`).
 
+### Scorer: the generator hook is exercised (hook cases are part of the scorer)
+
+Root cause. A card's brief promises a hook (a registered slot, a returned success, emitted code
+or native exports), but the referee scored only the slot's runtime file through its driver: a
+solution that left the hook as BASE's unimplemented error, or broke its registration, could be
+green.
+
+Fix: the scorer appends its own hook cases to every card with a hook contract.
+
+- **One ordered case list** (`scoring/tools/hook_cases.py`, `case_list(lang, slot, ledger)`): the
+  ledger's cases `case-0000`, `case-0001`, … in file order, then the hook cases `case-hook-0`,
+  `case-hook-1`, … from the first family module that applies (`hook_rows(lang, slot)`). Plan
+  and stage, the staged judge and the parent's own comparison all build this one list; the judge
+  and the parent hold (`case list`) if theirs is not the planned one (`plan.json` records
+  `case_list_sha256`).
+- **Ledgers are never edited** and no card's revision or `cases_sha256` changes for a hook case:
+  the hook rows and their expected replies are scorer code, bound by the scorer digest. The same
+  rows apply with a privately installed ledger. A ledger row that names a `case-hook-` id is
+  refused (a hold), never dropped or doubled; rows are never de-duplicated by op.
+- **Judging is unchanged**: a completed typed reply that differs is a `mismatch` naming the
+  hook case verbatim (`REFEREE_RED=case-hook-0: mismatch`); a killed process, a missing record
+  or a timeout on a hook case is a hold or a timeout, and any unfinished case outranks a red.
+- Every report layer keeps the id verbatim: verdict lines, `--diagnose`, the final JSON
+  (`case_list`, `hook_cases`, `case_list_sha256`), and proof receipts, which bind
+  `case_list_sha256` beside `cases_sha256`. A witness is recognised by membership in the card's
+  schedule (`run_card.schedule`), never by the shape of its name.
+
+Families:
+
+- go2, java2, python2, csharp2 (`scoring/tools/hook_go_jvm_cs.py`; slots p01–p08, t01, t04):
+  the briefs keep the slot's registration and require its hook to return nil. After the driver
+  builds, a trusted accessor compiled into the BASE package looks the slot up in the package's
+  own registry and calls its hook once (a recovered panic reports failure); `case-hook-0`
+  expects `{"registered": true, "returned_success": true}`. BASE's unimplemented hook or a
+  missing registration is a named mismatch on `case-hook-0`.
+
+Tests: `scoring/test_hook_cases.py` (hooks scheduled from an unmodified ledger, the same list at
+plan, judge and parent, non-contiguous ids end to end, a completed false observation is a
+mismatch naming `case-hook-0`, a lost process is a hold, a hook mismatch beside an unfinished
+ledger case is a hold, an id outside the schedule is rejected), `scoring/test_hook_go_jvm_cs.py`.
+
 ### Card revisions
 
 Each revision below replaces the previous one for a defect; every outcome on the replaced

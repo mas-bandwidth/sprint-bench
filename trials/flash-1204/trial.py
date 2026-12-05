@@ -3,8 +3,9 @@
 
   trial.py stage [CARD...]       build each card's BASE tree and brief under private/stage/
   trial.py prove [CARD...]       re-prove: BASE red, reference green, mutant red, with the trial's own grader
-  trial.py run   [CARD...]       one agent attempt per card on its bench, then grade it
-  trial.py report                tables from results/
+  trial.py envcheck [CARD...]    with no model: the agent's wall runs each card's gate green on the reference
+  trial.py run   [CARD...]       one agent attempt per card on its bench, then grade it (re-proved cards only)
+(report.py writes the tables from results/.)
 
 The trusted parent is this process, on the Studio. References, mutants, held-out vectors and private checks stay
 under private/ here and go to a bench only inside one grading job (bcjob.py), in a directory no agent can read,
@@ -30,7 +31,7 @@ SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ForwardAgent=no", "-o", "ServerAlive
 GRADE_GUARD = 3600
 PROXY_PORT = 47631
 MODEL = "deepseek/deepseek-flash"
-WIDTH = {"space": 6, "hulk": 2}
+WIDTH = {"space": 6, "hulk": 3}
 HARNESS = "opencode 1.18.20 (opencode run), prompt bc-harness v1, inside nova-sandbox --net-deny"
 
 PREAMBLE = """You are a coding agent working alone in the current directory, a checkout of the BASE this card names. \
@@ -131,6 +132,8 @@ def judge_exit(step, what):
         return dict(out, kind="red", why=f"{what}: exit 1, a named mismatch")
     if code == 122:
         return dict(out, kind="red-build", why=f"{what}: exit 122, the submission does not build or load")
+    if code == 124:
+        return dict(out, kind="timeout", why=f"{what}: exit 124, the check's own time limit")
     return dict(out, kind="hold", why=f"{what}: exit {code}")
 
 
@@ -281,12 +284,18 @@ class Starlark(Bundle):
         paths = self.meta()["paths"]
         ref = apply_diff(self.base_tree(), [priv["solution"]], paths)
         w = priv["mutants"]["witness"]["mutant"]
-        m = re.fullmatch(r"line (\d+): (.+) -> (.+)", w)
         rel = paths[0]
         lines = ref[rel].decode().split("\n")
+        m = re.fullmatch(r"line (\d+): (.+) -> (.+)", w)
+        if m:
+            a, b = m.group(2), m.group(3)
+        else:
+            m = re.fullmatch(r"line (\d+): not dropped", w)
+            a, b = "not ", ""
         n = int(m.group(1)) - 1
-        a, b = m.group(2), m.group(3)
         a_re = (r"\b" if a[0].isalnum() else "") + re.escape(a) + (r"\b" if a[-1].isalnum() else "")
+        if a == "return X":
+            raise RuntimeError(f"mutant witness is not a token swap: {w}")
         if not re.search(a_re, lines[n]):
             raise RuntimeError(f"mutant witness does not apply: {w}")
         lines[n] = re.sub(a_re, lambda _m: b, lines[n], count=1)
@@ -347,6 +356,14 @@ class GoRepo(Family):
             sh(["git", "clone", "-q", f"https://github.com/{repo}", str(c)], check=True)
         return c
 
+    def vendor(self, tree):
+        """The repository's modules are not in its tree, and no wall has a network: the BASE is given its vendor
+        directory (go mod vendor at the pinned go.mod and go.sum, nothing else changed) so the gate can build."""
+        if (tree / "go.sum").exists() and not (tree / "vendor").exists():
+            r = sh(["go", "mod", "vendor"], cwd=tree, env=dict(os.environ, GOFLAGS="-mod=mod", GOTOOLCHAIN="local"))
+            if r.returncode:
+                raise RuntimeError("go mod vendor: " + r.stderr[-300:])
+
     def export(self, clone, commit, dst):
         dst.mkdir(parents=True)
         arch = git(clone, "archive", commit, binary=True)
@@ -384,7 +401,8 @@ class GoReimpl(GoRepo):
         git(t, "init", "-q")
         git(t, "apply", "--whitespace=nowarn", "-", input=card["fixture"].encode())
         shutil.rmtree(t / ".git")
-        self.write_stage(card["text"], paths_of(card["text"]), {"base": card["base"]})
+        self.vendor(t)
+        self.write_stage(card["text"], paths_of(card["text"]), {"base": card["base"], "vendored": True})
 
     def controls(self):
         card = self.record()
@@ -443,7 +461,8 @@ class Synth(GoRepo):
         arch = subprocess.run(["git", "--git-dir", str(repo), "archive", card["base"]], capture_output=True, check=True).stdout
         (self.stage / "base").mkdir()
         subprocess.run(["tar", "-x", "-C", str(self.stage / "base")], input=arch, check=True)
-        self.write_stage(card["text"], paths_of(card["text"]), {"base": card["base"]})
+        self.vendor(self.stage / "base")
+        self.write_stage(card["text"], paths_of(card["text"]), {"base": card["base"], "vendored": True})
 
     def at(self, commit, prefix, tests_only):
         repo = (self.fixture() / "repo.txt").read_text()
@@ -582,43 +601,119 @@ def agent_config(label):
                                                  "models": {"deepseek-flash": {}}}}})
 
 
+# The bench side of one attempt (or, with mode envcheck, of one check that the agent's wall can run the card's gate).
+# It answers one base64 line: a tar of out/ (exit.txt, changed.txt, agent.log, wall.txt and the PATHS files).
 AGENT_SH = r"""
 set -u
-J="$HOME/bc-trial/agents/$1"
-rm -rf "$J"; mkdir -p "$J/home" "$J/tmp" "$J/data" "$J/repo" && chmod 700 "$J" || exit 97
+J="$HOME/bc-trial/agents/$1"; MODE=$2
+rm -rf "$J"; mkdir -p "$J/home" "$J/tmp" "$J/data" "$J/out" && chmod 700 "$J" || exit 97
 tar -x -C "$J" || exit 97
 cd "$J/repo" || exit 97
 git init -q . && git add -A . >/dev/null 2>&1 && git -c user.name=bc -c user.email=bc@trial.invalid commit -q -m base >/dev/null 2>&1 || exit 97
+BASE=$(git rev-parse HEAD)
+REALHOME=$HOME
 SDK=$(dirname "$(dirname "$(readlink -f "$(command -v go)")")")
 case "$SDK" in */go1.*) SDK=$(dirname "$SDK");; esac
+case "$SDK" in */sdk) ;; *) echo "sdk root is not an sdk directory: $SDK" > "$J/out/wall.txt"; SDK=;; esac
+OC=$(readlink -f "$REALHOME/.local/bin")
+E=""
+for k in JAVA_HOME JUNIT_CONSOLE GODOT GOOSE GOOSE_STDLIB LOBSTER GOROOT; do eval "v=\${$k:-}"; [ -n "$v" ] && E="$E --env $k"; done
+[ -z "${JAVA_HOME:-}" ] && [ -d "$SDK/jdk-21.0.12.1_1" ] && export JAVA_HOME="$SDK/jdk-21.0.12.1_1" && E="$E --env JAVA_HOME"
 export HOME="$J/home" TMPDIR="$J/tmp" XDG_DATA_HOME="$J/data" XDG_CONFIG_HOME="$J/home/.config" XDG_CACHE_HOME="$J/home/.cache" XDG_STATE_HOME="$J/home/.state"
 export OPENCODE_CONFIG_CONTENT="$(cat "$J/config.json")"; rm -f "$J/config.json"
-export GOPROXY=off GOTOOLCHAIN=local GOFLAGS=-mod=mod GIT_TERMINAL_PROMPT=0 DOTNET_CLI_TELEMETRY_OPTOUT=1 CARGO_NET_OFFLINE=true
+export GOPROXY=off GOTOOLCHAIN=local GIT_TERMINAL_PROMPT=0 DOTNET_CLI_TELEMETRY_OPTOUT=1 CARGO_NET_OFFLINE=true COURSIER_MODE=offline
 export PATH="$SDK/bin:/usr/local/bin:/usr/bin:/bin"
-[ -d "$SDK/jdk-21.0.12.1_1" ] && export JAVA_HOME="$SDK/jdk-21.0.12.1_1"
-OC=$(readlink -f /home/nova/.local/bin)
-t0=$(date +%s)
-nova-sandbox --read "$SDK" --read "$OC" --write "$J" --net-deny --net-allow 127.0.0.1:__PORT__ \
+wall() { nova-sandbox --read "$SDK" --read "$OC" --write "$J" --net-deny --net-allow 127.0.0.1:__PORT__ \
   --env TMPDIR --env XDG_DATA_HOME --env XDG_CONFIG_HOME --env XDG_CACHE_HOME --env XDG_STATE_HOME --env OPENCODE_CONFIG_CONTENT \
-  --env GOPROXY --env GOTOOLCHAIN --env GIT_TERMINAL_PROMPT --env DOTNET_CLI_TELEMETRY_OPTOUT --env CARGO_NET_OFFLINE __JAVA__ \
-  -- "$OC/opencode" run --model __MODEL__ "$(cat "$J/prompt.txt")" > "$J/agent.log" 2>&1 < /dev/null
-rc=$?
+  --env GOPROXY --env GOTOOLCHAIN --env GIT_TERMINAL_PROMPT --env DOTNET_CLI_TELEMETRY_OPTOUT --env CARGO_NET_OFFLINE --env COURSIER_MODE $E -- "$@"; }
+# the wall is tested before anything runs in it: the grading directories and the login's home must not be readable
+if [ -n "$SDK" ]; then
+  wall /bin/sh -c 'for d in "$1/bc-trial" "$1/bc-trial/jobs" "$1/.ssh" /var/tmp/bc-score; do ls "$d" >/dev/null 2>&1 && echo "readable: $d"; done; ls "$2" >/dev/null 2>&1 || echo "own directory unreadable"; exit 0' sh "$REALHOME" "$J" > "$J/out/wall.txt" 2>/dev/null
+  if [ "$MODE" = run ]; then wall /bin/sh -c 'command -v curl >/dev/null && [ "$(curl -s -m 8 -o /dev/null -w %{http_code} http://127.0.0.1:__PORT__/bc/spend)" != 200 ] && echo "proxy unreadable from the wall"; exit 0' >> "$J/out/wall.txt" 2>/dev/null; fi
+  grep -q -e readable -e unreadable "$J/out/wall.txt" || echo ok > "$J/out/wall.txt"
+fi
+t0=$(date +%s)
+if [ "$(cat "$J/out/wall.txt")" != ok ]; then rc=96
+elif [ "$MODE" = envcheck ]; then wall /bin/sh "$J/gate.sh" > "$J/agent.log" 2>&1 < /dev/null; rc=$?
+else wall "$OC/opencode" run --model __MODEL__ "$(cat "$J/prompt.txt")" > "$J/agent.log" 2>&1 < /dev/null; rc=$?
+fi
 t1=$(date +%s)
 cd "$J/repo"
-git add -A -N . >/dev/null 2>&1
-git status --porcelain > "$J/status.txt" 2>/dev/null
-mkdir "$J/out"
-cp "$J/status.txt" "$J/out/status.txt"
+{ if [ -d .git ]; then git add -A -N . >/dev/null 2>&1; git diff --name-only "$BASE" 2>/dev/null; else echo "(the attempt removed .git)"; fi; } | sort -u | head -n 400 > "$J/out/changed.txt"
 tail -c 60000 "$J/agent.log" > "$J/out/agent.log"
 printf '%s %s\n' "$rc" "$((t1 - t0))" > "$J/out/exit.txt"
-git status --porcelain | cut -c4- | sed 's/^.* -> //' | while IFS= read -r f; do
-  f=${f#\"}; f=${f%\"}
-  if [ -f "$f" ] && [ ! -L "$f" ] && [ "$(wc -c < "$f")" -le 2000000 ]; then mkdir -p "$J/out/files/$(dirname "$f")" && cp "$f" "$J/out/files/$f"; fi
+# the PATHS files are always copied out, whatever git says: the Studio compares them with BASE
+while IFS= read -r p; do
+  if [ -d "$p" ]; then find "$p" -maxdepth 1 -type f -name '*.go' ! -name '*_test.go'; else printf '%s\n' "$p"; fi
+done < "$J/paths.txt" | while IFS= read -r f; do
+  if [ -L "$f" ] || [ ! -f "$f" ]; then printf '%s\n' "$f" >> "$J/out/missing.txt"
+  elif [ "$(wc -c < "$f")" -gt 2000000 ]; then printf '%s\n' "$f" >> "$J/out/oversize.txt"
+  else mkdir -p "$J/out/files/$(dirname "$f")" && cp "$f" "$J/out/files/$f"; fi
 done
 tar -c -C "$J/out" . | base64 -w0
 echo
-rm -rf "$J"
+chmod -R u+rwX "$J" 2>/dev/null; rm -rf "$J"
 """
+
+
+def bench_attempt(c, mode, extra_files, tree, label):
+    """Run AGENT_SH on the card's bench; return (members, error)."""
+    m = family(c).meta()
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tf:
+        tf.add(str(tree), arcname="repo")
+        extra = dict(extra_files)
+        extra["paths.txt"] = "".join(p + "\n" for p in m["paths"])
+        extra["config.json"] = agent_config(label)
+        for name, text in extra.items():
+            data = text.encode()
+            info = tarfile.TarInfo(name)
+            info.size, info.mode = len(data), 0o600
+            tf.addfile(info, io.BytesIO(data))
+    script = AGENT_SH.replace("__PORT__", str(PROXY_PORT)).replace("__MODEL__", MODEL)
+    remote = "bash -lc " + shlex.quote("bash -c " + shlex.quote(script) + " bc " + shlex.quote(label) + " " + mode)
+    r = subprocess.run(SSH + [c["host"], remote], input=buf.getvalue(), capture_output=True)
+    line = r.stdout.decode(errors="replace").strip().splitlines()[-1:] or [""]
+    try:
+        tar = tarfile.open(fileobj=io.BytesIO(base64.b64decode(line[0], validate=True)))
+        return {mm.name.removeprefix("./"): tar.extractfile(mm).read() for mm in tar.getmembers() if mm.isfile()}, ""
+    except Exception:
+        return {}, f"ssh exit {r.returncode}: " + r.stderr.decode(errors="replace")[-300:]
+
+
+def ledger_calls(label):
+    """(completed, last_status) for one label from the proxy's ledger."""
+    done, last = 0, None
+    path = RES / "spend.jsonl"
+    for row in (path.read_text().splitlines() if path.exists() else []):
+        try:
+            r = json.loads(row)
+        except ValueError:
+            continue
+        if r.get("label") == label and r.get("path", "").endswith("/chat/completions"):
+            last = r.get("status")
+            done += last == 200 and "prompt" in r
+    return done, last
+
+
+def spend():
+    import urllib.request
+    with urllib.request.urlopen(f"http://127.0.0.1:{PROXY_PORT}/bc/spend", timeout=10) as resp:
+        return json.loads(resp.read())
+
+
+def ensure_forward(host):
+    """The bench reaches the key proxy through one ssh reverse forward per host (loopback to loopback, no agent
+    forwarding). It is checked before every attempt and started again if it is gone."""
+    probe = f"curl -s -m 8 -o /dev/null -w %{{http_code}} http://127.0.0.1:{PROXY_PORT}/bc/spend"
+    with LOCK:
+        for _ in range(3):
+            if sh(SSH + [host, probe]).stdout.strip() == "200":
+                return True
+            subprocess.run(SSH + ["-f", "-N", "-o", "ExitOnForwardFailure=yes", "-R",
+                                  f"127.0.0.1:{PROXY_PORT}:127.0.0.1:{PROXY_PORT}", host], capture_output=True)
+            time.sleep(2)
+    return False
 
 
 def attempt(c):
@@ -627,32 +722,20 @@ def attempt(c):
     m = f.meta()
     label = slug(c["id"])[-70:]
     brief = (f.stage / "brief.md").read_text()
-    buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w") as tf:
-        tf.add(str(f.base_tree()), arcname="repo")
-        for name, text in (("prompt.txt", PREAMBLE + brief), ("config.json", agent_config(label))):
-            data = text.encode()
-            info = tarfile.TarInfo(name)
-            info.size, info.mode = len(data), 0o600
-            tf.addfile(info, io.BytesIO(data))
-    script = AGENT_SH.replace("__PORT__", str(PROXY_PORT)).replace("__MODEL__", MODEL).replace(
-        "__JAVA__", '$( [ -n "${JAVA_HOME:-}" ] && echo --env JAVA_HOME )')
     t0 = time.time()
-    r = subprocess.run(SSH + [c["host"], "bash -lc " + shlex.quote("bash -c " + shlex.quote(script) + " bc " + shlex.quote(label))],
-                       input=buf.getvalue(), capture_output=True)
+    if not ensure_forward(c["host"]):
+        return "none: the bench cannot reach the key proxy", {"label": label}, {}
+    members, err = bench_attempt(c, "run", {"prompt.txt": PREAMBLE + brief}, f.base_tree(), label)
     info = {"attempt_seconds": round(time.time() - t0, 1), "label": label}
-    line = r.stdout.decode(errors="replace").strip().splitlines()[-1:] or [""]
-    try:
-        tar = tarfile.open(fileobj=io.BytesIO(base64.b64decode(line[0], validate=True)))
-    except Exception:
-        return "none: the bench session ended without a result", dict(info, error=r.stderr.decode(errors="replace")[-300:]), {}
-    members = {mm.name.lstrip("./"): tar.extractfile(mm).read() for mm in tar.getmembers() if mm.isfile()}
+    if not members:
+        return "none: the bench session ended without a result", dict(info, error=err), {}
     rc, secs = members.get("exit.txt", b"99 0").decode().split()
-    info.update(harness_exit=int(rc), agent_seconds=int(secs))
-    status = members.get("status.txt", b"").decode(errors="replace")
-    changed = [l[3:].split(" -> ")[-1].strip('"') for l in status.splitlines() if l.strip()]
-    info["changed"] = changed
-    info["outside_paths"] = [p for p in changed if not in_paths(p, m["paths"])]
+    info.update(harness_exit=int(rc), agent_seconds=int(secs), wall=members.get("wall.txt", b"").decode().strip())
+    changed = [l for l in members.get("changed.txt", b"").decode(errors="replace").splitlines() if l.strip()]
+    info["changed"] = changed[:60]
+    info["outside_paths"] = [p for p in changed if not in_paths(p, m["paths"])][:60]
+    info["missing"] = members.get("missing.txt", b"").decode().split()
+    info["oversize"] = members.get("oversize.txt", b"").decode().split()
     run_dir = PRIV / "runs" / slug(c["id"])
     shutil.rmtree(run_dir, ignore_errors=True)
     run_dir.mkdir(parents=True)
@@ -660,9 +743,50 @@ def attempt(c):
         (run_dir / name).parent.mkdir(parents=True, exist_ok=True)
         (run_dir / name).write_bytes(data)
     files = {n[len("files/"):]: d for n, d in members.items() if n.startswith("files/") and in_paths(n[len("files/"):], m["paths"])}
+    info["calls_completed"], info["last_call_status"] = ledger_calls(label)
+    if int(rc) == 96:
+        return "none: the agent wall failed its own test (" + info["wall"][:120] + ")", info, {}
     if int(rc) != 0:
         return f"none: the harness exited {rc}", info, {}
+    if not info["calls_completed"]:
+        return "none: the harness exited 0 but the model completed no call", info, {}
+    if info["last_call_status"] != 200:
+        return f"none: the attempt's last model call ended with status {info['last_call_status']}, so it did not finish on its own", info, {}
+    if info["missing"] or info["oversize"]:
+        return f"none: PATHS files missing or over 2 MB in the attempt's tree ({info['missing'] + info['oversize']})", info, {}
     return "made", info, files
+
+
+LOCK = __import__("threading").Lock()
+RUN_ID = time.strftime("%Y%m%dT%H%M%S")
+
+
+def record(name, row):
+    with LOCK:
+        with open(RES / name, "a") as fh:
+            fh.write(json.dumps(dict(row, run=RUN_ID)) + "\n")
+
+
+def classify(f, c, files, base_files, tag):
+    """Grade a submission. A build failure or an incomplete judge run counts against the submission only when the BASE,
+    graded again at that moment on the same bench, completes with its ordinary red: otherwise it is the environment."""
+    graded = dict(base_files)
+    graded.update(files)
+    gate, referee = f.grade(graded, tag + "-s")
+    note = ""
+    kinds = {gate["kind"], referee["kind"]}
+    if "red-build" in kinds or ("hold" in kinds and c["family"] == "port"):
+        bg, br = f.grade(base_files, tag + "-c")
+        if (bg["kind"], br["kind"]) != ("red", "red"):
+            for side in (gate, referee):
+                if side["kind"] in ("red-build",):
+                    side["kind"], side["why"] = "hold", side["why"] + f" | the BASE re-graded at that moment gave {bg['kind']}/{br['kind']}, so this is the environment's"
+            note = "environment"
+        elif "hold" in kinds:
+            note = "the submission did not complete where the BASE, re-graded at that moment, completes: its build failed or it crashed"
+        else:
+            note = "the BASE re-graded at that moment builds and completes"
+    return gate, referee, note
 
 
 def run_one(c):
@@ -671,33 +795,56 @@ def run_one(c):
            "verdict": "hold", "cause": "", "submission": "none", "gate": "not-run", "referee": "not-run"}
     t0 = time.time()
     try:
+        s = spend()
+        if s["refused"] or s["upper"] + RESERVE_START > s["stop_line"]:
+            out["verdict"], out["cause"] = "not-run", f"the spend stop line was reached (upper bound ${s['upper']:.2f}); no attempt was started"
+            record("run.jsonl", out)
+            print("not-run", c["id"], flush=True)
+            return out
+        record("started.jsonl", {"card": c["id"], "host": c["host"], "t": time.time()})
         state, info, files = attempt(c)
         out.update(info)
         out["submission"] = state
+        f = family(c)
+        m = f.meta()
+        base_files = {rel: data for rel, data in tree_files(f.base_tree()).items() if in_paths(rel, m["paths"])}
+        changed = {k: v for k, v in files.items() if base_files.get(k) != v}
+        out["unchanged_from_base"] = not changed
         if state != "made":
             out["cause"] = state[6:] + "; no attempt to score"
+        elif not changed and m.get("paths_defect"):
+            out["cause"] = "card defect, not scored: " + m["paths_defect"] + "; the attempt left the real file as BASE"
         else:
-            f = family(c)
-            base_files = {rel: data for rel, data in tree_files(f.base_tree()).items() if in_paths(rel, f.meta()["paths"])}
-            out["unchanged_from_base"] = all(base_files.get(k) == v for k, v in files.items()) and bool(files) or not files
-            graded = dict(base_files)
-            graded.update(files)
-            gate, referee = f.grade(graded, slug(c["id"])[-60:] + "-s")
-            out["gate"], out["referee"] = gate["kind"], referee["kind"]
+            gate, referee, note = classify(f, c, files, base_files, slug(c["id"])[-60:])
+            out["gate"], out["referee"], out["grade_note"] = gate["kind"], referee["kind"], note
             out["gate_detail"], out["referee_detail"] = gate, referee
             out["verdict"], out["cause"] = verdict_of(gate, referee)
+            if out["verdict"] == "hold" and note.startswith("the submission did not complete"):
+                out["cause"] += " | " + note
     except Exception as exc:
         out["cause"] = "runner error: " + f"{type(exc).__name__}: {exc}"[:300]
     out["seconds"] = round(time.time() - t0, 1)
-    with open(RES / "run.jsonl", "a") as fh:
-        fh.write(json.dumps(out) + "\n")
+    record("run.jsonl", out)
     print(out["verdict"], c["id"], out.get("agent_seconds"), out["cause"][:160], flush=True)
     return out
+
+
+RESERVE_START = 1.0  # do not start an attempt within a dollar of the stop line
+
+
+def proved(c):
+    try:
+        return bool(json.loads((RES / "proof" / f"{slug(c['id'])}.json").read_text()).get("proved"))
+    except (OSError, ValueError):
+        return False
 
 
 def cmd_run(cards):
     by_host = {}
     for c in cards:
+        if not proved(c):
+            print("skipped, not re-proved:", c["id"], flush=True)
+            continue
         by_host.setdefault(c["host"], []).append(c)
     pools = []
     for host, cs in by_host.items():
@@ -709,9 +856,62 @@ def cmd_run(cards):
         pool.shutdown()
 
 
+def gate_command(c):
+    f = family(c)
+    if c["family"] == "port":
+        import portscore
+        lib, lang, unit = f.parts()
+        B = portscore.lib(lib)
+        return B.fmt(B.lang_conf(lang)["gate"], unit)
+    if c["family"] in ("starlark",):
+        return "sh gate.sh"
+    if c["family"] == "journal":
+        return "sh check.sh"
+    if c["family"] == "reimpl":
+        return f.records()[0]["check"]
+    text = (f.stage / "brief.md").read_text()
+    return re.search(r"^DONE-WHEN: (.+)$", text, re.M).group(1)
+
+
+def envcheck_one(c):
+    """With no model: can the agent's own wall run the card's gate? The reference is laid over BASE and the gate
+    must exit 0 there, so a later fail cannot be the agent's environment."""
+    f = family(c)
+    out = {"card": c["id"], "host": c["host"]}
+    try:
+        if c["family"] == "port":
+            import portscore
+            lib, lang, unit = f.parts()
+            B = portscore.lib(lib)
+            mod = f.meta()["paths"][0]
+            ref = {mod: (portscore.REFEREE / "ports" / lib / "ref" / lang / Path(mod).name).read_bytes()}
+        else:
+            ref = f.controls()[0]
+        with tempfile.TemporaryDirectory() as tmp:
+            t = f.graded_tree(ref, tmp)
+            members, err = bench_attempt(c, "envcheck", {"gate.sh": "cd \"$(dirname \"$0\")/repo\" && " + gate_command(c) + "\n"}, t, "env-" + slug(c["id"])[-60:])
+        if not members:
+            out.update(ok=False, why=err)
+        else:
+            rc, secs = members.get("exit.txt", b"99 0").decode().split()
+            out.update(ok=rc == "0", exit=int(rc), seconds=int(secs), wall=members.get("wall.txt", b"").decode().strip(),
+                       tail=members.get("agent.log", b"").decode(errors="replace")[-400:])
+    except Exception as exc:
+        out.update(ok=False, why=f"{type(exc).__name__}: {exc}"[:300])
+    (RES / "envcheck").mkdir(exist_ok=True)
+    (RES / "envcheck" / f"{slug(c['id'])}.json").write_text(json.dumps(out))
+    print("env ok" if out.get("ok") else "ENV NOT OK", c["id"], out.get("exit"), (out.get("why") or out.get("tail", ""))[-200:].replace("\n", " / ") if not out.get("ok") else "", flush=True)
+    return out
+
+
+def cmd_envcheck(cards, width):
+    with ThreadPoolExecutor(max_workers=width) as pool:
+        list(pool.map(envcheck_one, [c for c in cards if proved(c)]))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("verb", choices=["stage", "prove", "run"])
+    ap.add_argument("verb", choices=["stage", "prove", "envcheck", "run"])
     ap.add_argument("cards", nargs="*")
     ap.add_argument("--family", default="")
     ap.add_argument("--width", type=int, default=4)
@@ -721,8 +921,10 @@ def main():
     if a.family:
         cards = [c for c in cards if c["family"] in a.family.split(",")]
     RES.mkdir(exist_ok=True)
-    {"stage": cmd_stage, "prove": lambda cs: cmd_prove(cs, a.width), "run": cmd_run}[a.verb](cards)
+    {"stage": cmd_stage, "prove": lambda cs: cmd_prove(cs, a.width), "envcheck": lambda cs: cmd_envcheck(cs, a.width),
+     "run": cmd_run}[a.verb](cards)
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(HERE))
     main()

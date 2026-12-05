@@ -6,7 +6,8 @@ scoring, tokens_match); this file only adds what Stella's note on build.py score
 The trusted parent is this process, on the Studio. It exports the card's pinned BASE from its own clone, copies ONE
 file (the card's PATHS module) from the candidate, writes the requests with every reply replaced by "?", ships
 that tree to the bench, runs the BASE's own gate in transcript mode inside the wall, and compares the replies
-here. Expected replies, references and mutants never leave the Studio.
+here. Expected replies never leave the Studio. `prove` ships the reference and the mutant module to the bench, each
+inside one walled run that is removed when it ends; `score` ships neither.
 
   portscore.py prove LIB LANG UNIT --host H        base red, reference green, mutant red (public and referee)
   portscore.py score LIB LANG UNIT --host H --candidate FILE

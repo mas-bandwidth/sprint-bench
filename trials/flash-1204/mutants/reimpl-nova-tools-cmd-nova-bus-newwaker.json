@@ -1,0 +1,5 @@
+{
+ "class": "swap !=: the private-directory refusal is inverted",
+ "old": "privateDir(\"--antigravity-events-dir\", dir, s.uid); err != nil",
+ "new": "privateDir(\"--antigravity-events-dir\", dir, s.uid); err == nil"
+}

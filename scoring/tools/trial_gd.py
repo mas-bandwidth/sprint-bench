@@ -294,6 +294,11 @@ with tempfile.TemporaryDirectory() as folder:
 
 
 def recipe(slot, root):
+    if slot == "t05-table-blobs":
+        spec = importlib.util.spec_from_file_location("gd_t05", root / "tools/gd_t05.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        return adapter.recipe(_BUILD, _SURFACE.replace("SLOT", slot), _GODOT)
     if slot not in SLOTS:
         raise ValueError(f"unqualified GDScript trial slot: {slot}")
     if slot == "t08-table-unbounded-lists":

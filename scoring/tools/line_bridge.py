@@ -283,6 +283,11 @@ def tokens(slot, req):
     if slot == "p02-int-bits":
         fields = p["schema"]["fields"]
         widths = ",".join(str(int(f["width"])) for f in fields)
+        if p.get("native_abi") is True:
+            if op == "decode":
+                return ["decode-abi", widths or "-", hexarg(inp["bytes"])]
+            values = ",".join(str(inp[f["name"]]) for f in fields)
+            return ["encode-abi", widths or "-", values or "-", str(p["capacity"])]
         if op == "decode":
             return [op, widths, hexarg(inp["bytes"])]
         return [op, widths, ",".join(str(inp[f["name"]]) for f in fields)]
@@ -306,6 +311,24 @@ def answer(slot, req, line):
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
     parts = line.split(" ")
+    if slot == "p02-int-bits" and req["params"].get("native_abi") is True:
+        if len(parts) < 2 or parts[0] != "ok":
+            raise ValueError("native status")
+        status = int(parts[1])
+        value = {"status": status}
+        if status != 0:
+            if len(parts) != 2:
+                raise ValueError("refusal payload")
+        elif req["op"] == "encode":
+            if len(parts) != 5:
+                raise ValueError("native encode result")
+            value.update(bits=int(parts[2]), nout=int(parts[3]), bytes=unhex(parts[4]))
+        else:
+            fields = req["params"]["schema"]["fields"]
+            if len(parts) != 3 + len(fields) or not all(DEC.fullmatch(x) for x in parts[3:]):
+                raise ValueError("native decode result")
+            value.update(bits=int(parts[2]), values=parts[3:])
+        return {"ok": True, "value": value}
     if len(parts) == 2 and parts[0] == "refuse" and REASON.match(parts[1]):
         return {"ok": False, "reason": SPEC_TO_LEDGER[slot].get(parts[1], parts[1])}
     if not parts or parts[0] != "ok":

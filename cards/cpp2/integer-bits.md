@@ -4,8 +4,10 @@ feature: integer bits
 slot: p02-int-bits
 base: 5baf8fcae1c28b7c8f68ef4ba5a4588145741f69
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-32e01e6b-139d-4387-8dce-b75a4f0d4894
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 8c38fb9182f798b4953819ffaff81760c18ca3bee69f8822a3c45bd503fdb9a9
 ---
 tier: pro
 BASE: 5baf8fcae1c28b7c8f68ef4ba5a4588145741f69
@@ -69,9 +71,11 @@ NegativeControl: copy `probebits.bin` into `t.TempDir()`, truncate the copy by o
   | `8` | `invalid_utf8` | ill-formed UTF-8 in a `string`: `third_party/serialize.py/conformance/string.txt` |
 
   This slot uses only the codes named below; read side uses `value_out_of_range`, write side `invalid_value`.
-- `widths[i]` is field `i`'s raw width in bits, in declaration order.
+- `widths[i]` is field `i`'s raw width in bits, in declaration order. For calls whose widths are all valid, their mathematical sum is at most `INT_MAX` (the maximum value of the native `int` used for `*bits`). A larger sum is outside this ABI's input domain. Widths outside [1,64] still follow the explicit refusal rules below.
 - `p02_decode` treats `in[0..n)` as one whole packet (no slack bytes past `n` are guaranteed; never read `in[n]` or beyond). In this order: a width outside [1,64] returns `5` (`invalid_value`); `n < CEIL8(sum of widths)` returns `1` (`past_end`); `n > CEIL8(sum of widths)` returns `3` (`trailing_data`); a set unused bit in the final byte returns `2` (`nonzero_padding`). On success it fills `values[0..nfields)` with the unsigned field values and sets `*bits` to the sum of the widths.
 - `p02_encode` returns `5` (`invalid_value`) for a width outside [1,64], a value that does not fit its width (`value >= 2^width` for width < 64; `docs/SPEC.md` §5.1 row 2), or `cap < CEIL8(sum of widths)`. Otherwise it writes exactly `CEIL8(sum of widths)` bytes with the unused high bits of the final byte zero, sets `*nout` to that byte count and `*bits` to the sum of the widths. Zero fields encode to zero bytes and zero bits. A decimal value above 2^64-1 cannot reach the call; the driver itself prints `refuse invalid_value` for it.
+
+The referee may call the native functions with other field widths and buffer capacities. It observes the exact return code and, on success, both the bit count and the returned values or byte count and bytes. The canonical fixture remains the public interoperability check.
 
 ## PUBLIC TEXT
 

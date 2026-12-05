@@ -14,6 +14,19 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Next pin freeze: one line bridge, neutral receipts, public tree guard
+
+Scorer change; no card revision and no ledger change, so no result is voided by it. `tools/line_bridge.py`
+now carries every card-scoped transport that card revisions had added on their own branches (Go P07
+template surface and native refusal names, JavaScript P04 `compressed_probe` and native refusal names,
+C++ P02 `initial_buffer`, Lobster T01 full vector and T04 returned bits, Rust T01 slot marker and decode
+bits, Rust T04 `--observe-bits`, Goose T04 module load, Python P08 reserved union tag). Each is selected
+only by a field its own ledger rows carry; every row of every public ledger translates exactly as before.
+A P04 encode reply's bit count is passed on as the integer the driver reported, so a wrong width is a
+compared value rather than a malformed reply. Proof receipts name a neutral platform label, never a
+machine, and hold only status, failure kind, case IDs and digests; `perfection/public_tree_guard.py`
+refuses private ledgers, archives and unsafe receipts in the tree.
+
 ## Reviewed card development integration
 
 Rust packet arrays advances to revision 5, C table strings and bytes to revision 4, and Go fixed atan2 to revision 3. The Go adapter selects the pinned ledger by digest and checks the input domain of revised atan2 fixtures.

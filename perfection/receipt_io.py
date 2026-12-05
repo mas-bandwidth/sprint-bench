@@ -81,7 +81,7 @@ def project(card, name, raw, archive_digest, names):
     elif not text_matches(SHA256, reference):
         raise ValueError("invalid reference digest")
     public["reference_sha256"] = reference
-    public["host"] = neutral_host(raw.get("host"))
+    public["host"] = neutral_host(raw.get("host") or "")  # the raw receipt must name one; never computed here
     checkout = raw.get("checkout", "")
     if checkout:
         if not text_matches(SHA1, checkout):
@@ -267,7 +267,7 @@ def legacy_projection(raw, original: bytes):
     public = {"raw_sha256": digest(original)}
     for key in ("receipt", "card", "slot", "revision", "base", "brief_sha256", "cases_sha256",
                 "pinned_cases_sha256", "case_list_sha256", "scoring_sha256", "panel", "reference_sha256", "checkout"):
-        if key in raw:
+        if key in raw and not (key == "checkout" and raw[key] == ""):
             public[key] = raw[key]
     if "host" in raw:
         public["host"] = "linux-x86_64"  # every proof host of these receipts is a Linux x86_64 bench

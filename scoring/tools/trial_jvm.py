@@ -173,8 +173,12 @@ def main():
                 src = folder / "unit"
                 src.mkdir(parents=True)
                 if isinstance(files, dict):
-                    # Independent unit with the same package, root and input filename.
-                    (src / "Pilot.schema").write_text(files["schema"], encoding="utf-8")
+                    # A referee-supplied unit (file name -> schema text), compiled
+                    # in its own clean directory into its own artifact.
+                    for name, text in files.items():
+                        if Path(name).name != name or not name.endswith((".schema", ".lock")):
+                            raise ValueError("invalid unit file name")
+                        (src / name).write_text(text, encoding="utf-8")
                 elif unit_text:
                     filename = Path(files[0]).name if slot == "t06-table-by-value-pointers" else "Trial.schema"
                     (src / filename).write_text(unit_text, encoding="utf-8")
@@ -234,7 +238,7 @@ def recipe(lang, slot, root):
     units = _TABLE_UNITS.get(slot, {"": ()})
     if lang == "scala" and slot == "t01-table-scalars":
         schema = (Path(root) / "jvm/t01/ReorderedPilot.schema").read_text(encoding="utf-8")
-        units = {**units, "t01alternate": {"schema": schema}}
+        units = {**units, "t01alternate": {"Pilot.schema": schema}}
     if slot == "p06-strings-bytes":
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")

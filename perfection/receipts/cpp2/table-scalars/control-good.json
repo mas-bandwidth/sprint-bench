@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "cpp2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "e7707d227ab0ce141a3979f84ea5be464ea4ffc998ea63a2facb747df598e011",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "c2135e2ceb83a73482b050c6239bce363277542486ce785c1a108ccbdc609f23",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:11:25Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose cpp2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_cpp2_t01-table-scalars.go": "0c23a83bdcab5581b1f705f1591fccad5945f0665f672a7a116996e7e8a0b06c",
+    "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp": "2d38d24e9ad73a04094e6f3945e923fe7a38ffe686dc33b718013c6c82d42c29",
+    "internal/codegen/cpp2/slot_t01-table-scalars.go": "03543347406417f265d43cfdf576f51bb0551f7c09c78eee8d13423b333253fd",
+    "internal/codegen/cpp2/slot_t01-table-scalars_test.go": "de8a8d4ecb2a2a698a8a5755606165f1ca18e0ad5397f109ff127df242f0428b"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 9.9,
+  "verdict": {
+    "card": "cpp2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 3,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== RUN   TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Cpp2_T01TableScalars\n=== CONT  TestSlot_Cpp2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Cpp2_T01TableScalars (0.79s)\n--- PASS: TestSlot_Cpp2_T01TableScalarsNegativeControl (0.84s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.846s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

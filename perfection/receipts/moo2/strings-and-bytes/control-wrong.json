@@ -1,0 +1,153 @@
+{
+  "receipt": "control-wrong",
+  "card": "moo2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "cd976b245bbd7f4ee331f2455aecb5f999fcd707b9910b84893c610fc7fa3805",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "70aedadb90fae00600e052c0fec67da7ac3dd393bbe708d71251fa23b31bb26b",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:12:58Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose moo2/strings-and-bytes <solution>",
+  "reference_source": "stock-dsflash.json.jsonl /home/nova/perfect-100/keep/stock-dsflash/moo2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_moo2_p06-strings-bytes.go": "920e39c8c03bbb30204298ce1ff825caa451e3f2d2d842d3d2c8435c2d89518c",
+    "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo": "76f34854ffe95ba425e65c7b2c0b4a9c0fcf34aee960aee8c9244a704ac52bef",
+    "internal/codegen/moo2/slot_p06-strings-bytes.go": "104b352ba509007c81f935e031d12a4b4f18251167832375e3c7d8cd48b9d477",
+    "internal/codegen/moo2/slot_p06-strings-bytes_test.go": "37a168534b81d699460fae585a16b99ba514a773224f77067c9ea3f638a96641"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo",
+    "op": "off-by-one-constant",
+    "line": 2,
+    "diff": "line 2: local BYTE_POW = {1, 2, 4, 8, 16, 32, 64, 128} -> local BYTE_POW = {2, 2, 4, 8, 16, 32, 64, 128}",
+    "edit": {
+      "op": "off-by-one-constant",
+      "line": 2,
+      "before": "local BYTE_POW = {1, 2, 4, 8, 16, 32, 64, 128}",
+      "after": "local BYTE_POW = {2, 2, 4, 8, 16, 32, 64, 128}",
+      "start": 20,
+      "old": "1",
+      "new": "2"
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo",
+      "op": "swap-refusal-token",
+      "diff": "line 103: return \"invalid_utf8\" -> return \"length_out_of_range\"",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0010",
+      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P06StringsBytes",
+      "seconds": 13.6
+    },
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo",
+      "op": "flip-comparison",
+      "diff": "line 5: if max <= 0 then -> if max < 0 then",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 14.2
+    },
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo",
+      "op": "flip-equality",
+      "diff": "line 19: if string.byte(s, i) == 0 then -> if string.byte(s, i) != 0 then",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "build",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P06StringsBytes, TestSlot_Moo2_P06StringsBytesNegativeControl",
+      "seconds": 6.7
+    },
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo",
+      "op": "off-by-one-constant",
+      "diff": "line 2: local BYTE_POW = {1, 2, 4, 8, 16, 32, 64, 128} -> local BYTE_POW = {2, 2, 4, 8, 16, 32, 64, 128}",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P06StringsBytes, TestSlot_Moo2_P06StringsBytesNegativeControl",
+      "seconds": 12.3
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 12.3,
+  "verdict": {
+    "card": "moo2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 19,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P06StringsBytes, TestSlot_Moo2_P06StringsBytesNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"0668666c6c70\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0668666c6c70\",\"bits\":48}}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...transport stacktrace: [C] function error ./driver.moo:7 function die ./driver.moo:86"
+      },
+      {
+        "case": "case-0008",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": true, \"value\": {\"bytes\": \"ecbfbf\", \"bits\": 32, \"text\": \"\\ucfff\"}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"ecbfbf\",\"bits\":32,\"text\":\"\\ucfff\"}}"
+      }
+    ],
+    "named_cases": 6,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Moo2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:259: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_P06StringsBytes4293566937/001/main.moo:479: invalid argument #1 to 'char' (invalid value)\n        stacktrace:\n        [C] function char\n        /tmp/TestSlot_Moo2_P06StringsBytes4293566937/001/main.moo:479 function put_bits\n        /tmp/TestSlot_Moo2_P06StringsBytes4293566937/001/main.moo:511 function encode\n        /tmp/TestSlot_Moo2_P06StringsBytes4293566937/001/main.moo:742\n--- FAIL: TestSlot_Moo2_P06StringsBytes (0.00s)\n=== RUN   TestSlot_Moo2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:289: standalone driver failed: exit status 1 (stdout=\"\" stderr=\"./main.moo:6: golden chat did not decode\\nstacktrace:\\n[C] function error\\n./main.moo:6\\n\")\n--- FAIL: TestSlot_Moo2_P06StringsBytesNegativeControl (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.013s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"0668666c6c70\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0668666c6c70\",\"bits\":48}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=1 case exited nonzero | stderr: ...transport stacktrace: [C] function error ./driver.moo:7 function die ./driver.moo:86\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": true, \"value\": {\"bytes\": \"ecbfbf\", \"bits\": 32, \"text\": \"\\ucfff\"}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"ecbfbf\",\"bits\":32,\"text\":\"\\ucfff\"}}\n{\"card\": \"moo2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P06StringsBytes, TestSlot_Moo2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

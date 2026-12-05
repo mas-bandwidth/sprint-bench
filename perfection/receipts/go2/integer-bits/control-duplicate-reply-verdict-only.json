@@ -1,0 +1,29 @@
+{
+  "receipt": "control-duplicate-reply-verdict-only",
+  "card": "go2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "77442ab5f4da4b7c1d836581d50a70294fbbcbb62ab54cc2ab147356050694e2",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "470c6948fa9bc3dc2ba69788f1cbe3cccaf0ac2f776cb4f0df816baf9344e906",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:16:21Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose go2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_go2_p02-int-bits.go": "21a6d7b59b949ee2fecae2c496c144c1b96773b68404612dfce132d5ebfe1b4a",
+    "internal/codegen/go2/runtime/slot_p02-int-bits.go": "5729f53080227635b2f3300fea7f76e37090f6956b7e7ac01f4fe0f59ddd77a6",
+    "internal/codegen/go2/runtime/slot_p02-int-bits.go.tmpl": "1e731bd25f59622e1e083b533b9023989764668a64dd3b2b793fd1e3844358e4",
+    "internal/codegen/go2/slot_p02-int-bits.go": "d5d1cd9a1bea21446f13851c089404bd4b479ded135f672767dce7994aa55ca2",
+    "internal/codegen/go2/slot_p02-int-bits_test.go": "7b10c799fe4fb626cdd563dedc163d8286ed417fe2f959c631687441c3085871"
+  },
+  "result": "no mechanical transform: no mechanical transform for this language family",
+  "control": "verdict0",
+  "family_receipt_needed": true,
+  "verdict": null
+}

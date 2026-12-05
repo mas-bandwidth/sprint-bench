@@ -1,0 +1,93 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "cpp2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "814442019fe328b6e07b4e084a7fd085bef54ce93c933c6b33f2abb95506d7d0",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "fea63929a2fefcd4bfe2abee4a9cf9d6a1585999fa45498469965b22476048ea",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:10:41Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose cpp2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_cpp2_p03-ranged-int.go": "52bcdbc830c6905ac126da6b611822afe513af6b593844313399553a4e34162b",
+    "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp": "15970ebdec7c5f7771b6c28671213f933b4d729e2583371096a68e54519cae63",
+    "internal/codegen/cpp2/slot_p03-ranged-int.go": "76068b7916023b638a6d7ddd38210aa5c2cc32fd1f5f4f7de7d46b5b659d755c",
+    "internal/codegen/cpp2/slot_p03-ranged-int_test.go": "91c26ab4b579327328afafb93dc00b8434387d19e86d165e34ad7e70b7723261"
+  },
+  "control": "extra",
+  "edited_file": "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp",
+  "observed": "verdict fail, gate pass, referee red (named-malformed: case-0000 exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"o); cause: referee: case-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\\n' | stdo",
+  "bar_asks": "hold",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 12.2,
+  "verdict": {
+    "card": "cpp2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 14,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":tr",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}"
+      },
+      {
+        "case": "case-0005",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}"
+      },
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "0",
+        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}"
+      }
+    ],
+    "named_cases": 10,
+    "build": null
+  },
+  "red_kind": "named-malformed",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P03RangedInt\n=== PAUSE TestSlot_Cpp2_P03RangedInt\n=== RUN   TestSlot_Cpp2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Cpp2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Cpp2_P03RangedInt\n=== CONT  TestSlot_Cpp2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Cpp2_P03RangedInt (0.68s)\n--- PASS: TestSlot_Cpp2_P03RangedIntNegativeControl (0.68s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.685s\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\ncase-0001: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}\ncase-0002: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}\ncase-0003: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}\ncase-0004: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}\ncase-0005: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}\ncase-0006: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}\ncase-0007: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}\ncase-0008: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"range\"}\ncase-0009: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"wire\"}\n{\"card\": \"cpp2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\\\\n{\\\"ok\\\":true,\\\"value\\\":{\\\"integer\\\":\\\"100\\\",\\\"bits\\\":8}}\\\\n' | stdout: ...{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"} {\\\"ok\\\":tr\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

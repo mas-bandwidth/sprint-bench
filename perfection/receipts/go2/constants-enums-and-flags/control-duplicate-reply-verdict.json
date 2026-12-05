@@ -1,0 +1,29 @@
+{
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "go2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "718bdcdd231e8e8d49eb96886fb3e5da33b2535023757ca09c0cf7c4ded0b67b",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:16:29Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_go2_p01-const-enum-flags.go": "93842fa8d72e44d23019eec69210f4c56d842ed21b9bfd92eca0b4637df40224",
+    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go": "aabbc6ea911078c0cf6512e3415b9a0a377a5317c1a89819c87a3c7ebbc894af",
+    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go.tmpl": "d62c92582c842ac993d0f4ba5b20465c064e5aa38cf7309cab7831619f58c1a3",
+    "internal/codegen/go2/slot_p01-const-enum-flags.go": "1ee220dd42769ddad6f782a92be10d48b1cb1a3d9ac91b2f0d1109f12cc41c0e",
+    "internal/codegen/go2/slot_p01-const-enum-flags_test.go": "69d25475468e1c8fda22638d5e90d62ca1e3802a6259f2a32f886699906d57e4"
+  },
+  "result": "no mechanical transform: no mechanical transform for this language family",
+  "control": "verdict",
+  "family_receipt_needed": true,
+  "verdict": null
+}

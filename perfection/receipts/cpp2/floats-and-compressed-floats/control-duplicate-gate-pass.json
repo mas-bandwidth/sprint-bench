@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "cpp2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "c4a05564632c6151d23875101a443f3c8c23575b150ae0a81c10adcdd41fbd2e",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "5e257b70a8892b453fe9ea48ccd7715365c67e39daf41a683059b4260b301c34",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:10:46Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose cpp2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_cpp2_p04-floats-compressed.go": "42defa02842c6e604ddb0a4d55b151d2575bec095e341d49612706229f96babf",
+    "internal/codegen/cpp2/runtime/slot_p04-floats-compressed.hpp": "4f2386b91dece4388f0c5da37f7e406f6acf153849519711d857999c60e9123a",
+    "internal/codegen/cpp2/slot_p04-floats-compressed.go": "4c5f3d005c1edc5ccaef1aa6965c4150e394b68fef440baf744ba15b8577fb99",
+    "internal/codegen/cpp2/slot_p04-floats-compressed_test.go": "35e249633f28f9519078d2b0c740ec984186a97b80731a7bca2d3708ca80b5de"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/cpp2/slot_p04-floats-compressed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Cpp2_P04FloatsCompressed has 2 terminal results",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 15.6,
+  "verdict": {
+    "card": "cpp2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "TestSlot_Cpp2_P04FloatsCompressed has 2 terminal results",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P04FloatsCompressed\n--- PASS: TestSlot_Cpp2_P04FloatsCompressed (0.00s)\n=== PAUSE TestSlot_Cpp2_P04FloatsCompressed\n=== RUN   TestSlot_Cpp2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Cpp2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Cpp2_P04FloatsCompressed\n=== CONT  TestSlot_Cpp2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Cpp2_P04FloatsCompressedNegativeControl (1.13s)\n--- PASS: TestSlot_Cpp2_P04FloatsCompressed (1.14s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.151s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P04FloatsCompressed has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

@@ -2,7 +2,7 @@
 """Key proxy and spend meter for the perfect-100 solve sweep (copied from the 2026-12-04 flash trial's keyproxy.py,
 adapted: two models with their own prices, spend reported per arm, its own port, token and ledger).
 
-Original description: key proxy and spend meter for the trial. It runs on the coordinator, holds the provider key in memory only (read from
+Original description: key proxy and spend meter for the trial. It runs on the coordinating machine, holds the provider key in memory only (read from
 the environment variable named by --key-env, as nova-secrets exec hands it), and listens on loopback. A bench reaches
 it through an ssh reverse forward, so the key never leaves this process: an agent on a bench is given only the
 trial's own placeholder token.

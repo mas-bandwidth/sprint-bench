@@ -5,7 +5,7 @@
 #
 # The model is opencode 1.18.20 (`opencode run --model deepseek/$P100_MODEL`), run inside nova-sandbox: it reads the
 # system roots, the SDK and opencode's own directory; it writes only the candidate tree and its own job directory; its
-# only network is the key proxy (127.0.0.1:47641, an ssh reverse forward to the coordinator). It holds the sweep's token,
+# only network is the key proxy (127.0.0.1:47641, an ssh reverse forward to the coordinating machine). It holds the sweep's token,
 # never a provider key. There is NO time limit anywhere in this script: an attempt runs until the model stops.
 #
 # Exits: 0 attempt made; 90 deferred to another run of the arm (no attempt); 96 the wall test did not pass; 95 the attempt's model calls did not complete (no completed

@@ -15,6 +15,17 @@ class TranscriptTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside declared input domain"):
                 port.checked_rows(meta, f"atan2 {y} {x} => sample".encode())
 
+    def test_zig_atan2_declared_domain(self):
+        meta = {"card_id": "port/fixed/zig/atan2", "revision": "2"}
+        limit = (1 << 63) - 1
+        port.checked_rows(meta, f"atan2 {-limit} {limit} => sample".encode())
+        for y, x in [(-limit - 1, 0), (0, -limit - 1), (limit + 1, 0), (0, limit + 1)]:
+            with self.subTest(y=y, x=x):
+                record = f"atan2 {y} {x} => sample".encode()
+                with self.assertRaisesRegex(ValueError, "Zig atan2 fixture outside"):
+                    port.checked_rows(meta, record)
+                port.checked_rows(dict(meta, revision="1"), record)
+
     def test_revision_specific_port_ledger(self):
         meta = {"library":"fixed", "unit":"atan2", "cases_sha256":"a"*64}
         with tempfile.TemporaryDirectory() as folder:

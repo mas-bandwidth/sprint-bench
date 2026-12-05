@@ -14,6 +14,13 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Zig fixed atan2 revision 2
+
+The Zig card names the symmetric input limits from its pinned scalar module
+and specifies signed intermediate and final rounding. Its private ledger keeps
+the original case numbers and adds endpoint, quotient and half-tie controls.
+The scoring parent checks the input domain before running a submission.
+
 ## Go fixed atan2 revision 3
 
 The brief spells out intermediate and final rounding. The private Go ledger

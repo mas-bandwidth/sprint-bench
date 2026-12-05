@@ -6,10 +6,10 @@ slot: port-fixed-atan2
 base: 49fd5ea588f800960908e770c6ef15f9f90a8b02
 base_repo: mas-bandwidth/sprint-card-corpus
 base_ref: port-bases/fixed
-revision: 1
+revision: 2
 owned: src/atan2.zig
 base_files_sha256: d28302742c8cf629f2c5ed8726500d9fcb8f8c87e21eef40b3b1a01239002e6e
-cases_sha256: b61fd769c829f5a02d3b87be36cc39ff671028c9caf8a92252875ef16800f5ac
+cases_sha256: cc86c7d874167e7f3907a2d7254bdc058f72f63f992df226508f3df18936eb6b
 ---
 tier: pro
 BASE: 49fd5ea588f800960908e770c6ef15f9f90a8b02
@@ -36,6 +36,10 @@ The tree at BASE is a Zig port of `fixed`, a deterministic fixed-point maths lib
 ## THE STANDARD
 
 The operation names below are language-neutral. This port's names, signatures and calling conventions are the ones THE INTERFACE declares (for example `insert_entry` where a language reserves `insert`, or callbacks passed with each call where a language cannot store functions): THE INTERFACE decides names and shapes, THE STANDARD decides behaviour.
+
+**Input domain.** Each raw argument, `y` and `x`, is between `-9223372036854775807` and `9223372036854775807`, inclusive. BASE defines `scalar.min_value` and `scalar.max_value` as these symmetric limits. Callers supply values in this interval, so either signed magnitude fits in `i64`. The card specifies no result for `-9223372036854775808` in either position.
+
+**Rounding.** Preserve the stated order. Each quotient truncates toward zero. Each signed arithmetic right shift takes the floor, including for a negative nonmultiple of the divisor. In the final conversion to Q48.16 an exact half rounds toward positive infinity, including for negative angles.
 
 A deterministic `atan2` on Q48.16 `fixed` values (raw signed 64-bit integers; `r` stands for `r / 65536`), evaluated in Q32.32 integers, where `r` stands for `r / 2^32`. The result must be bit-identical to the following procedure. The scalar unit (`abs`, `min`, `max`) is supplied at BASE.
 

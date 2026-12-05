@@ -44,7 +44,8 @@ def private_ledger(root, meta):
 
 def checked_rows(meta, data):
     rows = case_rows(data)
-    if meta["card_id"] == "port/fixed/go2/atan2" and int(meta["revision"]) >= 2:
+    language = {"port/fixed/go2/atan2": "Go", "port/fixed/zig/atan2": "Zig"}.get(meta["card_id"])
+    if language and int(meta["revision"]) >= 2:
         limit = (1 << 63) - 1
         for request, _ in rows:
             fields = request.split()
@@ -52,7 +53,7 @@ def checked_rows(meta, data):
                 not re.fullmatch(r"[+-]?[0-9]+", value)
                 or not -limit <= int(value) <= limit for value in fields[1:]
             ):
-                raise ValueError("Go atan2 fixture outside declared input domain")
+                raise ValueError(f"{language} atan2 fixture outside declared input domain")
     return rows
 
 

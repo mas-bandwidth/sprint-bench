@@ -1,0 +1,16 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+port/fixed/cpp2/exp-log	johnny	pass	yes	no	no	no	yes			36b142dbcab03d1e775cfbdbe0201f7bd9d0c90bc1999efc9d71ce888fd2d1cc
+port/fixed/go2/atan2	johnny	pass	yes	no	no	no	yes			0bcc7fd57b1a5fcec362193c76fa006e561a7b497079654a287178e63b7e837d
+port/fixed/lobster2/q30	johnny	pass	yes	no	no	no	yes			b529e0d9ab00b17684b6a5b9d6e9cda1ddf1d5de6e6a1518dec9eadfb1d51203
+port/fixed/lua2/trig	johnny	pass	yes	no	no	no	yes			2ea0ed40a10ebf22f4ff400837692dca9259948d0b645c93cc6476b52bf41157
+port/fixed/moo2/sqrt	johnny	pass	yes	no	no	no	yes			0d479bf28808c23c8619864eb9f2554f4f47f16bb8a104eb22567d3425d85906
+port/fixed/odin/scalar	johnny	pass	yes	no	no	no	yes			6f2ee34bf9f2fceee0c0e70ad413ec1ac0eced50105cb5d39a1de1bfd9a338a5
+port/fixed/python2/smoothing	johnny	pass	yes	no	no	no	yes			fb227d5f51132334aac5089f4f202f1fd30e4a6ada958d7763c1548ca8ca5bba
+port/fixed/zig/atan2	johnny	pass	yes	no	no	no	yes			3670805eaed28a5cfa070097030eb494861ecfc8895a3430a187dc90112b8c59
+port/reliable/c2/endpoint	johnny	pass	yes	no	no	no	yes			51cc5a9429aef9be3901c754f8e6493e82f4bfa1e43e019081618e86dce30eb9
+port/reliable/gdscript/packet-header	johnny	pass	yes	no	no	no	yes			1f8bdc80738dd674c187ec00ef41d45c72ef96c4378ec9a21ac741f12edba750
+port/reliable/goose2/sequence	johnny	pass	yes	no	no	no	yes			64e8b6856cda51ff9ae89af5b49d90a931364cb2a11038e37f43b9852fa09808
+port/reliable/java2/rtt-stats	johnny	pass	yes	no	no	no	yes			9e7b1bf3e8ff87f7d7015e4d461916809a9a98e238a4df7e6e70fdff60218295
+port/reliable/js2/fragment-header	johnny	pass	yes	no	no	no	yes			659ec489ff199f7bff7ea347db14aee5ec8499eef2aa6f2031f2fc78d4177250
+port/reliable/kotlin/sequence-buffer	johnny	pass	yes	no	no	no	yes			2501c05edda86ff1eb231c24a7a3b39557b80a682f056c0734ef31a41b0ca408
+port/reliable/rust2/fragment-reassembly	johnny	pass	yes	no	no	no	yes			814c9827cef7f7fa27e2bc03fd35f6849f3adb1626001ead3d84e784b7c9ae7c

@@ -303,3 +303,7 @@ The native referee now observes exact packet-end status codes, decoded bit count
 The previous six cases used one packet layout and merged three distinct end-of-packet refusal names. Revision 2 tests other layouts, exact refusal names and the rendered template helpers. It specifies the helper signatures so a fresh implementation has the same call contract as the grader. All outcomes on Go integer-bits revision 1 are superseded.
 
 Go integer bits revision 3 corrects the explanation of a negative signed value and of partial progress during a failed wide-field read. The callable interfaces and observations are identical to revision 2. Receipts continue to identify their original brief revision.
+
+## GDScript floating-point fields, revision 3
+
+The external referee now reads the floating value from a generated packet and measures the bytes and bit count on write. Revision 2 added those observations. Revision 3 also checks the quantization clamp at the upper endpoint. All outcomes on revisions 1 and 2 of this card are superseded for every model. The card pins the required private ledger.

@@ -6,8 +6,8 @@ base: 9c9067e00273ecbff7c62822594b9cd88437d872
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-3911f60d-5e41-479e-b0cc-3e1a7d618514
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-revision: 2
-cases_sha256: 75abcb381736902b041a0bef93af49a03cf2bee34c3d944533cd96a2c10d3e06
+revision: 3
+cases_sha256: 72304df4045516030b990b67bd2ac3a91330ce4ec1878a2ecc35b6ee902b185d
 ---
 tier: pro
 BASE: 9c9067e00273ecbff7c62822594b9cd88437d872
@@ -25,7 +25,7 @@ THE TASK (p04-floats-compressed: floats compressed).
 - Spec: docs/SPEC.md §4.3; PACKET-WIRE-ALGORITHM §2.5 write, §3.4 read.
 - float32/64: raw IEEE-754 bits; -0 and subnormals bit-exact; NaN and each infinity refused as non_finite_float on read.
 - Compressed: steps=ceil(clamp((max-min)/res,1,4294967040)); wire_bits=bits_required(0,steps).
-- Write: value checked finite and in [min,max] BEFORE quantizing; scaled rounds to f32 before +0.5; integer=floor(scaled+0.5) clamped to steps (quantization clamp only). No FMA.
+- Write: value checked finite and in [min,max] BEFORE quantizing; scaled rounds to f32 before +0.5; integer=floor(scaled+0.5) clamped to steps (quantization clamp only). At a representable upper endpoint the binary32 addition can round to steps+1; clamp the integer back to steps after the addition. No FMA.
 - Read: integer>steps refuses; value=(integer/steps)*delta in f32, then +min.
 - Hooks to fill in:
   1. `internal/codegen/gdscript/slot_p04-floats-compressed.go`: `slotP04FloatsCompressed() (*Carrier, error)` — implement the Carrier codegen hook for this slot.

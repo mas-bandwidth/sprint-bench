@@ -9,4 +9,5 @@ def hook_rows(lang, slot):
          "expected": {"ok": True, "value": {"unit": package}}}
         for label, package in (("original", "tabledemo"), ("alternate", "registercook"))
     ] + [{"request": {"v": 1, "slot": slot, "op": "slot-hook", "params": {}, "input": {}},
-          "expected": {"ok": True, "value": {"accepts_unit": True, "rejects_missing_root": True}}}]
+          "expected": {"ok": True, "value": {"accepts_unit": True, "rejects_missing_root": True,
+                                           "exported_rejects_missing_root": True}}}]

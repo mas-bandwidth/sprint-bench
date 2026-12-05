@@ -15,8 +15,10 @@ func main() {
 	u, err := compiler.New().Load(paths)
 	if err != nil { panic(err) }
 	if len(os.Args)>2 && os.Args[2]=="observe" {
+		_, missingErr := odin.EmitF04Cook(&ir.Unit{})
 		result:=map[string]bool{"accepts_unit":odin.ObserveF04Cook(u)==nil,
-			"rejects_missing_root":odin.ObserveF04Cook(&ir.Unit{})!=nil}
+			"rejects_missing_root":odin.ObserveF04Cook(&ir.Unit{})!=nil,
+			"exported_rejects_missing_root":missingErr!=nil}
 		if err:=json.NewEncoder(os.Stdout).Encode(map[string]any{"ok":true,"value":result});err!=nil{panic(err)}
 		return
 	}

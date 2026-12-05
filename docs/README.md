@@ -160,12 +160,15 @@ The last line of output is one JSON object:
 - `fail`: a witnessed, named failure in a complete run — a `--- FAIL:`
   for one of the card's two tests with the other also reported, a
   candidate that does not compile (named as a build error), or a referee
-  case whose reply is wrong.
+  case that exits nonzero or gives one completed reply that is wrong or
+  malformed.
 - `hold`: the scoring is incomplete or the machine stopped it — a missing
   tool or pinned dependency, a download error, a gate or referee that
   was killed, a test with no result, a `--- SKIP:` (never a pass, not a
-  failure), a harness command that did not exit 0, or any nonzero exit
-  without a named failure. Hold beats red, and a held card is not
+  failure), a harness command that did not exit 0, any nonzero exit
+  without a named failure, or a referee case that exits 0 having printed
+  no record at all (`missing-output`) or more than one complete record
+  (`duplicate-result`): such a case gave no single answer to compare. Hold beats red, and a held card is not
   scored: fix the cause and run it again.
 - `timeout`: a time limit ran out. A timeout is its own category and is
   never a failure.

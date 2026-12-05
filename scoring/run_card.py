@@ -322,6 +322,8 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
     if len(markers) == 1 and REFEREE_EXIT.get(markers[0]) == returncode:
         if markers[0] == "hold":
             why = re.search(r"^REFEREE_HOLD=(.+)$", stdout, re.M)
+            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ")):
+                return "hold", "referee: " + why.group(1)  # the submission's own output, not infrastructure
             return "hold", "referee infrastructure: " + (why.group(1) if why else "unnamed")
         return markers[0], ""
     return "hold", (f"referee did not end on one verdict matching its exit "

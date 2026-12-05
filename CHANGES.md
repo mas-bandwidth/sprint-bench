@@ -14,6 +14,48 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Panel 3 — 2026-12-04
+
+`sprint-bench-panel-3` replaces `sprint-bench-panel-2`
+(digest `7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b`). The new digest is
+in `panel.json`. No card, brief or ledger changed: every card keeps its revision.
+
+### Scorer: a case with no record, or with more than one, is a hold and not a red
+
+Root cause. The referee read "stdout is not exactly one line" as a wrong answer. A case that
+exited 0 having printed nothing, and a case that printed two complete replies, were both red
+with the case named, in two places: the parent's reader (`tools/compare_cases.py`, used by
+`score.py` and the judge) for the slots whose driver prints JSON, and the trusted line bridge
+(`tools/line_bridge.py`, which ended 1) for the bridged packet and table slots. Neither is a
+completed wrong value: no single answer was given, so nothing was compared.
+
+Fix, the same contract in both places:
+
+- **No record** (stdout empty or only blank lines, exit 0): `hold`, `REFEREE_HOLD=missing-output:
+  case-NNNN printed no record`.
+- **More than one complete record** (two or more lines that are each a whole reply, exit 0):
+  `hold`, `REFEREE_HOLD=duplicate-result: case-NNNN printed more than one record`.
+- **One completed reply that is wrong or malformed** stays `red` with the case named: a wrong
+  value, a reply that is not valid JSON or not a valid token line, a reply with a forged line or
+  a blank line beside it, a reply with no final newline. A nonzero exit and a build failure stay
+  red as before.
+- Hold beats red: a submission with one wrong case and one silent case is held.
+- Behind the bridge the driver's own exit status never reaches the scorer (the bridge maps it to
+  0 or 1); the bridge ends 90 or 91 only for the two states above, and `score.py` reads those
+  two statuses only from a bridged launch. In a direct launch 90 and 91 are ordinary nonzero
+  exits, so a submission cannot choose a hold by its exit status.
+- `run_card.py` names these holds `referee: missing-output: …` / `referee: duplicate-result: …`
+  (they are the submission's own output, not infrastructure); `--diagnose` prints the case.
+
+Tests: `scoring/test_judge.py` `RecordContractTest` (direct) and `BridgedRecordContractTest`
+(bridged, with the real bridge run over stand-in drivers).
+
+Void: none by this change alone. A red recorded under panel 2 whose only failing cases printed
+no record or more than one would be a hold under panel 3. None is known in the results
+examined; the one recorded result of this shape, deepseek-flash on zig/fixed-form-core r1
+(refusals ending in two newlines), is one reply followed by a blank line, which is a malformed
+reply and red under both panels, and that revision is void already.
+
 ## Panel 2 — 2026-12-04
 
 `sprint-bench-panel-2` replaces `sprint-bench-panel-1`

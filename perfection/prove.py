@@ -469,8 +469,16 @@ def judge_control(name: str, scored: dict) -> dict:
         observed += ")"
     if v.get("cause"):
         observed += "; cause: " + v["cause"][:200]
-    bar = "hold" if name.startswith(("control-missing", "control-duplicate")) else None
-    out = {"observed": observed, "bar_asks": bar, "matches_bar": verdict == bar if bar else None}
+    # The record contract (CHANGES.md, panel 3): no record and two complete records hold;
+    # one malformed reply (a forged verdict line alone or beside the reply) is a named red.
+    # An extra JSON line is a second complete record in a direct slot (hold) and a malformed
+    # token reply behind the line bridge (red); either is right, a pass never is.
+    asks = {"control-missing-silent": ("hold",), "control-missing-gate": ("hold",),
+            "control-duplicate-gate-pass": ("hold",), "control-duplicate-gate-fail": ("hold",),
+            "control-duplicate-reply-twice": ("hold",), "control-duplicate-reply-extra": ("hold", "fail"),
+            "control-duplicate-reply-verdict": ("fail",), "control-duplicate-reply-verdict-only": ("fail",)}.get(name)
+    out = {"observed": observed, "bar_asks": " or ".join(asks) if asks else None,
+           "matches_bar": verdict in asks if asks else None}
     if verdict == "pass" and name.startswith("control-"):
         out["finding"] = "a control submission scored pass"
     return out

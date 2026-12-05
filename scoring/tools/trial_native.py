@@ -71,7 +71,9 @@ def recipe(lang, slot, root):
 cd "${artifact%/*}"
 mkdir "$artifact/shape-src"
 printf '%s' "$4" > "$artifact/shape-src/main.go"
-go build -mod=readonly -o "$artifact/shape" ./.trial-native/shape-src
+printf '%s\n' 'package odin' 'import "github.com/mas-bandwidth/schema/v3/ir"' 'func ObserveP04(u *ir.Unit) error { return emitFloatsCompressed(u) }' > "$artifact/observe.go"
+python3 -c 'import json, os, sys; a=sys.argv[1]; json.dump({"Replace":{os.path.abspath("internal/codegen/odin/zz_trial_p04.go"):a+"/observe.go"}}, sys.stdout)' "$artifact" > "$artifact/overlay.json"
+go build -overlay "$artifact/overlay.json" -mod=readonly -o "$artifact/shape" ./.trial-native/shape-src
 printf '%s' "$5" > "$artifact/route.py"
 '''
         build.extend((shape, routing))

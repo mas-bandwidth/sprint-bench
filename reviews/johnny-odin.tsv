@@ -1,0 +1,11 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
+odin/block-form	johnny	fix	no	no	no	no	yes	G: block-form.md tells every header, digest, extent, and field failure to print bad_layout, and the f03 referee does that for a one-byte-short valid block, but SPEC-TABLES.md section 19.2 names that shortfall truncated.
+odin/cook-form	johnny	pass	yes	no	no	no	yes	
+odin/floats-and-compressed-floats	johnny	fix	yes	no	no	yes	yes	A: floats-and-compressed-floats.md reason compressed_above_steps is absent at BASE; compressed_float.txt refuses an integer above steps as value_out_of_range, and a short read as past_end, not wire.
+odin/integer-bits	johnny	fix	yes	no	no	yes	yes	A: integer-bits.md transport reasons wire and range replace conformance tokens past_end and value_out_of_range; Packet_Error in runtime/packet.odin is Exhausted, Refused, and Out_Of_Range.
+odin/ranged-integers	johnny	pass	yes	no	no	no	yes	
+odin/strings-and-bytes	johnny	fix	yes	no	no	yes	yes	A: strings-and-bytes.md uses interior_null and length_out_of_range, but string.txt names embedded_nul and value_out_of_range, and wire is not past_end or nonzero_padding.
+odin/table-blobs	johnny	pass	yes	no	no	no	yes	
+odin/table-by-value-pointers	johnny	pass	yes	no	no	no	yes	
+odin/table-fixed-and-counted-arrays	johnny	pass	yes	no	no	no	yes	
+odin/table-scalars	johnny	pass	yes	no	no	no	yes	

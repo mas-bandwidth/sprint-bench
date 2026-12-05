@@ -1,0 +1,13 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
+kotlin/block-form	johnny	fix	no	no	yes	yes	yes	A: block-form.md collapses header and short-buffer refusals to bad_layout, but SPEC-TABLES §19.2 names magic failures not_a_cook and a short image truncated; ir.Table is not a type.
+kotlin/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
+kotlin/integer-bits	johnny	pass	yes	no	no	no	yes	
+kotlin/ranged-integers	johnny	pass	yes	no	no	no	yes	
+kotlin/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+kotlin/table-blobs	johnny	fix	yes	no	no	yes	yes	A: table-blobs.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.
+kotlin/table-by-value-pointers	johnny	fix	yes	no	no	yes	yes	A: table-by-value-pointers.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.
+kotlin/table-fixed-and-counted-arrays	johnny	fix	yes	no	no	yes	yes	A: table-fixed-and-counted-arrays.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.
+kotlin/table-pointer-lists	johnny	fix	yes	no	no	yes	yes	A: table-pointer-lists.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.
+kotlin/table-scalars	johnny	fix	yes	no	no	yes	yes	A: table-scalars.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.
+kotlin/table-strings-and-bytes	johnny	fix	yes	no	yes	yes	yes	A: table-strings-and-bytes.md names interior_null and invalid_utf8 as SPEC-TABLES §4 classes, but those tokens are absent; kind-12 ill-formed text or a zero byte is wire_damaged.
+kotlin/table-unbounded-lists	johnny	fix	yes	no	no	yes	yes	A: table-unbounded-lists.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.

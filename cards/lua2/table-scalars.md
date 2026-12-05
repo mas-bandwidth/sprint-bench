@@ -4,6 +4,7 @@ feature: table scalars
 slot: t01-table-scalars
 base: e44817ab4e08228cb2e42533e71db74a309d5bb7
 revision: 3
+cases_sha256: 20620ed4caf6ab7170e9826ccb4b733163672a818cb701c7eaa6bb1619fed0b2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-9d9bd8f8-1496-42c3-96d4-a9b80e353f40
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.

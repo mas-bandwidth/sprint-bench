@@ -61,9 +61,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 07:25Z)
+## Results (2026-12-05 07:36Z)
 
-Spend: $23.11 at registry prices of the $45 ceiling for all arms together (4766 calls; proxy refusals at the cap: 0).
+Spend: $23.28 at registry prices of the $45 ceiling for all arms together (4823 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -71,7 +71,7 @@ re-run and counted under "re-run holds"; a re-score replaces the verdict of the 
 reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
 by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
 time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
-### agent-dsflash, spend $10.73
+### agent-dsflash, spend $10.90
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
@@ -97,8 +97,9 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
+| gdscript | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | goose2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| **all** | 1 | **0** | **1** | **0** | **0** | **0** | **0** | **0** |
+| **all** | 1 | **0** | **1** | **0** | **0** | **0** | **1** | **0** |
 
 ### stock-dsflash, spend $10.01
 

@@ -85,7 +85,7 @@ class State:
             if u:
                 row["prompt"], row["cached"], row["completion"] = u
                 row["listed"], row["upper"] = cost(*u)
-            elif status == 200 and "/chat/completions" in path:
+            elif status in (200, 599) and "/chat/completions" in path:  # 599: a stream that broke after it began
                 # a completed call with no usage record is charged the reserve, so an unmetered call can never hide spend
                 row["listed"] = row["upper"] = RESERVE_PER_CALL
                 row["unmetered"] = True
@@ -191,8 +191,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         except ValueError:
                             pass
                     self.wfile.write(b"%x\r\n%s\r\n" % (len(line), line)); self.wfile.flush()
-                self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
                 u = stream_usage(tail)
+                if u is None:  # the stream ended with no usage record: it was cut short upstream
+                    raise http.client.IncompleteRead(b"")
+                self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
             else:
                 data = resp.read()
                 self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
@@ -203,6 +205,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     u = None
             conn.close()
         except (OSError, http.client.HTTPException) as exc:
+            # After the headers have gone, a stream that breaks cannot be finished honestly: close the connection so
+            # the client sees the break at once (2026-12-04: a stream cut upstream was left open and the agent
+            # waited on it for twenty minutes).
+            self.close_connection = True
+            if status:
+                status = 599
             if not status:
                 try:
                     self.answer(502, {"error": {"message": f"proxy: upstream failed: {type(exc).__name__}"}})

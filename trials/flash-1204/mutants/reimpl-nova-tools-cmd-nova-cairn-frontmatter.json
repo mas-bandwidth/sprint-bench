@@ -1,5 +1,5 @@
 {
- "class": "constant: 4 to 3 in the closing offset",
- "old": "end = 4 + close + len(\"\\n---\")",
- "new": "end = 3 + close + len(\"\\n---\")"
+ "class": "swap ==: the name is taken only when one was already found",
+ "old": "if v, ok := strings.CutPrefix(l, \"name:\"); ok && name == \"\" {",
+ "new": "if v, ok := strings.CutPrefix(l, \"name:\"); ok && name != \"\" {"
 }

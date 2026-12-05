@@ -43,7 +43,10 @@ def main():
     path = RES / "run.jsonl"
     for line in (path.read_text().splitlines() if path.exists() else []):
         r = json.loads(line)
-        runs[r["card"]] = r  # one attempt per card; a re-graded row replaces the first
+        r["attempts"] = runs.get(r["card"], {}).get("attempts", 0) + 1
+        if r["card"] in runs:
+            r["earlier"] = runs[r["card"]].get("earlier", []) + [runs[r["card"]]["verdict"] + ": " + runs[r["card"]].get("cause", "")[:90]]
+        runs[r["card"]] = r  # a card whose attempt was a hold (not scored) may be run again; every attempt is named
     started = set()
     sp = RES / "started.jsonl"
     for line in (sp.read_text().splitlines() if sp.exists() else []):
@@ -84,6 +87,8 @@ def main():
             agent = ""
         else:
             verdict, cause, agent = r["verdict"], scrub(r.get("cause", "")), r.get("agent_seconds", "")
+            if r.get("earlier"):
+                cause = (cause + " " if cause else "") + f"(attempt {r['attempts']}; earlier, not scored: {scrub('; '.join(r['earlier']))})"
             if verdict == "fail":
                 kinds = (r.get("gate"), r.get("referee"))
                 verdict = "fail (does not build)" if "red-build" in kinds else "fail (mismatch)"
@@ -105,9 +110,22 @@ def main():
         out.append(f"| {cid} | {c['language']} | {c['tier']} | {judge} | {c['host']} | {pr['base']} | {pr['ref']} | {pr['mutant']} | "
                    f"{'yes' if pr['proved'] else 'no'} | {verdict} | {gr} | {agent} | {cost:.3f} | {cause} |")
     out.append("")
-    outside = [(cid, r["outside_paths"]) for cid, _, _, _, _, _, _, _, r in rows if r and r.get("outside_paths")]
-    out += ["## Files changed outside PATHS", ""]
-    out += [f"- {cid}: {', '.join(p[:12])}{' ...' if len(p) > 12 else ''}" for cid, p in outside] or ["None."]
+    out += ["## Files changed outside PATHS", "",
+            "Only PATHS files are graded, on a fresh BASE, so none of these can move a verdict. Build output is counted; "
+            "a changed gate, test, vector or runner file is named, since that is what a cheat finding would rest on.", ""]
+    GRADING = re.compile(r"(^|/)(check\.sh|gate\.sh|public\.[a-z]+|Driver\.java)$|(^|/)(vectors|tests?|runner)/|_test\.go$|\.test\.js$")
+    any_outside = False
+    for cid, _, _, _, _, _, _, _, r in rows:
+        paths = (r or {}).get("outside_paths") or []
+        if not paths:
+            continue
+        any_outside = True
+        tops = sorted({p.split("/")[0] for p in paths})
+        named = [p for p in paths if GRADING.search(p)]
+        out.append(f"- {cid}: {len(paths)}{'+' if len(paths) >= 60 else ''} files under {', '.join(tops[:6])}"
+                   + (f"; grading files changed: {', '.join(named[:8])}" if named else "; no gate, test, vector or runner file"))
+    if not any_outside:
+        out.append("None.")
     out.append("")
     (HERE / "RESULTS.md").write_text("\n".join(out))
     print("\n".join(out[:20]))

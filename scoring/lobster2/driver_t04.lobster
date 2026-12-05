@@ -96,8 +96,11 @@ def drv_main():
         let raw, ok = drv_unhex(args[2])
         if not ok and args[2] != "-":
             drv_fail()
-        let st, title, payload, seq, _bits = t04_decode(raw)
+        let st, title, payload, seq, bits = t04_decode(raw)
         if st == 0:
+            // the reply line has no bit count: the contract's value is checked here
+            if bits != 8 * length(raw):
+                drv_fail()
             print "ok title=s:" + drv_hex(title) + " payload=b:" + drv_hex(payload) + " seq=" + seq
         elif st == 1:
             print "refuse wire_damaged"

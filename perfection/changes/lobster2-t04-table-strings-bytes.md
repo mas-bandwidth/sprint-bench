@@ -18,30 +18,39 @@ a refused write, a value outside its range and a damaged frame one shared name.
   frame whose title or payload is over 24 bytes (§4). Revision 1 gave all of these one status and
   one name. One sentence says the writer refuses the same out-of-domain values the reader does,
   and one says a frame with more than one fault may report any of them (no scored frame has two).
+  An entry whose id is no declared field's is an unknown field and is skipped (§4); revision 1 let a
+  reader refuse it, and its negative control accepted either outcome. The decode result's bit count
+  is defined (eight times the packet's byte count). The transport sentence no longer cites a file
+  outside the BASE tree.
 - Driver (`scoring/lobster2/driver_t04.lobster`): prints the name of the status returned
   (`invalid_value` on encode; `wire_damaged`, `out_of_range`, `length_over_bound` on decode); a
-  status outside the contract ends the case with a nonzero exit.
+  status outside the contract ends the case with a nonzero exit, and so does an accepted read whose
+  bit count is not eight times the packet's byte count (the reply line carries no bit count).
+- Transport (`scoring/tools/line_bridge.py`, one line): a text field of an encode request may hold
+  lone low surrogates U+DC80..U+DCFF, each standing for the one byte 0x80..0xFF, so a write whose
+  title is ill-formed UTF-8 reaches the candidate. Requests without them are carried as before.
 - Ledger: the card has its own complete ledger, `scoring/cases/lobster2/t04-table-strings-bytes.jsonl`
-  (57 scored rows; the shared slot ledger is untouched). It keeps the five shared rows and adds:
+  (66 scored rows; the shared slot ledger is untouched). It keeps the five shared rows and adds:
   accepted writes for every elision shape (all defaults, title only, payload only, `seq` only,
   pairs, all three at their bounds, 2, 3 and 4 byte UTF-8); refused writes (title of 25 bytes in
-  ASCII and in multi-byte text, interior zero, payload of 25 bytes, `seq` of 1001, -1 and 2^32+7);
-  accepted reads (defaults, bounds, partial records, `seq` stored as int8 and as int16); and refused
+  ASCII and in multi-byte text, interior zero, ill-formed UTF-8 of three sorts, payload of 25 bytes,
+  `seq` of 1001, -1 and 2^32+7);
+  accepted reads (defaults, bounds, partial records, `seq` stored as int8 and as int16, and six
+  frames with an unknown field of each carried kind that must be skipped); and refused
   reads for each kind of damage the brief names: truncation, an empty packet, a wrong form byte, a
   missing, trailing or wrong id count, a reference above the count, a missing terminator, a
   duplicate id, a field written twice, non-minimal natural numbers, a length past the body, an
   unknown kind, text and bytes at the wrong kind, `seq` at a wider or unsigned kind, values outside
   their bounds, ill-formed UTF-8 of five sorts, and a damaged blob header.
-- Rows the brief does not decide are left out on purpose: an id that names no declared field, an
+- Each refusal name has rows only it satisfies: 10 `invalid_value`, 2 `out_of_range`,
+  2 `length_over_bound`, 29 `wire_damaged`.
+- Rows the brief does not decide are left out on purpose: an
   id the body never uses, fields out of declaration order, a default value stored explicitly.
-- Not scored: a write whose title is ill-formed UTF-8. The line transport carries the title of an
-  encode request as JSON text, which cannot hold ill-formed UTF-8; the same check is scored on the
-  read side.
 
 **What it voids.** Every result for lobster2/table-strings-and-bytes on revision 1.
 
 **Proof.** `perfection/receipts/lobster2/table-strings-and-bytes/`: the unmodified BASE is red, a
-reference (corrected for the named statuses) is green at gate and referee on all 57 rows, and mutants of the reference are red at
+reference (corrected for the named statuses) is green at gate and referee on all 66 rows, and mutants of the reference are red at
 the referee with a named case among the new rows. Every expected value was derived twice or more:
 by an independent computation from the pinned spec, by a trusted control implementation of the
 slot (accept or refuse, and every accepted value), and by the reference through the scorer.

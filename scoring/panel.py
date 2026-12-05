@@ -22,6 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / "panel.json"
+sys.path.insert(0, str(ROOT / "scoring" / "tools"))
+from case_ledger import ledger_path
 
 
 def sha(data: bytes) -> str:
@@ -34,7 +36,7 @@ def card_rows() -> list[dict]:
         text = path.read_bytes()
         front, body = text[4:].split(b"\n---\n", 1)
         meta = dict(line.split(": ", 1) for line in front.decode().splitlines() if ": " in line)
-        ledger = ROOT / "scoring" / "cases" / (meta["slot"] + ".jsonl")
+        ledger = ledger_path(ROOT / "scoring", path.parent.name, meta["slot"])
         rows.append({"card": f"{path.parent.name}/{path.stem}", "slot": meta["slot"],
                      "base": meta["base"], "revision": int(meta.get("revision", 1)),
                      "brief_sha256": sha(body), "cases_sha256": sha(ledger.read_bytes())})

@@ -30,6 +30,7 @@ from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tools.case_ledger import ledger_path
 import toolchains  # noqa: E402
 import candidate_wall  # noqa: E402
 SCHEMA_URL = "https://github.com/mas-bandwidth/schema.git"
@@ -439,7 +440,7 @@ def main() -> int:
         scored = score_candidate(meta, candidate, diagnose=diagnose)
         sys.stdout.write(scored["gate_output"][-4000:])
         sys.stdout.write(scored["referee_output"])
-        ledger = ROOT / "scoring" / "cases" / (slot + ".jsonl")
+        ledger = ledger_path(ROOT / "scoring", lang, slot)
         cases = sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger.is_file() else 0
         result = {
             "card": f"{lang}/{card_path.stem}",

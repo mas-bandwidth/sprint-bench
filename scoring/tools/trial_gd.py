@@ -87,7 +87,11 @@ from pathlib import Path
 req = json.loads(Path(os.environ["SPRINT_BENCH_REQUEST"]).read_bytes())
 if req["op"] == "carrier":
     os.execv("./carrier", ["./carrier"])
-godot = shutil.which("godot") or shutil.which("Godot")
+godot = os.environ.get("GODOT") or shutil.which("godot") or shutil.which("Godot")
+if not godot or not os.path.isfile(godot):
+    raise SystemExit(127)
+if not os.access(godot, os.X_OK):
+    raise SystemExit(126)
 os.execv(godot, [godot, "--headless", "--no-header", "--audio-driver", "Dummy",
                  "--path", ".", "--script", "res://main.gd"])
 """

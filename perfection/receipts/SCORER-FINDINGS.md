@@ -72,9 +72,12 @@ Behind the bridge a record is a token line (`ok …` / `refuse …`), so an extr
 is one malformed reply (red), and two token lines are a duplicate (hold). None of these is a
 pass. The only control that scores `pass` is F1 (the forged gate pair with the genuine runtime).
 
-Every receipt made under panel 2 is bound to the old scorer digest and is stale: all of them are
-being made again on panel 3, and `control-duplicate-reply-twice` is being given a transform for
-every language so each family has its own duplicate-result receipt.
+Every receipt made under panel 2 is bound to the old scorer digest and is stale; they are made again
+on panel 3 with the F4 fix (`SUMMARY.md` marks any receipt whose scorer, brief or ledger digest does
+not match the tree as `stale`). `control-duplicate-reply-twice` now has a transform for every language
+family and runs on every card (`perfection/controls/transforms.py`, `describe()`): thirteen families
+repeat the driver's own record exactly; goose2, lobster2, gdscript p03 and the moo2 non-token slots print
+one extra complete record of the slot's kind instead, and the receipt's `transform` field says so.
 
 ## F4. csharp2 could not be scored in the wall (fixed in the scorer)
 

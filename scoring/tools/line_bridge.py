@@ -117,7 +117,11 @@ def flat_value(kind, token):
 
 def table_tokens(slot, req):
     unit, root, fields = FLAT_TABLES[slot]
-    if req["params"] != {"unit": unit, "root": root}:
+    params = req["params"]
+    if slot == "t01-table-scalars" and params.get("lua_load") == "module":
+        native = dict(req, params={k: v for k, v in params.items() if k != "lua_load"})
+        return ["@module", *table_tokens(slot, native)]
+    if params != {"unit": unit, "root": root}:
         raise ValueError("table root")
     op, data = req["op"], req["input"]
     if op == "decode" and set(data) == {"bytes"} and OCTETS.fullmatch(data["bytes"]):

@@ -58,11 +58,12 @@
      "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/026-python2-p01-const-enum-flags/reference-e2b8a1c563382651.json"
     }
    ],
+   "fails": [],
    "wrong_answers": [],
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -77,10 +78,10 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass-pending-rereview",
+     "verdict": "fix",
      "bound_brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
-     "source": "perfection/reviews/rowan/python2__constants-enums-and-flags.json [first-pass review, superseded standard]",
-     "blockers": ""
+     "source": "perfection/reviews/rowan/python2__constants-enums-and-flags@served-v2.json [adversarial-v2]",
+     "blockers": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (tests_what_it_claims); R5 (tests_what_it_claims)"
     },
     "emma": {
      "verdict": "none",
@@ -91,17 +92,18 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (tests_what_it_claims); R5 (tests_what_it_claims)"
+    }
+   ],
+   "evidence": []
   }
  },
- "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
- ],
+ "flags": [],
  "approved": false,
  "perfected": false
 }

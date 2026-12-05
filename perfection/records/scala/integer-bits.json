@@ -77,6 +77,7 @@
      "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/reference-b78d6ab445089717.json"
     }
    ],
+   "fails": [],
    "wrong_answers": [],
    "suspect": false
   },

@@ -15,4 +15,5 @@ sentences) is otherwise carried as it was.
 
 **Proof.** `perfection/receipts/rust2/packet-arrays/`: the unmodified BASE is not
 green, a reference is green at gate and referee on every row, and a mutant of the reference is
-red at the referee with a named case.
+red at the referee with a named case (`case-0008`, a mismatch), scored against the card
+ledger its front matter pins (`cases_sha256`). The change of words changes no behaviour.

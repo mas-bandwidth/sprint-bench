@@ -1,18 +1,26 @@
 // A second unit for the emitter observation: array shapes other than the
-// pilot's, two tables, and scalar fields between them.
+// pilot's, three tables, and scalar fields between them.
 package t07shape
 
 table Depot
 {
-    lots   [1..6]uint16
-    weight uint32
-    grid   [9]int64
-    codes  [..3]int8
+    stock [2..5]int32
+    zone  uint8
+    marks [4]int16
+    spare int64 = 3
+    flags [..2]uint8
 }
 
-table Shelf
+table Crate
 {
-    depth int32 = 4
-    rows  [12]int16
-    bins  [5..7]int32
+    lid   [1]uint32
+    tally [3..9]int16
+    mass  int16 = -2
+}
+
+table Ledger
+{
+    sums [..16]int64
+    pads [7]uint64
+    even [5..6]int8
 }

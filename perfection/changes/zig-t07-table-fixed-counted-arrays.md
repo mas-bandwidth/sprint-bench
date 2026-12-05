@@ -50,3 +50,24 @@ implementation at the head of the schema repository; for the emitter rows, the c
 each unit. Through the scorer: BASE is fail; a reference implementation is pass. A mutant that
 refuses unknown fields and a mutant that names a fixed array's over-extent count `wire_damaged`
 are both fail on the new cases. The receipts are kept with the private referee.
+
+## zig/table-fixed-and-counted-arrays: revision 3
+
+**Root cause.** The revision-2 case ledger was published by mistake, so its cases no longer test
+anything a solver could not have read.
+
+**The fix.** A fresh ledger of 59 cases, kept with the private referee and pinned by the card's
+`cases_sha256`. It covers the same classes as before with new values, new files and a new order
+(values decoded and encoded at each count bound, lawful files no canonical writer produces,
+every decode refusal and every encode refusal the brief names), and shares no request with the
+revision-2 ledger or with any other ledger of this slot.
+The referee's second unit (`Depot.schema`) is replaced by a new one: three tables of integer
+scalars and of fixed and counted arrays, other shapes than before. The brief is unchanged.
+
+**What it voids.** Every result for zig/table-fixed-and-counted-arrays on revision 2.
+
+**Proof.** Every expected value was derived twice and the two agree: two codecs written from
+SPEC-TABLES at BASE, and the format's reference implementation at the head of the schema
+repository; for the emitter rows, the checker's IR of the new unit. Through the scorer:
+BASE is fail; a reference implementation is pass on every case; the earlier hand mutants are
+fail with a named case. The receipts are kept with the private referee.

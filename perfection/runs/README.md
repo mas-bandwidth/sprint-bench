@@ -14,20 +14,21 @@ each card (a) a reference tree green through the current scorer, (b) a model sol
 
 - Scorer: sprint-bench main `c805ee4` (branch `rowan/perfect-100` changes nothing under `scoring/` or `cards/`),
   panel `sprint-bench-panel-2`, digest `7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b`
-  (`python3 scoring/panel.py check` green on both hosts).
+  (`python3 scoring/panel.py check` green on both benches).
 - Every arm runs `--card-timeout 0`: **no time limit on any model attempt**, and none in the harness.
 - Benches: bench A runs c2 cpp2 csharp2 go2 goose2 java2 js2 lobster2 lua2 moo2 python2 rust2; bench B runs gdscript
   kotlin odin scala zig (Scala's pinned coursier cache fetched with `scoring/toolchains.py scala fetch` into the
   sweep's own cache). Before any model call, `./run.sh <card> <empty dir>` gave a clean BASE red (verdict fail, named
-  gate failures) for one card of every language on its host.
+  gate failures) for one card of every language on its bench.
 
 ## The key and the spend ceiling
 
-`tools/keyproxy.py` (adapted from the flash trial's) runs on the coordinator under `nova-secrets exec`, holds the provider
+`tools/keyproxy.py` (adapted from the flash trial's) runs on the coordinating machine under `nova-secrets exec`, holds the provider
 key in memory only, and listens on 127.0.0.1:47641; the benches reach it through `ssh -R` and hold only the sweep's
 random token. It forwards only `deepseek-flash` and `deepseek-v4-pro`, meters every call from the provider's usage
 record at the registry's prices (flash $0.30 / $1.20 / $0.006 cached per million tokens; v4-pro $1.32 / $3.96 /
-$0.044), and refuses new calls (HTTP 402) when the uncached upper bound plus a reserve per call in flight would pass
+$0.044), and refuses new calls (HTTP 402) when the spend at registry prices (cached input at the cached price, as
+the provider's usage record reports it) plus a reserve per call in flight ($0.50 flash, $1.60 v4-pro) would pass
 $42, three dollars under the **$45 ceiling** for all arms together. A call cut off by the cap is an infrastructure hold.
 
 ## Verdict rules (locked)

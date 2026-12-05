@@ -33,6 +33,14 @@ def case_rows(data):
     return rows
 
 
+def private_ledger(root, meta):
+    # A revision-specific ledger can coexist with other ports of the same unit.
+    path = root / "ledgers" / (meta["cases_sha256"] + ".vec")
+    if path.is_file():
+        return path
+    return root / meta["library"] / "vectors" / (meta["unit"] + ".vec")
+
+
 def tokens_match(reply, expected):
     got = reply.split()
     want = expected.split()
@@ -140,7 +148,7 @@ def score(meta, candidate, gate_timeout, referee_timeout):
         if not private:
             raise ValueError(f"private port vectors missing ({REFEREE})")
         private_root = Path(private).resolve(strict=True)
-        hidden = (private_root / meta["library"] / "vectors" / (meta["unit"] + ".vec")).read_bytes()
+        hidden = private_ledger(private_root, meta).read_bytes()
         if sha256(hidden) != meta["cases_sha256"]:
             raise ValueError("private port case ledger digest mismatch")
         rows = case_rows(hidden)
@@ -188,7 +196,7 @@ def preflight(meta):
         return "pinned port BASE is missing"
     if not hidden:
         return "private port ledger store is missing"
-    path = Path(hidden) / meta["library"] / "vectors" / (meta["unit"] + ".vec")
+    path = private_ledger(Path(hidden), meta)
     try:
         if sha256(path.read_bytes()) != meta["cases_sha256"]:
             return "private port case ledger digest mismatch"

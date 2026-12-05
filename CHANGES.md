@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Lobster fixed Q2.30 revision 2
+
+The card exercises the full unsigned length range, saturation before a narrowing conversion and exact rounding at adjacent inputs around half-unit boundaries. Revision 1 results retain their original ledger and brief.
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

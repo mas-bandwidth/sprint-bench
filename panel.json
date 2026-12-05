@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "79f72f2454a01b9fc262554d929520ffe3e686ce6a1c69304cc4d50d9c789870",
+ "digest": "90cf8862621bc084da67af2a28a2fcd38c126546fb1e22af0fc5482407c3691b",
  "version": "3",
  "scoring_sha256": "5f8ec67b0fcf30ee476ae78597578710df6d02afae2921ef586633aa0f57a4b8",
  "cards": [
@@ -388,8 +388,8 @@
    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
    "revision": 2,
    "brief_sha256": "00e2da65c7af5f5149222451e4cfa2e2ff90b85222c0c6e74fe0d5dc76ae288e",
-   "cases_sha256": "ecc8f9f9d9dd5d203fdd788f5e6f2abcb2c6ef450857ecc7d6843f13d4af3bac",
-   "pinned_cases_sha256": "ecc8f9f9d9dd5d203fdd788f5e6f2abcb2c6ef450857ecc7d6843f13d4af3bac"
+   "cases_sha256": "add56a12a80d4cd0e7f0cb4bb9d3ddc1236ea15d353ba257a27144a8313c9cd6",
+   "pinned_cases_sha256": "add56a12a80d4cd0e7f0cb4bb9d3ddc1236ea15d353ba257a27144a8313c9cd6"
   },
   {
    "card": "go2/floats-and-compressed-floats",

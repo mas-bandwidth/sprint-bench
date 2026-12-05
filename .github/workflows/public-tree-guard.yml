@@ -1,0 +1,22 @@
+name: public tree guard
+
+# sprint-bench is public: refuse private case ledgers, archives and receipts that hold raw
+# output or a host name (perfection/public_tree_guard.py). No secrets, no network beyond checkout.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: guard
+        run: python3 -I perfection/public_tree_guard.py .
+      - name: guard tests
+        run: cd perfection && python3 -m unittest test_public_tree_guard test_receipt_io -v

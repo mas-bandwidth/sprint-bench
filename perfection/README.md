@@ -70,3 +70,13 @@ python3 -B perfection/check_release_tree.py --repo "$release_repo" \
 The command reads local Git objects, checks every change under `perfection/receipts/` and prints the approved basis, candidate and tree IDs on success. Each selected path must have changed and must be a regular `100644` blob with the approved SHA-256. Unchanged historical receipts can stay in place. Deletions, other receipt-subtree edits and missing selections fail the gate. For a commit, its sole parent must be the basis. A standalone tree approval covers only that tree. Check the final publication commit and its parent before updating a ref.
 
 Publish the exact approved commit onto the still-current basis. A GitHub Contents or Git Data API caller that reconstructs files, uploads a blob before this check, or advances a ref to a different commit bypasses this local gate. Such callers must check their prepared objects locally before the first upload, restrict uploads to those objects, and bind the final ref update to the approved commit and basis. Files outside the receipt subtree and commit messages require their usual release review.
+
+## Public tree guard
+
+`python3 perfection/public_tree_guard.py` (run by `.github/workflows/public-tree-guard.yml` on every push and
+pull request) refuses any tracked file that carries case-ledger rows with expected replies, other than the
+declared public ledgers listed by path and SHA-256 in `perfection/public-ledgers.sha256`; any archive; and any
+receipt under `perfection/receipts/` holding a field outside the public allowlist (raw output, expected values,
+or a host other than a neutral platform label such as `linux-x86_64`). Private ledgers and raw receipts live
+outside the checkout (`prove.py --private-out`, which refuses a path inside the checkout). A change to a
+declared public ledger updates its line in `perfection/public-ledgers.sha256` in the same commit.

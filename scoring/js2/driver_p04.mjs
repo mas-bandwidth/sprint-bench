@@ -37,10 +37,9 @@ function isRefusal(got, reasons) {
   return Array.isArray(got) && got.length === 1 && reasons.includes(got[0]);
 }
 
-function okHex(got, bits) {
+function okHex(got) {
   return Array.isArray(got) && got.length === 3 && got[0] === "ok" && typeof got[1] === "string" &&
-    /^(?:[0-9a-f]{2})*$/.test(got[1]) && Number.isSafeInteger(got[2]) && got[2] >= 0 &&
-    (bits === undefined || got[2] === bits);
+    /^(?:[0-9a-f]{2})*$/.test(got[1]) && Number.isSafeInteger(got[2]);
 }
 
 const args = process.argv.slice(2);
@@ -83,7 +82,7 @@ if (layout === "float32" || layout === "float64") {
     const got = call(wide ? mod.p04EncodeFloat64 : mod.p04EncodeFloat32, pattern);
     if (isRefusal(got, ["non_finite_float"])) {
       say("refuse " + got[0]);
-    } else if (okHex(got, wide ? 64 : 32)) {
+    } else if (okHex(got)) {
       say("ok " + got[2] + " " + (got[1] === "" ? "-" : got[1]));
     } else {
       fail();

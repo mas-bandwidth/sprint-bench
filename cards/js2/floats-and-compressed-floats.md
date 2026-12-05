@@ -4,7 +4,7 @@ feature: floats and compressed floats
 slot: p04-floats-compressed
 base: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
 schema: https://github.com/mas-bandwidth/schema
-revision: 4
+revision: 5
 cases_sha256: 188aecf9d87735f4e33852bef0707005bfaa37b14b99275166503b84ebbd999b
 canary: sprint-cards-63c65a37-da41-4cf4-a25d-604db7734912
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -80,7 +80,7 @@ The `[0, 0.3]` row is the float32 fold at work: `f32(0.3) / f32(0.1)` is 3.00000
 `TestSlot_Js2_P04FloatsCompressedNegativeControl`: copy `compressed_probe.bin` into `t.TempDir()`, overwrite `boundary`'s 10 bits with step 1001 (byte 0 becomes `e9`, and the two low bits of byte 1 become `11`, so byte 1 goes from `38` to `3b`), and require the read of that copy to refuse at `boundary` with `value_out_of_range`, while the unmodified copy read the same way succeeds. Never modify a checked-in fixture.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NODE ESM CALL SURFACE)
-Under Node v26 the referee calls these eight exports in the standalone slot and in the assembled module produced by the submitted repository’s `RuntimeSource()`:
+The external referee compares both the hexadecimal bytes and the bit count returned by each successful encode. Under Node v26 the referee calls these eight exports in the standalone slot and in the assembled module produced by the submitted repository’s `RuntimeSource()`:
 - `export function p04DecodeFloat32(bytes)` (`bytes` a `Uint8Array`, the whole packet) — returns `["ok", pattern]` with `pattern` the raw 32-bit IEEE-754 pattern as an unsigned integer `Number` in `[0, 2^32 - 1]`; `["non_finite_float"]` for an all-ones exponent; `["past_end"]` if `bytes.length < 4`; `["trailing_data"]` if `bytes.length > 4` and the pattern in the first 4 bytes is finite (the order is below).
 - `export function p04EncodeFloat32(pattern)` (`pattern` a `Number` in `[0, 2^32 - 1]`) — returns `["ok", lowercaseHexString, 32]`, or `["non_finite_float"]`.
 - `export function p04DecodeFloat64(bytes)` — returns `["ok", pattern]` with `pattern` a `BigInt` in `[0, 2^64 - 1]`; `["non_finite_float"]`; `["past_end"]` if `bytes.length < 8`; `["trailing_data"]` if `bytes.length > 8` and the pattern in the first 8 bytes is finite.

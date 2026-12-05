@@ -415,6 +415,12 @@ def answer(slot, req, line):
         return {"ok": True, "value": {"integer": rest[1], "bits": bits(rest[0])}}
     if len(rest) != 2:
         raise ValueError("bits hex")
+    if slot == "p04-floats-compressed" and op == "encode":
+        # Forward the integer the candidate actually reported. Width is part
+        # of the graded value and the parent compares it with the case.
+        if not SIGNED.fullmatch(rest[0]):
+            raise ValueError("float encode bit count")
+        return {"ok": True, "value": {"bytes": unhex(rest[1]), "bits": int(rest[0])}}
     value = {"bytes": unhex(rest[1]), "bits": bits(rest[0])}
     if slot == "p06-strings-bytes" and op == "decode" and p["layout"] == "string":
         value["text"] = bytes.fromhex(value["bytes"]).decode("utf-8")

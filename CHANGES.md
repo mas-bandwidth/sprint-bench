@@ -14,6 +14,13 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## JavaScript floats and compressed floats, revision 5
+
+The Node driver now returns the submitted integer bit count to the external
+referee on both the standalone and assembled routes. Revision 4 rejected an
+otherwise complete float32 or float64 encode reply before comparison if its
+count differed from the canonical width. The case ledger is unchanged.
+
 ## JavaScript floats and compressed floats, revision 4
 
 Revision 3 gave conflicting instructions about dequantization and left part of the

@@ -16,7 +16,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | goose2 | 10 | **0** | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | java2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | js2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kotlin | 12 | **0** | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| kotlin | 12 | **1** | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | lobster2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lua2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | moo2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -25,7 +25,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | rust2 | 10 | **0** | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | scala | 11 | **1** | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | zig | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| total | 174 | **1** | 16 | 2 | 2 | 2 | 2 | 2 | 1 |
+| total | 174 | **2** | 16 | 2 | 2 | 2 | 2 | 2 | 2 |
 
 ## Every card
 
@@ -120,7 +120,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-fixed-and-counted-arrays |  |  |  |  |  |  |  |  |  |  |  |
-| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output |  |  |  | hold duplicate-result | fail named |
+| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result |  |  | hold duplicate-result | fail named |
 | kotlin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |

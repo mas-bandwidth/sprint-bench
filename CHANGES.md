@@ -258,3 +258,7 @@ No brief or ledger change came out of this.
 | scala/integer-bits | deepseek-v4-pro | amd1-dsv4pro-900s | Every case exits 1: the solution's hand-written JSON reader has no array case and the request's `params` holds one. The brief promises "one UTF-8 JSON request line" and shows `"params":...`; a reader of JSON must read JSON. Two other models pass from the same brief. The red stands. A later revision could show the `params` shape. |
 | gdscript/strings-and-bytes | deepseek-v4-pro | amd1-dsv4pro-900s | 16 of 19 cases wrong, starting with the decode of `hello`; the brief states the request and reply shapes these cases use, and two other models pass from it. No brief or gate fault was found. The red stands. |
 | lua2/ranged-integers | — | — | Proven in the ledger, two recorded passes, no gap on record for the current text. Unchanged. |
+
+## C2 packet arrays revision 3
+
+The C2 referee checks the exact native reason on every refusal. The 62 requests retain their original inputs and ordering. The brief spells out the order of the two packet-end checks. Earlier C2 packet-array grades belong to revisions 1 and 2.

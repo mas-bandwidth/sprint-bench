@@ -4,8 +4,8 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: c8552ba62114ae951e3d9f789f5c688995c6f3bc
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
-cases_sha256: 121e539388236a5fa6ca29bccbf2d1bcda2caad618cd915c3dad88ee97d36013
+revision: 3
+cases_sha256: b26511d445c9ba6a8dd7efee53d708c291fea6427c0018a14389b3af05d3fdfd
 canary: sprint-cards-4e1e4137-caa9-480a-9b3a-2d6ffbc826a9
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -40,7 +40,7 @@ This task covers one array field at bit zero. Fixed arrays contain exactly N bar
 | `encode fixed N N VALUES` or `encode counted MIN MAX VALUES` | `ok BITS HEX` |
 | `decode fixed N N HEX` or `decode counted MIN MAX HEX` | `ok BITS VALUES` |
 
-VALUES is one comma-separated token containing decimal elements in storage order, with `-` for no elements. On write check the count and every element (0–65535), returning `refuse invalid_value` for violations. On read a short count or element returns `refuse past_end`. Check a spare count code before visiting any elements and return `refuse value_out_of_range`. Validate the remaining packet at END, returning `refuse trailing_data` for any whole extra byte or `refuse nonzero_padding` for set terminal padding. BITS counts the prefix and used elements. With separate destination storage, writes into a counted array affect only its used prefix.
+VALUES is one comma-separated token containing decimal elements in storage order, with `-` for no elements. On write check the count and every element (0–65535), returning `refuse invalid_value` for violations. On read a short count or element returns `refuse past_end`. Check a spare count code before visiting any elements and return `refuse value_out_of_range`. At END, check for a whole extra byte first and return `refuse trailing_data` if one remains. Then check unused high bits in the final byte and return `refuse nonzero_padding` if any is set. Each refusal reply must name its exact native reason. BITS counts the prefix and used elements. With separate destination storage, writes into a counted array affect only its used prefix.
 
 The public examples `encode fixed 4 4 1,2,3,4` and `encode counted 2 6 1,2` return `ok 64 0100020003000400` and `ok 35 0800100000` respectively. Decode both and check order and logical bit count. Exercise different bounds, an empty [..N] array, both counted endpoints, a non-byte-aligned prefix, uint16 extremes, a fixed-count mismatch, and a truncated element. In NegativeControl create a temporary copy of a valid [2..6] packet and change only its three-bit count code to 5 (count 7). Require `refuse value_out_of_range` before the decoder reads elements. Also verify the original separately. Removing the count bound check must fail the mutation test.
 

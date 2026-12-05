@@ -47,3 +47,7 @@ reference are `fail` on the new rows by name.
 | an element of 65535 refused on write (`> 65535` made `>= 65535`; the mechanical mutant of `mutant-red.json`) | all 21 rows pass | red at `case-0021` (`[1]`, 65535, write) |
 
 The two hand-made mutants are recorded in `mutant-new-rows.json`.
+
+## Revision 3
+
+Revision 3 checks each refusal from the native C entry point by its exact name. In particular, a short read, a whole trailing byte and a nonzero terminal padding bit have distinct results. The original public example ledger remains available. Scoring revision 3 requires the exact ledger identified by the card's cases_sha256.

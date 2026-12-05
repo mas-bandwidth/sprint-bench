@@ -114,3 +114,22 @@ referee **red** (build error CS0117, cases not run), verdict fail, in 7 s. The P
 ten csharp2 trees kept from the agent-dsflash sweep each score **pass** (gate pass, referee green):
 the ten `fail` results that sweep recorded for csharp2 were this fault, not the model's. The
 csharp2 receipts in this directory are made again on the fixed scorer.
+
+## F5. The zig/odin p06 transport does not follow the panel-3 record contract (open; outside the perfection files)
+
+**What happens.** zig and odin `strings-and-bytes` (slot p06) do not launch through
+`tools/line_bridge.py` but through `scoring/controls/native06/bridge.py` (`tools/trial_native.py`).
+`score.py` reads a case as bridged only when the launch names `line_bridge.py`, so this case is read
+as direct: whatever `native06/bridge.py` prints is the record. That bridge does
+`line = proc.stdout.decode('ascii').splitlines(); if len(line) != 1: raise ValueError('native framing')`,
+so a native driver that prints its complete token reply twice makes the bridge die with a traceback
+(exit 1): the case is **red** (`case exited nonzero`), where panel 3 says two complete records are a
+**hold** (`duplicate-result`). (No output at all is handled: the bridge exits 0 having printed
+nothing, which the direct reader holds as `missing-output`.) It also runs the driver with
+`check=True`, so the driver's own nonzero exit is a traceback rather than a plain red.
+
+**Fix (scorer, not made here).** Give `native06/bridge.py` the line bridge's contract: exit 90 for no
+record, 91 for two or more lines that are each a complete `ok …`/`refuse …` token record, 1 for one
+malformed reply, and let `score.py` read 90/91 from this launch as it does from `line_bridge.py`
+(the bridge is trusted and runs in the case wall). Receipts: `zig/strings-and-bytes` and
+`odin/strings-and-bytes` `control-duplicate-reply-twice` once a green tree for either exists.

@@ -234,3 +234,7 @@ No brief or ledger change came out of this.
 ## Lua scalar table r2
 
 The referee checks standalone and assembled exports, every field-elision pattern, and malformed directory entries. Grades of lua2/table-scalars r1 belong to the previous revision.
+
+## Lua scalar table r3
+
+The brief now specifies integer widening within Pilot's four fields and named form-byte refusals before trailer validation. Re-prove r2 results against the expanded revision.

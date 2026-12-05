@@ -1,1 +1,21 @@
-removed: private test material
+{
+  "raw_sha256": "8d81556811747fd29d1e04b2cb8e26a5793d7fa246df6f1951018e1a014379c0",
+  "receipt": "control-duplicate-gate-forged",
+  "card": "js2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
+  "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
+  "scoring_sha256": "2af044bcc6ed94e040bb623a03e81de5707228dfd7ce52bb6e8ed2db50e75e9c",
+  "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe",
+  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
+  "checkout": "0aea6327b7456cbebd8f8e08169ebbab6f243ca6",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "pass",
+    "gate": "pass",
+    "referee": "green"
+  },
+  "red_kind": "not-red"
+}

@@ -1,1 +1,35 @@
-removed: private test material
+{
+  "raw_sha256": "1d227ab811ad780daac86ae4768eb8ffa89af8d92f6b8192f795bf51df697b09",
+  "receipt": "mutants-new-rows",
+  "card": "lobster2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "brief_sha256": "09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af",
+  "cases_sha256": "e37b7eb5e4b300758b76417f15d0e4203d8bd140e0b14cbdfa08149002df87f5",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05",
+  "verdict": null,
+  "mutants": [
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    }
+  ]
+}

@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "cc019d7df8dda15ca42f69e836ee44563e51d5cae02d9a23c54256ab70dcbccb",
+  "receipt": "control-duplicate-gate-pass",
+  "card": "cpp2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "814442019fe328b6e07b4e084a7fd085bef54ce93c933c6b33f2abb95506d7d0",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+  "reference_sha256": "fea63929a2fefcd4bfe2abee4a9cf9d6a1585999fa45498469965b22476048ea",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "terminal results",
+  "matches_bar": true
+}

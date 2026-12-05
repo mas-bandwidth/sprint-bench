@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "ffe26cb5b1f048629abeba34ac65efe7e3f8dfcca18bdefafb97b24e879e3660",
+  "receipt": "reference-green",
+  "card": "cpp2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "7c36a2d0a9e3eaef3036488678aef78fc984f81431b1a921a2070e6bfa1adadc",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "reference_sha256": "fc96c9e6478955adc701321f722d7b2cb897b7715508ded2a8575ae7ffe1ba86",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "pass",
+    "gate": "pass",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "meets_bar": true
+}

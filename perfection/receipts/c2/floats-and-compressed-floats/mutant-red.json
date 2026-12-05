@@ -1,1 +1,28 @@
-removed: private test material
+{
+  "raw_sha256": "fa40df17f20b0e669625521f59bffdd0f8bc04d80aa9c220c39786820ee07141",
+  "receipt": "mutant-red",
+  "card": "c2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "27b2b74e2aecf99961531df0cc666f933184c54c6d07d6fec27f968791cc9ead",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "reference_sha256": "666cf250a606f8a4221e96bd11d027e54c42cd881afd8d63562d65cef93915fb",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "pass",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0004"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": false
+}

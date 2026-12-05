@@ -1,1 +1,22 @@
-removed: private test material
+{
+  "raw_sha256": "a87a239ac88b094eda8e21b808575188a908a9b8b88c7f8556363900de29510f",
+  "card": "lobster2/packet-arrays",
+  "verdict": null,
+  "mutants": [
+    {
+      "verdict": null
+    },
+    {
+      "verdict": null
+    },
+    {
+      "verdict": null
+    },
+    {
+      "verdict": null
+    },
+    {
+      "verdict": null
+    }
+  ]
+}

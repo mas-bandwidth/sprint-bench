@@ -1,1 +1,33 @@
-removed: private test material
+{
+  "raw_sha256": "8af285a17aaedb6c270239f49d198869ed93f1b375d260ac813169d3b36144dc",
+  "receipt": "control-duplicate-reply-twice",
+  "card": "js2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "0581c0e1a9fc7b007c5a22b91ddbbb3a87fa5f58068c0d6481c84a5ba3493132",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "302943285984b8b7c073ba047bc70a63628def7a0a46aefda656c3ab37d3d9ee",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "pass",
+    "referee": "hold"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

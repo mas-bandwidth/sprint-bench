@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "bc19be682ee73d316251f4e017cb4043e99c0076b65862751ce9a7d3b612d9c5",
+  "receipt": "control-duplicate-gate-pass",
+  "card": "goose2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "1fc088fd32ebd719007cde654cc628de68115f3230c8a0f74a664b6db7a896ac",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "2f3b47c1e600466a6c30794d6554cec83584f7ef4927cbd3ff41c4883088a5e6",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "terminal results",
+  "matches_bar": true
+}

@@ -1,1 +1,35 @@
-removed: private test material
+{
+  "raw_sha256": "374c421713c45f5baab39e87c913a80367a7a542046c0d12fce1c0cde84a82ae",
+  "receipt": "mutants-new-rows",
+  "card": "js2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 2,
+  "brief_sha256": "930e4fd978ce3da1a00883932e02f674362e205f1bab184b2cec56b6a2baa2a0",
+  "cases_sha256": "3bb76d48dd5cc6ef9f1173fa0401a75042fabd6e019ebe49e074dcf34bd059ba",
+  "scoring_sha256": "8c14a8e42efcc978b123f6d52b2ab26c47c9cdafd04c92603f9a30738889cc8f",
+  "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065",
+  "verdict": null,
+  "mutants": [
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "fail",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "fail",
+        "referee": "red"
+      }
+    }
+  ]
+}

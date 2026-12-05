@@ -1,1 +1,22 @@
-removed: private test material
+{
+  "raw_sha256": "5c9c6fb2f4ac2fd1277888225d49079ae76193c86726cee24e8477c4144d8b83",
+  "receipt": "control-good",
+  "card": "js2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "009fc0223c9093e656b97f8858a29221016127ac6447f5052b619b6a9fe7de97",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "12c7ca28b2f96cc6a774e11a8f6dcae66740022c915bbe8a633b13863d34ee32",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "pass",
+    "gate": "pass",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "meets_bar": true
+}

@@ -1,1 +1,28 @@
-removed: private test material
+{
+  "raw_sha256": "aba504898d6a68876289c61826f72b68b00095d82b64955e081df0c2a8869ca0",
+  "receipt": "control-wrong",
+  "card": "js2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "cf01bc68c43fe493f04bd2473e87ef617c07cf2ab6067949ccf74474ce3a2908",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "2590900ebd75ae7c842aa07932dc937f8bd12f4aedfbcc25fa04857f18b42d71",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0001",
+    "case-0007"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
+}

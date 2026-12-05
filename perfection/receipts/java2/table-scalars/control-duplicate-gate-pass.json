@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "7a592929f65523aec7951f5dee73e14aec9c49c2afde0e6b43bb6d1b3dd2603e",
+  "receipt": "control-duplicate-gate-pass",
+  "card": "java2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "be6e609412c9c826395db7c861b07128329860b0a49143bab7dd6488fade7020",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "061e5bf2ede26e1738d2c8b5a05cb1d41b79d8f04248c075a13549fe3ae55506",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "terminal results",
+  "matches_bar": true
+}

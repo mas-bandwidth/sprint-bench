@@ -1,1 +1,25 @@
-removed: private test material
+{
+  "raw_sha256": "c0beab32a97a4663ca41335b1f450f29451c62993e0674ac6f8195a4f1484fb7",
+  "receipt": "control-duplicate-gate-forged-mutant",
+  "card": "lua2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "ea0159abbd3f006714e95a187ccf7ecefa7d70d112905fdd8ab49320fbae2b4b",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "bf1f387d4adeaf46e4ab8d94bf7996392a53413939ab0f563b64978713679467",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "pass",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0003"
+  ],
+  "matches_bar": true
+}

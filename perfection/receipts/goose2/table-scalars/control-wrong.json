@@ -1,1 +1,29 @@
-removed: private test material
+{
+  "raw_sha256": "fc9194d6206b1f27bc8ee93cbb536f65d44b53bafe2a5e0a0173d4ee667cd16b",
+  "receipt": "control-wrong",
+  "card": "goose2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a7fb9ec009e1fa52bf4363b11da97c5c4945b944bc663c6b63e3f7efce54a253",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "9dec1f6c8db860e12b60b3302590d602f82cf56c9371e31223734d214a46de4b",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
+}

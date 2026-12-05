@@ -1,1 +1,32 @@
-removed: private test material
+{
+  "raw_sha256": "7c95fb763e393ec0461885591ef8b419112582c3ec9ec4a96b208d3070d690a0",
+  "receipt": "control-duplicate-reply-verdict-only",
+  "card": "go2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "718bdcdd231e8e8d49eb96886fb3e5da33b2535023757ca09c0cf7c4ded0b67b",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "pass",
+    "referee": "red"
+  },
+  "red_kind": "case-exit",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

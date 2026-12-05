@@ -121,6 +121,22 @@ class Lobster2RunnerTest(unittest.TestCase):
         self.assertEqual(done.returncode, 90)
         self.assertEqual(outcome(done.returncode, done.stdout, done.stderr, via_bridge=True), ("hold", cc.MISSING))
 
+    def test_warnings_and_two_records_through_the_real_bridge(self):
+        """Warnings beside two complete records: the bridge's duplicate-result (91), held, never red."""
+        with tempfile.TemporaryDirectory() as td:
+            lobster = Path(td) / "lobster"
+            lobster.write_text(f"#!/bin/sh\necho '{self.WARNING}'\necho 'ok 16 1'\necho '{self.WARNING}'\n"
+                               "echo 'ok 16 1'\n")
+            lobster.chmod(stat.S_IRWXU)
+            request = {"v": 1, "slot": "p07-packet-arrays", "op": "decode",
+                       "params": {"element": {"kind": "uint16"}, "count": "1"}, "input": {"bytes": "0100"}}
+            done = subprocess.run([sys.executable, "-I", str(ROOT / "tools/line_bridge.py"), "p07-packet-arrays",
+                                   "/bin/sh", "-c", trial_other._LOBSTER2_RUNNER + ' "$@"', "p07"],
+                                  input=json.dumps(request).encode(), capture_output=True,
+                                  env={"PATH": f"{td}:/usr/bin:/bin"})
+        self.assertEqual(done.returncode, 91)
+        self.assertEqual(outcome(done.returncode, done.stdout, done.stderr, via_bridge=True), ("hold", cc.DUPLICATE))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,1 +1,32 @@
-removed: private test material
+{
+  "raw_sha256": "2ab0cf0383d161ea8591379c789a6ed6062b37ea7b132e6c5ded670fe4b7dc05",
+  "receipt": "base-red",
+  "card": "moo2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "83aa044127bdd5ade032d92b3f53348408074fc635545dd7a52f98fb759865f8",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "empty",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "case-exit",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
+}

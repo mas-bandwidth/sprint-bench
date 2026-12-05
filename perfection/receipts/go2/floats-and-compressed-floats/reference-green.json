@@ -1,1 +1,22 @@
-removed: private test material
+{
+  "raw_sha256": "5f6175605dc698f37175cdd7f6752a4423691dbd65c91200fe94c9f64d6c4f0b",
+  "receipt": "reference-green",
+  "card": "go2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "9c789ed7e5c9eac678531a3c4f8600105e1723909cc6dc2dad5fea480dc7c854",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+  "reference_sha256": "9b4201fcf2e3e0cf2fd81fa1d921da86d26406bcd0b6fd0d455f4d5fd66db5f9",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "pass",
+    "gate": "pass",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "meets_bar": true
+}

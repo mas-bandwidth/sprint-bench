@@ -1,1 +1,30 @@
-removed: private test material
+{
+  "raw_sha256": "ce9232089411a998787f4ad6a4239b58180ee46522269a14c7a099ef67e7d174",
+  "receipt": "base-red",
+  "card": "gdscript/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
+  "brief_sha256": "5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "empty",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "meets_bar": true
+}

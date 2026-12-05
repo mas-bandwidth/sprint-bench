@@ -48,7 +48,7 @@ class ReceiptBoundary(unittest.TestCase):
         self.assertEqual(pub["verdict"], {"verdict": "fail", "gate": "pass", "referee": "red"})
         allowed = {"receipt","raw_sha256","card","slot","revision","base","brief_sha256","cases_sha256",
                    "pinned_cases_sha256","case_list_sha256","scoring_sha256","panel","reference_sha256",
-                   "verdict","case_ids","red_kind","meets_bar","found"}
+                   "verdict","case_ids","red_kind","meets_bar","found","host"}
         if self.prover.commit:
             allowed.add("checkout")
         self.assertEqual(set(pub), allowed)
@@ -105,6 +105,52 @@ class ReceiptBoundary(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.prover.write(self.card,name,dict(original,referee_cases={"cases":[{"case":case}]}))
         self.assertFalse(self.prover.path(self.card,name).exists())
+
+    def test_host_is_a_neutral_platform_label_and_nothing_else(self):
+        self.assertIn(self.prover.host, receipt_io.HOSTS)
+        self.assertIn(self.raw("mutant-red")["host"], receipt_io.HOSTS)
+        for name in ("bench-a.example.org", "bench-b", "bench-e", "bench-c", "", None, 1, "Linux-x86_64"):
+            if name is not None:
+                with self.subTest(host=name), self.assertRaises(ValueError):
+                    prove.Prover(self.prover.root, self.public, private_out=self.archive, host=name)
+            with self.subTest(raw_host=name), self.assertRaises(ValueError):
+                self.prover.write(self.card, "mutant-red", dict(self.raw("mutant-red"), host=name))
+        self.assertFalse(self.prover.path(self.card, "mutant-red").exists())
+        self.prover.write(self.card, "mutant-red", self.raw("mutant-red"))
+        pub = json.loads(self.prover.path(self.card, "mutant-red").read_text())
+        self.assertIn(pub["host"], receipt_io.HOSTS)
+        with self.assertRaises(ValueError):
+            receipt_io.check_public(dict(pub, host="bench-a.example.org"))
+
+    def test_check_public_refuses_raw_output_and_expected_values(self):
+        self.prover.write(self.card, "mutant-red", self.raw("mutant-red"))
+        pub = json.loads(self.prover.path(self.card, "mutant-red").read_text())
+        receipt_io.check_public(pub)
+        for field, value in (("detail", "mismatch: expected {} got {}"), ("output_tail", MARK),
+                             ("stderr_tail", MARK), ("reference_source", "/home/x/keep"), ("utc", "2026-12-05T00:00:00Z"),
+                             ("named_case", {"case": "case-0001", "detail": MARK}), ("verdict", {"verdict": "fail", "cause": MARK}),
+                             ("case_ids", [MARK]), ("mutants", [{"verdict": "fail", "diff": MARK}]), ("red_kind", MARK)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                receipt_io.check_public(dict(pub, **{field: value}))
+
+    def test_legacy_projection_keeps_only_safe_fields(self):
+        raw = dict(self.raw("mutant-red"), host="bench-a.example.org")
+        data = receipt_io.encode(raw)
+        pub = receipt_io.legacy_projection(raw, data)
+        text = json.dumps(pub)
+        self.assertNotIn(MARK, text)
+        self.assertNotIn("bench-a", text)
+        self.assertEqual(pub["host"], "linux-x86_64")
+        self.assertEqual(pub["raw_sha256"], hashlib.sha256(data).hexdigest())
+        self.assertEqual(pub["verdict"], {"verdict": "fail", "gate": "pass", "referee": "red"})
+        self.assertEqual(pub["case_ids"], self.card["case_ids"][:1])
+
+    def test_every_committed_receipt_holds_only_safe_fields(self):
+        receipts = sorted((prove.ROOT / "perfection/receipts").rglob("*.json"))
+        self.assertTrue(receipts)
+        for path in receipts:
+            with self.subTest(receipt=str(path.relative_to(prove.ROOT))):
+                receipt_io.check_public(json.loads(path.read_text(encoding="utf-8")))
 
     def test_archive_separation(self):
         for path in (self.public, self.public/'raw', self.prover.root, self.prover.root/'raw', self.tmp):

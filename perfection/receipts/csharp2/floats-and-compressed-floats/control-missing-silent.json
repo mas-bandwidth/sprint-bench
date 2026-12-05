@@ -1,1 +1,33 @@
-removed: private test material
+{
+  "raw_sha256": "9128678a5410d594ae63f9fb38fcc4eaaaf849cc1e55bab0be8fdf0b36cf411d",
+  "receipt": "control-missing-silent",
+  "card": "csharp2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "73f7cc3ec95f95cfa2ca8145038b9558e9ab675796f4e2aeed5718a8fe03dbf5",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "8909bb17168c545cbc53ce92458257855bab047fa9df4c0190aced2977e2b14c",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "pass",
+    "referee": "hold"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

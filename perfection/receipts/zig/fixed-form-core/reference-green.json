@@ -1,1 +1,22 @@
-removed: private test material
+{
+  "raw_sha256": "4467d6c7754ae0e8a71f3f899123003c8aec28c54cfda4dcdbe6b7bb77171eec",
+  "receipt": "reference-green",
+  "card": "zig/fixed-form-core",
+  "slot": "f01-fixed-form-core",
+  "revision": 2,
+  "base": "e5cd8c88a2265139e890ded32ccb7a58a1e231d3",
+  "brief_sha256": "ea346fd108b04ac3d15e35821dc63f3505b4b195fa13805ce97d9954a2e262b3",
+  "cases_sha256": "dffb48463fbb63332b624c54e79072226cfcdef07239919b2b883bc2a1fef04f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "825a93a1c8c66f1d92221b2292a63074e3686d24afb6518fa16b41029538d055",
+  "checkout": "eb746fbae2f296272a973397d8268e60fb2c693a",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "timeout"
+  },
+  "red_kind": "not-red",
+  "meets_bar": false
+}

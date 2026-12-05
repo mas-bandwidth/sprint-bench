@@ -1,1 +1,32 @@
-removed: private test material
+{
+  "raw_sha256": "21fe4faaabb01c06e4c4ae5f0e91546eb2e08bdadaa85ae2269a338516422f87",
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "cpp2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "df15bd61018d2b945cd5793d81eeb51b7e7b1da733fa97fde61d640a95930a00",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+  "reference_sha256": "722106cce42f4400c1a9f51ed3877684947e0df3498a531fe73f4a11968ed2c7",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "pass",
+    "referee": "red"
+  },
+  "red_kind": "case-exit",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

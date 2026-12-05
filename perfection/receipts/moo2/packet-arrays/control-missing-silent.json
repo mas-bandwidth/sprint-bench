@@ -1,1 +1,16 @@
-removed: private test material
+{
+  "raw_sha256": "f4ae197e0373a3349cbc9de5b8dadf9b1d317dafd7b2e50eb1a1aa1cb5bf3473",
+  "receipt": "control-missing-silent",
+  "card": "moo2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "83aa044127bdd5ade032d92b3f53348408074fc635545dd7a52f98fb759865f8",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "ca4391292d2e4f246aa2cb0a6ac5d5b97d4850e3e23e5fb3d5e3ea021f6b507b",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": null
+}

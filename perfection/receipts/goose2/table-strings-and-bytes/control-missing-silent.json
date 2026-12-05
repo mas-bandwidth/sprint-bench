@@ -1,1 +1,30 @@
-removed: private test material
+{
+  "raw_sha256": "4e871bbf93a6dfc7b581736a0e78afd4e3e9dcfc8ffae7e490d364abe9eb1009",
+  "receipt": "control-missing-silent",
+  "card": "goose2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a436103c8ea339c671eb93b57108a2c912cd54e310573af809262524cbd1b147",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "15ba9569c48403f7c48f5152faa626eb69d6e413cd055d55555a2fdd556004fd",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "pass",
+    "referee": "hold"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004"
+  ],
+  "matches_bar": true
+}

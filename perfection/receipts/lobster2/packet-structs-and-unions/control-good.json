@@ -1,1 +1,22 @@
-removed: private test material
+{
+  "raw_sha256": "35bdf280c51165740d06ad3e41dcba001d2a893182fffdb594b155d4e7ccf7c2",
+  "receipt": "control-good",
+  "card": "lobster2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "a74d88d9b0e1a85d8d5b667a3dc5811a9d9342f57e05e7f7115fe9ba366434b3",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "0f442874f666d39d5fcb8bb584c6283c7d1f9c5723f803519483734a85982ff9",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "pass",
+    "gate": "pass",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "meets_bar": true
+}

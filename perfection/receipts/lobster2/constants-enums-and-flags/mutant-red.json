@@ -1,1 +1,27 @@
-removed: private test material
+{
+  "raw_sha256": "4dc03777fa62e5a9c891fa5ebb1f86f6f22f78d0b764a2060dc68deee10076a6",
+  "receipt": "mutant-red",
+  "card": "lobster2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "d1074093b3b3dbafdf1706634f8188c800a906d4b29162f821c1dd414c55cfc3",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "ea442349e6a9f2968e93f6a58f9ec2051c422fccb4f063fac8481b5e21017b25",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0011"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
+}

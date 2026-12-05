@@ -1,1 +1,33 @@
-removed: private test material
+{
+  "raw_sha256": "b969ee9062673fcc7bcc0c1676e1b5f8e13b75efece6309238570396e02bc46c",
+  "receipt": "mutant-red",
+  "card": "lobster2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 2,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "8845dd4b24cf6a35f96529cd22ea2e31b341b004d2e5f5a73ca266bfdacd7e3a",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+  "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
+  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
+  "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0001",
+    "case-0010",
+    "case-0011",
+    "case-0017",
+    "case-0021",
+    "case-0026"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
+}

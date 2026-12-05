@@ -1,1 +1,24 @@
-removed: private test material
+{
+  "raw_sha256": "886ef82a47a1d43a8b0dcfb3b99121b7d1e1309b024a7069926cedf48e7b42ac",
+  "receipt": "control-duplicate-gate-fail",
+  "card": "python2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "reference_sha256": "004ae35534c28e11eb984f9ca3dc38e7e77423a7281e266017d6b54fe7d82140",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "terminal results",
+  "matches_bar": true
+}

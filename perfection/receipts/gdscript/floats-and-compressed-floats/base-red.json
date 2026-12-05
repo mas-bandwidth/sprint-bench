@@ -1,1 +1,32 @@
-removed: private test material
+{
+  "raw_sha256": "a6c99f5b9d812bbd9d15ced7405ba75c074d28b68a0186fb83469b6984dcb91f",
+  "receipt": "base-red",
+  "card": "gdscript/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
+  "brief_sha256": "5ff569e43e8e35e1b6e118449a17f56719550bdb7dc2ebb592d2413a046e27ef",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "reference_sha256": "empty",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
+}

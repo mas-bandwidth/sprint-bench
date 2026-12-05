@@ -1,1 +1,32 @@
-removed: private test material
+{
+  "raw_sha256": "bcf361d5c42be79d6e7f36371abf0e89e138f4609ea0a0de645c2fa3c9353a3e",
+  "receipt": "base-red",
+  "card": "cpp2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 2,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "30b3c4e68582c5c91e4f447025378cc884403365749479018e68b54f1ade72be",
+  "cases_sha256": "3cb509f1a2632ccc903a6779bba1e063287e3c8e11e714de977e6b22e0cc5aee",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279",
+  "reference_sha256": "empty",
+  "checkout": "dc01b5474b48386b60b1dd71324d9e99a7597524",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "build",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
+}

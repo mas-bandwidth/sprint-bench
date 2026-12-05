@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "1173839b086babcf4338bbc2fddd68990b362db244782600f47c6c77d20e20e1",
+  "receipt": "control-missing-gate",
+  "card": "rust2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+  "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+  "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
+  "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
+  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
+  "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
+}

@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "eb45a1a9e3447d6770d5f337371d37d1856f0a085302b0cf7ecb91388a722acf",
+  "receipt": "control-missing-gate",
+  "card": "moo2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "cd976b245bbd7f4ee331f2455aecb5f999fcd707b9910b84893c610fc7fa3805",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "156bf0335098c84fe1cc15913caf55c51eb6dd1c67bbf374e62f83c0e1687809",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
+}

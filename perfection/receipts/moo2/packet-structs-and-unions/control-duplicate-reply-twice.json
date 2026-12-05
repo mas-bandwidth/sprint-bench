@@ -1,1 +1,33 @@
-removed: private test material
+{
+  "raw_sha256": "935cf9925685faa669ad2586d6391e5b44eb4084bf341d3f895d557d6d0ec13f",
+  "receipt": "control-duplicate-reply-twice",
+  "card": "moo2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "697bf43d96ab867b720e13c752f7d9686e0d32bda0f1ce58146db46da0448a6d",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "0423cbb0c7ace39b38ffde9b480835efce24565e128ae5d97177880dd7741b04",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "pass",
+    "referee": "hold"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

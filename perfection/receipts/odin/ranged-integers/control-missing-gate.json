@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "5c3802e273408e892248dd7a3108e55679a3ec4c7be2a452f33766387c22b105",
+  "receipt": "control-missing-gate",
+  "card": "odin/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 2,
+  "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+  "brief_sha256": "6c130d541b6f77f12188db7689cc6ca683a2bd68a436681cd5c1a81996b6c062",
+  "cases_sha256": "bafd2e2fb6a2674a3422097353b5c9f311c371dd88c0cbe249a0a3a239402b96",
+  "scoring_sha256": "5fc205642d818eb12e7a0977ac1121e6c4e42644f046f8692486b83f47b88120",
+  "panel": "d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff",
+  "reference_sha256": "49b47b86df729d43b95d01901799d36c88fc982b36ddabd93cdfb59cb6e5b4d6",
+  "checkout": "122aa5444101fb70588eac820a3d7c7409fe538a",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
+}

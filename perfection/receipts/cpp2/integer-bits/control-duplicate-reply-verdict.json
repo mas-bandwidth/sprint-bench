@@ -1,1 +1,31 @@
-removed: private test material
+{
+  "raw_sha256": "b4aa8fe5f13fd3522c2755ad76b265075cf2cbd0a48c46a8f0216e3f8a9d69e9",
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "cpp2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "b23de22ed394130ba67d51f6c8ec387614f8bb3cc383a4141669dfdcb1b12862",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "reference_sha256": "2439bac5117213364aa710bf728ca96d4653349a0687e23bed452ef4e22a0151",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "pass",
+    "referee": "red"
+  },
+  "red_kind": "case-exit",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "matches_bar": true
+}

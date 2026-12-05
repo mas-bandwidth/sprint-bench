@@ -1,1 +1,23 @@
-removed: private test material
+{
+  "raw_sha256": "f897575c04707b9d0d686d4fc3b77d94d26312087ca3ecc0755da35056957280",
+  "receipt": "control-duplicate-gate-pass",
+  "card": "lobster2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af",
+  "cases_sha256": "e37b7eb5e4b300758b76417f15d0e4203d8bd140e0b14cbdfa08149002df87f5",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05",
+  "reference_sha256": "e2ba8164e1d407c29c5a78501c5641aa620bec6ebd284fdcc9846743fc5e04d7",
+  "checkout": "fad34ac5865016692fe7408bc016927b30fdd992",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "terminal results",
+  "matches_bar": true
+}

@@ -1,1 +1,30 @@
-removed: private test material
+{
+  "raw_sha256": "c185ffeab10bb983e8749c01124559cb268b10415520141e21043d7413aefa82",
+  "receipt": "control-wrong",
+  "card": "rust2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "f33c7d4c8edab6584d472c32224024537f6be296c7bdbb93a16cc023529031e3",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "bc16e771688454afb46615dac6f5e7ea2f07736cc4d3a4aa216e41c29aa22f3c",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0000",
+    "case-0002",
+    "case-0004",
+    "case-0006"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
+}

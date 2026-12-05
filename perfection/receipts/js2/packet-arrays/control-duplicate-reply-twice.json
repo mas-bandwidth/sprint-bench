@@ -1,1 +1,33 @@
-removed: private test material
+{
+  "raw_sha256": "6432b649e5a9005afa55795df558a05dadb63dc243bf14fc63a98201b2ec401c",
+  "receipt": "control-duplicate-reply-twice",
+  "card": "js2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "93444d74704bbcbf2f33063e68801339280939d1f646607055ffdf6b63fc67f0",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "reference_sha256": "c794d37efd32aa498c3684d71f3d50d742c9a98be1e727f0a28741579aaaf0a6",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "pass",
+    "referee": "hold"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

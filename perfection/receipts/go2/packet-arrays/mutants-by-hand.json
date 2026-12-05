@@ -1,1 +1,31 @@
-removed: private test material
+{
+  "raw_sha256": "58dc9fdad94587e7f1b1e238a26637cbdd9de7ebdedd329c5d32276334624eec",
+  "receipt": "mutants-by-hand",
+  "card": "go2/packet-arrays",
+  "revision": 2,
+  "checkout": "ce973201bbfce5a0ddda067d3d83f47f59c0d8ab",
+  "verdict": null,
+  "mutants": [
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "fail",
+        "referee": "red"
+      }
+    }
+  ]
+}

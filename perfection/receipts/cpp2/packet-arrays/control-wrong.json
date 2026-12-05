@@ -1,1 +1,34 @@
-removed: private test material
+{
+  "raw_sha256": "9dc22c33d13bea112d643b2f3bc33cdff118c94a6c243c6237346e1ad13017b7",
+  "receipt": "control-wrong",
+  "card": "cpp2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 2,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "91197752a4c583e8dc81af787eec8676eccea23887760a950cf8e3d609125360",
+  "cases_sha256": "be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336",
+  "reference_sha256": "b75c95578302847cf83b5ab2f3df4f85462518d586888eb44ff75c4a4a4d2bc6",
+  "checkout": "f2d7eb1eef528c6ffe582e270d2d3102e2464421",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "fail",
+    "gate": "fail",
+    "referee": "red"
+  },
+  "red_kind": "named-mismatch",
+  "case_ids": [
+    "case-0029",
+    "case-0030",
+    "case-0031",
+    "case-0032",
+    "case-0033",
+    "case-0034",
+    "case-0035",
+    "case-0037"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
+}

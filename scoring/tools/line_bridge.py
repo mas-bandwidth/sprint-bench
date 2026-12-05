@@ -14,13 +14,36 @@ ever sees tokens. An empty byte string is the token "-". Hex is lowercase.
   p04-floats-compressed
     decode float32|float64 HEX   -> "ok IEEEBITSHEX" (8 or 16 hex digits) | "refuse REASON"
     encode float32|float64 IEEEBITSHEX -> "ok BITS HEX"                  | "refuse REASON"
+    decode compressed_probe HEX              -> "ok BITS BOUNDARY OFFSET" | "refuse REASON"
+    encode compressed_probe BOUNDARY OFFSET  -> "ok BITS HEX"             | "refuse REASON"
     decode compressed_float MIN MAX RESOLUTION HEX     -> "ok BITS STEP" | "refuse REASON"
     encode compressed_float MIN MAX RESOLUTION STEP    -> "ok BITS HEX"  | "refuse REASON"
-      (MIN MAX RESOLUTION are decimal strings as in the request; STEP is a
-       non-negative decimal integer, the quantized step index)
+      (MIN MAX RESOLUTION are decimal strings as in the request; STEP, BOUNDARY
+       and OFFSET are non-negative decimal integers, quantized step indices; an
+       encode reply's BITS is passed on as the signed integer the driver reported,
+       so a wrong width is a compared value, not a framing fault)
   p06-strings-bytes
     decode string|bytes MAX HEX  -> "ok BITS PAYLOADHEX" | "refuse REASON"
     encode string|bytes MAX HEX  -> "ok BITS WIREHEX"    | "refuse REASON"
+
+Card-scoped transports. Each is selected by a field of the trusted request (or a
+runner flag) that only the ledger rows of the card that needs it carry, so a row
+without it is translated exactly as before:
+  "native_reason": true      p04, p07: the driver's own refusal token is graded
+                             unmapped (the wire faults stay apart)
+  "surface": "template"      p07: the token line ends in "template" and the
+                             template-surface refusal names are graded as given
+  "initial_buffer": HEX      p02 native ABI encode: the caller-owned buffer is
+                             passed in and the driver returns it after the write
+  "lua_load"/"goose_load": "module"   t01 / t04: "@module" leads the token line
+  "lobster_native_result": true       t01: decode-result, the full scalar vector
+  "rust_decode_bits": true            t01: decode-bits, the consumed bit count last
+  "lobster_return_bits": true         t04: the returned bit count is graded
+  op "rust-slot-marker"               t01: the registered slot marker
+  runner flag --observe-bits          t04: "bits=N" closes a decode reply and an
+                                      encode reply's BITS is graded as reported
+p08 encode passes the reserved union tag 3 (no arm) to the driver, whose writer
+refuses it.
 
 REASON is [a-z0-9_]+. A driver should send the refusal token the conformance
 corpus third_party/serialize.py/conformance/*.txt at BASE spells (SPEC.md
@@ -57,6 +80,12 @@ REASON = re.compile(r"[a-z0-9_]+\Z")
 
 _WIRE = {"past_end": "wire", "nonzero_padding": "wire", "trailing_data": "wire", "wire": "wire"}
 _RANGE = ("value_out_of_range", "invalid_value")
+P04_NATIVE = ("past_end", "trailing_data", "nonzero_padding", "value_out_of_range", "non_finite_float")
+P07_NATIVE = ("past_end", "nonzero_padding", "trailing_data", "value_out_of_range", "invalid_value")
+P07_TEMPLATE_READ = ("wrong_cursor_on_spare_count", "reader_live_after_spare_count", "inconsistent_read_error",
+                     "reader_field_composition")
+P07_TEMPLATE_WRITE = ("writer_modified_on_refusal", "inconsistent_write_error", "unexpected_write_error",
+                      "writer_field_composition")
 SPEC_TO_LEDGER = {
     "p01-const-enum-flags": {**_WIRE, "rejected": "wire", "invalid_value": "range"},
     "t01-table-scalars": {},
@@ -129,27 +158,41 @@ def flat_value(kind, token):
 def table_tokens(slot, req):
     unit, root, fields = FLAT_TABLES[slot]
     params = req["params"]
-    if slot == "t01-table-scalars" and params.get("lua_load") == "module":
-        native = dict(req, params={k: v for k, v in params.items() if k != "lua_load"})
-        return ["@module", *table_tokens(slot, native)]
+    if slot == "t01-table-scalars" and params.get("rust_decode_bits") is True and req["op"] == "decode":
+        original = dict(req, params={k: v for k, v in params.items() if k != "rust_decode_bits"})
+        return ["decode-bits", *table_tokens(slot, original)[1:]]
+    for flag, flag_slot in (("lua_load", "t01-table-scalars"), ("goose_load", "t04-table-strings-bytes")):
+        if slot == flag_slot and params.get(flag) == "module":
+            native = dict(req, params={k: v for k, v in params.items() if k != flag})
+            return ["@module", *table_tokens(slot, native)]
+    native_vector = slot == "t01-table-scalars" and params.get("lobster_native_result") is True
+    if native_vector:
+        params = {k: v for k, v in params.items() if k != "lobster_native_result"}
+    if slot == "t04-table-strings-bytes" and params.get("lobster_return_bits") is True:
+        params = {k: v for k, v in params.items() if k != "lobster_return_bits"}
     if params != {"unit": unit, "root": root}:
         raise ValueError("table root")
     op, data = req["op"], req["input"]
     if op == "decode" and set(data) == {"bytes"} and OCTETS.fullmatch(data["bytes"]):
-        return [op, root, hexarg(data["bytes"])]
+        return ["decode-result" if native_vector else op, root, hexarg(data["bytes"])]
     if op == "encode" and set(data) == {name for name, _ in fields}:
         return [op, root, *(name+"="+flat_token(kind, data[name]) for name, kind in fields)]
     raise ValueError("bad flat table input")
 
 
-def table_answer(slot, op, rest):
+def table_answer(slot, op, rest, observe_bits=False):
     if op == "encode" and len(rest) == 2:
         raw, n = unhex(rest[1]), bits(rest[0])
-        if n == len(raw) * 4:
+        if observe_bits or n == len(raw) * 4:
             return {"ok": True, "value": {"bytes": raw, "bits": n}}
     fields = FLAT_TABLES[slot][2]
-    if op == "decode" and len(rest) == len(fields):
+    if op == "decode" and len(rest) == len(fields) + int(observe_bits):
         value = {}
+        if observe_bits:
+            key, equals, token = rest[-1].partition("=")
+            if key != "bits" or not equals:
+                raise ValueError("missing returned bit count")
+            value["bits"] = bits(token)
         for (name, kind), field in zip(fields, rest):
             key, equals, token = field.partition("=")
             if key != name or not equals:
@@ -195,7 +238,10 @@ def p07_tokens(req):
         payload = data["bytes"]
     else:
         raise ValueError("p07 operation")
-    return [op, *bounds, payload or "-"]
+    out = [op, *bounds, payload or "-"]
+    if params.get("surface") == "template":
+        out.append("template")
+    return out
 
 
 def p07_answer(req, line):
@@ -203,9 +249,11 @@ def p07_answer(req, line):
     parts = line.split(" ")
     decode = req["op"] == "decode"
     if len(parts) == 2 and parts[0] == "refuse":
+        if req["params"].get("surface") == "template" and parts[1] in (
+                P07_TEMPLATE_READ if decode else P07_TEMPLATE_WRITE):
+            return {"ok": False, "reason": parts[1]}
         if req["params"].get("native_reason") is True:
-            variants = {"past_end", "nonzero_padding", "trailing_data", "value_out_of_range", "invalid_value"}
-            if parts[1] not in variants:
+            if parts[1] not in P07_NATIVE:
                 raise ValueError("unknown p07 native reason")
             return {"ok": False, "reason": parts[1]}
         reasons = ({"past_end": "wire", "trailing_data": "wire", "nonzero_padding": "wire",
@@ -244,7 +292,7 @@ def p08_tokens(req):
         return [op, layout, item["lead"], str(int(item["flag"])), item["a"], item["b"], item["tail"]]
     union = item["u"]
     tag = union["tag"]
-    if tag == "0":
+    if tag in ("0", "3"):  # 3 is the reserved tag with no arm: the driver's writer refuses it
         arm = "0"
     elif tag == "1":
         arm = union["narrow"]["n"]
@@ -282,6 +330,8 @@ def p08_answer(op, rest, req):
 
 def tokens(slot, req):
     op, p, inp = req["op"], req["params"], req["input"]
+    if slot == "t01-table-scalars" and op == "rust-slot-marker" and p == {} and inp == {}:
+        return ["rust-slot-marker"]
     if op not in ("decode", "encode"):
         raise ValueError("op")
     if slot == "p02-int-bits" and "go_surface" in p:
@@ -312,7 +362,10 @@ def tokens(slot, req):
             if op == "decode":
                 return ["decode-abi", widths or "-", hexarg(inp["bytes"])]
             values = ",".join(str(inp[f["name"]]) for f in fields)
-            return ["encode-abi", widths or "-", values or "-", str(p["capacity"])]
+            argv = ["encode-abi", widths or "-", values or "-", str(p["capacity"])]
+            if "initial_buffer" in p:
+                argv.append(hexarg(p["initial_buffer"]))
+            return argv
         if op == "decode":
             return [op, widths, hexarg(inp["bytes"])]
         return [op, widths, ",".join(str(inp[f["name"]]) for f in fields)]
@@ -323,6 +376,8 @@ def tokens(slot, req):
         if lay == "compressed_value":
             return [op, lay, p["min"], p["max"], p["resolution"],
                     inp["integer"] if op == "decode" else inp["bits"]]
+        if lay == "compressed_probe":
+            return [op, lay, hexarg(inp["bytes"])] if op == "decode" else [op, lay, inp["boundary"], inp["offset"]]
         if lay == "compressed_float":
             return [op, lay, p["min"], p["max"], p["resolution"],
                     hexarg(inp["bytes"]) if op == "decode" else inp["integer"]]
@@ -332,7 +387,12 @@ def tokens(slot, req):
     raise ValueError("slot")
 
 
-def answer(slot, req, line):
+def answer(slot, req, line, observe_bits=False):
+    if slot == "t01-table-scalars" and req["op"] == "rust-slot-marker":
+        tag, sep, raw = line.partition(" ")
+        if tag != "ok" or not sep or raw != "-" and (not raw or not OCTETS.fullmatch(raw)):
+            raise ValueError("invalid Rust slot marker reply")
+        return {"ok": True, "value": {"slot": "" if raw == "-" else bytes.fromhex(raw).decode("utf-8")}}
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
     parts = line.split(" ")
@@ -345,9 +405,12 @@ def answer(slot, req, line):
             if len(parts) != 2:
                 raise ValueError("refusal payload")
         elif req["op"] == "encode":
-            if len(parts) != 5:
+            inspect_buffer = "initial_buffer" in req["params"]
+            if len(parts) != (6 if inspect_buffer else 5):
                 raise ValueError("native encode result")
             value.update(bits=int(parts[2]), nout=int(parts[3]), bytes=unhex(parts[4]))
+            if inspect_buffer:
+                value["buffer"] = unhex(parts[5])
         else:
             fields = req["params"]["schema"]["fields"]
             if len(parts) != 3 + len(fields) or not all(DEC.fullmatch(x) for x in parts[3:]):
@@ -364,13 +427,37 @@ def answer(slot, req, line):
             return {"ok": True, "value": {"bits": bits(parts[1]), "fields": dict(zip(
                 (f["name"] for f in fields), parts[2:]))}}
     if len(parts) == 2 and parts[0] == "refuse" and REASON.match(parts[1]):
+        if slot == "p04-floats-compressed" and req["params"].get("native_reason") is True:
+            # a row that names the native refusal: the three wire faults stay apart
+            if parts[1] not in P04_NATIVE:
+                raise ValueError("unknown p04 native reason")
+            return {"ok": False, "reason": parts[1]}
         return {"ok": False, "reason": SPEC_TO_LEDGER[slot].get(parts[1], parts[1])}
     if not parts or parts[0] != "ok":
         raise ValueError("verdict")
     op, p = req["op"], req["params"]
     rest = parts[1:]
+    if slot == "t01-table-scalars" and p.get("lobster_native_result") is True:
+        if op == "decode" and rest and all(SIGNED.fullmatch(token) for token in rest):
+            # the full vector, including an empty, short or surplus result
+            return {"ok": True, "value": {"bits": int(rest[0]), "values": rest[1:]}}
+        if op == "encode" and len(rest) == 2 and SIGNED.fullmatch(rest[0]):
+            return {"ok": True, "value": {"bits": int(rest[0]), "bytes": unhex(rest[1])}}
+        raise ValueError("malformed Lobster scalar result")
+    if slot == "t04-table-strings-bytes" and p.get("lobster_return_bits") is True:
+        if op == "encode" and len(rest) == 2 and SIGNED.fullmatch(rest[0]):
+            return {"ok": True, "value": {"bytes": unhex(rest[1]), "bits": int(rest[0])}}
+        if op == "decode" and len(rest) == 4 and SIGNED.fullmatch(rest[-1]):
+            record = table_answer(slot, op, rest[:-1])
+            record["value"]["bits"] = int(rest[-1])
+            return record
+        raise ValueError("Lobster T04 reply")
     if slot in FLAT_TABLES:
-        return table_answer(slot, op, rest)
+        if slot == "t01-table-scalars" and op == "decode" and p.get("rust_decode_bits") is True:
+            reply = table_answer(slot, op, rest[:-1])
+            reply["value"]["bits"] = bits(rest[-1])
+            return reply
+        return table_answer(slot, op, rest, observe_bits)
     if slot == "p05-int128-fixed":
         return p05_answer(op, rest)
     if slot == "p08-packet-structs-unions":
@@ -398,11 +485,20 @@ def answer(slot, req, line):
             if len(rest) != 1 or not re.fullmatch("[0-9a-f]{%d}" % width, rest[0]):
                 raise ValueError("ieee bits")
             return {"ok": True, "value": {"bits": rest[0]}}
+        if p["layout"] == "compressed_probe":
+            if len(rest) != 3 or not all(DEC.fullmatch(v) for v in rest[1:]):
+                raise ValueError("probe steps")
+            return {"ok": True, "value": {"boundary": rest[1], "offset": rest[2], "bits": bits(rest[0])}}
         if len(rest) != 2 or not DEC.match(rest[1]):
             raise ValueError("step")
         return {"ok": True, "value": {"integer": rest[1], "bits": bits(rest[0])}}
     if len(rest) != 2:
         raise ValueError("bits hex")
+    if slot == "p04-floats-compressed" and op == "encode":
+        # the integer the driver reported: the width is part of the graded value
+        if not SIGNED.fullmatch(rest[0]):
+            raise ValueError("float encode bit count")
+        return {"ok": True, "value": {"bytes": unhex(rest[1]), "bits": int(rest[0])}}
     value = {"bytes": unhex(rest[1]), "bits": bits(rest[0])}
     if slot == "p06-strings-bytes" and op == "decode" and p["layout"] == "string":
         value["text"] = bytes.fromhex(value["bytes"]).decode("utf-8")
@@ -422,6 +518,11 @@ def main(argv):
     if len(argv) < 3:
         return 2
     slot, runner = argv[1], argv[2:]
+    observe_bits = runner[0] == "--observe-bits"
+    if observe_bits:
+        if slot != "t04-table-strings-bytes" or len(runner) < 2:
+            return 2
+        runner = runner[1:]
     try:
         req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
         toks = tokens(slot, req)
@@ -457,7 +558,7 @@ def main(argv):
         out = proc.stdout.decode("ascii")
         if not out.endswith("\n") or out.count("\n") != 1:
             raise ValueError("framing")
-        record = answer(slot, req, out[:-1].rstrip("\r"))
+        record = answer(slot, req, out[:-1].rstrip("\r"), observe_bits)
     except Exception:  # anything the reply makes the reader trip on is a malformed reply
         return ending(96, "driver exited 0 with a malformed reply")
     sys.stdout.write(json.dumps(record, separators=(",", ":")) + "\n")

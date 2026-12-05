@@ -1,1 +1,24 @@
-removed: private test material
+{
+  "raw_sha256": "c61077d9cbbe14866ba74960e5cb17f2de7654d6f1d22e717fb74458b0fcbec7",
+  "receipt": "control-duplicate-gate-pass",
+  "card": "kotlin/table-pointer-lists",
+  "slot": "t09-table-pointer-lists",
+  "revision": 1,
+  "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+  "brief_sha256": "1bd51ce2a5d9b3e30db3ca30bfda44d33d8e20680167f9ea1810c0fa285649b5",
+  "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+  "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
+  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
+  "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "hold",
+    "referee": "green"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "terminal results",
+  "matches_bar": true
+}

@@ -1,1 +1,33 @@
-removed: private test material
+{
+  "raw_sha256": "d893533a3d346140c11768b4b1719b0a91d77b140bd9c49533f7106c7f17bcfe",
+  "receipt": "control-missing-silent",
+  "card": "python2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 2,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
+  "cases_sha256": "e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a",
+  "reference_sha256": "abd081247edcb9e4fade480b147abc9e13f3cc72f7f2942e304909d27ed8fc60",
+  "checkout": "fe3b94e718f4bb64bf2a7b2a118bedbefe2a7aff",
+  "host": "linux-x86_64",
+  "verdict": {
+    "verdict": "hold",
+    "gate": "pass",
+    "referee": "hold"
+  },
+  "red_kind": "not-red",
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
+}

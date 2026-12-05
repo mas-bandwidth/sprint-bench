@@ -14,6 +14,18 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Next pin: a panel row names the ledger its card declares
+
+Scorer and panel change; no card revision, no brief and no ledger change, so no result is voided by it.
+When the public tree holds no ledger of a card's own language and the card declares `cases_sha256:`, the
+card is graded only on the referee route, on the ledger it declares; its panel row now names that digest
+instead of the shared public ledger the public tree falls back to (45 rows, among them odin/ranged-integers
+and lobster2/packet-arrays, which named e2e811a8 and c6954ac4 while declaring bafd2e2f and 988f6ed6).
+A language's own ledger in the tree is still hashed as it is, so a wrong installed ledger shows as its own
+digest, and a tree with the declared private ledgers installed gives the same panel as the public tree.
+Cards that declare nothing still name the shared ledger. Selection is unchanged: `ledger_path` and
+`pin_problem` decide what is run and held exactly as before.
+
 ## Next pin freeze: one line bridge, neutral receipts, public tree guard
 
 Scorer change; no card revision and no ledger change, so no result is voided by it. `tools/line_bridge.py`

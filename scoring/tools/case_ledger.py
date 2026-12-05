@@ -16,6 +16,23 @@ def ledger_path(scoring: Path, language: str, slot: str) -> Path:
     return override
 
 
+def selected_sha256(scoring: Path, language: str, slot: str, declared: str = "") -> str:
+    """The SHA-256 of the ledger this card is graded on: what its panel row names.
+
+    A language's own ledger in the tree is that file. When the tree has none, a card
+    that declares `cases_sha256:` is graded only on the referee route, on the ledger it
+    declares (pin_problem holds it on the shared one), so the row names the declared
+    ledger, never the shared public file. A card that declares nothing is graded on the
+    shared ledger. A tree with the private ledgers installed therefore gives the same
+    rows as the public tree, and a wrong installed ledger shows as its own digest.
+    """
+    chosen = ledger_path(scoring, language, slot)
+    declared = declared.strip()
+    if declared and chosen == scoring / "cases" / (slot + ".jsonl"):
+        return declared
+    return hashlib.sha256(chosen.read_bytes()).hexdigest()
+
+
 def card_meta(cards: Path, language: str, slot: str) -> dict:
     """Front matter of the one card of this language and slot ({} when there is none)."""
     for path in sorted((cards / language).glob("*.md")):

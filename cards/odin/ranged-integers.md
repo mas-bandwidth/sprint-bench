@@ -4,6 +4,8 @@ feature: ranged integers
 slot: p03-ranged-int
 base: d636f55229b9fd50b23d5ec573b9b0f99f6a6357
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: bafd2e2fb6a2674a3422097353b5c9f311c371dd88c0cbe249a0a3a239402b96
 canary: sprint-cards-0ba522b7-61db-4e67-82bc-e62175331641
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -22,7 +24,7 @@ THIS CARD IS THE RUNTIME. At this base the Odin target generates no codec: `odin
 THE STANDARD. Never skip when the toolchain is present, weaken an assertion, clamp out-of-range values, or widen PATHS. A refused read reports `Refusal.Wire`; an out-of-contract value reports `Refusal.Range` (the `Refusal :: enum { None, Wire, Range }` the stub declares). Zero panics (do span and offset arithmetic in unsigned `u128`), zero network, `t.TempDir()` + `t.Parallel()` in the Go test, no real time.
 
 THE TASK (p03-ranged-int: ranged int).
-- Spec: docs/SPEC.md §4.3 and §4.6; docs/PACKET-WIRE-ALGORITHM.md §2.1 bits_required, §2.4 PUT_RANGED, §1.4 PUT_GROUPS32/GET_GROUPS32, §3.2 GET_RANGED, §6 packet end.
+- Spec: docs/SPEC.md §4.3 and §4.6; docs/PACKET-WIRE-ALGORITHM.md §2.1 bits_required, §2.4 PUT_RANGED, §1.4 PUT_GROUPS32/GET_GROUPS32, §3.2 GET_RANGED, §3 END (the packet end).
 - bits_required = 0 iff min == max, else bitlen(max - min) in the unsigned domain.
 - Write offset = unsigned(value) - unsigned(min) via PUT_GROUPS32, low 32-bit group first, LSB-first.
 - Read refuses iff offset > unsigned(max) - unsigned(min); reject, never clamp.
@@ -33,7 +35,7 @@ FILES AND EXACT SURFACE.
    - `read_ranged :: proc(r: ^Read_Stream, min, max: i128) -> (value: i128, refusal: Refusal)` — read one ranged field at the cursor (no packet end), refusing (`.Wire`) on an exhausted or failed stream and on offset > span.
    - `write_ranged :: proc(w: ^Write_Stream, min, max, value: i128) -> Refusal` — write one ranged field, refusing (`.Range`) `value < min` or `value > max` before writing anything.
    - `decode_p03 :: proc(min, max: i128, bytes: []u8) -> (integer: i128, bits: int, refusal: Refusal)` — one field as a whole packet: `read_ranged`, then `stream_end`. `len(bytes)` must equal `(bits + 7) / 8` exactly and the high padding bits of the last byte must be zero; for `min == max`, `bits = 0` and only empty `bytes` is accepted. Any refusal is `.Wire`.
-   - `encode_p03 :: proc(min, max, value: i128, out: []u8) -> (length: int, bits: int, refusal: Refusal)` — one field as a whole packet into `out`; `length = (bits + 7) / 8`, unused high bits zero; `.Range` on a value outside `[min, max]` or when `out` is too small. `write_stream_init` needs a buffer whose length is a multiple of 8: use a local scratch array and copy `length` bytes into `out`.
+   - `encode_p03 :: proc(min, max, value: i128, out: []u8) -> (length: int, bits: int, refusal: Refusal)` — one field as a whole packet into `out`; `length = (bits + 7) / 8`, unused high bits zero; `.Range` on a value outside `[min, max]` or when `out` is too small (`len(out) < length`; a singleton needs no room, so an empty `out` is enough for it). `write_stream_init` needs a buffer whose length is a multiple of 8: use a local scratch array and copy `length` bytes into `out`.
    - Leave `run_p03 :: proc() -> Packet_Error` returning `.Refused`; the referee never calls it for this slot.
 2. `internal/codegen/odin/slot_p03-ranged-int.go` — `emitRangedInt(u *ir.Unit) error`: return nil for a non-nil unit (the runtime carries the construct) and an error for a nil unit. Your test calls it.
 3. `internal/codegen/odin/slot_p03-ranged-int_test.go` — replace both failing tests. Each test copies `runtime/packet.odin` and `runtime/slot_p03-ranged-int.odin` into `t.TempDir()`, writes an Odin test file there in package `schema_runtime` (`import "core:testing"`, `@(test)` procedures), and runs it with `Run(t, dir, ".")`. Read fixtures from the repository in Go (paths relative to the package directory, e.g. `../../../testdata/wire/bench_ints.bin`) and embed the bytes into the generated Odin source; keep expected values separate from the implementation. Make the Odin tests fail the run on a mismatch (`testing.expect` / `testing.expectf`).
@@ -65,8 +67,10 @@ Reading the golden field by field with those ranges (LSB-first, declaration orde
 NEGATIVE CONTROL (`TestSlot_Odin_P03RangedIntNegativeControl`). In a `t.TempDir()` copy of the bench_ints golden, set byte 0 to `0xFF` (field f0's offset becomes 255, above its span 200). Decoding the copy with the ten `read_ranged` calls must refuse at f0; the test fails if it decodes.
 
 TRIAL DRIVER CONTRACT (TRUSTED DRIVER SURFACE).
-- The referee copies `internal/codegen/odin/runtime/*.odin` into a `runtime/` directory beside its own `main/main.odin` (`import rt "../runtime"`), builds it with `odin build main`, and per case calls `rt.decode_p03(min, max, bytes)` or `rt.encode_p03(min, max, value, out)` with a 64-byte `out`. Bounds and values are decimal int64 strings parsed to `i128`. Every runtime file must therefore compile in that build.
-- It prints `{"ok":true,"value":{"integer":"<dec>","bits":<bits>}}` for a decode and `{"ok":true,"value":{"bytes":"<lowercase hex of out[:length]>","bits":<bits>}}` for an encode, `{"ok":false,"reason":"wire"}` when `decode_p03` returns `.Wire` and `{"ok":false,"reason":"range"}` when `encode_p03` returns `.Range`. A panic or a non-zero exit fails the case.
+- The referee copies `internal/codegen/odin/runtime/*.odin` into a `runtime/` directory beside its own `main/main.odin` (`import rt "../runtime"`), builds it with `odin build main`, and runs one case per process. Bounds and values are decimal int64 strings parsed to `i128`. Every runtime file must therefore compile in that build. A case has one of two forms.
+- One field as a whole packet: it calls `rt.decode_p03(min, max, bytes)` or `rt.encode_p03(min, max, value, out)`. `out` is 64 bytes long unless the case names a capacity, and then `len(out)` is exactly that capacity (it may be 0, or one byte short of `length`). It prints `{"ok":true,"value":{"integer":"<dec>","bits":<bits>}}` for a decode and `{"ok":true,"value":{"bytes":"<lowercase hex of out[:length]>","bits":<bits>}}` for an encode, `{"ok":false,"reason":"wire"}` when `decode_p03` returns `.Wire` and `{"ok":false,"reason":"range"}` when `encode_p03` returns `.Range`.
+- Two fields in one packet, a lead field and then the field, each with its own range (either may be a singleton). Decode: the driver makes a `Read_Stream` over the packet bytes, calls `rt.read_ranged` for the lead and then for the field, takes `bits_read` as the bit count and calls `stream_end`; it prints `{"ok":true,"value":{"lead":"<dec>","integer":"<dec>","bits":<bits>}}`, or `{"ok":false,"reason":"wire"}` when a read returns `.Wire` or the packet end refuses. When the lead read refuses, the driver sets `failed` on the stream and still makes the second call, which must refuse too whatever its range. Encode: the driver calls `write_stream_init` on a 64-byte buffer, `rt.write_ranged` for the lead and then for the field, then `flush_writer`; it prints the first `bytes_written` bytes and `bits_written` in the encode form above, or `{"ok":false,"reason":"range"}` when a write returns `.Range`. A refused write must leave `bits_written` unchanged. In this form the reason is the refusal the procedure itself returned (`wire` for `.Wire`, `range` for `.Range`), so a read that returns `.Range` or a write that returns `.Wire` fails the case.
+- Any other reply, a panic or a non-zero exit fails the case.
 
 PUBLIC TEXT. Describe the technical change only; never name people, hosts, or internal tools. Open no PR; never rebase or force-push.
 

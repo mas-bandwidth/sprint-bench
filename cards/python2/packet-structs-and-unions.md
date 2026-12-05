@@ -4,6 +4,8 @@ feature: packet structs and unions
 slot: p08-packet-structs-unions
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420
 canary: sprint-cards-c3722a74-8d05-4419-b09e-dc0b93acbdfe
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---

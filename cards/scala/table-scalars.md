@@ -2,12 +2,12 @@
 language: scala
 feature: table scalars
 slot: t01-table-scalars
-revision: 2
+revision: 3
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-2e7f6469-3752-4fa1-9444-f3dd72ddb9cc
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 7f2a4cb9eeaaeaee039fc80ebdfa8609aee8b378c5c282f735a355202cf132e2
+cases_sha256: 10673c1929fbf3cc98c827d7246a5beb3c5215779d6a37255c46800e12acff04
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -38,7 +38,7 @@ TRIAL DRIVER CONTRACT (PUBLIC FORM-1 TABLE TRANSPORT).
 - The trial harness compiles `./cmd/schema` (`-tags schema_leg_scala`), runs `schema generate --lang scala --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"t01pilot","root":"Pilot"}` from `tables/t01pilot/Pilot.schema`), compiles `emitted/*.scala` into `trial.jar`, and invokes `trial.T01TableScalars` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. Mark handled `ir.Table` declarations in `feature.Output.Complete` so `Generate` succeeds on table units.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (SPEC-TABLES §§2–4) and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` field on table decode; base64 for `bytes`; decimal strings for 64/128-bit integers per §16; `{"&node":k,...}` / `{"&node":k}` when a `*T` target is shared across multiple pointer slots in pre-order walk; materialize declared scalar defaults on read).
 - On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding non-optional fields equal to their §22.2 elision condition) and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
-- On refusal, emit `{"ok":false,"reason":"<class>"}` using SPEC-TABLES §4 refusal classes (`wire_damaged`).
+- On refusal, emit `{"ok":false,"reason":"<class>"}`. For these two integer schemas, use the following transport names. On encode, a correctly typed, storage-representable integer outside the field's declared inclusive bounds is a rejected writer argument (`invalid_value`, SPEC-TABLES §22.2). On decode, a structurally valid frame carrying such a value at its declared kind refuses `out_of_range` (§4). A truncated body or damaged directory refuses `wire_damaged`. Accept both inclusive bounds. This trial supplies canonical JSON of the correct scalar types and tests one refusal condition at a time.
 
 PUBLIC TEXT
 Keep committed names and comments about the declared format and its observable behavior. Keep bench paths and sprint correspondence out of generated code.

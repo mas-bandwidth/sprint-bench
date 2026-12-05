@@ -4,6 +4,8 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: 031176f44f1f26e3f66b51ead617b0a81e0e452fe4d3ff0476d493d014cba545
 canary: sprint-cards-45298d1a-6e24-4e3b-9b05-02195f9b600e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -31,12 +33,14 @@ The shared runtime `internal/codegen/go2/runtime.go.tmpl` (outside PATHS, render
 
 ## THE STANDARD
 
-The wire for this slot is `docs/SPEC.md` §4.3 (the `uint16` and array rows) and `docs/PACKET-WIRE-ALGORITHM.md` §1.1 (`PUT_BITS`/`GET_BITS`), §2.1 (`bits_required`), §2.4 (the fixed and counted array rows) and §3 (`END`).
+The wire for this slot is `docs/SPEC.md` §4.3 (the `uintN` and array rows) and `docs/PACKET-WIRE-ALGORITHM.md` §1.1 (`PUT_BITS`/`GET_BITS`), §2.1 (`bits_required`), §2.3 (the fixed and counted array rule), §2.4 (the bare `uintN` row), §3 (`END`) and §3.3 (the array read).
 
 The field is an array of bare `uint16`. Two shapes:
 
 - A fixed array `[N]uint16` has no count prefix: exactly N elements, each 16 raw bits, in order. The logical bit count is `16 * N`.
 - A counted array `[Min..Max]uint16` carries the element count first: the count code `count - Min` in `bits_required(0, Max - Min)` bits (zero bits when `Min == Max`), then the elements with no intervening alignment. The logical bit count is `bits_required(0, Max - Min) + 16 * count`.
+
+The schema language rejects a counted array whose bounds are equal (§2.3), but the helpers and `run` of this slot take the bounds as arguments and accept `Min == Max` for a counted array: the count then costs zero bits, the array holds exactly Min elements, and the packet is the elements alone (no bytes at all when both bounds are 0).
 
 Bits pack LSB-first. A whole packet ends per §3 (`END`): its length is exactly `ceil(bits / 8)` bytes and the final byte's unused high bits must be zero. A read whose count code is above the declared span refuses before reading any element; it never clamps.
 
@@ -50,7 +54,8 @@ Bits pack LSB-first. A whole packet ends per §3 (`END`): its length is exactly 
 
 - Fixed: `encode fixed 4 4 1,2,3,4` returns `ok 64 0100020003000400`, and decoding that image returns `ok 64 1,2,3,4`.
 - Counted: `encode counted 2 6 1,2` returns `ok 35 0800100000` (the zero count code in 3 bits, then the two elements), and decoding that image returns `ok 35 1,2`.
-- An empty counted list at its minimum: `encode counted 2 6 -` is refused (below the minimum), while `encode counted 0 6 -` returns `ok 3 00`.
+- An empty counted list: `encode counted 2 6 -` is refused (below the minimum), while `encode counted 0 6 -` returns `ok 3 00`, and decoding that image returns `ok 3 -`.
+- Equal bounds: `encode counted 3 3 1,2,3` returns `ok 48 010002000300` (no count bits), and decoding that image returns `ok 48 1,2,3`. `encode counted 0 0 -` returns `ok 0 -` (an empty packet), and `decode counted 0 0 -` returns `ok 0 -`.
 
 ## REFUSALS AND NEGATIVE CONTROL
 
@@ -62,11 +67,11 @@ Bits pack LSB-first. A whole packet ends per §3 (`END`): its length is exactly 
 - an element outside `uint16` refuses as `invalid_value`: `encode fixed 1 1 65536` and `encode fixed 1 1 -1` (a negative element token is not canonical unsigned decimal, so the surface refuses it the same way);
 - a packet shorter than the field refuses as `past_end`, a whole byte longer as `trailing_data`, and nonzero terminal padding as `nonzero_padding`.
 
-`TestSlot_Go2_P07PacketArraysNegativeControl`: take the valid counted packet `0800100000` in memory, set its count code to 7 (byte `07` in place of `08`'s low bits, giving packet `0f00100000`'s count field), and require the read to refuse as `value_out_of_range`, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
+`TestSlot_Go2_P07PacketArraysNegativeControl`: take the valid counted packet `0800100000` (`counted 2 6`) in memory, set the three count bits to 7 (OR the first byte with `07`, giving `0f00100000`), and require the read to refuse as `value_out_of_range`, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 
 ## REFUSAL NAMES
 
-Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read count code beyond the declared span), `invalid_value` (a write-side count or element outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the count check, the field read, then the end checks). Return exactly `refuse <token>`.
+Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read count code beyond the declared span), `invalid_value` (a write-side count or element outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the count check, the field read, then the end checks). So a packet too short for its count bits is `past_end`; a spare count code is `value_out_of_range` even when no element follows it; a packet too short for its elements is `past_end`; a packet with a whole byte or more left after the last element is `trailing_data`, whatever those bytes hold; and only then are nonzero unused bits in the final byte `nonzero_padding`. Return exactly `refuse <token>`. The referee requires the one token these rules assign to the request: any other refusal token is a failed case.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE).
 

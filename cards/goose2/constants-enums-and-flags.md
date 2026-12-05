@@ -4,6 +4,7 @@ feature: constants enums and flags
 slot: p01-const-enum-flags
 base: e35229aaec013b5878b1445d450708ff95cf1378
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-f57cf103-d35d-46d3-8004-4cbce5178fce
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -69,7 +70,7 @@ Both tests fail at base and pass only through this slot's codec. Unit tests use 
   - `fn p01_encode(state: u64, mask: u64, out: u8[>..]&) -> i64, i64`
   - `fn p01_decode(raw: u8[:], out: u64[>..]&) -> i64, i64`
 - `p01_encode` appends the two packet bytes to `out` and returns `0, 13`; it returns status `2` (`invalid_value`, appending nothing) when the state or mask is out of domain. `p01_decode` appends `[state, mask]` to `out` and returns `0, 13`; it returns status `1` (`wire`, appending nothing) for every malformed packet above.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens arrive as one line on stdin, and as program arguments after `--`): `encode Sample STATE MASK` returns `ok 13 HEX`, `decode Sample HEX` returns `ok 13 STATE MASK`, a malformed packet returns `refuse wire` and an out-of-domain writer argument returns `refuse invalid_value`. HEX is lowercase hexadecimal, a hyphen for zero bytes.
+- The referee's driver passes the request as a token line (tokens arrive as one line on stdin, and as program arguments after `--`): `encode Sample STATE MASK` returns `ok 13 HEX`, `decode Sample HEX` returns `ok 13 STATE MASK`, a malformed packet returns `refuse wire` and an out-of-domain writer argument returns `refuse invalid_value`. HEX is lowercase hexadecimal, a hyphen for zero bytes.
 
 ## PUBLIC TEXT
 

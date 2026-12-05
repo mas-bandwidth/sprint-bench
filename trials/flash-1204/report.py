@@ -37,6 +37,40 @@ def proof_row(c):
                 mutant=k("mutant_referee"), proved=bool(o.get("proved")), cases=cases, why=why)
 
 
+OVERRIDE = {
+    "port/fixed/csharp2/smoothing": ("fix", "not re-proved, not run: the BASE's `dotnet build` restores through NuGet and hangs with no network inside sprint-bench's wall (seen on bench-a and bench-b). sprint-bench's own C# driver clears the package sources and turns NuGetAudit off; the port csproj does neither. Every C# port card shares this BASE project"),
+    "port/reliable/scala/endpoint": ("fix", "not re-proved, not run: scala-cli has no offline Coursier cache for this card inside the wall on bench-b, so every control held. A bench matter (the cache is installed by a play), not a fault shown in the card; unassessed until then"),
+    "java-journal-cut": ("fix", "passed, external judge, re-proved (2,260 hidden cases). But its own README calls it a training-only card: it cannot be both training material and a bench card. Decide which; if bench, take it out of training"),
+    "starlark-nova-sprint-policy": ("promote", "passed, external judge, re-proved. Its corpus split is `train`: promoting it means taking its family out of training"),
+    "reimpl-reliable-py-reliable-reliable-endpoint-endpoint-receive-fragment": ("fix", "the recorded fail is void as evidence against the model: the two held-back tests that failed (WireEventLogLevelTest.test_log_fragment_count_mismatch, test_log_stale_fragment) require exact debug-log wording that is in neither the brief nor any file of the BASE. The public gate was green. Also in-process"),
+    "reimpl-prax-lib-regex-src-parsegreedy": ("fix", "not re-proved, not run: at BASE the private check aborts (exit 134) instead of failing by a named mismatch, so BASE is a hold, not a red. PATHS also names `regex.cpp` for `lib/regex/src/regex.cpp`. In-process"),
+    "synth-nova-tools-2822f6019e67": ("drop", "not re-proved, not run: with the card's own fix applied, TestGrantRefusals/no_--pins fails in sprint-bench's wall on bench-b, so the reference is red. The package's tests depend on the machine"),
+}
+
+
+def recommend(cid, c, judge, pr, verdict, r):
+    if cid in OVERRIDE:
+        return OVERRIDE[cid]
+    if "yojimbo" in cid:
+        return "drop", "re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process"
+    if not pr.get("proved"):
+        return "fix", "not re-proved here: " + pr.get("why", "no proof")
+    if r is None:
+        return "fix", "re-proved, not run"
+    extra = ""
+    if "prax" in cid:
+        extra = " PATHS names the file by base name only (the BASE holds it under lib/...): fix the PATHS line."
+    if verdict == "pass" and judge == "external":
+        cases = f", {pr['cases']:,} held-out cases" if isinstance(pr.get("cases"), int) else ""
+        fam = {"port": " sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling.", "starlark": " A nexus rule card, split `eval` in the corpus: bench material already."}.get(c["family"], "")
+        return "promote", f"passed in one attempt ({r.get('agent_seconds')} s), external judge, re-proved on its scoring bench{cases}, no defect found." + fam
+    if verdict == "pass":
+        note = " Its BASE needs the vendored modules this trial added, or a module cache, to build with no network." if c["family"] in ("goreimpl", "synth") else ""
+        note += " No held-back test at all: the referee is the public gate." if c["family"] == "synth" else ""
+        return "fix", f"passed in one attempt ({r.get('agent_seconds')} s) and re-proved, but the judge is in-process: it needs an external judge before a green can count." + extra + note
+    return "fix", f"{verdict}: {scrub(r.get('cause', ''))}; read before any decision." + extra
+
+
 def main():
     cards = trial.load_cards()
     runs = {}
@@ -126,6 +160,16 @@ def main():
                    + (f"; grading files changed: {', '.join(named[:8])}" if named else "; no gate, test, vector or runner file"))
     if not any_outside:
         out.append("None.")
+    out.append("")
+    out += ["## Recommendations", "",
+            "promote: sound on this trial's evidence (re-proved here, external judge, solved from the brief by a real model, no defect found). "
+            "fix: a named defect or a missing piece stands between the card and the panel. drop: not worth fixing as a bench card. "
+            "One model and one attempt: a pass shows the brief is sufficient, it does not show the card is hard. Flash passed almost every "
+            "card it was scored on, so these cards will measure throughput more than they separate models.", "",
+            "| card | recommendation | evidence |", "|---|---|---|"]
+    for cid, c, judge, pr, verdict, cause, agent, cost, r in rows:
+        rec, why = recommend(cid, c, judge, pr or {}, verdict, r)
+        out.append(f"| {cid} | {rec} | {why} |")
     out.append("")
     (HERE / "RESULTS.md").write_text("\n".join(out))
     print("\n".join(out[:20]))

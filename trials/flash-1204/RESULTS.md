@@ -1,18 +1,19 @@
 # Flash trial 2026-12-04: results
 
-Written 2026-12-04 21:04 EST. Model `deepseek-flash` at api.deepseek.com (the endpoint's name for it: DeepSeek-V4.1-Flash; model names the answers carried: deepseek-flash). Harness: opencode 1.18.20 (opencode run), prompt bc-harness v1, inside nova-sandbox --net-deny. Width: bench-a 6, bench-b 3. One attempt per card, no time limit on an attempt. `in-process` marks a card whose judge runs inside the submitted code's process: its green is not trusted evidence.
+Written 2026-12-04 21:46 EST. Model `deepseek-flash` at api.deepseek.com (the endpoint's name for it: DeepSeek-V4.1-Flash; model names the answers carried: deepseek-flash). Harness: opencode 1.18.20 (opencode run), prompt bc-harness v1, inside nova-sandbox --net-deny. Width: bench-a 6, bench-b 3. One attempt per card, no time limit on an attempt. `in-process` marks a card whose judge runs inside the submitted code's process: its green is not trusted evidence.
 
 ## Counts
 
 | verdict | cards |
 |---|---:|
 | fail (mismatch) | 1 |
-| not-run | 12 |
+| not-run | 10 |
 | pass | 44 |
+| running | 2 |
 
 ## Spend
 
-553 completed calls; 18,470,725 input tokens (17,023,744 cached), 270,806 output tokens. $1.11 at the registry's prices; $6.12 as the upper bound that prices all input as uncached. Ceiling $75.
+639 completed calls; 23,924,339 input tokens (22,292,096 cached), 305,011 output tokens. $1.24 at the registry's prices; $7.79 as the upper bound that prices all input as uncached. Ceiling $75.
 
 ## Re-proof and results
 
@@ -69,12 +70,12 @@ Written 2026-12-04 21:04 EST. Model `deepseek-flash` at api.deepseek.com (the en
 | reimpl-yojimbo-source-reliableorderedchannel-processack | cpp | pro | in-process | bench-a | red/red | green/green | red | yes | not-run | - |  | 0.000 | its gate does not run green in the agent's wall (the tests open sockets) |
 | reimpl-yojimbo-source-unreliableunorderedchannel-sendmessage | cpp | pro | in-process | bench-a | red/red | green/green | red | yes | not-run | - |  | 0.000 | its gate does not run green in the agent's wall (the tests open sockets) |
 | reimpl-yojimbo-source-server-disconnectclient | cpp | flash | in-process | bench-a | red/red | green/green | red | yes | not-run | - |  | 0.000 | its gate does not run green in the agent's wall (the tests open sockets) |
-| reimpl-nova-tools-cmd-nova-cairn-frontmatter | go | pro | in-process | bench-b | red/red | green/green | green | no | not-run | - |  | 0.000 | not re-proved: mutant_referee: green (referee: exit 0) |
-| reimpl-nova-tools-cmd-nova-reserve-taker-mark | go | pro | in-process | bench-b | red/red | green/green | red | yes | not-run | - |  | 0.000 |  |
-| reimpl-nova-tools-cmd-nova-bus-newwaker | go | flash | in-process | bench-b | red/red | green/green | red | yes | not-run | - |  | 0.000 |  |
+| reimpl-nova-tools-cmd-nova-cairn-frontmatter | go | pro | in-process | bench-b | red/red | green/green | red | yes | not-run | - |  | 0.000 |  |
+| reimpl-nova-tools-cmd-nova-reserve-taker-mark | go | pro | in-process | bench-b | red/red | green/green | red | yes | running | - |  | 0.071 | the attempt had not finished when this was written |
+| reimpl-nova-tools-cmd-nova-bus-newwaker | go | flash | in-process | bench-b | red/red | green/green | red | yes | running | - |  | 0.057 | the attempt had not finished when this was written |
 | synth-nova-tools-2822f6019e67 | go | flash | in-process | bench-b | red/red | red/red | - | no | not-run | - |  | 0.000 | not re-proved: ref_gate: red (gate: exit 1, a named mismatch); ref_referee: red (referee: exit 1, a named mismatch) |
-| synth-nova-tools-3f931484c721 | go | flash | in-process | bench-b | hold/hold | hold/hold | - | no | not-run | - |  | 0.000 | not re-proved: base_gate: hold (gate: exit 123); base_referee: hold (referee: exit 123); ref_gate: hold (gate: exit 123); ref_referee: hold (referee: exit 123) |
-| synth-nova-sprint-301ce93f2f9b | go | flash | in-process | bench-b | hold/hold | hold/hold | - | no | not-run | - |  | 0.000 | not re-proved: base_gate: hold (gate: exit 123); base_referee: hold (referee: exit 123); ref_gate: hold (gate: exit 123); ref_referee: hold (referee: exit 123) |
+| synth-nova-tools-3f931484c721 | go | flash | in-process | bench-b | red/red | green/green | - | yes | not-run | - |  | 0.000 |  |
+| synth-nova-sprint-301ce93f2f9b | go | flash | in-process | bench-b | red/red | green/green | - | yes | not-run | - |  | 0.000 |  |
 
 ## Files changed outside PATHS
 
@@ -86,3 +87,67 @@ Only PATHS files are graded, on a fresh BASE, so none of these can move a verdic
 - port/fixed/moo2/sqrt: 2 files under build; no gate, test, vector or runner file
 - port/fixed/odin/scalar: 1 files under .odin-out; no gate, test, vector or runner file
 - port/fixed/zig/atan2: 60+ files under .zig-cache; no gate, test, vector or runner file
+
+## Recommendations
+
+promote: sound on this trial's evidence (re-proved here, external judge, solved from the brief by a real model, no defect found). fix: a named defect or a missing piece stands between the card and the panel. drop: not worth fixing as a bench card. One model and one attempt: a pass shows the brief is sufficient, it does not show the card is hard. Flash passed almost every card it was scored on, so these cards will measure throughput more than they separate models.
+
+| card | recommendation | evidence |
+|---|---|---|
+| port/reliable/c2/endpoint | promote | passed in one attempt (102 s), external judge, re-proved on its scoring bench, 14,069 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/gdscript/packet-header | promote | passed in one attempt (204 s), external judge, re-proved on its scoring bench, 1,779 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/java2/rtt-stats | promote | passed in one attempt (11 s), external judge, re-proved on its scoring bench, 440 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/js2/fragment-header | promote | passed in one attempt (11 s), external judge, re-proved on its scoring bench, 3,508 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/kotlin/sequence-buffer | promote | passed in one attempt (601 s), external judge, re-proved on its scoring bench, 15,884 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/rust2/fragment-reassembly | promote | passed in one attempt (29 s), external judge, re-proved on its scoring bench, 9,692 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/goose2/sequence | promote | passed in one attempt (9 s), external judge, re-proved on its scoring bench, 8,242 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/reliable/scala/endpoint | fix | not re-proved, not run: scala-cli has no offline Coursier cache for this card inside the wall on bench-b, so every control held. A bench matter (the cache is installed by a play), not a fault shown in the card; unassessed until then |
+| port/fixed/cpp2/exp-log | promote | passed in one attempt (27 s), external judge, re-proved on its scoring bench, 8,054 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/go2/atan2 | promote | passed in one attempt (26 s), external judge, re-proved on its scoring bench, 3,169 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/lua2/trig | promote | passed in one attempt (54 s), external judge, re-proved on its scoring bench, 6,327 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/lobster2/q30 | promote | passed in one attempt (23 s), external judge, re-proved on its scoring bench, 6,036 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/moo2/sqrt | promote | passed in one attempt (22 s), external judge, re-proved on its scoring bench, 9,975 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/odin/scalar | promote | passed in one attempt (248 s), external judge, re-proved on its scoring bench, 66,022 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/python2/smoothing | promote | passed in one attempt (9 s), external judge, re-proved on its scoring bench, 1,607 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/zig/atan2 | promote | passed in one attempt (513 s), external judge, re-proved on its scoring bench, 3,169 held-out cases, no defect found. sprint-bench's runner must learn the port family (the transcript scorer) before the promotion PR, and the port referee vectors are private where sprint-bench's ledgers are public: that needs a ruling. |
+| port/fixed/csharp2/smoothing | fix | not re-proved, not run: the BASE's `dotnet build` restores through NuGet and hangs with no network inside sprint-bench's wall (seen on bench-a and bench-b). sprint-bench's own C# driver clears the package sources and turns NuGetAudit off; the port csproj does neither. Every C# port card shares this BASE project |
+| starlark-nova-sprint-policy | promote | passed, external judge, re-proved. Its corpus split is `train`: promoting it means taking its family out of training |
+| starlark-nexus-server-wall | promote | passed in one attempt (16 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| starlark-nexus-client-window-prompt | promote | passed in one attempt (38 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| starlark-nexus-server-fleet | promote | passed in one attempt (56 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| python-nexus-client-accounts | promote | passed in one attempt (19 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| python-nexus-server-decide | promote | passed in one attempt (14 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| python-nexus-server-conversation | promote | passed in one attempt (106 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| python-nexus-server-github-git | promote | passed in one attempt (21 s), external judge, re-proved on its scoring bench, no defect found. A nexus rule card, split `eval` in the corpus: bench material already. |
+| java-journal-cut | fix | passed, external judge, re-proved (2,260 hidden cases). But its own README calls it a training-only card: it cannot be both training material and a bench card. Decide which; if bench, take it out of training |
+| reimpl-serialize-rs-bitpacker-bitwriter-write-bytes | fix | passed in one attempt (80 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-rs-stream-serialize-offset128 | fix | passed in one attempt (38 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-reliable-rs-packet-write-packet-header | fix | passed in one attempt (17 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-reliable-rs-sequence-buffer-sequencebuffer-generate-ack-bits | fix | passed in one attempt (28 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-netcode-rs-replay-replayprotection-advance-sequence | fix | passed in one attempt (22 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-java-src-serialize-bitwriter-writebytes | fix | passed in one attempt (66 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-java-src-serialize-serializeutil-compressedfloatwritecode | fix | passed in one attempt (53 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-java-src-serialize-readstream-serializeend | fix | passed in one attempt (30 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-dart-lib-src-writestream-serializecompressedfloatprecomputed | fix | passed in one attempt (126 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-dart-lib-src-bitreader-readbits | fix | passed in one attempt (29 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-dart-lib-src-copystring | fix | passed in one attempt (41 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-js-src-streams-derivefixedpointparams | fix | passed in one attempt (180 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-js-src-bitpacker-bitreader-reset | fix | passed in one attempt (119 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-js-src-streams-utf8bytelength | fix | passed in one attempt (35 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-serialize-js-src-bitpacker-checkedbitwriter-flushbits | fix | passed in one attempt (12 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-reliable-py-reliable-reliable-endpoint-endpoint-receive-fragment | fix | the recorded fail is void as evidence against the model: the two held-back tests that failed (WireEventLogLevelTest.test_log_fragment_count_mismatch, test_log_stale_fragment) require exact debug-log wording that is in neither the brief nor any file of the BASE. The public gate was green. Also in-process |
+| reimpl-reliable-py-reliable-reliable-packet-read-fragment-header | fix | passed in one attempt (50 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-reliable-py-reliable-reliable-endpoint-endpoint-update-rtt-min-max-avg | fix | passed in one attempt (10 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-reliable-py-reliable-reliable-endpoint-sample-bandwidth-kbps | fix | passed in one attempt (23 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. |
+| reimpl-prax-lib-markdown-src-isurlsafe | fix | passed in one attempt (119 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. PATHS names the file by base name only (the BASE holds it under lib/...): fix the PATHS line. |
+| reimpl-prax-lib-text-diff-src-keycharacters | fix | passed in one attempt (277 s) and re-proved, but the judge is in-process: it needs an external judge before a green can count. PATHS names the file by base name only (the BASE holds it under lib/...): fix the PATHS line. |
+| reimpl-prax-lib-regex-src-parsegreedy | fix | not re-proved, not run: at BASE the private check aborts (exit 134) instead of failing by a named mismatch, so BASE is a hold, not a red. PATHS also names `regex.cpp` for `lib/regex/src/regex.cpp`. In-process |
+| reimpl-yojimbo-source-reliableorderedchannel-processack | drop | re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process |
+| reimpl-yojimbo-source-unreliableunorderedchannel-sendmessage | drop | re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process |
+| reimpl-yojimbo-source-server-disconnectclient | drop | re-proved in the grading wall, but not run: its tests open loopback sockets (GetNextTestPort), so the gate cannot run in an agent wall with the network closed, and unit tests are to use no sockets. PATHS also names the file by base name only. In-process |
+| reimpl-nova-tools-cmd-nova-cairn-frontmatter | fix | re-proved, not run |
+| reimpl-nova-tools-cmd-nova-reserve-taker-mark | fix | re-proved, not run |
+| reimpl-nova-tools-cmd-nova-bus-newwaker | fix | re-proved, not run |
+| synth-nova-tools-2822f6019e67 | drop | not re-proved, not run: with the card's own fix applied, TestGrantRefusals/no_--pins fails in sprint-bench's wall on bench-b, so the reference is red. The package's tests depend on the machine |
+| synth-nova-tools-3f931484c721 | fix | re-proved, not run |
+| synth-nova-sprint-301ce93f2f9b | fix | re-proved, not run |

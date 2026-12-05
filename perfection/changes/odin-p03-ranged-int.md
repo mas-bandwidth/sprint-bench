@@ -27,7 +27,9 @@ oracle fixture list; the packet end (`END`) is defined in §3.
     lead read refuses, the driver sets `failed` and still makes the second call; a second read that
     accepts is printed as its own reason, which no expectation matches. Encode calls `write_ranged`
     twice on a `Write_Stream`, flushes, and prints the bytes and `bits_written`; a refused write that
-    moved `bits_written` is printed as its own reason.
+    moved `bits_written` is printed as its own reason. A refusal in this form is printed by the name the
+    procedure returned, so a read that answers `.Range` or a write that answers `.Wire` is not the
+    expected reply.
 - `scoring/cases/odin/p03-ranged-int.jsonl`: the card's own ledger, 48 scored rows, replacing the shared
   14-row file (10 scored) for this card only. Whole-packet decode and encode: both ends of a range, a
   shifted negative range, a range crossing zero with a 33-bit span, a span of exactly 2^32, the full

@@ -87,6 +87,10 @@ Fix, the same contract in both places:
   its case. **Combine**: a hold on either side beats everything; a timeout on either side beats
   a red on the other (gate fail + referee timeout is a timeout, never a fail); a fail needs
   both sides complete.
+- `referee_red_kind` classifies the trusted witness of a red (mismatch, build-error, case-exit,
+  malformed-reply, output-limit); the witness is read only from the parent scorer's own stdout,
+  one line exactly, never from diagnostic stderr. Counting rule: an attempt is a wrong answer
+  only with the witnessed kind `mismatch`; the other red kinds are reported under their own names.
 - **Identity.** A card's panel row carries `pinned_cases_sha256`, the digest its front matter
   declares ("" when none), so changing only the declared pin changes the row and the panel
   digest. A proof receipt (`perfection/prove.py`) is bound to BASE, revision, brief, ledger,

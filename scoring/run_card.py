@@ -332,6 +332,24 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
                     f"(verdict lines {markers}, exit {returncode})")
 
 
+def red_kind(witness: str) -> str:
+    """Classify the trusted referee's first red witness without exposing candidate data."""
+    item, _, reason = witness.partition(": ")
+    if item == "build":
+        return "output-limit" if reason == "output limit" else "build-error"
+    if not re.fullmatch(r"case-\d+", item):
+        return "unknown"
+    if reason == "mismatch":
+        return "mismatch"
+    if re.fullmatch(r"exited \d+", reason):
+        return "case-exit"
+    if reason == "output limit":
+        return "output-limit"
+    if reason in ("invalid response", "expected one record"):
+        return "malformed-reply"
+    return "unknown"
+
+
 def combine(gate: str, referee: str) -> str:
     """One verdict from the gate's and the referee's. Fail needs both sides
     to have completed: a hold on either side beats everything, then a timeout
@@ -349,10 +367,10 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
     """Run a card's gate and referee on a prepared candidate tree and judge both."""
     lang, slot = meta["language"], meta["slot"]
     out = {"gate_exit": None, "gate": "hold", "gate_cause": "", "referee": "not-run", "referee_case": "",
-           "referee_cause": "", "referee_diagnostic": "", "verdict": "hold", "cause": "", "gate_output": "", "referee_output": ""}
+           "referee_cause": "", "referee_red_kind": None, "referee_diagnostic": "", "verdict": "hold", "cause": "", "gate_output": "", "referee_output": ""}
     held = toolchains.hold_reason(lang)
     if held:
-        out["cause"] = held
+        out["gate_cause"] = out["cause"] = held
         return out
     with tempfile.TemporaryDirectory(prefix="sprint-bench-submission-") as td:
         snapshot = Path(td) / "submission"
@@ -361,7 +379,7 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
             copy_submission(candidate, snapshot)
             copy_submission(snapshot, gate_workspace)
         except (OSError, ValueError, RecursionError) as exc:
-            out["cause"] = "cannot snapshot the submission: " + str(exc)
+            out["gate_cause"] = out["cause"] = "cannot snapshot the submission: " + str(exc)
             return out
         return score_snapshot(meta, snapshot, gate_workspace, candidate, out, diagnose, gate_timeout, referee_timeout)
 
@@ -376,7 +394,7 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
         out["gate_output"] = (gate.stdout + gate.stderr).decode("utf-8", errors="replace")
         out["gate"], cause = judge_gate(meta["done_when"], gate.returncode, out["gate_output"])
     except candidate_wall.WallError as exc:
-        out["cause"] = "public gate isolation: " + str(exc)
+        out["gate_cause"] = out["cause"] = "public gate isolation: " + str(exc)
         return out
     except subprocess.TimeoutExpired:
         out["gate"], cause = judge_gate(meta["done_when"], None, "", timed_out=True)
@@ -385,29 +403,31 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
     if diagnose:
         score_argv.append("--diagnose")
     score_argv += [lang, slot, str(snapshot)]
-    referee_cause = ""
+    referee_cause, trusted = "", ""
     try:
         score = subprocess.run(score_argv, cwd=ROOT, env=env, capture_output=True, text=True,
                                errors="replace", timeout=referee_timeout)
-        out["referee_output"] = (score.stdout or "") + (score.stderr or "")
-        out["referee"], referee_cause = judge_referee(score.stdout or "", score.returncode)
+        trusted = score.stdout or ""  # the parent scorer's own stdout: the only place a witness is read from
+        out["referee_output"] = trusted + (score.stderr or "")
+        out["referee"], referee_cause = judge_referee(trusted, score.returncode)
         shown = (score.stderr or "").find("REFEREE_DIAGNOSTIC ")
         if out["referee"] != "green" and shown >= 0:
-            # compiler lines, exit statuses and the candidate's own stderr: never dropped
+            # compiler lines, exit statuses and the candidate's own stderr: never dropped,
+            # and never read for a verdict or a witness
             out["referee_diagnostic"] = (score.stderr or "")[shown:][:6000]
     except subprocess.TimeoutExpired:
         out["referee"], referee_cause = "timeout", "referee exceeded its time limit"
     # Both components keep their own witness in the result, whatever the final verdict is:
     # the gate's outcome and cause, and the referee's outcome, case and cause.
-    named = re.search(r"^REFEREE_RED=(.+)$", out["referee_output"], re.M)
-    late = re.search(r"^REFEREE_TIMEOUT=(.+)$", out["referee_output"], re.M)
     if out["referee"] == "red":
-        first = re.search(r"^((?:build|case-\d+): (?!exit=0 ok).+)$", out["referee_output"], re.M)
-        out["referee_case"] = named.group(1)[:240] if named else ""
-        referee_cause = "referee: " + (out["referee_case"] or (first.group(1)[:240] if first else
-                                                              "red (run with --diagnose for the case)"))
+        names = re.findall(r"^REFEREE_RED=(.+)$", trusted, re.M)
+        witness = names[0][:240] if len(names) == 1 else ""
+        out["referee_case"] = witness
+        out["referee_red_kind"] = red_kind(witness)
+        referee_cause = "referee: " + (witness or "red without a unique witness")
     elif out["referee"] == "timeout":
-        out["referee_case"] = late.group(1)[:240] if late else ""
+        timed = re.findall(r"^REFEREE_TIMEOUT=(.+)$", trusted, re.M)
+        out["referee_case"] = timed[0][:240] if len(timed) == 1 else ""
         referee_cause = "referee timeout: " + (out["referee_case"] or "the referee exceeded its time limit")
     elif out["referee"] in ("hold", "not-run"):
         case = re.search(r"\b(case-\d+)\b", referee_cause)
@@ -417,12 +437,14 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
     # The cause names the component that decided the verdict; when both sides say the same
     # thing, both are named.
     side = {"green": "pass", "red": "fail"}.get(out["referee"], out["referee"])
-    deciding = [text for word, text in ((out["gate"], out["gate_cause"]), (side, out["referee_cause"]))
-                if word == out["verdict"] and text]
     if out["verdict"] == "pass":
         out["cause"] = ""
+    elif out["gate"] == out["verdict"] and out["gate_cause"]:
+        out["cause"] = out["gate_cause"]  # the gate decided (the referee's own witness is kept beside it)
+    elif side == out["verdict"] and out["referee_cause"]:
+        out["cause"] = out["referee_cause"]
     else:
-        out["cause"] = "; ".join(deciding) or out["gate_cause"] or out["referee_cause"] or "the scoring did not complete"
+        out["cause"] = out["gate_cause"] or out["referee_cause"] or "the scoring did not complete"
     return out
 
 
@@ -474,7 +496,12 @@ def main() -> int:
             "base": meta["base_sha"],
             "gate_exit": scored["gate_exit"],
             "gate": scored["gate"],
+            "gate_cause": scored["gate_cause"],
             "referee": scored["referee"],
+            "referee_case": scored["referee_case"],
+            "referee_cause": scored["referee_cause"],
+            "referee_red_kind": scored["referee_red_kind"],
+            "referee_diagnostic": scored["referee_diagnostic"],
             "cases": cases,
             "verdict": scored["verdict"],
             "cause": scored["cause"],

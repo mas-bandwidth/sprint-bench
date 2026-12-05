@@ -241,6 +241,7 @@ def grade() -> int:
         build_text = (b_out + b_err).decode("utf-8", "replace")
         if b_exit == "timeout\n":
             print("REFEREE_VERDICT=timeout")
+            print("REFEREE_TIMEOUT=build exceeded its time limit")
             return 3
         sys.path.insert(0, str(ROOT / "tools"))
         import compare_cases
@@ -288,7 +289,9 @@ def grade() -> int:
         said_green = f"SPRINT-CARDS-REFEREE-PASS {nonce}" in (r.stdout or "").splitlines()
         final_ledger = staged / "ledger.jsonl"
         outcomes = []
-        if b_exit != "0\n" or b_trunc:
+        if b_trunc:
+            own, own_cause = "red", "build: output limit"
+        elif b_exit != "0\n":
             own, own_cause = "red", "build: build-error (the candidate does not build against the driver)"
         else:
             own, own_cause, outcomes = referee_suite(results, manifest, slot, final_ledger)

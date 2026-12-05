@@ -2,10 +2,12 @@
 language: scala
 feature: table pointer lists
 slot: t09-table-pointer-lists
+revision: 2
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-5de6e1e2-aba0-4bcf-9ca0-eae0c546d164
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 9481a109226cf45aef5bd7e96d0798979985c50d2ca47dbf6e281eaf62e8671d
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -23,6 +25,7 @@ Read docs/PACKET-WIRE-ALGORITHM.md and docs/FIXED-FORM-ALGORITHM.md. This card f
 
 THE TASK
 Emit list-of-pointer traversal and stable first-encounter numbering. Verify shared elements preserve identity and the list preceding a scalar pointer determines its index.
+The generator is also run against an independently compiled listdemo unit whose Album declares cover before photos (the walk meets cover first, and `&node` numbering follows that walk) and whose fixed Photo declares its fields in another order at other integer widths. Derive field order, kinds and the walk from the checked declaration. Both declarations use the same package, root, field names and trial entry point. The request carries the values to encode or the bytes to decode. It carries no schema description.
 Shared inputs: testdata/wire/tables/list_shared.bin testdata/wire/tables/list_before_pointer.bin testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin.
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Reject an index beyond the node table.

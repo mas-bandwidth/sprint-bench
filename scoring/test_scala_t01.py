@@ -20,8 +20,12 @@ class ScalaT01(unittest.TestCase):
         extended=compare_cases.cases(SLOT,ROOT/'cases/scala'/(SLOT+'.jsonl'))
         self.assertEqual(extended[:len(originals)],originals)
         self.assertEqual(len(extended),len(originals)+4)
-        build,_=trial_jvm.recipe('kotlin',SLOT,ROOT)
-        self.assertEqual(list(json.loads(build[-2])),['t01pilot'])
+        for lang in ('kotlin','scala'):
+            build,launch=trial_jvm.recipe(lang,SLOT,ROOT)
+            self.assertEqual(list(json.loads(build[-3])),['t01pilot','t01alternate'])
+            self.assertEqual((build[-1],launch[-1]),('t01alternate','t01alternate'))
+        build,_=trial_jvm.recipe('kotlin','t05-table-blobs',ROOT)
+        self.assertEqual((list(json.loads(build[-3])),build[-1]),(['blobdemo'],''))
 
     def test_each_unit_generates_its_own_jar(self):
         build,_=trial_jvm.recipe('scala',SLOT,ROOT)

@@ -4,8 +4,8 @@ feature: table fixed and counted arrays
 slot: t07-table-fixed-counted-arrays
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
-cases_sha256: ed733eb0472f94f80447d06f1b07d0691252055aa74020df8550e5fd2e39554f
+revision: 3
+cases_sha256: ddfddaf6131ccb4014b9109b7e6bba8c55c260d8eca7928199522bbca9c3bcc1
 canary: sprint-cards-fc99ab55-b375-4c57-9001-0790b0ad2fa3
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---

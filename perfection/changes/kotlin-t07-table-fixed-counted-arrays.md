@@ -55,3 +55,23 @@ its extent, a scalar elided at zero in place of its declared default, an unknown
 place of skipped, and the decode refusals swapped; at the public gate for the encode count check
 removed and the encode count refusal named `count_over_bound` in place of `invalid_value`. The
 receipts are kept with the private referee.
+
+## kotlin/table-fixed-and-counted-arrays: revision 3
+
+**Root cause.** The revision-2 case ledger was published by mistake, so its cases no longer test
+anything a solver could not have read.
+
+**The fix.** A fresh ledger of 46 cases, kept with the private referee and pinned by the card's
+`cases_sha256`. It covers the same classes as before with new values, new files and a new order
+(values decoded and encoded at each count bound, lawful files no canonical writer produces,
+every decode refusal and every encode refusal the brief names), and shares no request with the
+revision-2 ledger or with any other ledger of this slot.
+The brief and the driver are unchanged.
+
+**What it voids.** Every result for kotlin/table-fixed-and-counted-arrays on revision 2.
+
+**Proof.** Every expected value was derived twice and the two agree: two codecs written from
+SPEC-TABLES at BASE, and the format's reference implementation at the head of the schema
+repository. Through the scorer:
+BASE is fail; a reference implementation is pass on every case; the earlier hand mutants are
+fail with a named case. The receipts are kept with the private referee.

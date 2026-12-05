@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "b5b462918664602a74eaac0c03e06df2c0568462071219ffd3161df021f20132",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-gdscript.tsv",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-gdscript.tsv",
      "blockers": "A: strings-and-bytes.md uses interior_null and length_out_of_range, absent at BASE; corpus tokens are embedded_nul and value_out_of_range."
     },
     "rowan": {

@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "9936ea3f5e1915117fdaf7b44263e826dd704fa864c1327303d43b9039faabcd",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-scala.tsv",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-scala.tsv",
      "blockers": "A: table-strings-and-bytes.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
     },
     "rowan": {

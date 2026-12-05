@@ -62,7 +62,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -73,14 +73,14 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-python2.tsv",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-python2.tsv",
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass-pending-rereview",
+     "verdict": "fix",
      "bound_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
-     "source": "perfection/reviews/rowan/python2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]",
-     "blockers": ""
+     "source": "perfection/reviews/rowan/python2__128-bit-integers-and-fixed-point@served-v2.json [adversarial-v2]",
+     "blockers": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (tests_what_it_claims); R5 (standalone)"
     },
     "emma": {
      "verdict": "none",
@@ -91,17 +91,18 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (tests_what_it_claims); R5 (standalone)"
+    }
+   ],
+   "evidence": []
   }
  },
- "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
- ],
+ "flags": [],
  "approved": false,
  "perfected": false
 }

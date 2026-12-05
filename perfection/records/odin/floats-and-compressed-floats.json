@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "411b8a01b0e263bd58471d55000f21e7a81aaad2255b3962f3a7522ed4617da9",
-     "source": "johnny/unscored-78@e021d370:reviews/johnny-odin.tsv",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-odin.tsv",
      "blockers": "A: floats-and-compressed-floats.md reason compressed_above_steps is absent at BASE; compressed_float.txt refuses an integer above steps as value_out_of_range, and a short read as past_end, not wire."
     },
     "rowan": {

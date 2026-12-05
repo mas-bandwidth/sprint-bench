@@ -350,6 +350,32 @@ def red_kind(witness: str) -> str:
     return "unknown"
 
 
+# The counting rule. A fail is an attempt whose code finished on its own and was red; its kind
+# is named. Holds and timeouts are never fails. Only a witnessed mismatch is a card-proof
+# witness (a reference's mutant must be red with a named mismatch); the other kinds are fails
+# of the attempt and prove nothing about the card's cases.
+FAIL_KINDS = ("mismatch", "build-error", "case-exit", "malformed-reply")
+
+
+def fail_kind(result: dict) -> str | None:
+    """The named kind of a fail ("" for a fail no witness names), None when it is not a fail."""
+    if result.get("verdict") != "fail":
+        return None
+    if result.get("referee") == "red":
+        return result.get("referee_red_kind") or ""
+    cause = result.get("gate_cause") or ""
+    if cause.startswith("gate build error"):
+        return "build-error"
+    if cause.startswith("gate test failure"):
+        return "gate-test-failure"
+    return ""
+
+
+def proof_witness(result: dict) -> bool:
+    """True only for a referee red witnessed as a mismatch: what a card proof needs."""
+    return result.get("referee") == "red" and result.get("referee_red_kind") == "mismatch"
+
+
 def combine(gate: str, referee: str) -> str:
     """One verdict from the gate's and the referee's. Fail needs both sides
     to have completed: a hold on either side beats everything, then a timeout
@@ -434,6 +460,7 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
         out["referee_case"] = case.group(1) if case else ""
     out["referee_cause"] = referee_cause
     out["verdict"] = combine(out["gate"], out["referee"])
+    out["fail_kind"] = fail_kind(out)
     # The cause names the component that decided the verdict; when both sides say the same
     # thing, both are named.
     side = {"green": "pass", "red": "fail"}.get(out["referee"], out["referee"])
@@ -502,6 +529,7 @@ def main() -> int:
             "referee_cause": scored["referee_cause"],
             "referee_red_kind": scored["referee_red_kind"],
             "referee_diagnostic": scored["referee_diagnostic"],
+            "fail_kind": scored.get("fail_kind"),
             "cases": cases,
             "verdict": scored["verdict"],
             "cause": scored["cause"],

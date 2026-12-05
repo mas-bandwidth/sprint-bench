@@ -90,7 +90,8 @@ with its gate exit, referee verdict and seconds, lands in
 results are comparable: one greedy (temperature 0) completion per card,
 no retries, no tools, which must answer with exactly one JSON object
 mapping each of the card's `PATHS` files to its complete new contents.
-Anything else is a failed attempt. **Comparability rule:** a score is
+Anything else is an attempt with no code graded: a `hold` with cause
+`harness-reply`, never a fail. **Comparability rule:** a score is
 only meaningful with its harness, model and width. Report all three.
 Scores from different harnesses are not comparable.
 
@@ -157,11 +158,17 @@ The last line of output is one JSON object:
 - `pass`: both of the card's tests printed `--- PASS` (exact names, one
   result each), the gate exited 0, **and** the referee ended on one green
   verdict line with exit 0.
-- `fail`: a witnessed, named failure in a complete run — a `--- FAIL:`
-  for one of the card's two tests with the other also reported, a
-  candidate that does not compile (named as a build error), or a referee
-  case that exits nonzero or gives one completed reply that is wrong or
-  malformed.
+- `fail`: a witnessed, named failure in a complete run: the submitted
+  code finished on its own and was red. `referee_red_kind` names the
+  referee's kind: `mismatch` (one completed reply with the wrong value),
+  `build-error` (the candidate does not compile against the driver),
+  `case-exit` (a case exited nonzero beside its reply) or `malformed-reply`
+  (one completed reply that is not a valid record); a `--- FAIL:` for one
+  of the card's two tests with the other also reported is the gate's.
+  Each is a fail of the model's attempt. Only a witnessed `mismatch` is
+  a card-proof witness (a mutant of a reference must be red with a named
+  mismatch, `perfection/README.md` item 1); the other kinds prove nothing
+  about the card's cases.
 - `hold`: the scoring is incomplete or the machine stopped it — a missing
   tool or pinned dependency, a download error, a gate or referee that
   was killed, a test with no result, a `--- SKIP:` (never a pass, not a
@@ -175,6 +182,24 @@ The last line of output is one JSON object:
   scored: fix the cause and run it again.
 - `timeout`: a time limit ran out. A timeout is its own category and is
   never a failure.
+
+An attempt in which no code was graded (the stock harness's reply was not
+a file map, so nothing reached the scorer) is a `hold` with cause
+`harness-reply`, never a fail.
+
+**What the gate can and cannot witness.** The gate runs the submission's
+own Go test binary, in the submission's process. Its `--- PASS` lines and
+its exit status come from that process, so a submission can forge a clean
+gate pass: print both `--- PASS` lines and end with `syscall.Exit(0)`
+(which, unlike `os.Exit`, `go test`'s `-test.paniconexit0` guard does not
+see). No check inside that process can tell a forged pass from a real one,
+because the forger can read and write everything such a check could. The
+gate is therefore never the deciding witness of a pass: `pass` needs the
+referee green as well, and the referee observes each case from outside the
+submission (a separate process per case, the expectations and the verdict
+kept by the trusted scorer). A forged gate pass beside a referee red is a
+`fail`, beside a referee hold a `hold`, beside a referee timeout a
+`timeout` (`scoring/test_judge.py` `ForgedGateTest`).
 
 `./run.sh` exits 0 only on `pass`; scripts should read the JSON line
 either way. `cases` is the number of rows in the slot's ledger (the referee

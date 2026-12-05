@@ -778,6 +778,88 @@ class BridgedRecordContractTest(RecordContractTest):
         self.assertEqual(cc.BRIDGE_EXITED.findall(done.stderr[-200:])[-1], b"3")  # the bridge's own last line
 
 
+class ForgedGateTest(unittest.TestCase):
+    """Finding F1: a submission can forge a clean gate pass from inside its own test process
+    (both --- PASS lines, then syscall.Exit(0)). The gate cannot tell; the referee decides, so a
+    forged gate never makes a pass on its own."""
+
+    FORGED = out(f"=== RUN   {A}", f"--- PASS: {A} (0.00s)", f"=== RUN   {B}", f"--- PASS: {B} (0.00s)", "PASS")
+
+    def scored(self, referee_rc, referee_stdout):
+        real_run, real_gate, real_hold = run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason
+        try:
+            toolchains.hold_reason = lambda lang: ""
+            run_card.candidate_wall.run = lambda argv, *a, **kw: run_card.subprocess.CompletedProcess(
+                argv, 0, self.FORGED.encode(), b"")
+            run_card.subprocess.run = lambda argv, **kw: run_card.subprocess.CompletedProcess(
+                argv, referee_rc, referee_stdout, "")
+            with tempfile.TemporaryDirectory() as td:
+                return run_card.score_candidate({"language": "zig", "slot": "f01-fixed-form-core", "done_when": DW},
+                                                Path(td))
+        finally:
+            run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason = real_run, real_gate, real_hold
+
+    def test_the_gate_alone_reads_the_forgery_as_a_pass(self):
+        self.assertEqual(run_card.judge_gate(DW, 0, self.FORGED), ("pass", ""))
+
+    def test_the_referee_decides(self):
+        got = self.scored(1, "REFEREE_VERDICT=red\nREFEREE_RED=case-0002: mismatch\n")
+        self.assertEqual((got["gate"], got["verdict"], got["referee_red_kind"]), ("pass", "fail", "mismatch"))
+        got = self.scored(2, "REFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 printed no record\n")
+        self.assertEqual((got["gate"], got["verdict"]), ("pass", "hold"))
+        got = self.scored(3, "REFEREE_VERDICT=timeout\nREFEREE_TIMEOUT=case-0001 ran out of time\n")
+        self.assertEqual((got["gate"], got["verdict"]), ("pass", "timeout"))
+        got = self.scored(0, "REFEREE_VERDICT=green\n")
+        self.assertEqual(got["verdict"], "pass")
+
+
+class CountingRuleTest(unittest.TestCase):
+    """A fail is code that finished red, its kind named (mismatch, build-error, case-exit,
+    malformed-reply); holds and timeouts are never fails; only a witnessed mismatch is a
+    card-proof witness; an attempt with no code graded is a hold (harness-reply)."""
+
+    def r(self, verdict, referee="red", kind=None, gate_cause=""):
+        return {"verdict": verdict, "referee": referee, "referee_red_kind": kind, "gate_cause": gate_cause}
+
+    def test_fail_kinds_and_witnesses(self):
+        for kind in run_card.FAIL_KINDS:
+            self.assertEqual(run_card.fail_kind(self.r("fail", kind=kind)), kind)
+            self.assertEqual(run_card.proof_witness(self.r("fail", kind=kind)), kind == "mismatch")
+        self.assertEqual(run_card.fail_kind(self.r("fail", "green", gate_cause="gate build error: x")), "build-error")
+        for verdict in ("hold", "timeout", "pass"):
+            self.assertIsNone(run_card.fail_kind(self.r(verdict, kind="mismatch")))
+        self.assertEqual(run_card.red_kind("case-0003: invalid response"), "malformed-reply")
+        self.assertEqual(run_card.red_kind("case-0003: expected one record"), "malformed-reply")
+        self.assertEqual(run_card.red_kind("case-0003: exited 7"), "case-exit")
+        self.assertEqual(run_card.red_kind("build: build-error (x)"), "build-error")
+
+    def test_bench_summary(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import bench
+        results = [self.r("fail", kind="mismatch"), self.r("fail", kind="malformed-reply"),
+                   self.r("fail", kind="case-exit"), self.r("fail", "green", gate_cause="gate build error: y"),
+                   {"verdict": "hold", "cause": "harness-reply: the reply is not JSON"},
+                   {"verdict": "timeout"}, {"verdict": "pass"}]
+        counts, kinds, witnesses = bench.summary_counts(results)
+        self.assertEqual(counts, {"pass": 1, "fail": 4, "hold": 1, "timeout": 1})
+        self.assertEqual(kinds, {"build-error": 1, "case-exit": 1, "malformed-reply": 1, "mismatch": 1})
+        self.assertEqual(witnesses, 1)
+        line = bench.summary_line(counts, kinds, witnesses)
+        self.assertIn("failed 4", line)
+        self.assertIn("1 witnessed mismatch", line)
+
+    def test_a_reply_that_is_not_a_file_map_is_a_hold(self):
+        import inspect
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import bench
+        source = inspect.getsource(bench.run_one)
+        start = source.index("except ReplyError")
+        block = source[start:source.index("return outcome", start)]
+        self.assertIn('outcome["verdict"] = "hold"', block)
+        self.assertIn('"harness-reply: ', block)
+        self.assertNotIn('"fail"', block)
+
+
 class HarnessFailureTest(unittest.TestCase):
     """Review finding 2: a harness that could not run is a hold; BASE is never graded as the model."""
 

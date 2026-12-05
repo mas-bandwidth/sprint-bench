@@ -59,6 +59,12 @@ fn say(line: u8[:]) {
     flush_stdout();
 }
 
+// A completed call that violates the output contract is a semantic mismatch.
+fn output_mismatch() {
+    say("refuse output_contract");
+    exit(0);
+}
+
 fn main() {
     var line: u8[>..] = [];
     if !read_line(line) { die(); }
@@ -75,8 +81,16 @@ fn main() {
         }
         var bytes: u8[>..] = [];
         let status, bits = p01_encode(state, mask, bytes);
-        if status == 2 { say("refuse invalid_value"); return; }
+        var prefixed: u8[>..] = [165, 90];
+        let other_status, other_bits = p01_encode(state, mask, prefixed);
+        if other_status != status || prefixed.len < 2 || prefixed[0] != 165 || prefixed[1] != 90 { output_mismatch(); }
+        if status == 2 {
+            if bytes.len != 0 || prefixed.len != 2 { output_mismatch(); }
+            say("refuse invalid_value"); return;
+        }
         if status != 0 { die(); }
+        if bytes.len != 2 || prefixed.len != 4 || other_bits != bits { output_mismatch(); }
+        if prefixed[2] != bytes[0] || prefixed[3] != bytes[1] { output_mismatch(); }
         var out: u8[>..] = [];
         out.append("ok ");
         format(out, bits);
@@ -93,8 +107,16 @@ fn main() {
         unhex(toks[2], raw);
         var values: u64[>..] = [];
         let status, bits = p01_decode(raw[..], values);
-        if status == 1 { say("refuse wire"); return; }
+        var prefixed: u64[>..] = [165, 90];
+        let other_status, other_bits = p01_decode(raw[..], prefixed);
+        if other_status != status || prefixed.len < 2 || prefixed[0] != 165 || prefixed[1] != 90 { output_mismatch(); }
+        if status == 1 {
+            if values.len != 0 || prefixed.len != 2 { output_mismatch(); }
+            say("refuse wire"); return;
+        }
         if status != 0 || values.len != 2 { die(); }
+        if prefixed.len != 4 || other_bits != bits { output_mismatch(); }
+        if prefixed[2] != values[0] || prefixed[3] != values[1] { output_mismatch(); }
         var out: u8[>..] = [];
         out.append("ok ");
         format(out, bits);

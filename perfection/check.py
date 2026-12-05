@@ -99,8 +99,9 @@ def deployed_controls(ev: dict, card: str, briefs: set) -> dict:
             and r.get("base") == row["base"] and r.get("revision") == row["revision"]
             and r.get("brief_sha256") in briefs
             and r.get("ledger_sha256") in (row["cases_sha256"], row["pinned_cases_sha256"])]
-    want = {"control-good": ("reference", lambda r: r.get("outcome") == "pass"),
-            "control-wrong": ("wrong", lambda r: r.get("outcome") == "fail" and r.get("reason_kind") == "mismatch" and bool(r.get("case_ids"))),
+    # the deployed route words its outcomes green / mismatch / hold
+    want = {"control-good": ("reference", lambda r: r.get("outcome") in ("pass", "green") and not r.get("reason_kind")),
+            "control-wrong": ("wrong", lambda r: r.get("outcome") in ("fail", "mismatch") and r.get("reason_kind") == "mismatch" and bool(r.get("case_ids"))),
             "control-missing-silent": ("missing", lambda r: r.get("outcome") == "hold" and r.get("reason_kind") == "missing-output" and bool(r.get("case_ids"))),
             "control-duplicate-reply-twice": ("duplicate", lambda r: r.get("outcome") == "hold" and r.get("reason_kind") == "duplicate-result" and bool(r.get("case_ids")))}
     best = {}

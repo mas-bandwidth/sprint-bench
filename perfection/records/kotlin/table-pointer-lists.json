@@ -30,14 +30,14 @@
   },
   "judge_isolation": {
    "status": "pass",
-   "source": "prove.py",
+   "source": "stella-w24 deployed route",
+   "missing": [],
    "evidence": {
-    "control-good": "perfection/receipts/kotlin/table-pointer-lists/control-good.json",
-    "control-wrong": "perfection/receipts/kotlin/table-pointer-lists/control-wrong.json",
-    "control-missing-silent": "perfection/receipts/kotlin/table-pointer-lists/control-missing-silent.json",
-    "control-duplicate-reply-twice": "perfection/receipts/kotlin/table-pointer-lists/control-duplicate-reply-twice.json"
-   },
-   "missing": []
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/074-kotlin-t09-table-pointer-lists/reference-e2b8a1c563382651.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/074-kotlin-t09-table-pointer-lists/wrong-e2b8a1c563382651.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/074-kotlin-t09-table-pointer-lists/missing-e2b8a1c563382651.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/074-kotlin-t09-table-pointer-lists/duplicate-e2b8a1c563382651.json"
+   }
   },
   "completable": {
    "status": "open",

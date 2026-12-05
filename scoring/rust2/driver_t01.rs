@@ -1,9 +1,5 @@
 // Trusted referee driver for the rust2 t01-table-scalars slot. It speaks
-// the token protocol of tools/line_bridge.py (tokens arrive as argv and as
-// a matching line on stdin) over the slot's public surface:
-//   pub enum Reason { Wire }
-//   pub fn encode(alpha: i64, beta: i64, gamma: i64, delta: i64) -> Result<(Vec<u8>, u64), Reason>
-//   pub fn decode(raw: &[u8]) -> Result<(i64, i64, i64, i64, u64), Reason>
+// the documented integer-field API. Forward each native result and refusal unchanged.
 #[path = "slot_t01-table-scalars.rs"]
 mod slot;
 
@@ -19,6 +15,19 @@ fn say(line: &str) {
     let _ = out.write_all(line.as_bytes());
     let _ = out.write_all(b"\n");
     let _ = out.flush();
+}
+
+fn refused(reason: slot::Reason) {
+    use slot::Reason::*;
+    let name = match reason {
+        Wire => "wire_damaged",
+        InvalidValue => "invalid_value",
+        OutOfRange => "out_of_range",
+        KindMismatch => "kind_mismatch",
+        MessageFormAsFile => "message_form_as_file",
+        NewerForm => "newer_form",
+    };
+    say(&format!("refuse {name}"));
 }
 
 fn parse_i64(s: &str) -> Option<i64> {
@@ -72,6 +81,11 @@ fn main() {
         die();
     }
     match args.first().map(String::as_str) {
+        Some("rust-slot-marker") if args.len() == 1 => {
+            let marker: &str = slot::SLOT;
+            let token = if marker.is_empty() { "-".to_owned() } else { hex(marker.as_bytes()) };
+            say(&format!("ok {token}"));
+        }
         Some("encode") if args.len() == 6 && args[1] == "Pilot" => {
             let values = (
                 field(&args[2], "alpha"),
@@ -82,15 +96,21 @@ fn main() {
             match values {
                 (Some(a), Some(b), Some(g), Some(d)) => match slot::encode(a, b, g, d) {
                     Ok((bytes, bits)) => say(&format!("ok {bits} {}", hex(&bytes))),
-                    Err(slot::Reason::Wire) => say("refuse wire_damaged"),
+                    Err(reason) => refused(reason),
                 },
-                _ => say("refuse wire_damaged"),
+                _ => die(),
             }
         }
-        Some("decode") if args.len() == 3 && args[1] == "Pilot" => {
+        Some("decode") | Some("decode-bits") if args.len() == 3 && args[1] == "Pilot" => {
             match slot::decode(&unhex(&args[2])) {
-                Ok((a, b, g, d, _bits)) => say(&format!("ok alpha={a} beta={b} gamma={g} delta={d}")),
-                Err(slot::Reason::Wire) => say("refuse wire_damaged"),
+                Ok((a, b, g, d, bits)) => {
+                    let mut reply = format!("ok alpha={a} beta={b} gamma={g} delta={d}");
+                    if args[0] == "decode-bits" {
+                        reply.push_str(&format!(" {bits}"));
+                    }
+                    say(&reply);
+                }
+                Err(reason) => refused(reason),
             }
         }
         _ => die(),

@@ -21,9 +21,12 @@ one changes neither the panel digest nor the scorer digest.
 3. **completable** — at least one model solved the card from the card text alone, on record
    (`perfection/runs/*.tsv`, bound by the brief's digest). These are flash/pro tier cards to throw
    into a sprint and expect completed: discrimination between models is not required and not
-   wanted. A card that models repeatedly get WRONG is suspect and is checked for a flaw. Only a
-   red of kind `mismatch` is a wrong answer; build errors, case exits, holds and timeouts are
-   reported under their own names and are never wrong answers or evidence against a card.
+   wanted. A card that models repeatedly get WRONG is suspect and is checked for a flaw. A FAIL is
+   an attempt that finished on its own and was red, always named by kind: `mismatch`,
+   `build-error`, `case-exit` or `malformed-reply`; all four are fails in model results. Two wrong
+   outputs (`mismatch` or `malformed-reply`) mark the card suspect. Holds and timeouts are never
+   fails and never evidence against a card. Only a witnessed `mismatch` is a card-proof witness
+   (item 1's mutant-red); the other fail kinds never prove a card.
 4. **independent_review** — every awake AI (stella, johnny, rowan; emma when hers land, never
    blocking) reads the card cold (brief, gate, the scored cases and driver, the BASE tree, a
    reference when one exists) and passes it on the exact current revision: it tests what it

@@ -1,5 +1,6 @@
 // t04-table-strings-bytes line-bridge driver (tools/line_bridge.py tokens as argv after "--").
 // It only parses tokens and formats results; every verdict comes from the slot runtime.
+// Status names: encode 1 invalid_value; decode 1 wire_damaged, 2 out_of_range, 3 length_over_bound.
 import "slot_t04-table-strings-bytes.lobster"
 
 def drv_fail():
@@ -87,8 +88,10 @@ def drv_main():
         let st, bytes, bits = t04_encode(title, payload, seq)
         if st == 0:
             print "ok " + bits + " " + drv_hex(bytes)
+        elif st == 1:
+            print "refuse invalid_value"
         else:
-            print "refuse wire_damaged"
+            drv_fail()
     elif args[0] == "decode" and length(args) == 3 and args[1] == "Note":
         let raw, ok = drv_unhex(args[2])
         if not ok and args[2] != "-":
@@ -96,8 +99,14 @@ def drv_main():
         let st, title, payload, seq, _bits = t04_decode(raw)
         if st == 0:
             print "ok title=s:" + drv_hex(title) + " payload=b:" + drv_hex(payload) + " seq=" + seq
-        else:
+        elif st == 1:
             print "refuse wire_damaged"
+        elif st == 2:
+            print "refuse out_of_range"
+        elif st == 3:
+            print "refuse length_over_bound"
+        else:
+            drv_fail()
     else:
         drv_fail()
 

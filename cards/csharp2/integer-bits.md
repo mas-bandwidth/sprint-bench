@@ -4,7 +4,7 @@ feature: integer bits
 slot: p02-int-bits
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
+revision: 4
 cases_sha256: 1ea70fd5dcd30da371c331c18ef1e74a98a2ebc9134e27ec6c39bcbb4825098a
 canary: sprint-cards-51660d10-17fd-4c68-8d08-881ebe64d113
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -49,7 +49,7 @@ The wire for this slot is `docs/SPEC.md` §4.3 (the `bits(N)`, bare `intN`/`uint
 - `internal/codegen/csharp2/runtime/slot_p02-int-bits.cs`: `namespace Schema`, `public static class P02IntBits` with the trial methods below. The referee compiles it with only its own `driver.cs` (a .NET 10 project with implicit usings disabled), without `Schema.cs`, so the file must use the `System` namespaces only (write its own `using` lines) and must not reference `BitWriter`, `BitReader`, `Refused` or any other foundation type. In the test build it is compiled together with `Schema.cs` and every other `runtime/slot_*.cs` stub in `namespace Schema`, so declare no other namespace-level type: put any helper type or method inside `P02IntBits` (nested and private is fine).
 - `internal/codegen/csharp2/slot_p02-int-bits.go` registers `registerSlot("p02-int-bits", func(u *ir.Unit) error {...})`. `Generate` never calls a slot hook at this base, so return `nil` from it; keep the `registerSlot` call.
 - `compiler/carries_csharp2_p02-int-bits.go`: leave it without a registration. No carry key names a packet `bits(N)` field (the keys are the `carry*` constants in `compiler/carries.go`), and registering one would claim a construct this card does not carry.
-- `internal/codegen/csharp2/slot_p02-int-bits_test.go`: replace both failing stubs. Call `Generate` on a unit with no declarations (for example `&ir.Unit{Package: "trial"}`) to get `Schema.cs` and every runtime slot file, add a `Program.cs` that exercises `Schema.P02IntBits`, run it with `csharp2run(t, files)` from `foundation_test.go` (it builds and runs the program and fails the test if the program exits nonzero; it returns the program's combined output), and assert its output in Go. Read the fixtures in Go (`readFixture(t, "../../../testdata/wire/probebits.bin")` and so on; the helper `hexBytes` formats bytes as a C# array initializer) and pass them in.
+- `internal/codegen/csharp2/slot_p02-int-bits_test.go`: replace both failing stubs. Call `Generate` on a unit with no declarations (for example `&ir.Unit{Package: "trial"}`) to get `Schema.cs` and every runtime slot file, add a `Program.cs` that exercises `Schema.P02IntBits`, run it with `csharp2run(t, files)` from `foundation_test.go` (it builds and runs the program and fails the test if the program exits nonzero; it returns the program's combined output), and assert its output in Go. Read the fixtures in Go (`readFixture(t, "../../../testdata/wire/probebits.bin")` and so on; the helper `hexBytes` formats bytes as comma-separated literals for a C# array initializer) and pass them in.
 
 The two tests are `TestSlot_Csharp2_P02IntBits` and `TestSlot_Csharp2_P02IntBitsNegativeControl`, both run by `DONE-WHEN`; both must fail at BASE and pass only through this slot's codec. Unit tests use no real time, sockets or network beyond the harness's own process timeout.
 
@@ -93,7 +93,7 @@ The referee calls, on `Schema.P02IntBits` (compiled under .NET SDK 10.0.403):
 - `public static int Decode(int[] widths, byte[] source, ulong[] values, int[] bits)` — `widths` lists the field widths in declaration order and `values` has the same length. On success set `values[i]` to field `i` (the raw unsigned bits), set `bits[0]` to the sum of the widths, and return `0`. Return `5` (`invalid_value`) if any width is outside `[1, 64]`; otherwise return `1` (`past_end`) if `source.Length < (sum + 7) / 8`, `3` (`trailing_data`) if `source.Length > (sum + 7) / 8`, and `2` (`nonzero_padding`) if the final byte's unused high bits are not zero.
 - `public static int Encode(int[] widths, ulong[] values, byte[] destination, int[] written, int[] bits)` — `destination` has at least `(sum + 7) / 8 + 8` bytes. On success write the packet LSB-first with zero high padding bits into `destination[0..written[0]-1]`, set `written[0] = (sum + 7) / 8` and `bits[0]` to the sum of the widths, and return `0`. Return `5` (`invalid_value`) if any width is outside `[1, 64]` or any `values[i]` does not fit `widths[i]` bits.
 
-Field widths may vary between calls. The referee observes the exact integer status and, on success, the returned bit count and decoded values or encoded length and bytes.
+Field widths may vary between calls. For either method, when every width is valid the caller guarantees that their sum is at most `int.MaxValue`, so the total number of bits fits in `bits[0]`. Compute the rounded byte count without overflowing the addition. The referee observes the exact integer status and, on success, the returned bit count and decoded values or encoded length and bytes.
 
 Never throw and never clamp.
 

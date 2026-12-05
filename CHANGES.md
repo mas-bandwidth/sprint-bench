@@ -529,3 +529,7 @@ Go integer bits revision 3 corrects the explanation of a negative signed value a
 ## C# integer bits, revision 3
 
 The private cases now exercise wide-field range checks, full-field boundaries, and trailing bytes across the native API. The brief and BASE are unchanged. Historical r2 grades belong to the r2 case set.
+
+## C# integer bits, revision 4
+
+The caller supplies a representable total bit count for valid field widths. The public fixture helper produces comma-separated byte literals. The case ledger stays at its revision-3 digest.

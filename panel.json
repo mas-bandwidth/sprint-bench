@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-qualification-ports-policy-1",
- "digest": "7b761557c2afee0c6d79e7807971dccfbe25720e055bcf609e2cdbcf98409542",
- "version": "qualification-ports-policy-1",
- "scoring_sha256": "435248ce2bf2296b16beb98e485cfb9882f20dad5a1ac860c7625f7eed8a0dfa",
+ "panel": "sprint-bench-panel-qualification-ports-policy-2",
+ "digest": "3a6c8f57896183230a71ac9cc7b159e62884864632e515b1d18ae642ab9e5b43",
+ "version": "qualification-ports-policy-2",
+ "scoring_sha256": "14dead6e4b784f8d057cda369feab06728be491073128e0165ce07ba83922657",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -1833,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-qualification-ports-1",
-  "digest": "c3c1269a893e02d570fed29a7b41279fe8cea90d66571364bff76edcc0a10a50"
+  "panel": "sprint-bench-panel-qualification-ports-policy-1",
+  "digest": "7b761557c2afee0c6d79e7807971dccfbe25720e055bcf609e2cdbcf98409542"
  }
 }

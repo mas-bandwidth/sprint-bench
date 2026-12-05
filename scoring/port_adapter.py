@@ -53,12 +53,15 @@ def tokens_match(reply, expected):
     return True
 
 
-def judge(unit, rows, status, stdout):
+def judge(unit, rows, status, stdout, *, godot_banner=False):
     """Count and validate the complete ordered transcript before comparing any answer."""
     try:
         lines = stdout.decode().splitlines()
     except UnicodeError:
         return "hold", "malformed-output", []
+    # The pinned Godot check strips its version banner but leaves its blank separator.
+    if godot_banner and lines[:1] == [""]:
+        lines = lines[1:]
     got = [s[4:] if s.startswith("GOT ") else "" for s in lines if s == "GOT" or s.startswith("GOT ")]
     trailers = [s for s in lines if s.startswith("TRANSCRIPT ")]
     if len(got) > len(rows) or len(trailers) > 1:
@@ -121,7 +124,8 @@ def run_phase(meta, base, module, rows, timeout, env, tmp, name, protected):
         return "timeout", "port grading time limit", [], None
     except candidate_wall.WallError as exc:
         return "hold", str(exc), [], None
-    kind, cause, cases = judge(unit, rows, result.returncode, result.stdout)
+    kind, cause, cases = judge(unit, rows, result.returncode, result.stdout,
+                               godot_banner=meta["language"] == "gdscript")
     return kind, cause, cases, result.returncode
 
 

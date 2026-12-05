@@ -30,6 +30,14 @@ class TranscriptTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     port.case_rows(data)
 
+    def test_godot_banner_leaves_one_blank_line(self):
+        rows = [("a", "1")]
+        output = b"\nGOT 1\nTRANSCRIPT x: 1 lines\n"
+        self.assertEqual(port.judge("x", rows, 0, output, godot_banner=True), ("green", "", []))
+        self.assertEqual(port.judge("x", rows, 0, output), ("hold", "malformed-output", []))
+        self.assertEqual(port.judge("x", rows, 0, b"\n" + output, godot_banner=True),
+                         ("hold", "malformed-output", []))
+
     def test_tolerant_tokens_only_when_requested(self):
         self.assertFalse(port.tokens_match("1.0","1"))
         self.assertFalse(port.tokens_match("inf","~1"))

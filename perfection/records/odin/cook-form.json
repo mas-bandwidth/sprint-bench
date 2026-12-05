@@ -1,0 +1,83 @@
+{
+ "card": "odin/cook-form",
+ "revision": 1,
+ "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+ "brief_sha256": "321e985e036215d54210d2d0d340353511dbb4172e83ce9e0f1fc9bfd1276ec5",
+ "cases_sha256": "1e165cc01b6a557b12e060941014dcb40e81380c99ef481a6db19237a229aa14",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "321e985e036215d54210d2d0d340353511dbb4172e83ce9e0f1fc9bfd1276ec5",
+ "scored_rank": 84,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": false,
+   "reference_sha256": "",
+   "base_kind": ""
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "open",
+   "solves": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "fix",
+     "bound_brief_sha256": "321e985e036215d54210d2d0d340353511dbb4172e83ce9e0f1fc9bfd1276ec5",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "stella review",
+     "state": "open",
+     "note": "fix"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

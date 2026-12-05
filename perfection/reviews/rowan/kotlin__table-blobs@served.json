@@ -1,0 +1,42 @@
+{
+ "card": "kotlin/table-blobs",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "fail",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": null,
+ "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+ "brief_sha256": "b19d06daff0cd19e4658a05da34743e86242ed14e29997b9a246eac65bc295bc",
+ "served_brief_sha256": "b19d06daff0cd19e4658a05da34743e86242ed14e29997b9a246eac65bc295bc",
+ "private_referee_revision": "30b333487e4b3bcded9fe0058fac6a83ebd9c8d0",
+ "private_cases_sha256": "ce5c2d31bed78a12714d56ecc5b4a88ea22b7ca4f411ea9b59e1822bc09c2d73",
+ "private_cases_count": 8,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  },
+  {
+   "id": "R4",
+   "check": "other",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

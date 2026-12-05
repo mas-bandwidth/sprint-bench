@@ -1,0 +1,83 @@
+{
+ "card": "gdscript/table-fixed-and-counted-arrays",
+ "revision": 2,
+ "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
+ "brief_sha256": "232284b7a9e742898e850f642610152fda5887d577f7358b2b8e28871397f35c",
+ "cases_sha256": "393a516e81b38bed0d9d9ed5619ddbd2acb2a9a76c4986cb6beb4b29cef3ea6f",
+ "pinned_cases_sha256": "0aedc24e2464067f68d1985b6be22b2aabab159f90a78bff3df8935472684f31",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "01291b2434a115df69a40eef10721061002a9b0dd996f7c51d3bd585ff3e2861",
+ "scored_rank": 4,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": false,
+   "reference_sha256": "",
+   "base_kind": ""
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "open",
+   "solves": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "fix",
+     "bound_brief_sha256": "01291b2434a115df69a40eef10721061002a9b0dd996f7c51d3bd585ff3e2861",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "stella review",
+     "state": "open",
+     "note": "fix"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

@@ -1,0 +1,37 @@
+{
+ "card": "goose2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "fail",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
+ "served_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
+ "private_referee_revision": "139ce7e27ae87a6c6026a95584496590a888060f",
+ "private_cases_sha256": "3c10bc6992d8c0c117b4ef4fd8a99d510a1960070038af506024d5db08afb6a0",
+ "private_cases_count": 31,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "minor"
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

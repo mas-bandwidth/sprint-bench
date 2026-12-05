@@ -1,0 +1,37 @@
+{
+ "card": "goose2/constants-enums-and-flags",
+ "reviewer": "rowan",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": null,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+ "served_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+ "private_referee_revision": "139ce7e27ae87a6c6026a95584496590a888060f",
+ "private_cases_sha256": "1e0e8e33edd8b96e9a438f2f86d642df50c3d8da3583abbc9ba6d7216674315d",
+ "private_cases_count": 16,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "minor"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

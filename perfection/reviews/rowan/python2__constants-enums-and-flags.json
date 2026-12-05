@@ -1,0 +1,62 @@
+{
+ "card": "python2/constants-enums-and-flags",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
+ "cases_file": "scoring/cases/p01-const-enum-flags.jsonl",
+ "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief cites PACKET-WIRE-ALGORITHM.md section 2.4 (WRITE_SCALAR) for 'the constant, reserved, enum and flags rows' and section 3.3 for the read side, but the const and reserved rows live in section 2.2 (WRITE_ITEM) and section 3.1 (READ_ITEM); only enum and flags are in 2.4/3.3. Harmless because the brief's own table states all four rules in full.",
+   "evidence": "BASE docs/PACKET-WIRE-ALGORITHM.md:217-222 ('### 2.2 WRITE_ITEM' ... '| `const(V, N)` | `PUT_VALUE(w, V, N)` |', '| `reserved(N)` |'), :394-399 ('### 3.1 READ_ITEM'); card line 26",
+   "suggested_fix": "Cite section 2.2 (WRITE_ITEM: const, reserved), 2.4 (WRITE_SCALAR: enum, flags), 3.1 (READ_ITEM) and 3.3 (READ_SCALAR)."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "A few edges the brief names are not scored by the referee: the exact mask boundary (ledger refuses mask 34, never 32, so an off-by-one 'mask > 32' check passes), the first spare ordinal on decode (ledger uses ordinal 6, not 5), a negative writer argument, and decode of the zero-byte packet token '-'. Every refusal class (constant, reserved, ordinal, padding, trailing, short, enum range, mask range) is still scored, and the public vectors cover state 5 on decode and mask 31 on encode.",
+   "evidence": "scoring/cases/p01-const-enum-flags.jsonl row 16 'out-of-mask' input mask \"34\"; row 11 'ordinal' bytes c519 (state 6); no row with bytes \"\" or a negative input; card lines 66, 69, 83",
+   "suggested_fix": "Add ledger rows: encode state 0 mask 32 -> range; decode a519 -> wire; decode with empty bytes -> wire."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (reading review). That the gate and referee both fail at unmodified BASE is inferred from reading: both BASE tests call t.Fatalf, and the BASE runtime stub has no run(), so driver_tokens.py raises AttributeError and exits nonzero.",
+  "The referee's Python version ('3.11 or newer', card line 79) was not checked against the toolchain image.",
+  "That `go test -tags schema_leg_python2 ./internal/codegen/python2/` compiles at BASE was not run."
+ ],
+ "inputs_read": [
+  "cards/python2/constants-enums-and-flags.md",
+  "scoring/cases/p01-const-enum-flags.jsonl (all 16 rows, each expected reply recomputed by hand from the brief's bit layout)",
+  "scoring/python2/driver_tokens.py",
+  "scoring/python2/driver.py",
+  "scoring/tools/line_bridge.py",
+  "scoring/tools/trial_other.py",
+  "scoring/tools/compare_cases.py (head)",
+  "docs/README.md (revision section)",
+  "BASE internal/codegen/python2/slot_p01-const-enum-flags.go",
+  "BASE internal/codegen/python2/runtime/slot_p01-const-enum-flags.py",
+  "BASE internal/codegen/python2/slot_p01-const-enum-flags_test.go",
+  "BASE compiler/carries_python2_p01-const-enum-flags.go",
+  "BASE internal/codegen/python2/slots.go",
+  "BASE internal/codegen/python2/runtime_stubs_test.go",
+  "BASE internal/codegen/python2/foundation_test.go (signatures)",
+  "BASE internal/codegen/python2/python2.go (grep)",
+  "BASE compiler/carries.go (grep)",
+  "BASE docs/PACKET-WIRE-ALGORITHM.md sections 1.1, 2.2-2.4, 3, 3.1-3.3",
+  "BASE docs/SPEC-CONFORMANCE.md 'Packet end and the logical bit count'"
+ ]
+}

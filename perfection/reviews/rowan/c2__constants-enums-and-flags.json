@@ -1,0 +1,69 @@
+{
+ "card": "c2/constants-enums-and-flags",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+ "brief_sha256": "75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0",
+ "cases_file": "scoring/cases/p01-const-enum-flags.jsonl",
+ "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The ledger's accepted cases are thin: state 3 is never accepted in either direction, and every accepted mask (25, 27, 21, 31) has bits 0 and 4 set, so mask 0 and a mask with a clear low or high bit are never scored. Each refusal class the brief names is scored once.",
+   "evidence": "scoring/cases/p01-const-enum-flags.jsonl rows write-2-25, write-4-27, write-0-21, write-1-31 and their read-* twins; state 3 appears only in out-of-mask (a refusal)",
+   "suggested_fix": "Add accept pairs such as encode/decode Sample 3 0 (ok 13 6500) and Sample 3 10 (ok 13 650a)."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief requires the Go hook in slot_p01-const-enum-flags.go to report success, but the referee copies and compiles only the header, so that requirement is checked only by tests the solver writes.",
+   "evidence": "scoring/tools/trial_other.py setup: /bin/cp \"$runtime/$slot.h\" . then cc ... -DSLOT_RUN=c2_p01_run driver.c c2_runtime.c; card line 20 'make the hook report success'",
+   "suggested_fix": "Accept as unscored, or drop the hook sentence from the brief; no ledger change can observe it."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief does not say what to reply for a malformed request (unknown operation or layout, wrong token count, non-hex or uppercase or odd-length HEX, non-decimal or leading-zero STATE/MASK). No ledger row scores any of these, so no expected reply is underivable.",
+   "evidence": "card line 58 lists only wrong length, constant, reserved, spare ordinal, padding (wire) and out-of-domain writer arguments (invalid_value); all 16 ledger rows use well-formed tokens",
+   "suggested_fix": "One sentence: malformed HEX is refuse wire; a STATE or MASK that is not a canonical decimal is refuse invalid_value."
+  }
+ ],
+ "unverified": [
+  "The scorer itself was not run (Linux wall). Instead a reference header written from the brief alone was compiled on macOS with scoring/c2/driver_tokens.c and the materialized c2_runtime.c under cc -std=c11 -O1 -Wall -Werror, and all 16 ledger rows matched through scoring/tools/line_bridge.py (16/16). Behaviour under the Linux gcc toolchain is unverified.",
+  "That DONE-WHEN and the foundation regression suite fail/pass as the card's 'proven' line states at BASE was not run; the BASE test stubs do t.Fatalf in both named tests, so the gate fails at BASE by reading.",
+  "Whether gcc -Wall -Werror accepts non-inline static helpers in the slot header when TestFoundationOracle includes it without calling c2_p01_run (clang accepted them here in the driver build; the brief tells the solver to run that suite)."
+ ],
+ "inputs_read": [
+  "cards/c2/constants-enums-and-flags.md",
+  "scoring/cases/p01-const-enum-flags.jsonl",
+  "scoring/c2/driver_tokens.c",
+  "scoring/c2/driver.c",
+  "scoring/c2/materialize_runtime.py",
+  "scoring/tools/line_bridge.py",
+  "scoring/tools/trial_other.py",
+  "BASE:internal/codegen/c2/slot_p01-const-enum-flags.go",
+  "BASE:internal/codegen/c2/runtime/slot_p01-const-enum-flags.h",
+  "BASE:internal/codegen/c2/slot_p01-const-enum-flags_test.go",
+  "BASE:compiler/carries_c2_p01-const-enum-flags.go",
+  "BASE:internal/codegen/c2/slots.go",
+  "BASE:internal/codegen/c2/c2.go",
+  "BASE:internal/codegen/c2/foundation_test.go",
+  "BASE:internal/codegen/c2/runtime.go",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md (headings)",
+  "BASE:docs/SPEC.md \u00a74.2-4.3 (enum, flags, const, reserved rows)",
+  "BASE:examples/Wire.schema (ProbeHeader)"
+ ]
+}

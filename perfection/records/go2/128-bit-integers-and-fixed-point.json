@@ -1,0 +1,87 @@
+{
+ "card": "go2/128-bit-integers-and-fixed-point",
+ "revision": 1,
+ "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+ "brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
+ "scored_rank": 56,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {
+    "base-red": "perfection/receipts/go2/128-bit-integers-and-fixed-point/base-red.json"
+   },
+   "missing": [
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "red"
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:30"
+    }
+   ],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "pass",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
+     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "pass",
+     "bound_brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
+     "source": "perfection/reviews/rowan/go2__128-bit-integers-and-fixed-point.json",
+     "blockers": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "pass",
+   "defects": [],
+   "evidence": [
+    "perfection/reviews/verdicts.tsv",
+    "perfection/reviews/held.tsv"
+   ]
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

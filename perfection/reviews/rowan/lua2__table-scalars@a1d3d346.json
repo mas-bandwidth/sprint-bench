@@ -1,0 +1,71 @@
+{
+ "card": "lua2/table-scalars",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "a1d3d346d5294e77ad84599e8756197323fa971d",
+ "revision": 2,
+ "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+ "brief_sha256": "fc5cbd2062d1d3c102b9231acc922395cb1994a6fd0b075cd473a998c8cddf2e",
+ "cases_file": "scoring/cases/t01-table-scalars.jsonl",
+ "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker",
+   "claim": "The brief says the referee calls both exports (standalone `run` and the foundation's `M.slot_t01_table_scalars`) independently, but the referee never calls the module export: the `@module` path is selected only by `params.lua_load == \"module\"`, and no ledger row carries it (no scoring/cases/lua2/ override exists at this commit). A solution that defines only `run`, or whose file breaks the spliced foundation chunk, passes the referee.",
+   "evidence": "cards/lua2/table-scalars.md 'The referee calls each export independently with the same wire contract'; scoring/tools/line_bridge.py:120-122 (`params.get(\"lua_load\") == \"module\"` -> `@module`); scoring/lua2/driver_t01.lua:6 (`if args[1] == \"@module\"`); scoring/cases/t01-table-scalars.jsonl rows 1-3 all have params {\"unit\":\"t01pilot\",\"root\":\"Pilot\"}; `git grep lua_load a1d3d346 -- scoring/cases` is empty. assemble_t01.py writes foundation.lua at build but nothing loads it.",
+   "suggested_fix": "Add scoring/cases/lua2/t01-table-scalars.jsonl holding every shared row twice, once as is and once with params {\"unit\":\"t01pilot\",\"root\":\"Pilot\",\"lua_load\":\"module\"} (line_bridge already strips it), or drop the sentence and the module requirement from the brief."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "blocker",
+   "claim": "The ledger is three rows over one value vector: one decode, the matching encode, and one truncation. Most of what the brief demands is unscored: the all-default packet, each field alone, beta nondefault/negative int32, range bounds and range refusal in either direction, and every damage class but the removed last byte (missing terminator, repeated field reference, unused ID, duplicate ID, reference past the trailer count, noncanonical LEB128). A decoder with no structural validation beyond a length/count sanity check, and an encoder that never elides alpha/gamma/delta, pass.",
+   "evidence": "scoring/cases/t01-table-scalars.jsonl: row 1 decode 0101 03bffe 0205 16e94fb3fdffffff 0307 31d4 00 ... -> alpha=-321 beta=12345 gamma=-9876543210 delta=54321; row 2 the same vector encoded (bits 416); row 3 the same bytes minus the final 00 -> wire_damaged. Brief: 'A missing terminator, damaged trailer, repeated field reference, unused/duplicate ID, truncated payload or noncanonical reference gives refuse wire_damaged. Follow \u00a74's range checks without clamping.'",
+   "suggested_fix": "Add rows: encode and decode of the all-default packet (01 00 + zero count); each field alone nondefault; beta negative; extrema (alpha +-1000, beta +-100000, gamma +-10000000000, delta 0 and 60000); a field explicitly written at its default value on decode if that is lawful; and one same-length refusal per named damage class (terminator overwritten, repeated reference, duplicate trailer ID, extra unused trailer ID, reference = count+1, reference encoded as 81 00, payload truncated with trailer intact). Add range rows only after R3 names the reply."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief requires range checks ('Follow \u00a74's range checks without clamping') but never states the reply for an out-of-range value on encode or decode; the only refusal reply it names is `refuse wire_damaged`. SPEC-TABLES \u00a74 names the read reason `out_of_range` (with a field-naming suffix in the report), and line_bridge would pass any `refuse <token>` through unmapped. No scored row depends on it today, so it is minor, but the solver must guess and it blocks adding range rows.",
+   "evidence": "cards/lua2/table-scalars.md reply table lists only 'Successful reply'; docs/SPEC-TABLES.md@BASE line 9541 'A VALUE OUTSIDE THE READER'S RANGE \u2014 `out_of_range`' and 'naming the field (`out_of_range: <Table>.<field>`)'; scoring/tools/line_bridge.py:52 SPEC_TO_LEDGER['t01-table-scalars'] = {}.",
+   "suggested_fix": "State in the brief: an out-of-range field on encode or decode returns `refuse out_of_range` (exact token, no suffix), and say what a first byte other than 01 returns."
+  }
+ ],
+ "unverified": [
+  "Nothing was run: that the referee's build (`lua -e loadfile`, `python3 -I assemble_t01.py \"$runtime\"`) and the gate work under Linux with Lua 5.4.8 is from reading only.",
+  "That BASE fails the gate and referee as the front matter claims (the stubs are t.Fatalf and a comment-only .lua, so it should).",
+  "Whether a field explicitly written at its declared default is accepted or refused on read was not traced through SPEC-TABLES \u00a73/\u00a722; no scored row needs it.",
+  "The ledger's three expected replies and the brief's two public examples were recomputed with an independent Python encoder from the brief's wire description and match byte for byte; SPEC-TABLES \u00a7\u00a73-5, 16, 22 (over 21,000 lines) were sampled, not read in full."
+ ],
+ "inputs_read": [
+  "work/perfect-100/REVIEW-BRIEF.md",
+  "sprint-bench@a1d3d346:cards/lua2/table-scalars.md",
+  "sprint-bench@a1d3d346:scoring/cases/t01-table-scalars.jsonl",
+  "sprint-bench@a1d3d346:scoring/trial-driver.py",
+  "sprint-bench@a1d3d346:scoring/tools/trial_other.py",
+  "sprint-bench@a1d3d346:scoring/tools/line_bridge.py",
+  "sprint-bench@a1d3d346:scoring/tools/compare_cases.py",
+  "sprint-bench@a1d3d346:scoring/tools/case_ledger.py",
+  "sprint-bench@a1d3d346:scoring/lua2/driver_t01.lua",
+  "sprint-bench@a1d3d346:scoring/lua2/assemble_t01.py",
+  "sprint-bench@a1d3d346:docs/README.md (lua2 lines)",
+  "schema@e44817ab:internal/codegen/lua2/slot_t01-table-scalars.go",
+  "schema@e44817ab:internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
+  "schema@e44817ab:internal/codegen/lua2/slot_t01-table-scalars_test.go",
+  "schema@e44817ab:compiler/carries_lua2_t01-table-scalars.go",
+  "schema@e44817ab:tables/t01pilot/Pilot.schema",
+  "schema@e44817ab:internal/codegen/lua2/runtime.go",
+  "schema@e44817ab:internal/codegen/lua2/foundation_test.go (lua2run)",
+  "schema@e44817ab:docs/SPEC-TABLES.md (section list, \u00a73 opening, \u00a74 parts)"
+ ]
+}

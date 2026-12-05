@@ -1,0 +1,37 @@
+{
+ "card": "scala/table-pointer-lists",
+ "reviewer": "rowan",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": null,
+ "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+ "brief_sha256": "60d23e1103d259ad0de45fbcecf82d52e203d4a228245b797da70f0e76782275",
+ "served_brief_sha256": "60d23e1103d259ad0de45fbcecf82d52e203d4a228245b797da70f0e76782275",
+ "private_referee_revision": "30b333487e4b3bcded9fe0058fac6a83ebd9c8d0",
+ "private_cases_sha256": "ee144a8f27ba9bf9d316e3c5ecb0d43b99bb56495f47dbf3eff0fbd129488988",
+ "private_cases_count": 6,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

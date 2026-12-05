@@ -1,0 +1,68 @@
+{
+ "card": "rust2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+ "brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief describes the corpus record format as `expect value = <decimal>`, but two accepted records the solver's test must run carry hex literals (one negative), and accepted records also carry an unmentioned `writer canonical` line. A parser written to the brief's wording fails on first run; the solver can see and fix it from the public files, so it is not a blocker.",
+   "evidence": "BASE third_party/serialize.py/conformance/int128.txt record int128-72-bit-span-three-groups: `expect value = -0x0123456789ABCDEF`; uint128.txt record uint128-distinct-halves: `expect value = 0x0123456789ABCDEFFEDCBA9876543210`; card PUBLIC VECTORS: 'then `expect value = <decimal>` with `consumed <bits>`'",
+   "suggested_fix": "In PUBLIC VECTORS say the value is a decimal or a 0x hex integer with an optional leading minus, and that accepted records end with a `writer canonical` line to ignore."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Two of the 31 ledger rows never reach the solution: the uint128 encodes of a negative value and of a value above 2^128-1 fail the driver's own parse_u128 and the driver prints `refuse invalid_value` itself. They are free once the module compiles; the other 29 rows do exercise all four layouts, both directions and all five refusals.",
+   "evidence": "scoring/cases/p05-int128-fixed.jsonl rows 7 (raw-unsigned-negative) and 8 (raw-129-bit-write); scoring/rust2/driver_p05.rs main(): `None => say(bad_write)` in the uint128 encode arm",
+   "suggested_fix": "None needed for soundness (the Rust surface takes u128 and the brief says so); optionally do not count these rows as evidence for rust2."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "REFUSAL NAMES lists the end refusals as `past_end`, `nonzero_padding` and `trailing_data` 'in that stream order', while PACKET-WIRE-ALGORITHM section 3 END tests a whole byte left (trailing) before the final byte's unused bits (padding). A packet with both would be decided differently by the two readings. No ledger row has both conditions, so nothing scored depends on it.",
+   "evidence": "card REFUSAL NAMES: '`past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of \u00a73, in that stream order: the field read, then the end checks)'; BASE docs/PACKET-WIRE-ALGORITHM.md section 3 END: `if remaining >= 8: REFUSE` precedes `if GET_BITS(r, remaining) != 0: REFUSE`; ledger rows 6, 15, 19 each carry exactly one end condition (recomputed)",
+   "suggested_fix": "Reword to 'the field read first (past_end, value_out_of_range), then END: trailing_data for a whole byte left, else nonzero_padding'."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (reading review): that the gate and referee fail at BASE and pass for a genuine implementation is inferred from the stubs (both tests t.Fatalf; the stub .rs lacks Reason and the eight functions, so driver_p05.rs cannot compile against it).",
+  "rustc version 1.98.1 and its warning-not-error behaviour for unused items in the gate image.",
+  "All 31 expected replies were recomputed with an independent Python reference of the brief's rules and matched; all records of int128.txt, uint128.txt and fixed.txt were likewise recomputed as whole packets at bit zero and matched (no record needs trailing bytes or nonzero padding). This is my reference, not a run of a Rust solution."
+ ],
+ "inputs_read": [
+  "cards/rust2/128-bit-integers-and-fixed-point.md",
+  "scoring/cases/p05-int128-fixed.jsonl",
+  "scoring/rust2/driver_p05.rs",
+  "scoring/tools/line_bridge.py (p05_tokens, p05_answer, tokens, answer, main)",
+  "scoring/tools/trial_other.py (rust2 recipe, BRIDGED)",
+  "docs/README.md (revision rule)",
+  "BASE internal/codegen/rust2/slot_p05-int128-fixed.go",
+  "BASE internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs",
+  "BASE internal/codegen/rust2/slot_p05-int128-fixed_test.go",
+  "BASE compiler/carries_rust2_p05-int128-fixed.go",
+  "BASE internal/codegen/rust2/foundation_test.go (rust2run, repoRoot, oracle includes)",
+  "BASE internal/codegen/rust2/rust2.go (Generate)",
+  "BASE internal/codegen/rust2/slots.go, slots_test.go",
+  "BASE docs/SPEC.md 4.3, 4.6",
+  "BASE docs/PACKET-WIRE-ALGORITHM.md 1.4, 2.1, 2.4, 3, 3.3, 6",
+  "BASE third_party/serialize.py/conformance/int128.txt, uint128.txt, fixed.txt",
+  "BASE git grep for u128/i128 in *.rs (no hits: no Rust implementation to copy)"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "card": "scala/table-blobs",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 2,
+ "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+ "brief_sha256": "e1a7d73b9f5f686f0942db65dbaa5bf1c0fb07fcb801cfd579646e99fc0a7122",
+ "cases_file": "scoring/cases/t05-table-blobs.jsonl",
+ "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "fail",
+  "fair_brief": "fail",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "blocker",
+   "claim": "Ledger rows 1-4 (case-0000..case-0003) are internally inconsistent: the wire bytes spell the root name 'aurora-fresh' / 'aurora-empty' while the JSON side of the same rows says 'sample-fresh' / 'sample-empty'. A correct decoder returns 'aurora-...' and a correct encoder of 'sample-...' writes 73616d706c65..., so no genuine implementation can match any of these four rows; the referee cannot pass.",
+   "evidence": "scoring/cases/t05-table-blobs.jsonl row 1: input.bytes begins 01 01 0c 0c 6175726f72612d6672657368 (kind 12, L=12, 'aurora-fresh') but expected.value.name is \"sample-fresh\"; row 2 encodes input name \"sample-fresh\" and expects the identical 'aurora' bytes (220 bytes, bits 1760); rows 3/4 the same with 6175726f72612d656d707479 ('aurora-empty') vs \"sample-empty\". Rows 6/7 ('refctl', 72656663746c) are consistent. Looks like a text scrub aurora->sample that did not reach the hex.",
+   "suggested_fix": "Make both sides agree: replace hex 6175726f7261 with 73616d706c65 ('sample', same length, no other byte changes: the id table holds field/type name hashes only, no content checksum) in the bytes of rows 1-5, or restore the JSON names to 'aurora-fresh'/'aurora-empty'. Then re-prove the card."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "blocker",
+   "claim": "The only blob_shared row (row 8, case-0007) is a double-fault wire: it was made from row 6 by repointing alias from node 6 to node 4, which leaves blob record 6 ('diff') reached by no pointer. SPEC-TABLES calls an unreached blob record wire_damaged and says detection order is free, so a conforming reader may answer wire_damaged; the referee accepts only blob_shared.",
+   "evidence": "row 8 bytes: '...04 11 05 | 05 11 04 | 06 0c 27 05 ...' (alias -> index 4, node count still 5, last record '0a 04 64696666'). docs/SPEC-TABLES.md at BASE l.5884-5885: 'A blob record no pointer reaches is damage, `wire_damaged`, as every unreachable record is'; l.10738: 'DETECTION ORDER IS FREE, AND EACH LANGUAGE TAKES ITS FASTEST ... stops at the first condition it meets'. Brief line 37 lists both classes with no precedence. BASE fixture testdata/wire/tables/blob_shared.bin has no orphan record (node count 1, two slots -> index 2).",
+   "suggested_fix": "Regenerate the row as a single-fault wire: drop the orphan record (node count 4, node-table L and id table adjusted; ids unchanged), e.g. thumb and alias both naming one record as in blob_shared.bin. Alternatively state the precedence (blob_shared before unreachable-record damage) in the brief."
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief's Refusal line names 'an out-of-range blob reference', but the referee's only wire_damaged row is a one-byte truncation of the id-table count; no ledger row has a kind-17 index past the node count. The `&node` shared-*T shape named in the driver contract is also unscored (no row shares an Asset).",
+   "evidence": "row 5 (case-0004) input.bytes == row 1 bytes minus the final 00; rows 1-8 contain no index beyond the node count; brief line 28 and line 35.",
+   "suggested_fix": "Add one decode row with a blob slot index > node count expecting wire_damaged (single fault). Optional: drop the &node clause or add a row for it."
+  },
+  {
+   "id": "R4",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The unit's own schema comments at BASE describe blob sharing as legal, the opposite of the brief; the brief and SPEC-TABLES 2.5 are explicit so this is resolvable, but a solver reading the schema first meets a contradiction.",
+   "evidence": "tables/blobs/Assets.schema l.4-5 'a second slot that may name the same blob, so sharing is seen doing for a blob what it does for every node', l.26 'alias *bytes // may name the blob thumb names: one node, written once'; SPEC-TABLES l.1814-1818 says the corpus 'differ[s] from this standard'; brief line 25 'two wire references sharing one blob node are refused'.",
+   "suggested_fix": "Add one sentence to the brief: the comments in Assets.schema predate the blob_shared ruling; SPEC-TABLES 2.5 governs."
+  }
+ ],
+ "unverified": [
+  "Scorer not run (reading review): that the gate and referee both fail on unmodified BASE and that the JVM build recipe (dotc on emitted/*.scala, trial.T05TableBlobs) works was read, not executed.",
+  "The gate needs scala-cli 3.10.1 and org.scalameta::munit:1.2.1 resolvable offline (internal/codegen/scala/slot_native_test.go l.51); whether the bench image's coursier cache holds them was not checked.",
+  "The card file carries no revision field; 'revision': 2 is the count of commits touching the card in review-src (2a3f49b, bbe71d1).",
+  "Card canary (0fc14b8e...) differs from the ledger canary (b0158dfa...); assumed intentional.",
+  "Apart from the name bytes, rows 1-4 were checked by hand-parsing the frame (field refs, node numbering, id table of fnv1a64 name hashes, bits = 8*len); they were not regenerated with a reference encoder."
+ ],
+ "inputs_read": [
+  "review-src: cards/scala/table-blobs.md",
+  "review-src: scoring/cases/t05-table-blobs.jsonl",
+  "review-src: scoring/trial-driver.py",
+  "review-src: scoring/tools/trial_jvm.py",
+  "review-src: scoring/tools/compare_cases.py",
+  "review-src: scoring/jvm/t05/Assets.schema",
+  "BASE: internal/codegen/scala/slot_T05TableBlobs.go",
+  "BASE: internal/codegen/scala/runtime/slot_T05TableBlobs.scala",
+  "BASE: internal/codegen/scala/slot_T05TableBlobs_test.go",
+  "BASE: internal/codegen/scala/slot_native_test.go",
+  "BASE: internal/codegen/scala/slots.go",
+  "BASE: internal/codegen/scala/scala.go",
+  "BASE: internal/codegen/scala/feature/feature.go",
+  "BASE: internal/codegen/scala/runtime/Wire.scala (signatures)",
+  "BASE: test/conformance/scala/TRIAL.md",
+  "BASE: test/conformance/scala/trial-driver",
+  "BASE: tables/blobs/Assets.schema",
+  "BASE: testdata/conformance/tables/MANIFEST.txt",
+  "BASE: testdata/wire/tables/blob_empty.bin, blob_shared.bin, blob_equal_bytes.bin",
+  "BASE: docs/SPEC-TABLES.md 2.5, 3.1 (blob and graph bullets), 4 (damage list), 6.5 (THE GRAPH, detection order), 16.2 blob rows, 22.1-22.5",
+  "BASE: tree listing (no internal/tablewire, all scala runtime slots are stubs)"
+ ]
+}

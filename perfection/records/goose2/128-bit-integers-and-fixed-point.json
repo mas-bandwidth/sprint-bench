@@ -1,0 +1,98 @@
+{
+ "card": "goose2/128-bit-integers-and-fixed-point",
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
+ "scored_rank": 71,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {
+    "base-red": "perfection/receipts/goose2/128-bit-integers-and-fixed-point/base-red.json"
+   },
+   "missing": [
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "red"
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:123"
+    }
+   ],
+   "wrong_answers": [
+    "perfection/runs/agent-dsflash.tsv:41",
+    "perfection/runs/agent-dsv4pro.tsv:2"
+   ],
+   "suspect": true
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
+     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "fix",
+     "bound_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
+     "source": "perfection/reviews/rowan/goose2__128-bit-integers-and-fixed-point@served.json",
+     "blockers": "R1 (unambiguous)"
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (unambiguous)"
+    },
+    {
+     "source": "run history",
+     "state": "suspect",
+     "note": "two or more attempts finished with a wrong answer: check for a flaw"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

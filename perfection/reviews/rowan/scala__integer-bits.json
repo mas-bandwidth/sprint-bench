@@ -1,0 +1,89 @@
+{
+ "card": "scala/integer-bits",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+ "brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
+ "cases_file": "scoring/cases/p02-int-bits.jsonl",
+ "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief names three wire refusals (truncated, trailing, nonzero-padded) but the ledger scores only truncated and nonzero-padded; no trailing-byte case. Range refusal is scored only for bits64 (2^64) and uint32 (2^32); bits9, bits33 and uint64 overflow and negative input are unscored.",
+   "evidence": "cards/scala/integer-bits.md:37 'truncated/trailing/nonzero-padded'; scoring/cases/p02-int-bits.jsonl row 3 (25 bytes, truncated), row 4 (last byte 04, padding bit 202 set), rows 5-6 (bits64=18446744073709551616, uint32=4294967296); no 27-byte row.",
+   "suggested_fix": "Add ledger rows: decode of the valid 26 bytes plus one extra 00 byte -> wire; encode with bits9=512, bits33=8589934592, uint64=18446744073709551616 -> range."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee has one accept vector (decode and its mirror encode) and one fixed schema, so it cannot tell a generator that reads widths from IR from a hand-written ProbeBits codec in the runtime file; the scorer refuses any other layout. The scored values are not in BASE, so answers cannot be hard-coded from brief plus BASE, and the vector does distinguish LSB-first order and all five widths.",
+   "evidence": "scoring/cases/p02-int-bits.jsonl rows 1-2 (same bytes 5513cf8a...4000 both ways; I recomputed 341/4886718345/9920249030613615975/3735928559/1161981756646125696, 202 bits, zero padding); scoring/tools/trial_jvm.py:33-41 fixed unit; BASE stub internal/codegen/scala/runtime/slot_P02IntBits.scala is a static file in package trial.",
+   "suggested_fix": "Add a second accept pair with different values (e.g. all-zero and all-max, bytes ffffffffff...03-style) so both extremes of each width are scored. A second layout would need a driver change; optional."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief cites a packet-end README that does not exist at BASE. The three-bit schema it refers to is at test/packet-end/PacketEnd.schema and the three .bin/.bits files exist, and no scored case depends on it, so the solver is not blocked.",
+   "evidence": "cards/scala/integer-bits.md:22 'The packet-end README describes a separate three-bit schema'; BASE ls-tree has testdata/wire/packet-end/{exact,padding,trailing}.{bin,bits} only, no README.md (docs/SPEC-CONFORMANCE.md:47 links the same missing file).",
+   "suggested_fix": "Replace the sentence with: 'test/packet-end/PacketEnd.schema is the separate three-bit schema for the exact-length and terminal-padding checks.'"
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "'Shared inputs: examples/Wire.schema' can mislead: that file holds many declarations no slot supports at BASE, so scala.Generate on the whole unit errors ('unsupported declaration'); the gate test must hand an ir.Unit holding only ProbeBits to emitP02IntBits, and the test (package scala) cannot import the compiler package (import cycle). The brief does not say so, though it is discoverable.",
+   "evidence": "BASE internal/codegen/scala/scala.go:55-56 returns error for any incomplete decl; compiler/target_scala.go imports internal/codegen/scala; examples/Wire.schema:39-46 ProbeBits among other types.",
+   "suggested_fix": "Add one sentence: 'In the Go test build an ir.Unit that holds only the ProbeBits declaration (as in examples/Wire.schema lines 39-46) and pass it to emitP02IntBits.'"
+  }
+ ],
+ "unverified": [
+  "Could not run the gate or the referee (reading review): that scala-cli test with Scala 3.10.1 and munit 1.2.1 resolves offline in the sprint environment, and that both fail on unmodified BASE (stubs do t.Fatal and throw, so this is expected).",
+  "The ledger canary (sprint-cards-0799f2b8-...) differs from the card's front-matter canary (sprint-cards-52f43ea3-...); I do not know whether these are meant to match.",
+  "revision: the card file carries no revision field; recorded as 1.",
+  "Exact ir field representation for bits(N) and full-range uint32/uint64 (ir/ir.go) was not read in detail; I assume widths are available on the checked IR as the brief states.",
+  "scoring/jvm/packet_unit.py and compile.sh appear unused for this slot at this commit (trial-driver.py routes scala to tools/trial_jvm.py); both build the same ProbeBits unit."
+ ],
+ "inputs_read": [
+  "work/perfect-100/REVIEW-BRIEF.md",
+  "cards/scala/integer-bits.md",
+  "scoring/cases/p02-int-bits.jsonl",
+  "scoring/trial-driver.py",
+  "scoring/tools/trial_jvm.py",
+  "scoring/tools/compare_cases.py",
+  "scoring/jvm/packet_unit.py",
+  "scoring/jvm/compile.sh",
+  "BASE:internal/codegen/scala/slot_P02IntBits.go",
+  "BASE:internal/codegen/scala/runtime/slot_P02IntBits.scala",
+  "BASE:internal/codegen/scala/slot_P02IntBits_test.go",
+  "BASE:internal/codegen/scala/slots.go",
+  "BASE:internal/codegen/scala/scala.go",
+  "BASE:internal/codegen/scala/feature/feature.go",
+  "BASE:internal/codegen/scala/slot_native_test.go",
+  "BASE:internal/codegen/scala/scala_test.go",
+  "BASE:internal/codegen/scala/runtime/Wire.scala",
+  "BASE:compiler/target_scala.go",
+  "BASE:test/conformance/scala/TRIAL.md",
+  "BASE:test/conformance/scala/trial-driver",
+  "BASE:test/conformance/scala/test/Foundation.scala",
+  "BASE:examples/Wire.schema (ProbeBits)",
+  "BASE:testdata/wire/probebits.bin",
+  "BASE:testdata/wire/probebits.bits",
+  "BASE:testdata/wire/packet-end/*",
+  "BASE:test/packet-end/PacketEnd.schema",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md (headings, section 6 rows)",
+  "BASE:docs/SPEC.md (section 4.3 heading)"
+ ]
+}

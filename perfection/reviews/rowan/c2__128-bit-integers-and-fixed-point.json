@@ -1,0 +1,53 @@
+{
+ "card": "c2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+ "brief_sha256": "69cce5da6bd89857c405572889a5f4d2025fb5a65f5bfe0987c231911ebc06a2",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief does not say outright that the slot header must be self-contained. The referee's translation unit includes only <stddef.h>, <stdio.h>, <stdlib.h> and then the slot header; c2_runtime.h is present and c2_runtime.c is linked, but c2_runtime.h is not included. A header that leans on the solver's own main.c having included <stdint.h>, <string.h> or c2_runtime.h first passes the gate and fails to compile under the referee's -Wall -Werror.",
+   "evidence": "scoring/c2/driver_tokens.c:2-5 (includes stddef/stdio/stdlib then SLOT_HEADER); scoring/tools/trial_other.py:115-116 (cc -std=c11 -O1 -Wall -Werror -DSLOT_HEADER=... driver.c c2_runtime.c); card line 22 'Include <stddef.h> for size_t' and line 28 'Every generated unit header includes all slot headers after c2_runtime.h. The trial makes the pinned foundation c2_runtime.h available'",
+   "suggested_fix": "Add one sentence to the brief: 'The header must compile when it is the first include of a translation unit: include every standard header it uses, and c2_runtime.h if it uses it.'"
+  }
+ ],
+ "unverified": [
+  "The scorer, the gate and a C build were not run (reading review); that BASE fails both gate and referee is read from the stubs (both tests t.Fatalf; the header defines no c2_p05_run), not executed.",
+  "All 31 ledger rows were recomputed with an independent Python reference written from the brief alone (offset from MIN or MIN<<F, bit length of the span, little-endian bit order, past_end, then span check, then END) and all 31 match; this checks derivability, not any C solution.",
+  "Whether unused static (non-inline) c2_p05_ helpers in the header trip -Wunused-function in the foundation regression suite's all-headers unit on the scorer's compiler was not run."
+ ],
+ "inputs_read": [
+  "cards/c2/128-bit-integers-and-fixed-point.md",
+  "scoring/cases/p05-int128-fixed.jsonl",
+  "scoring/c2/driver_tokens.c",
+  "scoring/c2/materialize_runtime.py",
+  "scoring/tools/line_bridge.py",
+  "scoring/tools/trial_other.py",
+  "BASE:internal/codegen/c2/slot_p05-int128-fixed.go",
+  "BASE:internal/codegen/c2/runtime/slot_p05-int128-fixed.h",
+  "BASE:internal/codegen/c2/slot_p05-int128-fixed_test.go",
+  "BASE:compiler/carries_c2_p05-int128-fixed.go",
+  "BASE:internal/codegen/c2/foundation_test.go (c2run, repoRoot, readFixture)",
+  "BASE:internal/codegen/c2/slots.go (registerSlot, unimplementedSlot, runtimeStub)",
+  "BASE:internal/codegen/c2/runtime.go (runtimeHeader, runtimeSource; grep for int128/fixed)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md sections 1, 1.1, 1.4, 3",
+  "BASE:docs/SPEC.md (section headings 4.3, 4.6, 5.1 exist)",
+  "BASE:third_party/serialize.py/conformance/uint128.txt",
+  "BASE:third_party/serialize.py/conformance/int128.txt",
+  "BASE:third_party/serialize.py/conformance/fixed.txt"
+ ]
+}

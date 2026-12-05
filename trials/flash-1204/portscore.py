@@ -79,7 +79,7 @@ def transcript(B, tree, gate, unit, vec_path, host, label):
     if kind == "hold":
         return dict(out, kind="hold", why=lines[-1][:300])
     if status in B.HOLD_STATUSES:
-        return dict(out, kind="hold", why=B.HOLD_STATUSES[status] + ": " + " / ".join(lines[-4:])[:400])
+        return dict(out, kind="hold", status=status, why=B.HOLD_STATUSES[status] + ": " + " / ".join(lines[-4:])[:400])
     got = [l[4:] if l.startswith("GOT ") else "" for l in lines if l == "GOT" or l.startswith("GOT ")]
     m = B.TRANSCRIPT_RE.match(lines[-1]) if lines else None
     if status != 0 or not m or m.group(1) != unit or int(m.group(2)) != len(cases) or len(got) != len(cases):

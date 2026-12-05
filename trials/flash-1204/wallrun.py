@@ -12,10 +12,25 @@ sys.path.insert(0, str(Path(sb) / "scoring"))
 import candidate_wall, subprocess
 CAP = 64 << 20
 env = dict(os.environ)
-sdk = next((p for p in ("/opt/nova/sdk", str(Path.home() / "sdk")) if Path(p).is_dir() and not Path(p).is_symlink()), None)
-if sdk is None:
-    print("BC-WALL-ERROR=no sdk directory"); sys.exit(0)
-env["SPRINT_BENCH_TOOLCHAINS"] = sdk
+# The SDK is the tool directory this login's PATH names (/opt/nova/sdk on bench-b, ~/sdk on bench-a). The wall keeps a PATH
+# entry only when it lies under a mounted root, so the root must be the real path of the entry's own SDK (2026-12-04:
+# bench-a's PATH named ~/sdk/bin while /opt/nova/sdk was mounted, and every tool but go was "not found").
+roots, path = [], []
+for entry in env.get("PATH", "").split(os.pathsep):
+    real = Path(os.path.realpath(entry)) if entry else None
+    if real and real.name == "bin" and real.parent.name == "sdk" and real.parent.is_dir():
+        if str(real.parent) not in roots:
+            roots.append(str(real.parent))
+        path.append(str(real))
+    elif entry:
+        path.append(entry)
+if not roots:
+    print("BC-WALL-ERROR=no sdk directory on PATH"); sys.exit(0)
+env["PATH"] = os.pathsep.join(path)
+env["SPRINT_BENCH_TOOLCHAINS"] = os.pathsep.join(roots)
+for key, value in (("JAVA_HOME", "jdk-21.0.12.1_1"),):
+    if not env.get(key) and (Path(roots[0]) / value).is_dir():
+        env[key] = str(Path(roots[0]) / value)
 out = tree / ".bc-out"
 try:
     r = candidate_wall.run(["/bin/sh", "-c", 'exec "$@" > /work/.bc-out 2>&1', "bc"] + argv, tree, env, timeout or None)

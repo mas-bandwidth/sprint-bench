@@ -2,20 +2,19 @@
   "receipt": "control-duplicate-reply-verdict",
   "card": "cpp2/packet-arrays",
   "slot": "p07-packet-arrays",
-  "revision": 1,
+  "revision": 2,
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-  "brief_sha256": "64fe275a92eb6de609b1475f551ddf6e96151ee317865beba79b976569c33ef9",
-  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
-  "pinned_cases_sha256": "",
-  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "brief_sha256": "91197752a4c583e8dc81af787eec8676eccea23887760a950cf8e3d609125360",
+  "cases_sha256": "be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "b75c95578302847cf83b5ab2f3df4f85462518d586888eb44ff75c4a4a4d2bc6",
-  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:53:10Z",
-  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "utc": "2026-12-05T04:50:47Z",
+  "checkout": "f2d7eb1eef528c6ffe582e270d2d3102e2464421",
   "command": "./run.sh --diagnose cpp2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p07-packet-arrays",
+  "reference_source": "kept reference tree (agent-dsflash, cpp2_p07-packet-arrays)",
   "submitted": {
     "compiler/carries_cpp2_p07-packet-arrays.go": "83c32d234cec48e414c685e01f99cddce5251ef271a2b4a93a628c1265497335",
     "internal/codegen/cpp2/runtime/slot_p07-packet-arrays.hpp": "b74603e8a4a068de5724c78111b8ab78ef5ec905ca079e5140dc4f40099a5c0b",
@@ -29,19 +28,19 @@
   "bar_asks": "fail",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 46.4,
+  "seconds": 132.7,
   "verdict": {
     "card": "cpp2/packet-arrays",
     "slot": "p07-packet-arrays",
-    "revision": 1,
+    "revision": 2,
     "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
     "gate_exit": 0,
     "gate": "pass",
     "referee": "red",
-    "cases": 21,
+    "cases": 56,
     "verdict": "fail",
     "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
+    "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336"
   },
   "referee_cases": {
     "cases": [
@@ -86,10 +85,10 @@
         "detail": "case exited nonzero"
       }
     ],
-    "named_cases": 21,
+    "named_cases": 56,
     "build": null
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P07PacketArrays\n=== PAUSE TestSlot_Cpp2_P07PacketArrays\n=== RUN   TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Cpp2_P07PacketArrays\n=== CONT  TestSlot_Cpp2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Cpp2_P07PacketArrays (0.94s)\n--- PASS: TestSlot_Cpp2_P07PacketArraysNegativeControl (0.99s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.005s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\n{\"card\": \"cpp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P07PacketArrays\n=== PAUSE TestSlot_Cpp2_P07PacketArrays\n=== RUN   TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Cpp2_P07PacketArrays\n=== CONT  TestSlot_Cpp2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Cpp2_P07PacketArraysNegativeControl (1.19s)\n--- PASS: TestSlot_Cpp2_P07PacketArrays (1.23s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.276s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 56 scored cases (the ledger has 56 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\ncase-0031: exit=1 case exited nonzero\ncase-0032: exit=1 case exited nonzero\ncase-0033: exit=1 case exited nonzero\ncase-0034: exit=1 case exited nonzero\ncase-0035: exit=1 case exited nonzero\ncase-0036: exit=1 case exited nonzero\ncase-0037: exit=1 case exited nonzero\ncase-0038: exit=1 case exited nonzero\ncase-0039: exit=1 case exited nonzero\ncase-0040: exit=1 case exited nonzero\ncase-0041: exit=1 case exited nonzero\ncase-0042: exit=1 case exited nonzero\ncase-0043: exit=1 case exited nonzero\ncase-0044: exit=1 case exited nonzero\ncase-0045: exit=1 case exited nonzero\ncase-0046: exit=1 case exited nonzero\ncase-0047: exit=1 case exited nonzero\ncase-0048: exit=1 case exited nonzero\ncase-0049: exit=1 case exited nonzero\ncase-0050: exit=1 case exited nonzero\ncase-0051: exit=1 case exited nonzero\ncase-0052: exit=1 case exited nonzero\ncase-0053: exit=1 case exited nonzero\ncase-0054: exit=1 case exited nonzero\ncase-0055: exit=1 case exited nonzero\n{\"card\": \"cpp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 56, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336\"}\n",
   "stderr_tail": ""
 }

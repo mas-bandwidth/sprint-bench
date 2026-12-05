@@ -16,9 +16,11 @@
 package main
 
 import (
+	"bytes"
 	"encoding/hex"
 	"math/bits"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -62,6 +64,31 @@ func trialPrefixedReader(data []byte) *BitReader {
 	reader := NewBitReader(wire)
 	_, _ = reader.GetBits(3)
 	return reader
+}
+
+// trialEnvelope copies the logical field bits into an enclosing packet. The
+// suffix starts immediately after the field, including at a non-byte boundary.
+func trialEnvelope(field []byte, fieldBits int64, prefix int) []byte {
+	if fieldBits < 0 || fieldBits > int64(len(field))*8 {
+		trialDie()
+	}
+	wire := make([]byte, (int64(prefix)+fieldBits+8+7)/8)
+	if prefix != 0 {
+		wire[0] = 5
+	}
+	for i := int64(0); i < fieldBits; i++ {
+		if field[i/8]&(1<<uint(i%8)) != 0 {
+			dst := int64(prefix) + i
+			wire[dst/8] |= 1 << uint(dst%8)
+		}
+	}
+	for i := 0; i < 8; i++ {
+		if 0x5a&(1<<uint(i)) != 0 {
+			dst := int64(prefix+i) + fieldBits
+			wire[dst/8] |= 1 << uint(dst%8)
+		}
+	}
+	return wire
 }
 
 func main() {
@@ -116,6 +143,20 @@ func main() {
 		}
 		bits := writer.BitsWritten()
 		out := writer.Finish()
+		for _, prefix := range []int{0, 3} {
+			packet := NewBitWriter(make([]byte, bufSize))
+			if prefix != 0 {
+				packet.PutBits(5, prefix)
+			}
+			if write(packet) != nil || packet.BitsWritten() != int64(prefix)+bits {
+				trialSay("refuse writer_field_composition")
+			}
+			packet.PutBits(0x5a, 8)
+			if packet.BitsWritten() != int64(prefix)+bits+8 ||
+				!bytes.Equal(packet.Finish(), trialEnvelope(out, bits, prefix)) {
+				trialSay("refuse writer_field_composition")
+			}
+		}
 		text := "-"
 		if len(out) > 0 {
 			text = hex.EncodeToString(out)
@@ -132,13 +173,13 @@ func main() {
 		}
 		reader := NewBitReader(data)
 		start := reader.BitsRead()
-		var values []uint64
-		var err error
-		if args[1] == "fixed" {
-			values, err = p07ReadFixedU16(reader, int(lo))
-		} else {
-			values, err = p07ReadCountedU16(reader, int(lo), int(hi))
+		read := func(r *BitReader) ([]uint64, error) {
+			if args[1] == "fixed" {
+				return p07ReadFixedU16(r, int(lo))
+			}
+			return p07ReadCountedU16(r, int(lo), int(hi))
 		}
+		values, err := read(reader)
 		if err != nil {
 			if r, ok := err.(*Refused); ok && (r.Reason == "value_out_of_range" || r.Reason == "past_end") {
 				if args[1] == "counted" && r.Reason == "value_out_of_range" {
@@ -159,6 +200,20 @@ func main() {
 		bits := reader.BitsRead()
 		if !reader.Finish() {
 			trialSay("refuse end_not_met")
+		}
+		for _, prefix := range []int{0, 3} {
+			packet := NewBitReader(trialEnvelope(data, bits, prefix))
+			if prefix != 0 {
+				_, _ = packet.GetBits(prefix)
+			}
+			got, err := read(packet)
+			if err != nil || !slices.Equal(got, values) || packet.BitsRead() != int64(prefix)+bits {
+				trialSay("refuse reader_field_composition")
+			}
+			suffix, ok := packet.GetBits(8)
+			if !ok || suffix != 0x5a || packet.BitsRead() != int64(prefix)+bits+8 || !packet.Finish() {
+				trialSay("refuse reader_field_composition")
+			}
 		}
 		parts := make([]string, len(values))
 		for i, v := range values {

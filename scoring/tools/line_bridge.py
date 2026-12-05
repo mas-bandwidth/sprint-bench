@@ -192,10 +192,10 @@ def p07_answer(req, line):
     decode = req["op"] == "decode"
     if len(parts) == 2 and parts[0] == "refuse":
         if decode and req["params"].get("surface") == "template" and parts[1] in {
-                "wrong_cursor_on_spare_count", "reader_live_after_spare_count", "inconsistent_read_error"}:
+                "wrong_cursor_on_spare_count", "reader_live_after_spare_count", "inconsistent_read_error", "reader_field_composition"}:
             return {"ok": False, "reason": parts[1]}
         if not decode and req["params"].get("surface") == "template" and parts[1] in {
-                "writer_modified_on_refusal", "inconsistent_write_error", "unexpected_write_error"}:
+                "writer_modified_on_refusal", "inconsistent_write_error", "unexpected_write_error", "writer_field_composition"}:
             return {"ok": False, "reason": parts[1]}
         if req["params"].get("native_reason") is True:
             variants = {"past_end", "nonzero_padding", "trailing_data", "value_out_of_range", "invalid_value"}

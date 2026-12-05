@@ -1,2 +1,2 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-moo2/table-scalars	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+moo2/table-scalars	johnny	pass	yes	no	no	no	yes		2	f6cba4e4663104423f53d045b69d72adbdbe24417769b843a6aaa5fba1bafb1a

@@ -1,11 +1,11 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-goose2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes	
-goose2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes	
-goose2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
-goose2/integer-bits	johnny	pass	yes	no	no	no	yes	
-goose2/packet-arrays	johnny	pass	yes	no	no	no	yes	
-goose2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes	
-goose2/ranged-integers	johnny	pass	yes	no	no	no	yes	
-goose2/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
-goose2/table-scalars	johnny	pass	yes	no	no	no	yes	
-goose2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+goose2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes			
+goose2/constants-enums-and-flags	johnny	fix	yes	no	no	yes	yes	A: token wire stands in for packet-end faults whose corpus names are nonzero_padding and trailing_data, and neither wire nor invalid_value is cited to a corpus file:line	2	1f04ba737e7aa7ad35c6b7cfa60baf9f3b91ac6c94a04cf6d138ae4b29985005
+goose2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes			
+goose2/integer-bits	johnny	pass	yes	no	no	no	yes			
+goose2/packet-arrays	johnny	pass	yes	no	no	no	yes			
+goose2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes			
+goose2/ranged-integers	johnny	pass	yes	no	no	no	yes			
+goose2/strings-and-bytes	johnny	pass	yes	no	no	no	yes			
+goose2/table-scalars	johnny	pass	yes	no	no	no	yes			
+goose2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			

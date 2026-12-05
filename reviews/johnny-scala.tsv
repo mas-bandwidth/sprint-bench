@@ -5,6 +5,6 @@ scala/ranged-integers	johnny	pass	yes	no	no	no	yes
 scala/strings-and-bytes	johnny	pass	yes	no	no	no	yes			
 scala/table-blobs	johnny	pass	yes	no	no	no	yes		1	e1a7d73b9f5f686f0942db65dbaa5bf1c0fb07fcb801cfd579646e99fc0a7122
 scala/table-pointer-lists	johnny	pass	yes	no	no	no	yes		1	cc16469535abe8b558af84fea01b9f67d84fb148a5e9afafc7491f9e62fa9af6
-scala/table-scalars	johnny	fix	yes	no	no	yes	yes	A: table-scalars.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables.		
+scala/table-scalars	johnny	fix	yes	no	no	yes	yes	A: table-scalars.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables.	3	80fada6fea5739d4bc4259ea23daef5da33a142ff77f2a0f4041332e2d76cbcd
 scala/table-strings-and-bytes	johnny	fix	yes	no	no	yes	yes	A: table-strings-and-bytes.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables.		
 scala/table-unbounded-lists	johnny	fix	yes	no	no	yes	yes	A: table-unbounded-lists.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables.		

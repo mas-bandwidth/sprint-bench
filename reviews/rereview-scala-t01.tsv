@@ -1,2 +1,2 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-scala/table-scalars	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+scala/table-scalars	johnny	pass	yes	no	no	no	yes		2	ef9a689353aafc58021557d82f747adb378859b04dc14bc134cb7980d730b787

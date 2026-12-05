@@ -1,2 +1,2 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-rust2/packet-arrays	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+rust2/packet-arrays	johnny	pass	yes	no	no	no	yes		2	b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a

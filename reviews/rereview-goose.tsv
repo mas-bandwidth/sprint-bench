@@ -1,2 +1,2 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-goose2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+goose2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes		2	ef197e37d2763407fea24a66cca7897f809e7a390093b415a41be482f53dbdae

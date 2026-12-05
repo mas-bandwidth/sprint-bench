@@ -1,2 +1,2 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-kotlin/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+kotlin/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes		2	454a4a9a88478d99bf25b6ff2a0c50933dd151fb9e60b06850787eb65e3d8981

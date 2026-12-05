@@ -1,11 +1,11 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-rust2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes	
-rust2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes	
-rust2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
-rust2/integer-bits	johnny	pass	yes	no	no	no	yes	
-rust2/packet-arrays	johnny	pass	yes	no	no	no	yes	
-rust2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes	
-rust2/ranged-integers	johnny	pass	yes	no	no	no	yes	
-rust2/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
-rust2/table-scalars	johnny	pass	yes	no	no	no	yes	
-rust2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+rust2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes		2	0875ae6d40b07916efa92f1684ebbef8b268b51912c09215be44dbd83343cf72
+rust2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes			
+rust2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes			
+rust2/integer-bits	johnny	pass	yes	no	no	no	yes			
+rust2/packet-arrays	johnny	pass	yes	no	no	no	yes			
+rust2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes			
+rust2/ranged-integers	johnny	pass	yes	no	no	no	yes			
+rust2/strings-and-bytes	johnny	pass	yes	no	no	no	yes			
+rust2/table-scalars	johnny	pass	yes	no	no	no	yes			
+rust2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			

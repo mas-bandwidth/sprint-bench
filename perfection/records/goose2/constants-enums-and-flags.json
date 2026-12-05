@@ -8,6 +8,11 @@
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "served_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
  "scored_rank": 20,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": "retained reference: Terra"
+ },
  "bar": {
   "proved": {
    "status": "open",

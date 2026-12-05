@@ -8,6 +8,11 @@
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "served_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
  "scored_rank": 71,
+ "selection": {
+  "batch": 1,
+  "decision": "hold",
+  "note": "Rowan FIX on the served bytes (uint128 write refusal not stated)"
+ },
  "bar": {
   "proved": {
    "status": "open",

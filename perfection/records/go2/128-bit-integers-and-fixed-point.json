@@ -8,6 +8,11 @@
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "served_brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
  "scored_rank": 56,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": ""
+ },
  "bar": {
   "proved": {
    "status": "open",

@@ -6,19 +6,20 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 - **perfected: 0**
 - **approved (three reviews on the exact revision + development proof): 0**
 - three passing reviews, proof pending: 11
+- batch 1 (agreed selection): 10 to admit once proved, 0 approved so far; 1 held
 
 | card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| c2/128-bit-integers-and-fixed-point | 75 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| c2/constants-enums-and-flags | 11 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| go2/128-bit-integers-and-fixed-point | 56 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| goose2/constants-enums-and-flags | 20 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| kotlin/table-pointer-lists | 74 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
-| lua2/128-bit-integers-and-fixed-point | 86 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| python2/128-bit-integers-and-fixed-point | 48 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| python2/constants-enums-and-flags | 26 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| rust2/128-bit-integers-and-fixed-point | 77 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| scala/integer-bits | 31 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
+| c2/128-bit-integers-and-fixed-point [batch 1: admit] | 75 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| go2/128-bit-integers-and-fixed-point [batch 1: admit] | 56 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| goose2/constants-enums-and-flags [batch 1: admit] | 20 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
+| lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| rust2/128-bit-integers-and-fixed-point [batch 1: admit] | 77 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
+| scala/integer-bits [batch 1: admit] | 31 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
 | scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
 | c2/floats-and-compressed-floats | 55 | 1 | open | open | pass | fix | none | none | none | 1 |  |  |
 | c2/integer-bits | 39 | 1 | open | open | pass | fix | none | none | none | 1 |  |  |
@@ -68,7 +69,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | go2/strings-and-bytes | 42 | 1 | open | open | pass | fix | none | none | none | 1 |  |  |
 | go2/table-scalars | 34 | 1 | open | open | pass | fix | none | none | none | 1 |  |  |
 | go2/table-strings-and-bytes | 85 | 1 | open | open | pass | fix | none | none | none | 1 |  |  |
-| goose2/128-bit-integers-and-fixed-point | 71 | 1 | open | open | pass (suspect) | pass | pass | fix | none | 2 |  |  |
+| goose2/128-bit-integers-and-fixed-point [batch 1: hold] | 71 | 1 | open | open | pass (suspect) | pass | pass | fix | none | 2 |  |  |
 | goose2/floats-and-compressed-floats | 1 | 2 | open | open | open | fix | none | none | none | 1 |  |  |
 | goose2/integer-bits |  | 1 | open | open | pass | none | none | none | none |  |  |  |
 | goose2/packet-arrays |  | 1 | open | open | pass | none | none | none | none |  |  |  |

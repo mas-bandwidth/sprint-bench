@@ -56,7 +56,10 @@ def load_evidence(root: Path = ROOT) -> dict:
             runs.append(dict(r, _pointer=f"perfection/runs/{path.name}:{n}"))
     return {"root": root, "scoring": scoring, "rows": rows, "served": served, "runs": runs,
             "verdicts": tsv(here / "reviews" / "verdicts.tsv"), "held": tsv(here / "reviews" / "held.tsv"),
-            "ranks": {r["card"]: r["w24_rank"] for r in tsv(here / "reviews" / "scored.tsv")}}
+            "ranks": {r["card"]: r["w24_rank"] for r in tsv(here / "reviews" / "scored.tsv")},
+            # the first batch agreed between the reviewers: admit (once proved) or hold, per card
+            "selection": {r["card"]: {"batch": 1, "decision": r["decision"], "note": r.get("note", "")}
+                          for r in tsv(here / "reviews" / "selection.tsv")}}
 
 
 def receipts(ev: dict, card: str) -> dict:
@@ -140,11 +143,12 @@ def derive(ev: dict, card: str) -> dict:
     no_defect = {"status": "open" if defects else "pass", "defects": defects,
                  "evidence": [] if defects else ["perfection/reviews/verdicts.tsv", "perfection/reviews/held.tsv"]}
 
-    approved = review["status"] == "pass" and proved["status"] == "pass"
+    held = (ev.get("selection", {}).get(card) or {}).get("decision") == "hold"
+    approved = review["status"] == "pass" and proved["status"] == "pass" and not held
     perfected = approved and isolation["status"] == "pass" and completable["status"] == "pass" and no_defect["status"] == "pass"
     rank = ev["ranks"].get(card, "")
     return {"card": card, **identity, "served_brief_sha256": served.get("served_brief_sha256", ""),
-            "scored_rank": int(rank) if rank else None,
+            "scored_rank": int(rank) if rank else None, "selection": ev.get("selection", {}).get(card),
             "bar": {"proved": proved, "judge_isolation": isolation, "completable": completable,
                     "independent_review": review, "no_open_defect": no_defect},
             "approved": approved, "perfected": perfected}
@@ -201,7 +205,10 @@ def page(records: list[dict]) -> str:
              f"- cards considered: {len(records)}",
              f"- **perfected: {len(perfected)}**",
              f"- **approved (three reviews on the exact revision + development proof): {len(approved)}**",
-             f"- three passing reviews, proof pending: {len([r for r in three if not r['approved']])}", "",
+             f"- three passing reviews, proof pending: {len([r for r in three if not r['approved']])}",
+             f"- batch 1 (agreed selection): {sum(1 for r in records if (r.get('selection') or {}).get('decision') == 'admit')} to admit once proved, "
+             f"{sum(1 for r in records if (r.get('selection') or {}).get('decision') == 'admit' and r['approved'])} approved so far; "
+             f"{sum(1 for r in records if (r.get('selection') or {}).get('decision') == 'hold')} held", "",
              "| card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     order = sorted(records, key=lambda r: (not r["perfected"], not r["approved"],
@@ -210,7 +217,8 @@ def page(records: list[dict]) -> str:
         bar = r["bar"]
         rv = bar["independent_review"]["reviewers"]
         lines.append("| " + " | ".join([
-            r["card"], str(r["scored_rank"] or ""), str(r["revision"]), mark(bar["proved"]), mark(bar["judge_isolation"]),
+            r["card"] + (f" [batch 1: {r['selection']['decision']}]" if r.get("selection") else ""),
+            str(r["scored_rank"] or ""), str(r["revision"]), mark(bar["proved"]), mark(bar["judge_isolation"]),
             mark(bar["completable"]) + (" (suspect)" if bar["completable"]["suspect"] else ""),
             *(rv[w]["verdict"] for w in REVIEWERS), str(len(bar["no_open_defect"]["defects"]) or ""),
             "yes" if r["approved"] else "", "yes" if r["perfected"] else ""]) + " |")

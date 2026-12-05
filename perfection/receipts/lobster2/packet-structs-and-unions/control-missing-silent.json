@@ -1,0 +1,94 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "lobster2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "a74d88d9b0e1a85d8d5b667a3dc5811a9d9342f57e05e7f7115fe9ba366434b3",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "0f442874f666d39d5fcb8bb584c6283c7d1f9c5723f803519483734a85982ff9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:31:31Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_lobster2_p08-packet-structs-unions.go": "11ab957b863ff588c3eedd4a642ff659df7ea061e77a83e8b882a63b60e13a86",
+    "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster": "8fc26317685d78e9a5556cd2b3e33ba65206984fce37e2afee1b46d06ae56241",
+    "internal/codegen/lobster2/slot_p08-packet-structs-unions.go": "2471cf43eb01b3b066df2eeac1972d04c55d34b9999acf0170948d17593ea74e",
+    "internal/codegen/lobster2/slot_p08-packet-structs-unions_test.go": "012ed1a958527506dbe9fb9f62855f89694a2edc0c1533f50d5f1fe70b2ea754"
+  },
+  "control": "exit0",
+  "transform": "exit0",
+  "edited_file": "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 12.8,
+  "verdict": {
+    "card": "lobster2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P08PacketStructsUnions\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnions\n=== RUN   TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnions\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P08PacketStructsUnions (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.013s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"lobster2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

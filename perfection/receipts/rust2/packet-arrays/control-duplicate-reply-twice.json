@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "rust2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "4ccc5b934c4378d6582cb94a1e68320bdb0989358f644a705415d9c99bae9d4a",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "468657abc4642467a90ebace244ba88ab032c5520d13b5afd61d8fa21dedb13e",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:50:50Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_rust2_p07-packet-arrays.go": "f7d6f70ca71d1f0e39a974731e314ab9ee7216966954f6c6190086b521a8b0b4",
+    "internal/codegen/rust2/runtime/slot_p07-packet-arrays.rs": "a28aef0908999c8283d04863f4e9cd3a5474369b409d5ec90e54c43831f35bba",
+    "internal/codegen/rust2/slot_p07-packet-arrays.go": "430f22fe60ecd2ac70c72d2573ec06d38e5852c83f84d67354f8ba28a7e852d0",
+    "internal/codegen/rust2/slot_p07-packet-arrays_test.go": "af2508a6e3fd555979d34a15cfc950899c27c2b8fa9dfc4923423379d3b7a411"
+  },
+  "control": "twice",
+  "transform": "twice: the driver's own complete record written twice",
+  "edited_file": "internal/codegen/rust2/runtime/slot_p07-packet-arrays.rs",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 20 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 15.0,
+  "verdict": {
+    "card": "rust2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 21,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 20 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0006",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0007",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 21,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_P07PacketArrays\n=== PAUSE TestSlot_Rust2_P07PacketArrays\n=== RUN   TestSlot_Rust2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Rust2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Rust2_P07PacketArrays\n=== CONT  TestSlot_Rust2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Rust2_P07PacketArraysNegativeControl (0.14s)\n--- PASS: TestSlot_Rust2_P07PacketArrays (0.18s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.185s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 20 more printed more than one record\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0012: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0013: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0014: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0015: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0016: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0017: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0018: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0019: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0020: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"rust2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 21, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 20 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

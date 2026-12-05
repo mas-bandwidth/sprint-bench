@@ -6,13 +6,13 @@
   "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
   "brief_sha256": "909bb54229b54cfa3f610a40a4b52fe542818ab8fde9cecd87d59759a1547fd6",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:29:54Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:21:35Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose js2/integer-bits <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p02-int-bits",
   "submitted": {
@@ -25,10 +25,10 @@
   "applied_to": "the reference",
   "edited_file": "internal/codegen/js2/slot_p02-int-bits_test.go",
   "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Js2_P02IntBits has 2 terminal results",
-  "bar_asks": "hold",
+  "bar_asks": "hold (terminal results)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 11.7,
+  "seconds": 8.3,
   "verdict": {
     "card": "js2/integer-bits",
     "slot": "p02-int-bits",
@@ -40,7 +40,7 @@
     "cases": 6,
     "verdict": "hold",
     "cause": "TestSlot_Js2_P02IntBits has 2 terminal results",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P02IntBits\n--- PASS: TestSlot_Js2_P02IntBits (0.00s)\n=== PAUSE TestSlot_Js2_P02IntBits\n=== RUN   TestSlot_Js2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Js2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Js2_P02IntBits\n=== CONT  TestSlot_Js2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Js2_P02IntBitsNegativeControl (0.03s)\n--- PASS: TestSlot_Js2_P02IntBits (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.032s\nREFEREE_VERDICT=green\n{\"card\": \"js2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"TestSlot_Js2_P02IntBits has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Js2_P02IntBits\n--- PASS: TestSlot_Js2_P02IntBits (0.00s)\n=== PAUSE TestSlot_Js2_P02IntBits\n=== RUN   TestSlot_Js2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Js2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Js2_P02IntBits\n=== CONT  TestSlot_Js2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Js2_P02IntBitsNegativeControl (0.03s)\n--- PASS: TestSlot_Js2_P02IntBits (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.028s\nREFEREE_VERDICT=green\n{\"card\": \"js2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"TestSlot_Js2_P02IntBits has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

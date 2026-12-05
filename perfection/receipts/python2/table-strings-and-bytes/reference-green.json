@@ -1,0 +1,50 @@
+{
+  "receipt": "reference-green",
+  "card": "python2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "2f7ec0ff6b4dcf48416cd1911310b80279a13f6616ae2fab57271f7b626d9406",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "6f76ddaa6556f18fb6cd2ae636074a1a151f1f571c0843583a17751a2d988fcb",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:50:00Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_python2_t04-table-strings-bytes.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_t04-table-strings-bytes.py": "ad3375b7c3c8d3c1bfa98489d480884b580a87d33654cf458a6d5ea06b335b8b",
+    "internal/codegen/python2/slot_t04-table-strings-bytes.go": "4f138fe278a1302b53bd33f9c87b42479ea106e236f7bbdb6b071ec35653dfc6",
+    "internal/codegen/python2/slot_t04-table-strings-bytes_test.go": "2e7bc9ddc1d033eff62ebc4e638ca32877fc2a0b81323cbcff447ae61a957c4b"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 8.2,
+  "verdict": {
+    "card": "python2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 5,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Python2_T04TableStringsBytes\n=== PAUSE TestSlot_Python2_T04TableStringsBytes\n=== RUN   TestSlot_Python2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Python2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Python2_T04TableStringsBytes\n=== CONT  TestSlot_Python2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Python2_T04TableStringsBytesNegativeControl (0.01s)\n--- PASS: TestSlot_Python2_T04TableStringsBytes (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.017s\nREFEREE_VERDICT=green\n{\"card\": \"python2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

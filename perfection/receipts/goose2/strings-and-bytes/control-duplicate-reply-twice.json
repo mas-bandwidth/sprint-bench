@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "goose2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "2ff67ec867c3ac7a4d4eee1c58e29070655b61d6ecf062365547c21a8c406243",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "f583feea81bc67ff0c3abe9f0aa1f9b920876b2e988ad22ce841bf16d89d2cd8",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:15:53Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_goose2_p06-strings-bytes.go": "5d7dd69152b4746af75ddb46dd922c163a091502a1096361f1d861f57c19bf30",
+    "internal/codegen/goose2/runtime/slot_p06-strings-bytes.goose": "003362699335268de058541db8d87e0a2b985fe13f4e7cc55857a2e592e217e2",
+    "internal/codegen/goose2/slot_p06-strings-bytes.go": "3f75088036e4dcdae0944f425557d6b925f764679478a1ff766691537dfbe516",
+    "internal/codegen/goose2/slot_p06-strings-bytes_test.go": "317c83405bacb32b16919f53c8fb64707869cc534cf49b003d7fef09f2053e51"
+  },
+  "control": "twice",
+  "transform": "twice (extra-record): goose2 cannot repeat the driver's own record, so one extra complete record ('refuse wire') is printed before the real one",
+  "edited_file": "internal/codegen/goose2/runtime/slot_p06-strings-bytes.goose",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 11 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 11.1,
+  "verdict": {
+    "card": "goose2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 19,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 11 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0005",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0006",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      },
+      {
+        "case": "case-0007",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks"
+      }
+    ],
+    "named_cases": 12,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P06StringsBytes\n=== PAUSE TestSlot_Goose2_P06StringsBytes\n=== RUN   TestSlot_Goose2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_P06StringsBytes\n=== CONT  TestSlot_Goose2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Goose2_P06StringsBytesNegativeControl (0.02s)\n--- PASS: TestSlot_Goose2_P06StringsBytes (0.06s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.065s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 11 more printed more than one record\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\n{\"card\": \"goose2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 11 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

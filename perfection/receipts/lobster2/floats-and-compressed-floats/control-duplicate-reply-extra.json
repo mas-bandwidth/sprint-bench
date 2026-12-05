@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "lobster2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "7462a0d54e622d269db94fbe8c4a4334a182be9a2f780fc59051edf962bee077",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9136a50c65175f813729adcbec6c963292f1063fdbf5c7372c2802db49cac10f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:33:19Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_lobster2_p04-floats-compressed.go": "665f5d8e981ffc6d98fe722ede475fcfb139ae445e1157535737a95085556a00",
+    "internal/codegen/lobster2/runtime/slot_p04-floats-compressed.lobster": "a09dbfa470ef73ed6e3a4bbbe6bc86515c391fccac10b5b68b9815fca9de92eb",
+    "internal/codegen/lobster2/slot_p04-floats-compressed.go": "06e05ae23a3a4158238a314ea7cc2196f081ef02bda20dbce46c47be53a910f3",
+    "internal/codegen/lobster2/slot_p04-floats-compressed_test.go": "7707fd48b80c1f4955271a0fa1b328d5b3856f584bd9f5db20ec3d1f240b6ab7"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/lobster2/runtime/slot_p04-floats-compressed.lobster",
+  "observed": "verdict fail, gate fail, referee red (build: case-0000 exit=missing build failed; case not run); cause: gate test failure: --- FAIL: TestSlot_Lobster2_P04FloatsCompressed, TestSlot_Lobster2_P04FloatsCompressedNegativeControl",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 6.1,
+  "verdict": {
+    "card": "lobster2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 20,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P04FloatsCompressed, TestSlot_Lobster2_P04FloatsCompressedNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0003",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0004",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0006",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0007",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 14,
+    "build": "1"
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P04FloatsCompressed\n=== PAUSE TestSlot_Lobster2_P04FloatsCompressed\n=== RUN   TestSlot_Lobster2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Lobster2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Lobster2_P04FloatsCompressed\n=== CONT  TestSlot_Lobster2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:400: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p04-floats-compressed.lobster(198): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p04-floats-compressed.lobster(198): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p04-floats-compressed.lobster(199): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P04FloatsCompressedNegativeControl (0.00s)\n=== NAME  TestSlot_Lobster2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:331: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p04-floats-compressed.lobster(198): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p04-floats-compressed.lobster(198): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p04-floats-compressed.lobster(199): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P04FloatsCompressed (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.010s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"lobster2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P04FloatsCompressed, TestSlot_Lobster2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

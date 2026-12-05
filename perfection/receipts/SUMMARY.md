@@ -11,21 +11,21 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | c2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | cpp2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | csharp2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gdscript | 11 | **0** | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| gdscript | 11 | **0** | 2 | 1 | 1 | 1 | 1 | 0 | 0 |
 | go2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
-| goose2 | 10 | **5** | 7 | 6 | 5 | 6 | 5 | 5 | 5 |
-| java2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| js2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| goose2 | 10 | **9** | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| java2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| js2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
 | kotlin | 12 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| lobster2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| lua2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| moo2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| lobster2 | 10 | **7** | 10 | 10 | 10 | 10 | 10 | 8 | 9 |
+| lua2 | 10 | **10** | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+| moo2 | 10 | **0** | 10 | 10 | 10 | 10 | 10 | 0 | 4 |
 | odin | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| python2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| rust2 | 10 | **1** | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| python2 | 10 | **7** | 10 | 10 | 10 | 10 | 10 | 10 | 7 |
+| rust2 | 10 | **4** | 6 | 5 | 4 | 5 | 4 | 4 | 4 |
 | scala | 11 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | zig | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| total | 174 | **36** | 39 | 38 | 36 | 38 | 36 | 36 | 36 |
+| total | 174 | **87** | 107 | 105 | 104 | 105 | 104 | 91 | 93 |
 
 ## Every card
 
@@ -62,8 +62,8 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | csharp2/table-scalars | stale |  |  |  |  |  |  |  |  |  |  |
 | csharp2/table-strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
 | gdscript/floats-and-compressed-floats | stale |  |  |  |  |  |  |  |  |  |  |
-| gdscript/integer-bits | fail | pass |  | pass |  |  |  |  |  |  |  |
-| gdscript/ranged-integers |  |  |  |  |  |  |  |  |  |  |  |
+| gdscript/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) |  |  |  |  |  |  |
+| gdscript/ranged-integers | fail |  |  |  |  |  |  |  |  |  |  |
 | gdscript/strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | gdscript/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
 | gdscript/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
@@ -84,34 +84,34 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | go2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | goose2/128-bit-integers-and-fixed-point | stale |  |  |  |  |  |  |  |  |  |  |
 | goose2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
-| goose2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | stale | fail named-exit | fail named-exit |
+| goose2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | goose2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
-| goose2/packet-arrays | fail | pass | stale | pass | stale | stale |  | stale | stale | stale | stale |
+| goose2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | goose2/packet-structs-and-unions | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | goose2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
-| goose2/strings-and-bytes | fail | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| goose2/table-scalars | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| goose2/table-strings-and-bytes | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/128-bit-integers-and-fixed-point | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/constants-enums-and-flags | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale |
-| java2/floats-and-compressed-floats | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/integer-bits | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/packet-arrays | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/packet-structs-and-unions | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/ranged-integers | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/strings-and-bytes | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/table-scalars | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| java2/table-strings-and-bytes | stale | stale | stale | stale | stale | stale |  |  |  |  |  |
-| js2/128-bit-integers-and-fixed-point | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale |
-| js2/constants-enums-and-flags | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| js2/floats-and-compressed-floats | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| js2/integer-bits | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| js2/packet-arrays | stale | stale |  | stale |  |  |  |  |  |  |  |
-| js2/packet-structs-and-unions | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| js2/ranged-integers | stale | stale |  | stale |  |  |  |  |  |  |  |
-| js2/strings-and-bytes | stale | stale |  | stale |  |  |  |  |  |  |  |
-| js2/table-scalars | stale | stale | stale | stale | stale | stale |  | stale | stale | stale | stale |
-| js2/table-strings-and-bytes | stale | stale | stale | stale | stale |  |  |  |  |  |  |
+| goose2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| goose2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| goose2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/128-bit-integers-and-fixed-point | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/packet-structs-and-unions | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
+| java2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| java2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/128-bit-integers-and-fixed-point | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/packet-structs-and-unions | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
+| js2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| js2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | kotlin/block-form |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/floats-and-compressed-floats |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/integer-bits |  |  |  |  |  |  |  |  |  |  |  |
@@ -124,36 +124,36 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |
-| lobster2/128-bit-integers-and-fixed-point | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/constants-enums-and-flags | stale | stale |  | stale |  |  |  |  |  |  |  |
-| lobster2/floats-and-compressed-floats | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/integer-bits | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/packet-arrays | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/packet-structs-and-unions | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/ranged-integers | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/table-scalars | stale |  |  |  |  |  |  |  |  |  |  |
-| lobster2/table-strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/128-bit-integers-and-fixed-point | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/constants-enums-and-flags | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/floats-and-compressed-floats | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/integer-bits | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/packet-arrays | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/packet-structs-and-unions | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/ranged-integers | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/table-scalars | stale |  |  |  |  |  |  |  |  |  |  |
-| lua2/table-strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/128-bit-integers-and-fixed-point | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/constants-enums-and-flags | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/floats-and-compressed-floats | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/integer-bits | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/packet-arrays | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/packet-structs-and-unions | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/ranged-integers | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/strings-and-bytes | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale |
-| moo2/table-scalars | stale |  |  |  |  |  |  |  |  |  |  |
-| moo2/table-strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
+| lobster2/128-bit-integers-and-fixed-point | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | fail named-exit **≠bar** | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/packet-structs-and-unions | fail | pass | fail (gate pass) | pass | fail (gate pass) | fail named-exit **≠bar** | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | fail **≠bar** | hold gate incomplete | hold terminal results | fail | fail named |
+| lobster2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lobster2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail | fail named-exit |
+| lua2/128-bit-integers-and-fixed-point | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/packet-structs-and-unions | fail | pass | fail (gate pass) | pass | fail (gate pass) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
+| lua2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| lua2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/128-bit-integers-and-fixed-point | fail | pass | fail (gate pass) | pass | fail (gate pass) | n/a | n/a | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | n/a | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | n/a | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/packet-structs-and-unions | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | n/a | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
+| moo2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | n/a | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| moo2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | n/a | n/a | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | odin/block-form |  |  |  |  |  |  |  |  |  |  |  |
 | odin/cook-form |  |  |  |  |  |  |  |  |  |  |  |
 | odin/floats-and-compressed-floats |  |  |  |  |  |  |  |  |  |  |  |
@@ -164,23 +164,23 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | odin/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
 | odin/table-fixed-and-counted-arrays |  |  |  |  |  |  |  |  |  |  |  |
 | odin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
-| python2/128-bit-integers-and-fixed-point | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/constants-enums-and-flags | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/floats-and-compressed-floats | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/integer-bits | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/packet-arrays | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/packet-structs-and-unions | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/ranged-integers | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/table-scalars | stale |  |  |  |  |  |  |  |  |  |  |
-| python2/table-strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
+| python2/128-bit-integers-and-fixed-point | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/floats-and-compressed-floats | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | pass **≠bar** | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | pass **≠bar** | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/packet-structs-and-unions | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/ranged-integers | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
+| python2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | pass **≠bar** | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/table-scalars | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| python2/table-strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | rust2/128-bit-integers-and-fixed-point | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale | stale |
-| rust2/constants-enums-and-flags | stale |  |  |  |  |  |  |  |  |  |  |
+| rust2/constants-enums-and-flags | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | rust2/floats-and-compressed-floats | stale |  |  |  |  |  |  |  |  |  |  |
-| rust2/integer-bits | stale |  |  |  |  |  |  |  |  |  |  |
-| rust2/packet-arrays | stale |  |  |  |  |  |  |  |  |  |  |
-| rust2/packet-structs-and-unions | stale |  |  |  |  |  |  |  |  |  |  |
-| rust2/ranged-integers | stale |  |  |  |  |  |  |  |  |  |  |
+| rust2/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
+| rust2/packet-arrays | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result |  |  | fail named-exit | fail named-exit |
+| rust2/packet-structs-and-unions | fail |  |  |  |  |  |  |  |  |  |  |
+| rust2/ranged-integers | fail | pass |  | pass |  |  |  |  |  |  |  |
 | rust2/strings-and-bytes | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | fail named-exit | fail named-exit |
 | rust2/table-scalars | stale |  |  |  |  |  |  |  |  |  |  |
 | rust2/table-strings-and-bytes | stale |  |  |  |  |  |  |  |  |  |  |
@@ -197,7 +197,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | scala/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |
 | zig/block-form |  |  |  |  |  |  |  |  |  |  |  |
 | zig/cook-form |  |  |  |  |  |  |  |  |  |  |  |
-| zig/fixed-form-core | fail (gate fail, referee timeout) | stale |  |  |  |  |  |  |  |  |  |
+| zig/fixed-form-core | fail (gate fail, referee timeout) | fail |  |  |  |  |  |  |  |  |  |
 | zig/floats-and-compressed-floats |  |  |  |  |  |  |  |  |  |  |  |
 | zig/integer-bits |  |  |  |  |  |  |  |  |  |  |  |
 | zig/ranged-integers |  |  |  |  |  |  |  |  |  |  |  |
@@ -215,8 +215,13 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | go2/constants-enums-and-flags | hold terminal results | pass | fail named | fail named-exit |
 | go2/integer-bits | stale | stale | stale | stale |
 | goose2/constants-enums-and-flags | hold terminal results | pass | fail named | fail named-exit |
-| java2/constants-enums-and-flags | stale | stale | stale | stale |
+| java2/constants-enums-and-flags | hold terminal results | pass | fail named | fail named-exit |
 | js2/128-bit-integers-and-fixed-point | stale | stale | stale | stale |
+| js2/integer-bits | hold terminal results | pass | fail named | fail named-exit |
+| lobster2/constants-enums-and-flags | hold terminal results | pass | fail named | fail named-exit |
+| lua2/integer-bits | hold terminal results | pass | fail named | fail named-exit |
+| moo2/integer-bits | hold terminal results | pass | fail named | n/a |
 | moo2/strings-and-bytes | stale | stale | stale | stale |
+| python2/constants-enums-and-flags | hold terminal results | pass | fail named | fail named-exit |
 | rust2/128-bit-integers-and-fixed-point | stale | stale | stale | stale |
 | rust2/strings-and-bytes | hold terminal results | pass | fail named | fail named-exit |

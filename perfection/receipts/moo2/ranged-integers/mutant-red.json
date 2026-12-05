@@ -1,0 +1,113 @@
+{
+  "receipt": "mutant-red",
+  "card": "moo2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "d5dbbd083365671b01ad4f4544eb33320a7bdb1f5508b4e60aaed8d7d4bc5bd8",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "8292ef56ea05b93d52b256006f7df2a2feb5f02df9cd202ce8f9dc7b8c51008e",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:41:56Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose moo2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_moo2_p03-ranged-int.go": "0c546b76e9d9f2184749f2cb14ae93ec7f2d7abe24c7bd6dcb43d9348bcbbdd7",
+    "internal/codegen/moo2/runtime/slot_p03-ranged-int.moo": "869e680b9b60adbcbdba9f8423c0302a51e0667b425b59b557cd45c3357ff105",
+    "internal/codegen/moo2/slot_p03-ranged-int.go": "e97c1d03fbbaa22d961255ba3dc447ebcf4c45d71eadb6ddd12b9ea5f356ac2d",
+    "internal/codegen/moo2/slot_p03-ranged-int_test.go": "e37cda01dc50103f5581611247cf8f32c86e49c0f0c4b71c6316c6cdb5425931"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/moo2/runtime/slot_p03-ranged-int.moo",
+    "op": "flip-comparison",
+    "line": 28,
+    "diff": "line 28: if i > n then return nil end -> if i >= n then return nil end",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 28,
+      "before": "if i > n then return nil end",
+      "after": "if i >= n then return nil end",
+      "start": 6,
+      "old": ">",
+      "new": ">="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0002",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p03-ranged-int.moo",
+      "op": "swap-refusal-token",
+      "diff": "line 285: if not minlo then return \"range\" end -> if not minlo then return \"wire\" end",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P03RangedInt",
+      "seconds": 9.2
+    },
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p03-ranged-int.moo",
+      "op": "flip-comparison",
+      "diff": "line 28: if i > n then return nil end -> if i >= n then return nil end",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0002",
+      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P03RangedInt",
+      "seconds": 9.4
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 9.4,
+  "verdict": {
+    "card": "moo2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 14,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P03RangedInt",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Moo2_P03RangedInt\n=== PAUSE TestSlot_Moo2_P03RangedInt\n=== RUN   TestSlot_Moo2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Moo2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Moo2_P03RangedInt\n=== CONT  TestSlot_Moo2_P03RangedIntNegativeControl\n=== NAME  TestSlot_Moo2_P03RangedInt\n    slot_p03-ranged-int_test.go:164: moo exited 1\n        stdout:\n        \n        stderr:\n        \n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_P03RangedInt100244441/001/main.moo:29 function invalid\n        /tmp/TestSlot_Moo2_P03RangedInt100244441/001/main.moo:555 function ranged_bits_required\n        /tmp/TestSlot_Moo2_P03RangedInt100244441/001/main.moo:851\n--- FAIL: TestSlot_Moo2_P03RangedInt (0.00s)\n--- PASS: TestSlot_Moo2_P03RangedIntNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"moo2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P03RangedInt\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

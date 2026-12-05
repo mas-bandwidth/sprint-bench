@@ -6,13 +6,13 @@
   "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
   "brief_sha256": "de79e1314005707a16f7417b0882ae853215159deb7129e6d29e856497b26eda",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "4cefba16baa0e6ff831da2906f479171e564cfc3e889187942943cce6c982474",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:32:43Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:26:08Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose js2/table-scalars <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_t01-table-scalars",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 8.4
+      "seconds": 5.9
     },
     {
       "file": "internal/codegen/js2/runtime/slot_t01-table-scalars.mjs",
@@ -66,7 +66,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "gate test failure: --- FAIL: TestSlot_Js2_T01TableScalars, TestSlot_Js2_T01TableScalarsNegativeControl",
-      "seconds": 8.0
+      "seconds": 5.9
     },
     {
       "file": "internal/codegen/js2/runtime/slot_t01-table-scalars.mjs",
@@ -78,13 +78,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0001",
       "cause": "gate test failure: --- FAIL: TestSlot_Js2_T01TableScalars, TestSlot_Js2_T01TableScalarsNegativeControl",
-      "seconds": 8.4
+      "seconds": 5.9
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 8.4,
+  "seconds": 5.9,
   "verdict": {
     "card": "js2/table-scalars",
     "slot": "t01-table-scalars",
@@ -96,7 +96,7 @@
     "cases": 3,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Js2_T01TableScalars, TestSlot_Js2_T01TableScalarsNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -110,7 +110,7 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Js2_T01TableScalars\n=== PAUSE TestSlot_Js2_T01TableScalars\n=== RUN   TestSlot_Js2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Js2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Js2_T01TableScalars\n=== CONT  TestSlot_Js2_T01TableScalarsNegativeControl\n=== NAME  TestSlot_Js2_T01TableScalars\n    slot_t01-table-scalars_test.go:113: NONDECODE: got \"refuse wire_damaged\" want \"ok alpha=1000 beta=-100000 gamma=10000000000 delta=60000\"\n        DEFAULTS|ok 80 01000000000000000000\n        NONENCODE|ok 528 010104e80302046079feff030500e40b5402000000040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000\n        NONDECODE|refuse wire_damaged\n        NONREENCODE|refuse wire_damaged\n        REFUSE truncated|refuse wire_damaged\n        REFUSE wrong form|refuse wire_damaged\n        REFUSE missing id count|refuse wire_damaged\n        REFUSE trailing id count|refuse wire_damaged\n        REFUSE duplicate field id|refuse wire_damaged\n        REFUSE alpha out of range|refuse wire_damaged\n        REFUSE unknown kind|refuse wire_damaged\n        REFUSE wrong family|refuse wire_damaged\n        REFUSE encode alpha 1001|refuse wire_damaged\n        REFUSE encode missing field|refuse wire_damaged\n        REFUSE encode misspelled field|refuse wire_damaged\n--- FAIL: TestSlot_Js2_T01TableScalars (0.03s)\n=== NAME  TestSlot_Js2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:149: negative control: unmodified packet got \"refuse wire_damaged\" want \"ok alpha=1000 beta=-100000 gamma=10000000000 delta=60000\"\n        NEG_ENC|ok 528 010104e80302046079feff030500e40b5402000000040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000\n        NEG_ORIG|refuse wire_damaged\n        NEG_MUT|refuse wire_damaged\n--- FAIL: TestSlot_Js2_T01TableScalarsNegativeControl (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.034s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"010104bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010104bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\",\"bits\":416}}\ncase-0002: exit=0 ok\n{\"card\": \"js2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_T01TableScalars, TestSlot_Js2_T01TableScalarsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Js2_T01TableScalars\n=== PAUSE TestSlot_Js2_T01TableScalars\n=== RUN   TestSlot_Js2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Js2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Js2_T01TableScalars\n=== CONT  TestSlot_Js2_T01TableScalarsNegativeControl\n=== NAME  TestSlot_Js2_T01TableScalars\n    slot_t01-table-scalars_test.go:113: NONREENCODE: got \"refuse wire_damaged\" want \"ok 528 010103e80302046079feff030500e40b5402000000040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000\"\n        DEFAULTS|ok 80 01000000000000000000\n        NONENCODE|ok 528 010104e80302046079feff030500e40b5402000000040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000\n        NONDECODE|refuse wire_damaged\n        NONREENCODE|refuse wire_damaged\n        REFUSE truncated|refuse wire_damaged\n        REFUSE wrong form|refuse wire_damaged\n        REFUSE missing id count|refuse wire_damaged\n        REFUSE trailing id count|refuse wire_damaged\n        REFUSE duplicate field id|refuse wire_damaged\n        REFUSE alpha out of range|refuse wire_damaged\n        REFUSE unknown kind|refuse wire_damaged\n        REFUSE wrong family|refuse wire_damaged\n        REFUSE encode alpha 1001|refuse wire_damaged\n        REFUSE encode missing field|refuse wire_damaged\n        REFUSE encode misspelled field|refuse wire_damaged\n--- FAIL: TestSlot_Js2_T01TableScalars (0.02s)\n=== NAME  TestSlot_Js2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:149: negative control: unmodified packet got \"refuse wire_damaged\" want \"ok alpha=1000 beta=-100000 gamma=10000000000 delta=60000\"\n        NEG_ENC|ok 528 010104e80302046079feff030500e40b5402000000040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000\n        NEG_ORIG|refuse wire_damaged\n        NEG_MUT|refuse wire_damaged\n--- FAIL: TestSlot_Js2_T01TableScalarsNegativeControl (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.028s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"010104bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010104bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\",\"bits\":416}}\ncase-0002: exit=0 ok\n{\"card\": \"js2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_T01TableScalars, TestSlot_Js2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "rust2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "4ccc5b934c4378d6582cb94a1e68320bdb0989358f644a705415d9c99bae9d4a",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "468657abc4642467a90ebace244ba88ab032c5520d13b5afd61d8fa21dedb13e",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:49:22Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_rust2_p07-packet-arrays.go": "f7d6f70ca71d1f0e39a974731e314ab9ee7216966954f6c6190086b521a8b0b4",
+    "internal/codegen/rust2/runtime/slot_p07-packet-arrays.rs": "9c25d372cfbb45ccfee8f8699d5a5bcbe28fd8f9b40a2730bef811f335782c66",
+    "internal/codegen/rust2/slot_p07-packet-arrays.go": "430f22fe60ecd2ac70c72d2573ec06d38e5852c83f84d67354f8ba28a7e852d0",
+    "internal/codegen/rust2/slot_p07-packet-arrays_test.go": "af2508a6e3fd555979d34a15cfc950899c27c2b8fa9dfc4923423379d3b7a411"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 13.8,
+  "verdict": {
+    "card": "rust2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 21,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_P07PacketArrays\n=== PAUSE TestSlot_Rust2_P07PacketArrays\n=== RUN   TestSlot_Rust2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Rust2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Rust2_P07PacketArrays\n=== CONT  TestSlot_Rust2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Rust2_P07PacketArraysNegativeControl (0.11s)\n--- PASS: TestSlot_Rust2_P07PacketArrays (0.12s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.127s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

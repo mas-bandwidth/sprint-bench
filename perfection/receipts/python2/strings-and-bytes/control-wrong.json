@@ -1,0 +1,151 @@
+{
+  "receipt": "control-wrong",
+  "card": "python2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "3b4a65407d25caba4c9b8b59915c0b04474f6e7d55c393f0124dee035dcab9ee",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "1d10307c2f1e6be50d4b45b513d680df8bd40bea1144aade22d489f2da8ff42b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:48:40Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_python2_p06-strings-bytes.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_p06-strings-bytes.py": "5681404560447e51cd271ebd1b44b8c65bc9e4be55894866225b463855aa29ca",
+    "internal/codegen/python2/slot_p06-strings-bytes.go": "32cfdd975c90e254f79312453ceaeff5bc929403ce120a3a0d3d82928b924b72",
+    "internal/codegen/python2/slot_p06-strings-bytes_test.go": "2ea4b18286b56a528cf422674e83ffd8974a5a219f3bad7dc586ec9b1a14f8a3"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/python2/runtime/slot_p06-strings-bytes.py",
+    "op": "flip-equality",
+    "line": 32,
+    "diff": "line 32: if lo == hi: -> if lo != hi:",
+    "edit": {
+      "op": "flip-equality",
+      "line": 32,
+      "before": "if lo == hi:",
+      "after": "if lo != hi:",
+      "start": 10,
+      "old": "==",
+      "new": "!="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/python2/runtime/slot_p06-strings-bytes.py",
+      "op": "swap-refusal-token",
+      "diff": "line 135: raise _Refused(\"invalid_utf8\") -> raise _Refused(\"length_out_of_range\")",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0010",
+      "cause": "gate test failure: --- FAIL: TestSlot_Python2_P06StringsBytes",
+      "seconds": 10.5
+    },
+    {
+      "file": "internal/codegen/python2/runtime/slot_p06-strings-bytes.py",
+      "op": "flip-comparison",
+      "diff": "line 77: if n > self._remaining(): -> if n >= self._remaining():",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Python2_P06StringsBytes",
+      "seconds": 10.4
+    },
+    {
+      "file": "internal/codegen/python2/runtime/slot_p06-strings-bytes.py",
+      "op": "flip-equality",
+      "diff": "line 32: if lo == hi: -> if lo != hi:",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Python2_P06StringsBytes, TestSlot_Python2_P06StringsBytesNegativeControl",
+      "seconds": 9.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 9.9,
+  "verdict": {
+    "card": "python2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 19,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Python2_P06StringsBytes, TestSlot_Python2_P06StringsBytesNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 40}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f\",\"bits\":40}}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0300ff10\", \"bits\": 32}} got {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 24}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00ff10\",\"bits\":24}}"
+      },
+      {
+        "case": "case-0008",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      }
+    ],
+    "named_cases": 8,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Python2_P06StringsBytes\n=== PAUSE TestSlot_Python2_P06StringsBytes\n=== RUN   TestSlot_Python2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Python2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Python2_P06StringsBytes\n=== CONT  TestSlot_Python2_P06StringsBytesNegativeControl\n=== NAME  TestSlot_Python2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:123: python3 main.py failed: exit status 1\n        Traceback (most recent call last):\n          File \"/tmp/TestSlot_Python2_P06StringsBytes895246495/001/main.py\", line 13, in <module>\n            assert slot.decode(\"string\", 256, chat) == (\"ok\", b\"wire parity\", 104), slot.decode(\"string\", 256, chat)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        AssertionError: ('trailing_data',)\n--- FAIL: TestSlot_Python2_P06StringsBytes (0.03s)\n=== NAME  TestSlot_Python2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:168: python3 main.py failed: exit status 1\n        Traceback (most recent call last):\n          File \"/tmp/TestSlot_Python2_P06StringsBytesNegativeControl2522645790/002/main.py\", line 8, in <module>\n            assert slot.decode(\"string\", 256, clean) == (\"ok\", b\"wire parity\", 104), slot.decode(\"string\", 256, clean)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        AssertionError: ('trailing_data',)\n--- FAIL: TestSlot_Python2_P06StringsBytesNegativeControl (0.04s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.041s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 40}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f\",\"bits\":40}}\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0300ff10\", \"bits\": 32}} got {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 24}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00ff10\",\"bits\":24}}\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\n{\"card\": \"python2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Python2_P06StringsBytes, TestSlot_Python2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

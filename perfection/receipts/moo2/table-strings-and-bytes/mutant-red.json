@@ -1,0 +1,96 @@
+{
+  "receipt": "mutant-red",
+  "card": "moo2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "484c37848e5b53fdb46ffb150c030ab6fe7b206f143048f48a8ec5d853b0c21d",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "2f353ab2610d3f7eb7d287599138259ae4c0202fc85a85135f094b29e2e13133",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:46:57Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose moo2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_moo2_t04-table-strings-bytes.go": "48c2fd27ffb1d48c4917cf2c2d940a7e1ed8c0844fb744ef94e0ae1e729e1d68",
+    "internal/codegen/moo2/runtime/slot_t04-table-strings-bytes.moo": "6b075d7628a692afb3560a1fc1c5be46a2145562d2b612dff7f507bf138836fa",
+    "internal/codegen/moo2/slot_t04-table-strings-bytes.go": "3dd9c5e813b615bf0131d2c4d1289883cb2e58550a28104f2944d4738301f555",
+    "internal/codegen/moo2/slot_t04-table-strings-bytes_test.go": "caeb6896e59046c7ac51e4dca6467c9ed7ebaad24a67ad09727035e546778251"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/moo2/runtime/slot_t04-table-strings-bytes.moo",
+    "op": "flip-comparison",
+    "line": 9,
+    "diff": "line 9: if n >= 48 and n <= 57 then return n - 48 end -> if n >= 48 and n < 57 then return n - 48 end",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 9,
+      "before": "if n >= 48 and n <= 57 then return n - 48 end",
+      "after": "if n >= 48 and n < 57 then return n - 48 end",
+      "start": 19,
+      "old": "<=",
+      "new": "<"
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/moo2/runtime/slot_t04-table-strings-bytes.moo",
+      "op": "flip-comparison",
+      "diff": "line 9: if n >= 48 and n <= 57 then return n - 48 end -> if n >= 48 and n < 57 then return n - 48 end",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_T04TableStringsBytes, TestSlot_Moo2_T04TableStringsBytesNegativeControl",
+      "seconds": 7.2
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.2,
+  "verdict": {
+    "card": "moo2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_T04TableStringsBytes, TestSlot_Moo2_T04TableStringsBytesNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Moo2_T04TableStringsBytes\n=== PAUSE TestSlot_Moo2_T04TableStringsBytes\n=== RUN   TestSlot_Moo2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Moo2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Moo2_T04TableStringsBytes\n=== CONT  TestSlot_Moo2_T04TableStringsBytesNegativeControl\n=== NAME  TestSlot_Moo2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:190: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_T04TableStringsBytes2121236052/001/main.moo:778: public decode: expected [ok title=s:6f616b20cf80 payload=b:00ff1a seq=7] got [refuse wire_damaged]\n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_T04TableStringsBytes2121236052/001/main.moo:778 function check\n        /tmp/TestSlot_Moo2_T04TableStringsBytes2121236052/001/main.moo:783\n--- FAIL: TestSlot_Moo2_T04TableStringsBytes (0.00s)\n=== NAME  TestSlot_Moo2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:225: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_T04TableStringsBytesNegativeControl1717606357/001/main.moo:779: original: expected [ok title=s:6f616b20cf80 payload=b:00ff1a seq=7] got [refuse wire_damaged]\n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_T04TableStringsBytesNegativeControl1717606357/001/main.moo:779 function check\n        /tmp/TestSlot_Moo2_T04TableStringsBytesNegativeControl1717606357/001/main.moo:781\n--- FAIL: TestSlot_Moo2_T04TableStringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\n{\"card\": \"moo2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_T04TableStringsBytes, TestSlot_Moo2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

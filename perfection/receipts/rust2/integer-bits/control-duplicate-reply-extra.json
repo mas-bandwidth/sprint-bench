@@ -1,0 +1,84 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "rust2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "612bb7ab5cd7aed42d32b96cfe3cacc084cf510a5a7fbc038714eefbd1f605f0",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "f9caa91a04983bf6535d2f169d43cad1552a87bd4001418fab92c720480e73b2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:50:00Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_rust2_p02-int-bits.go": "92354d74a4c81eb636e7530bef7ada1e100f10df3223c6ea25c9858b9bf9e6e4",
+    "internal/codegen/rust2/runtime/slot_p02-int-bits.rs": "741f38712ff8598f799b3c1bf5efebf0d5abe056b1e8bd2376ceea1685f1c0dc",
+    "internal/codegen/rust2/slot_p02-int-bits.go": "69ca43fda91a7794ca3d3fc4675b0377c7cee1288f994c328169b6e6ce2a43e3",
+    "internal/codegen/rust2/slot_p02-int-bits_test.go": "9a224c7dc1eaeb899954e2ab837ce9b303cbe999128a5ac07f89c70964e363e5"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/rust2/runtime/slot_p02-int-bits.rs",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 8.8,
+  "verdict": {
+    "card": "rust2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 6,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Rust2_P02IntBits\n=== PAUSE TestSlot_Rust2_P02IntBits\n=== RUN   TestSlot_Rust2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Rust2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Rust2_P02IntBits\n=== CONT  TestSlot_Rust2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Rust2_P02IntBitsNegativeControl (0.11s)\n--- PASS: TestSlot_Rust2_P02IntBits (0.14s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.146s\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\n{\"card\": \"rust2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

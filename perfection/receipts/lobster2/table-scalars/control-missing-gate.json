@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "lobster2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "f152e48c50fdca4faca048dc5071c352a5d3676b97003e5ebb419b9c6616a2bd",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "a4c1ae136a83bc79d2ea70cee268897c5d678fa8deeb7f0262bf402e576a26ee",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:34:23Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_lobster2_t01-table-scalars.go": "ffdd7ae8c928761d4a184998ac4a96a43580a2624b374047993d61a9b697aca7",
+    "internal/codegen/lobster2/runtime/slot_t01-table-scalars.lobster": "17a2e8e467604727dbed9e9c59220551879597bcc743522b161b4790ccd55ffd",
+    "internal/codegen/lobster2/slot_t01-table-scalars.go": "6d936fe61e27d5806f9c0ae9f5427fdbc7460b9c9ab659702aeb4a109aea21ea",
+    "internal/codegen/lobster2/slot_t01-table-scalars_test.go": "f1613b7e2a333b121603fdfb39f36842679ba46bc121d0d356d0202f4cde69e5"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/lobster2/slot_t01-table-scalars_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Lobster2_T01TableScalarsNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 7.2,
+  "verdict": {
+    "card": "lobster2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 3,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Lobster2_T01TableScalarsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lobster2_T01TableScalars\n=== PAUSE TestSlot_Lobster2_T01TableScalars\n=== CONT  TestSlot_Lobster2_T01TableScalars\n--- PASS: TestSlot_Lobster2_T01TableScalars (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.014s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Lobster2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

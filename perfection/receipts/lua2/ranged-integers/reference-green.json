@@ -1,0 +1,50 @@
+{
+  "receipt": "reference-green",
+  "card": "lua2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "de5aceadd85e75cc384fda13f55d0a163aed734878bf12d3a0fcc24d373e67f5",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "12a5e4112c3310bc8a74900b082da14db1280c89ac49daa05da3c275c18d93de",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:36:15Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_lua2_p03-ranged-int.go": "496c0c4f083ba37a6214f07bacee8c00ffb396fe12fff55ef08b211094c16ea6",
+    "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua": "c41123c73f7a68cbf0b8bdb78b3552d2fa658063dec236ae4f307ca4bc029ac0",
+    "internal/codegen/lua2/slot_p03-ranged-int.go": "029030fc214b0c24bfb3d7d0234e20406590680ff4628c0858875c0151d5eb02",
+    "internal/codegen/lua2/slot_p03-ranged-int_test.go": "612bcdf5d7d58229e8794571256a28a26fda87e3682797302fcbce3ba0811820"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 8.9,
+  "verdict": {
+    "card": "lua2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lua2_P03RangedInt\n=== PAUSE TestSlot_Lua2_P03RangedInt\n=== RUN   TestSlot_Lua2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Lua2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Lua2_P03RangedInt\n=== CONT  TestSlot_Lua2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Lua2_P03RangedInt (0.00s)\n--- PASS: TestSlot_Lua2_P03RangedIntNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.005s\nREFEREE_VERDICT=green\n{\"card\": \"lua2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

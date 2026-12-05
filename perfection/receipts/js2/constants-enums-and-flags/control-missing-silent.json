@@ -6,13 +6,13 @@
   "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
   "brief_sha256": "009fc0223c9093e656b97f8858a29221016127ac6447f5052b619b6a9fe7de97",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "12c7ca28b2f96cc6a774e11a8f6dcae66740022c915bbe8a633b13863d34ee32",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:28:58Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:20:51Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose js2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p01-const-enum-flags",
   "submitted": {
@@ -22,12 +22,13 @@
     "internal/codegen/js2/slot_p01-const-enum-flags_test.go": "978f0f52bd353d2b3e47a4e2d335c35010b4094bbb96a7aee0fa8ff51d43fde5"
   },
   "control": "exit0",
+  "transform": "exit0",
   "edited_file": "internal/codegen/js2/runtime/slot_p01-const-enum-flags.mjs",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold",
-  "matches_bar": false,
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 15 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
   "exit": 1,
-  "seconds": 17.2,
+  "seconds": 12.9,
   "verdict": {
     "card": "js2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -35,59 +36,59 @@
     "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
     "gate_exit": 0,
     "gate": "pass",
-    "referee": "red",
+    "referee": "hold",
     "cases": 16,
-    "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 15 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       },
       {
         "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
       }
     ],
     "named_cases": 16,
     "build": null
   },
-  "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Js2_P01ConstEnumFlags\n=== PAUSE TestSlot_Js2_P01ConstEnumFlags\n=== RUN   TestSlot_Js2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Js2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Js2_P01ConstEnumFlags\n=== CONT  TestSlot_Js2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Js2_P01ConstEnumFlagsNegativeControl (0.03s)\n--- PASS: TestSlot_Js2_P01ConstEnumFlags (0.05s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.053s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"js2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Js2_P01ConstEnumFlags\n=== PAUSE TestSlot_Js2_P01ConstEnumFlags\n=== RUN   TestSlot_Js2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Js2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Js2_P01ConstEnumFlags\n=== CONT  TestSlot_Js2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Js2_P01ConstEnumFlagsNegativeControl (0.02s)\n--- PASS: TestSlot_Js2_P01ConstEnumFlags (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.035s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 15 more printed no record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\ncase-0012: exit=90 missing-output: the driver exited 0 with no record\ncase-0013: exit=90 missing-output: the driver exited 0 with no record\ncase-0014: exit=90 missing-output: the driver exited 0 with no record\ncase-0015: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"js2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 15 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

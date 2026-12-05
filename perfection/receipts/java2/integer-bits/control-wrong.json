@@ -6,13 +6,13 @@
   "base": "70fdd43492804abd52db2d1023b802ead400d023",
   "brief_sha256": "8151c4901a1f7a7cdf1cefeb0fb28c263aa3d71c77a4308501b33dab31a9b4c6",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "facb2a9ba830ab92364f6dfb563a49d5a97d496728b86850f3c267880b857bfc",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:26:26Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:16:58Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose java2/integer-bits <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p02-int-bits",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "gate test failure: --- FAIL: TestSlot_Java2_P02IntBits",
-      "seconds": 16.0
+      "seconds": 10.6
     },
     {
       "file": "internal/codegen/java2/runtime/slot_p02-int-bits.java",
@@ -66,13 +66,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0003",
       "cause": "gate test failure: --- FAIL: TestSlot_Java2_P02IntBits",
-      "seconds": 16.3
+      "seconds": 11.9
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 16.3,
+  "seconds": 11.9,
   "verdict": {
     "card": "java2/integer-bits",
     "slot": "p02-int-bits",
@@ -84,7 +84,7 @@
     "cases": 6,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Java2_P02IntBits",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -98,7 +98,7 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Java2_P02IntBits\n=== PAUSE TestSlot_Java2_P02IntBits\n=== RUN   TestSlot_Java2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Java2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Java2_P02IntBits\n=== CONT  TestSlot_Java2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Java2_P02IntBitsNegativeControl (1.58s)\n=== NAME  TestSlot_Java2_P02IntBits\n    slot_p02-int-bits_test.go:282: nonzero padding decode status \"0\", want \"4\"\n--- FAIL: TestSlot_Java2_P02IntBits (4.60s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t4.602s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"java2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_P02IntBits\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Java2_P02IntBits\n=== PAUSE TestSlot_Java2_P02IntBits\n=== RUN   TestSlot_Java2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Java2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Java2_P02IntBits\n=== CONT  TestSlot_Java2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Java2_P02IntBitsNegativeControl (1.15s)\n=== NAME  TestSlot_Java2_P02IntBits\n    slot_p02-int-bits_test.go:282: nonzero padding decode status \"0\", want \"4\"\n--- FAIL: TestSlot_Java2_P02IntBits (3.54s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t3.543s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"java2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_P02IntBits\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

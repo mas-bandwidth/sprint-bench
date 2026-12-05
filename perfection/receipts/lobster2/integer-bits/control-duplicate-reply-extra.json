@@ -1,0 +1,84 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "lobster2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9c5fe3a4cec69a3c457494264acc8228543ae0c4e6b6b1475db849c375f2bd47",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:31:14Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_lobster2_p02-int-bits.go": "0003944aa5fa7d3e05a26eb10499dd7edda373979615519475bb360838d02848",
+    "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster": "a1104c9d214b83fc1d0de089e3be468b1147e69ce963096e5f445bcdeb2325c4",
+    "internal/codegen/lobster2/slot_p02-int-bits.go": "4f584911443a3c36d96fce17105bff198e4dc7e327b32d086d75785023ea36cc",
+    "internal/codegen/lobster2/slot_p02-int-bits_test.go": "c4a9cca90c8a41e275b6104ce5224dcecb060d0413de21072236a1a48cf998d8"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
+  "observed": "verdict fail, gate fail, referee red (build: case-0000 exit=missing build failed; case not run); cause: gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits, TestSlot_Lobster2_P02IntBitsNegativeControl",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 5.9,
+  "verdict": {
+    "card": "lobster2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits, TestSlot_Lobster2_P02IntBitsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0003",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0004",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 6,
+    "build": "1"
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P02IntBits\n    slot_p02-int-bits_test.go:43: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p02-int-bits.lobster(130): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p02-int-bits.lobster(130): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p02-int-bits.lobster(131): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P02IntBits (0.00s)\n=== RUN   TestSlot_Lobster2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:200: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        slot_p02-int-bits.lobster(130): error: illegal token: '\\'\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:           ^^\n        slot_p02-int-bits.lobster(130): error: `string interpolation end` expected, found `de-indentation`\n        in:     print \"{\\\"ok\\\":true,\\\"value\\\":\\\"prove-extra\\\"}\"\n        at:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        slot_p02-int-bits.lobster(131): error: unmatched 'string interpolation start' at end of file\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.014s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"lobster2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits, TestSlot_Lobster2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

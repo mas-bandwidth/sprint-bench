@@ -6,13 +6,13 @@
   "base": "70fdd43492804abd52db2d1023b802ead400d023",
   "brief_sha256": "e12453e4c245794b73f28af2a1486c19bb94b6a0af1c9c5da06ebc4c9fdf244d",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "c11be0d9d325da3b03354e67dfc6bf9799ccf98616b0a9936d2cf516d3c0b807",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:33:02Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:24:57Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose java2/strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p06-strings-bytes",
   "submitted": {
@@ -22,12 +22,13 @@
     "internal/codegen/java2/slot_p06-strings-bytes_test.go": "be19dbe4890c41659b5f71f4797b0c2f518963c54420541281464df64bffe9f8"
   },
   "control": "extra",
+  "transform": "extra",
   "edited_file": "internal/codegen/java2/runtime/slot_p06-strings-bytes.java",
   "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold",
-  "matches_bar": false,
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
   "exit": 1,
-  "seconds": 12.6,
+  "seconds": 10.4,
   "verdict": {
     "card": "java2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -39,7 +40,7 @@
     "cases": 19,
     "verdict": "fail",
     "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -88,6 +89,6 @@
     "build": null
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Java2_P06StringsBytes\n=== PAUSE TestSlot_Java2_P06StringsBytes\n=== RUN   TestSlot_Java2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Java2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Java2_P06StringsBytes\n=== CONT  TestSlot_Java2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Java2_P06StringsBytesNegativeControl (0.68s)\n--- PASS: TestSlot_Java2_P06StringsBytes (0.73s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.731s\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\n{\"card\": \"java2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Java2_P06StringsBytes\n=== PAUSE TestSlot_Java2_P06StringsBytes\n=== RUN   TestSlot_Java2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Java2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Java2_P06StringsBytes\n=== CONT  TestSlot_Java2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Java2_P06StringsBytes (0.54s)\n--- PASS: TestSlot_Java2_P06StringsBytesNegativeControl (0.55s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.550s\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\n{\"card\": \"java2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

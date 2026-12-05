@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "moo2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "0a79da3472818999d23ce7a8305f92a457e5327a93edbbb9609a3998913488f6",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "f556ee07d971bf474f5f9bd118d963be064a51458779fd25727c477d5c427320",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:44:43Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose moo2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_moo2_p04-floats-compressed.go": "9491af95923244cba8abc164e1db7e5b168262d2e6c500f252863660d8c7d503",
+    "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo": "dee87d249435f31815f90b497fc237bfde18f9758feba11e077cd9f9edc95833",
+    "internal/codegen/moo2/slot_p04-floats-compressed.go": "189beceb53e813e0098093ac35a108bddf9418f5a76d417549ee0f4fe55600f4",
+    "internal/codegen/moo2/slot_p04-floats-compressed_test.go": "c62bf11b52009a103f1c982734f5fd7756ab0325e860ffb5542aaf0a885e4f5c"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/moo2/slot_p04-floats-compressed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Moo2_P04FloatsCompressedNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 10.4,
+  "verdict": {
+    "card": "moo2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Moo2_P04FloatsCompressedNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Moo2_P04FloatsCompressed\n=== PAUSE TestSlot_Moo2_P04FloatsCompressed\n=== CONT  TestSlot_Moo2_P04FloatsCompressed\n--- PASS: TestSlot_Moo2_P04FloatsCompressed (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.017s\nREFEREE_VERDICT=green\n{\"card\": \"moo2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Moo2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

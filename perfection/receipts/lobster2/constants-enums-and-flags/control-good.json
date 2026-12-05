@@ -6,13 +6,13 @@
   "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
   "brief_sha256": "d1074093b3b3dbafdf1706634f8188c800a906d4b29162f821c1dd414c55cfc3",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "ea442349e6a9f2968e93f6a58f9ec2051c422fccb4f063fac8481b5e21017b25",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:33:59Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:29:14Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose lobster2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p01-const-enum-flags",
   "submitted": {
@@ -25,7 +25,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 16.3,
+  "seconds": 12.2,
   "verdict": {
     "card": "lobster2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -37,7 +37,7 @@
     "cases": 16,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,7 +45,7 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P01ConstEnumFlags\n=== PAUSE TestSlot_Lobster2_P01ConstEnumFlags\n=== RUN   TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Lobster2_P01ConstEnumFlags\n=== CONT  TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P01ConstEnumFlags (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.013s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P01ConstEnumFlags\n=== PAUSE TestSlot_Lobster2_P01ConstEnumFlags\n=== RUN   TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Lobster2_P01ConstEnumFlags\n=== CONT  TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Lobster2_P01ConstEnumFlags (0.01s)\n--- PASS: TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.016s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "reference-green"
 }

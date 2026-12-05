@@ -6,13 +6,13 @@
   "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
   "brief_sha256": "03e15ab5a4eeb5e79bec49a15da7d52e27643fe42096ec35fc1ba31f0a0f8e74",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "63c62d5ed38e4078725217486fbdfce5846bdf24ddcdffc73252c3069e40aeec",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:30:23Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:22:21Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose js2/floats-and-compressed-floats <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p04-floats-compressed",
   "submitted": {
@@ -25,7 +25,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 14.6,
+  "seconds": 10.7,
   "verdict": {
     "card": "js2/floats-and-compressed-floats",
     "slot": "p04-floats-compressed",
@@ -37,7 +37,7 @@
     "cases": 20,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,7 +45,7 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P04FloatsCompressed\n--- PASS: TestSlot_Js2_P04FloatsCompressed (0.06s)\n=== RUN   TestSlot_Js2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Js2_P04FloatsCompressedNegativeControl (0.05s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.106s\nREFEREE_VERDICT=green\n{\"card\": \"js2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Js2_P04FloatsCompressed\n--- PASS: TestSlot_Js2_P04FloatsCompressed (0.02s)\n=== RUN   TestSlot_Js2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Js2_P04FloatsCompressedNegativeControl (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.052s\nREFEREE_VERDICT=green\n{\"card\": \"js2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "reference-green"
 }

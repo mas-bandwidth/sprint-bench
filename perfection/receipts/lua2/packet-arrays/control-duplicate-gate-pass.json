@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "lua2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "e18f3ed6f511dab7d2c838c9aaade567e6799d54c21fcb764ef1c09826e997a6",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "a6ff972a0e344199e49c94a1c0f38cedda717b1abafab22ece62c4459f3cac41",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:39:45Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_lua2_p07-packet-arrays.go": "827c7d757c58f88e5f03a14be197a45aa8c30618bbc9b3ee98c94485ea20126e",
+    "internal/codegen/lua2/runtime/slot_p07-packet-arrays.lua": "2d68f4d63c15419aa9aefa9fcb4e5f60664e59f80df8217813290c737087028c",
+    "internal/codegen/lua2/slot_p07-packet-arrays.go": "baca4896c4b44ea2f4a86cc1928bcb2c78eca13cd5e0df85b9987edd723ae334",
+    "internal/codegen/lua2/slot_p07-packet-arrays_test.go": "0528ca40ac50bf3e169e34928485b66a217f31ec1eaa01b9f01df2ac06b70b58"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/lua2/slot_p07-packet-arrays_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Lua2_P07PacketArrays has 2 terminal results",
+  "bar_asks": "hold (terminal results)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 14.6,
+  "verdict": {
+    "card": "lua2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 21,
+    "verdict": "hold",
+    "cause": "TestSlot_Lua2_P07PacketArrays has 2 terminal results",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lua2_P07PacketArrays\n--- PASS: TestSlot_Lua2_P07PacketArrays (0.00s)\n=== PAUSE TestSlot_Lua2_P07PacketArrays\n=== RUN   TestSlot_Lua2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Lua2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Lua2_P07PacketArrays\n=== CONT  TestSlot_Lua2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Lua2_P07PacketArraysNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P07PacketArrays (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.006s\nREFEREE_VERDICT=green\n{\"card\": \"lua2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"hold\", \"cause\": \"TestSlot_Lua2_P07PacketArrays has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

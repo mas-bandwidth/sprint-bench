@@ -1,0 +1,116 @@
+{
+  "receipt": "mutant-red",
+  "card": "lobster2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "2352271980962bc6fc40db3b3a1f33832c7fd48bd1549fb539c87d3fd1c6bddf",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:33:24Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_lobster2_p05-int128-fixed.go": "7310b8b37984a33895222953b50d1b452f2c9dabd034a9d120c1f4bc53e3370f",
+    "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster": "b77e553340649f1209d4f963a064cf970238237110a14f79e46d20092b176782",
+    "internal/codegen/lobster2/slot_p05-int128-fixed.go": "6f62b7498b2e9bd0daa17a91847d99766880b40f9dbc73bd05149ec8068452b2",
+    "internal/codegen/lobster2/slot_p05-int128-fixed_test.go": "4d08978a0e980f173986518ac54eae7f163a157bc6ef85b0caca44650221fdde"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster",
+    "op": "flip-comparison",
+    "line": 20,
+    "diff": "line 20: while i >= 0: -> while i > 0:",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 20,
+      "before": "while i >= 0:",
+      "after": "while i > 0:",
+      "start": 12,
+      "old": ">=",
+      "new": ">"
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"value_out_of_range\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"integer\": \"5121\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"integer\":\"5121\"}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster",
+      "op": "flip-comparison",
+      "diff": "line 20: while i >= 0: -> while i > 0:",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed",
+      "seconds": 19.7
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 19.7,
+  "verdict": {
+    "card": "lobster2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"value_out_of_range\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"integer\": \"5121\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"integer\":\"5121\"}}"
+      },
+      {
+        "case": "case-0010",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"2c3c0700000000000000000000000080\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"bytes\":\"2c3c0700000000000000000000000080\"}}"
+      },
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"value_out_of_range\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"integer\": \"85070591730234615865843651857942448669\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"integer\":\"85070591730234615865843651857942448669\"}}"
+      },
+      {
+        "case": "case-0017",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 15, \"bytes\": \"ff7f\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":15,\"bytes\":\"ff7f\"}}"
+      },
+      {
+        "case": "case-0021",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 63, \"bytes\": \"01000048ffffff7f\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":63,\"bytes\":\"01000048ffffff7f\"}}"
+      },
+      {
+        "case": "case-0026",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 0, \"bytes\": \"\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":0,\"bytes\":\"\"}}"
+      }
+    ],
+    "named_cases": 6,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P05Int128Fixed\n=== PAUSE TestSlot_Lobster2_P05Int128Fixed\n=== RUN   TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Lobster2_P05Int128Fixed\n=== CONT  TestSlot_Lobster2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Lobster2_P05Int128FixedNegativeControl (0.01s)\n=== NAME  TestSlot_Lobster2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:81: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        case 0 degenerate-range-zero-bits decode ok 1267650600228229401496703205383 0\n        case 0 degenerate-range-zero-bits encode ok - 0\n        case 1 int128-degenerate-range-negative decode ok -1267650600228229401496703205376 0\n        case 1 int128-degenerate-range-negative encode ok - 0\n        case 2 int128-narrow-range-matches-int64 decode ok 5 3\n        case 2 int128-narrow-range-matches-int64 encode ok 05 3\n        case 3 int128-64-bit-span-matches-int64 decode ok 0 64\n        case 3 int128-64-bit-span-matches-int64 encode ok 0000000000000080 64\n        case 4 int128-72-bit-span-three-groups decode ok -81985529216486895 72\n        case 4 int128-72-bit-span-three-groups encode ok 1132547698badcfe3f 72\n        case 5 int128-72-bit-span-accepts-its-minimum decode ok -1180591620717411303424 72\n        case 5 int128-72-bit-span-accepts-its-minimum encode ok 000000000000000000 72\n        case 6 int128-72-bit-span-accepts-offset-equal-to-the-span decode ok 1180591620717411303424 72\n        case 6 int128-72-bit-span-accepts-offset-equal-to-the-span encode ok 000000000000000080 72\n        case 7 int128-72-bit-span-refuse-offset-one-past-the-span decode ok\n        VM error (main.lobster:141): assertion failed: d_st == 4[main.lobster:141]\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P05Int128Fixed (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.030s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"value_out_of_range\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"integer\": \"5121\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"integer\":\"5121\"}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"2c3c0700000000000000000000000080\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"bytes\":\"2c3c0700000000000000000000000080\"}}\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"value_out_of_range\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"integer\": \"85070591730234615865843651857942448669\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"integer\":\"85070591730234615865843651857942448669\"}}\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 15, \"bytes\": \"ff7f\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":15,\"bytes\":\"ff7f\"}}\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 63, \"bytes\": \"01000048ffffff7f\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":63,\"bytes\":\"01000048ffffff7f\"}}\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 0, \"bytes\": \"\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":0,\"bytes\":\"\"}}\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\n{\"card\": \"lobster2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

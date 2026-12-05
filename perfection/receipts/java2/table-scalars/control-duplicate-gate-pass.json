@@ -6,13 +6,13 @@
   "base": "70fdd43492804abd52db2d1023b802ead400d023",
   "brief_sha256": "be6e609412c9c826395db7c861b07128329860b0a49143bab7dd6488fade7020",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "061e5bf2ede26e1738d2c8b5a05cb1d41b79d8f04248c075a13549fe3ae55506",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:30:33Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:21:34Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose java2/table-scalars <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_t01-table-scalars",
   "submitted": {
@@ -25,10 +25,10 @@
   "applied_to": "the reference",
   "edited_file": "internal/codegen/java2/slot_t01-table-scalars_test.go",
   "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Java2_T01TableScalars has 2 terminal results",
-  "bar_asks": "hold",
+  "bar_asks": "hold (terminal results)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 11.8,
+  "seconds": 8.6,
   "verdict": {
     "card": "java2/table-scalars",
     "slot": "t01-table-scalars",
@@ -40,7 +40,7 @@
     "cases": 3,
     "verdict": "hold",
     "cause": "TestSlot_Java2_T01TableScalars has 2 terminal results",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Java2_T01TableScalars\n--- PASS: TestSlot_Java2_T01TableScalars (0.00s)\n=== PAUSE TestSlot_Java2_T01TableScalars\n=== RUN   TestSlot_Java2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Java2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Java2_T01TableScalars\n=== CONT  TestSlot_Java2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Java2_T01TableScalarsNegativeControl (1.02s)\n--- PASS: TestSlot_Java2_T01TableScalars (1.55s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t1.557s\nREFEREE_VERDICT=green\n{\"card\": \"java2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"TestSlot_Java2_T01TableScalars has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Java2_T01TableScalars\n--- PASS: TestSlot_Java2_T01TableScalars (0.00s)\n=== PAUSE TestSlot_Java2_T01TableScalars\n=== RUN   TestSlot_Java2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Java2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Java2_T01TableScalars\n=== CONT  TestSlot_Java2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Java2_T01TableScalarsNegativeControl (0.72s)\n--- PASS: TestSlot_Java2_T01TableScalars (1.17s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t1.177s\nREFEREE_VERDICT=green\n{\"card\": \"java2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"TestSlot_Java2_T01TableScalars has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

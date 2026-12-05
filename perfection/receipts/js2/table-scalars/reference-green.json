@@ -6,13 +6,13 @@
   "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
   "brief_sha256": "de79e1314005707a16f7417b0882ae853215159deb7129e6d29e856497b26eda",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "4cefba16baa0e6ff831da2906f479171e564cfc3e889187942943cce6c982474",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:32:18Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:25:50Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose js2/table-scalars <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_t01-table-scalars",
   "submitted": {
@@ -25,7 +25,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 7.4,
+  "seconds": 5.9,
   "verdict": {
     "card": "js2/table-scalars",
     "slot": "t01-table-scalars",
@@ -37,7 +37,7 @@
     "cases": 3,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,6 +45,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_T01TableScalars\n=== PAUSE TestSlot_Js2_T01TableScalars\n=== RUN   TestSlot_Js2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Js2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Js2_T01TableScalars\n=== CONT  TestSlot_Js2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Js2_T01TableScalars (0.03s)\n--- PASS: TestSlot_Js2_T01TableScalarsNegativeControl (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.031s\nREFEREE_VERDICT=green\n{\"card\": \"js2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Js2_T01TableScalars\n=== PAUSE TestSlot_Js2_T01TableScalars\n=== RUN   TestSlot_Js2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Js2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Js2_T01TableScalars\n=== CONT  TestSlot_Js2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Js2_T01TableScalarsNegativeControl (0.02s)\n--- PASS: TestSlot_Js2_T01TableScalars (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.033s\nREFEREE_VERDICT=green\n{\"card\": \"js2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

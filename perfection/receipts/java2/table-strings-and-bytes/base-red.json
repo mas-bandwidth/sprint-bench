@@ -6,20 +6,20 @@
   "base": "70fdd43492804abd52db2d1023b802ead400d023",
   "brief_sha256": "f174d10d5cd1f084615e4f01a3bde2650e1e3fe3fcd98f14f94f53fd831f1555",
   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "empty",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:00:58Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:26:50Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose java2/table-strings-and-bytes <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 6.0,
+  "seconds": 5.6,
   "verdict": {
     "card": "java2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -31,7 +31,7 @@
     "cases": 5,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Java2_T04TableStringsBytes, TestSlot_Java2_T04TableStringsBytesNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -65,6 +65,6 @@
     "build": "1 | stderr: ...1 error"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Java2_T04TableStringsBytes\n=== PAUSE TestSlot_Java2_T04TableStringsBytes\n=== RUN   TestSlot_Java2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Java2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Java2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:11: unimplemented: java2-t04-table-strings-bytes\n--- FAIL: TestSlot_Java2_T04TableStringsBytes (0.00s)\n=== CONT  TestSlot_Java2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:18: unimplemented: java2-t04-table-strings-bytes\n--- FAIL: TestSlot_Java2_T04TableStringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...1 error\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\nbuild exited 1:\nDriver.java:16: error: cannot find symbol\n        String reply = T04.run(args);\n                       ^\n  symbol:   variable T04\n  location: class Driver\n1 error\n\n{\"card\": \"java2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_T04TableStringsBytes, TestSlot_Java2_T04TableStringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Java2_T04TableStringsBytes\n=== PAUSE TestSlot_Java2_T04TableStringsBytes\n=== RUN   TestSlot_Java2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Java2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Java2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:11: unimplemented: java2-t04-table-strings-bytes\n--- FAIL: TestSlot_Java2_T04TableStringsBytes (0.00s)\n=== CONT  TestSlot_Java2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:18: unimplemented: java2-t04-table-strings-bytes\n--- FAIL: TestSlot_Java2_T04TableStringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.002s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...1 error\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\nbuild exited 1:\nDriver.java:16: error: cannot find symbol\n        String reply = T04.run(args);\n                       ^\n  symbol:   variable T04\n  location: class Driver\n1 error\n\n{\"card\": \"java2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_T04TableStringsBytes, TestSlot_Java2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": ""
 }

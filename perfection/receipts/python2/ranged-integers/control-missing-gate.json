@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "python2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "5bde4d90954f715bd1cd372c56d8fa6b3d2723212490e715f8bada8293ae5495",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "aab2edfdad962c9907d943f76736d09d70df06fa5adfeed11c2967e48139c6d2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:49:03Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_python2_p03-ranged-int.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_p03-ranged-int.py": "c404d3312cff6e417759e57f4540a65916bfe663bef323de37d0e4bdd1406909",
+    "internal/codegen/python2/slot_p03-ranged-int.go": "ec5c0f8227a6fb0bc4acd9c9f312374fe6120a3fe5eee2976458e702b2ca96cb",
+    "internal/codegen/python2/slot_p03-ranged-int_test.go": "112b78e51fa1096d2062bb0e83ac3770455fa903c4f8b67db98d02a9d074d079"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/python2/slot_p03-ranged-int_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Python2_P03RangedIntNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 9.1,
+  "verdict": {
+    "card": "python2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Python2_P03RangedIntNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Python2_P03RangedInt\n=== PAUSE TestSlot_Python2_P03RangedInt\n=== CONT  TestSlot_Python2_P03RangedInt\n--- PASS: TestSlot_Python2_P03RangedInt (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.019s\nREFEREE_VERDICT=green\n{\"card\": \"python2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Python2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

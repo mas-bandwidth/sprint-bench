@@ -6,26 +6,26 @@
   "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
   "brief_sha256": "cd976b245bbd7f4ee331f2455aecb5f999fcd707b9910b84893c610fc7fa3805",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
-  "reference_sha256": "70aedadb90fae00600e052c0fec67da7ac3dd393bbe708d71251fa23b31bb26b",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "156bf0335098c84fe1cc15913caf55c51eb6dd1c67bbf374e62f83c0e1687809",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:05:12Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:42:14Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose moo2/strings-and-bytes <solution>",
-  "reference_source": "stock-dsflash.json.jsonl /home/nova/perfect-100/keep/stock-dsflash/moo2_p06-strings-bytes",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p06-strings-bytes",
   "submitted": {
-    "compiler/carries_moo2_p06-strings-bytes.go": "920e39c8c03bbb30204298ce1ff825caa451e3f2d2d842d3d2c8435c2d89518c",
-    "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo": "1b7f63fa925348ca11ddb39ef8d664075e34e363fe3149e26928033e76fd6073",
-    "internal/codegen/moo2/slot_p06-strings-bytes.go": "104b352ba509007c81f935e031d12a4b4f18251167832375e3c7d8cd48b9d477",
-    "internal/codegen/moo2/slot_p06-strings-bytes_test.go": "37a168534b81d699460fae585a16b99ba514a773224f77067c9ea3f638a96641"
+    "compiler/carries_moo2_p06-strings-bytes.go": "f05a7d9b25d12d9a671c891c16ad27e9b64b044e187fa16346697a5e14b26dde",
+    "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo": "d3bbe4a9f5e61fb40fc4fca77adec9fd17d9fd4f3b3086f334200c3b5640b68c",
+    "internal/codegen/moo2/slot_p06-strings-bytes.go": "5b496bf5564f88a3412aec3beb8ff8c8860d79bc207e845caed6abf6b9896ad5",
+    "internal/codegen/moo2/slot_p06-strings-bytes_test.go": "08c1b4246ac07fd941d972779b451aa912740ae4c3161a66e01528b262447379"
   },
   "expect": "verdict pass",
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 9.7,
+  "seconds": 10.3,
   "verdict": {
     "card": "moo2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -37,7 +37,7 @@
     "cases": 19,
     "verdict": "pass",
     "cause": "",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [],
@@ -45,7 +45,7 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Moo2_P06StringsBytes\n--- PASS: TestSlot_Moo2_P06StringsBytes (0.01s)\n=== RUN   TestSlot_Moo2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Moo2_P06StringsBytesNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.014s\nREFEREE_VERDICT=green\n{\"card\": \"moo2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Moo2_P06StringsBytes\n=== PAUSE TestSlot_Moo2_P06StringsBytes\n=== RUN   TestSlot_Moo2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Moo2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Moo2_P06StringsBytes\n=== CONT  TestSlot_Moo2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Moo2_P06StringsBytesNegativeControl (0.01s)\n--- PASS: TestSlot_Moo2_P06StringsBytes (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.014s\nREFEREE_VERDICT=green\n{\"card\": \"moo2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "reference-green"
 }

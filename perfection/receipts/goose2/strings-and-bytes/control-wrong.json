@@ -6,13 +6,13 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "2ff67ec867c3ac7a4d4eee1c58e29070655b61d6ecf062365547c21a8c406243",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
   "reference_sha256": "f583feea81bc67ff0c3abe9f0aa1f9b920876b2e988ad22ce841bf16d89d2cd8",
-  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:25:23Z",
-  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "utc": "2026-12-05T03:15:08Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
   "command": "./run.sh --diagnose goose2/strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p06-strings-bytes",
   "submitted": {
@@ -54,7 +54,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "",
-      "seconds": 15.7
+      "seconds": 11.5
     },
     {
       "file": "internal/codegen/goose2/runtime/slot_p06-strings-bytes.goose",
@@ -66,13 +66,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl",
-      "seconds": 16.6
+      "seconds": 11.6
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 16.6,
+  "seconds": 11.6,
   "verdict": {
     "card": "goose2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -84,7 +84,7 @@
     "cases": 19,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
   },
   "referee_cases": {
     "cases": [
@@ -123,7 +123,7 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Goose2_P06StringsBytes\n=== PAUSE TestSlot_Goose2_P06StringsBytes\n=== RUN   TestSlot_Goose2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_P06StringsBytes\n=== CONT  TestSlot_Goose2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:420: output missing \"neg 6\":\n        neg 3\n--- FAIL: TestSlot_Goose2_P06StringsBytesNegativeControl (0.02s)\n=== NAME  TestSlot_Goose2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:305: chat: status = 3, want 0\n--- FAIL: TestSlot_Goose2_P06StringsBytes (0.07s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.075s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\n{\"card\": \"goose2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P06StringsBytes\n=== PAUSE TestSlot_Goose2_P06StringsBytes\n=== RUN   TestSlot_Goose2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Goose2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Goose2_P06StringsBytes\n=== CONT  TestSlot_Goose2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:420: output missing \"neg 6\":\n        neg 3\n--- FAIL: TestSlot_Goose2_P06StringsBytesNegativeControl (0.01s)\n=== NAME  TestSlot_Goose2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:305: chat: status = 3, want 0\n--- FAIL: TestSlot_Goose2_P06StringsBytes (0.07s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.072s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 102 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 15 inlined, 0 base case(s), 6 folded, 3 propagated, 0 tail loop(s), 0 reassociated bce: elided 38/49 index and 5/7 slice checks\n{\"card\": \"goose2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P06StringsBytes, TestSlot_Goose2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

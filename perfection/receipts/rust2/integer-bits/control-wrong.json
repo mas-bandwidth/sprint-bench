@@ -1,0 +1,104 @@
+{
+  "receipt": "control-wrong",
+  "card": "rust2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "612bb7ab5cd7aed42d32b96cfe3cacc084cf510a5a7fbc038714eefbd1f605f0",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "f9caa91a04983bf6535d2f169d43cad1552a87bd4001418fab92c720480e73b2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:49:43Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_rust2_p02-int-bits.go": "92354d74a4c81eb636e7530bef7ada1e100f10df3223c6ea25c9858b9bf9e6e4",
+    "internal/codegen/rust2/runtime/slot_p02-int-bits.rs": "dd0f075717cf22561c94c1d2fabe38906bd611fb6f99ec56de3090b2d54bba76",
+    "internal/codegen/rust2/slot_p02-int-bits.go": "69ca43fda91a7794ca3d3fc4675b0377c7cee1288f994c328169b6e6ce2a43e3",
+    "internal/codegen/rust2/slot_p02-int-bits_test.go": "9a224c7dc1eaeb899954e2ab837ce9b303cbe999128a5ac07f89c70964e363e5"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/rust2/runtime/slot_p02-int-bits.rs",
+    "op": "flip-equality",
+    "line": 41,
+    "diff": "line 41: if (value >> i) & 1 != 0 { -> if (value >> i) & 1 == 0 {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 41,
+      "before": "if (value >> i) & 1 != 0 {",
+      "after": "if (value >> i) & 1 == 0 {",
+      "start": 32,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": true, \"value\": {\"bytes\": \"aaec3075b961ea72fb43c850d941044985fc3d7ebefe3e7fbf03\", \"bits\": 202}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"aaec3075b961ea72fb43c850d941044985fc3d7ebefe3e7fbf03\",\"bits\":202}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/rust2/runtime/slot_p02-int-bits.rs",
+      "op": "flip-comparison",
+      "diff": "line 38: if byte >= self.data.len() { -> if byte > self.data.len() {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P02IntBits",
+      "seconds": 8.0
+    },
+    {
+      "file": "internal/codegen/rust2/runtime/slot_p02-int-bits.rs",
+      "op": "flip-equality",
+      "diff": "line 41: if (value >> i) & 1 != 0 { -> if (value >> i) & 1 == 0 {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P02IntBits",
+      "seconds": 8.7
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 8.7,
+  "verdict": {
+    "card": "rust2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P02IntBits",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": true, \"value\": {\"bytes\": \"aaec3075b961ea72fb43c850d941044985fc3d7ebefe3e7fbf03\", \"bits\": 202}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"aaec3075b961ea72fb43c850d941044985fc3d7ebefe3e7fbf03\",\"bits\":202}}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Rust2_P02IntBits\n=== PAUSE TestSlot_Rust2_P02IntBits\n=== RUN   TestSlot_Rust2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Rust2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Rust2_P02IntBits\n=== CONT  TestSlot_Rust2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Rust2_P02IntBitsNegativeControl (0.11s)\n=== NAME  TestSlot_Rust2_P02IntBits\n    slot_p02-int-bits_test.go:152: rust2 foundation binary failed: exit status 101\n        \n        running 4 tests\n        test bench_bits_decode_encode ... FAILED\n        test probebits_decode_encode ... FAILED\n        test refusals ... ok\n        test signed_and_bool ... FAILED\n        \n        failures:\n        \n        ---- bench_bits_decode_encode stdout ----\n        \n        thread 'bench_bits_decode_encode' (3261) panicked at /tmp/TestSlot_Rust2_P02IntBits1021065195/001/slot_p02_int_bits.rs:53:5:\n        assertion `left == right` failed\n          left: [158, 59, 134, 151, 210, 22, 68, 144, 84, 200, 255, 212, 211, 181, 154, 120, 86, 52, 18, 0]\n         right: [97, 196, 121, 104, 45, 233, 187, 111, 171, 55, 0, 43, 44, 74, 101, 135, 169, 203, 237, 15]\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        ---- probebits_decode_encode stdout ----\n        \n        thread 'probebits_decode_encode' (3262) panicked at /tmp/TestSlot_Rust2_P02IntBits1021065195/001/slot_p02_int_bits.rs:31:5:\n        assertion `left == right` failed\n          left: [0, 0, 0, 0, 0, 188, 55, 175, 38, 158, 21, 141, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n         right: [255, 255, 255, 255, 255, 67, 200, 80, 217, 97, 234, 114, 251, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 3]\n        \n        ---- signed_and_bool stdout ----\n        \n        thread 'signed_and_bool' (3264) panicked at /tmp/TestSlot_Rust2_P02IntBits1021065195/001/slot_p02_int_bits.rs:70:5:\n        assertion `left == right` failed\n          left: [2]\n         right: [1]\n        \n        \n        failures:\n            bench_bits_decode_encode\n            probebits_decode_encode\n            signed_and_bool\n        \n        test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_P02IntBits (0.14s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.141s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": true, \"value\": {\"bytes\": \"aaec3075b961ea72fb43c850d941044985fc3d7ebefe3e7fbf03\", \"bits\": 202}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"aaec3075b961ea72fb43c850d941044985fc3d7ebefe3e7fbf03\",\"bits\":202}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"rust2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P02IntBits\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

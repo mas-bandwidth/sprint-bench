@@ -1,0 +1,50 @@
+{
+  "receipt": "reference-green",
+  "card": "rust2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "6cfc2e07b3b4a846c7cf8818c01bb97293333b9bf9ddb15d195c131fa56ab16b",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "97b33159cdfa8b2f292022678210391aacfcc6f2ef6e6779b0579ca75e008291",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:50:50Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_rust2_p03-ranged-int.go": "98dbb32058b485d8251c28b47b183790513619880f1a0205723460bd87911dbf",
+    "internal/codegen/rust2/runtime/slot_p03-ranged-int.rs": "389d2d972608e8391fdd07ff1c283e086cd5bf027d736eb08d42fcf3db821e0c",
+    "internal/codegen/rust2/slot_p03-ranged-int.go": "f897c792d29e9e10d91526bec141f876f0622ad416d6c258176e1c873fc44422",
+    "internal/codegen/rust2/slot_p03-ranged-int_test.go": "b0d73249819311b01fae1199c57db4a70c2b41e44fa2ba11a22b96321cf6230a"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 9.6,
+  "verdict": {
+    "card": "rust2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_P03RangedInt\n=== PAUSE TestSlot_Rust2_P03RangedInt\n=== RUN   TestSlot_Rust2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Rust2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Rust2_P03RangedInt\n=== CONT  TestSlot_Rust2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Rust2_P03RangedIntNegativeControl (0.08s)\n--- PASS: TestSlot_Rust2_P03RangedInt (0.11s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.115s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

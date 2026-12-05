@@ -1,11 +1,11 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-c2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes	
-c2/constants-enums-and-flags	johnny	fix	yes	no	no	yes	yes	A: constants-enums-and-flags.md has c2_p01_run return refuse wire for constant, reserved, spare-ordinal, length and padding faults, and wire is not a conformance refusal token at BASE
-c2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
-c2/integer-bits	johnny	pass	yes	no	no	no	yes	
-c2/packet-arrays	johnny	pass	yes	no	no	no	yes	
-c2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes	
-c2/ranged-integers	johnny	pass	yes	no	no	no	yes	
-c2/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
-c2/table-scalars	johnny	pass	yes	no	no	no	yes	
-c2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+c2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes			
+c2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes		1	75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0
+c2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes			
+c2/integer-bits	johnny	pass	yes	no	no	no	yes			
+c2/packet-arrays	johnny	pass	yes	no	no	no	yes			
+c2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes			
+c2/ranged-integers	johnny	pass	yes	no	no	no	yes			
+c2/strings-and-bytes	johnny	pass	yes	no	no	no	yes			
+c2/table-scalars	johnny	pass	yes	no	no	no	yes			
+c2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			

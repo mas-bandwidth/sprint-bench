@@ -1,11 +1,11 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-lobster2/128-bit-integers-and-fixed-point	johnny	fix	yes	no	no	no	no	B: 128-bit-integers-and-fixed-point.md cites tools/line_bridge.py, which is absent at BASE.
-lobster2/constants-enums-and-flags	johnny	fix	no	no	no	yes	no	A: constants-enums-and-flags.md names the refusal token wire for malformed reads, a ledger-private name in place of the conformance corpus tokens.
-lobster2/floats-and-compressed-floats	johnny	fix	no	no	no	yes	yes	E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps.
-lobster2/integer-bits	johnny	fix	no	no	no	yes	yes	E: integer-bits.md requires past_end, nonzero_padding, trailing_data, and invalid_value, but the referee scores wire and range.
-lobster2/packet-arrays	johnny	fix	no	no	no	yes	no	B: packet-arrays.md cites tools/line_bridge.py, which is absent at BASE.
-lobster2/packet-structs-and-unions	johnny	fix	yes	no	no	no	no	B: packet-structs-and-unions.md cites tools/line_bridge.py, which is absent at BASE.
-lobster2/ranged-integers	johnny	fix	no	no	no	yes	yes	A: ranged-integers.md defines refusal tokens wire and range, ledger-private names, in place of the conformance corpus tokens.
-lobster2/strings-and-bytes	johnny	fix	no	no	no	yes	yes	E: strings-and-bytes.md requires embedded_nul and value_out_of_range, but the referee scores interior_null and length_out_of_range.
-lobster2/table-scalars	johnny	fix	yes	no	yes	no	no	B: table-scalars.md cites tools/line_bridge.py, which is absent at BASE.
-lobster2/table-strings-and-bytes	johnny	fix	yes	no	yes	no	no	B: table-strings-and-bytes.md cites tools/line_bridge.py, which is absent at BASE.
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+lobster2/128-bit-integers-and-fixed-point	johnny	fix	yes	no	no	no	no	B: tools/line_bridge.py is cited for the driver token line but is absent from the schema tree at BASE c2b8f453 (no tools/ directory), a path outside the card and the pin.	1	2352271980962bc6fc40db3b3a1f33832c7fd48bd1549fb539c87d3fd1c6bddf
+lobster2/constants-enums-and-flags	johnny	fix	no	no	no	yes	no	A: constants-enums-and-flags.md names the refusal token wire for malformed reads, a ledger-private name in place of the conformance corpus tokens.		
+lobster2/floats-and-compressed-floats	johnny	fix	no	no	no	yes	yes	E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps.		
+lobster2/integer-bits	johnny	fix	no	no	no	yes	yes	E: integer-bits.md requires past_end, nonzero_padding, trailing_data, and invalid_value, but the referee scores wire and range.		
+lobster2/packet-arrays	johnny	fix	no	no	no	yes	no	B: packet-arrays.md cites tools/line_bridge.py, which is absent at BASE.		
+lobster2/packet-structs-and-unions	johnny	fix	yes	no	no	no	no	B: packet-structs-and-unions.md cites tools/line_bridge.py, which is absent at BASE.		
+lobster2/ranged-integers	johnny	fix	no	no	no	yes	yes	A: ranged-integers.md defines refusal tokens wire and range, ledger-private names, in place of the conformance corpus tokens.		
+lobster2/strings-and-bytes	johnny	fix	no	no	no	yes	yes	E: strings-and-bytes.md requires embedded_nul and value_out_of_range, but the referee scores interior_null and length_out_of_range.		
+lobster2/table-scalars	johnny	fix	yes	no	yes	no	no	B: table-scalars.md cites tools/line_bridge.py, which is absent at BASE.		
+lobster2/table-strings-and-bytes	johnny	fix	yes	no	yes	no	no	B: table-strings-and-bytes.md cites tools/line_bridge.py, which is absent at BASE.		

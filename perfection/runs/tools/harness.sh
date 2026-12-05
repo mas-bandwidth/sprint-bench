@@ -8,7 +8,7 @@
 # only network is the key proxy (127.0.0.1:47641, an ssh reverse forward to the coordinator). It holds the sweep's token,
 # never a provider key. There is NO time limit anywhere in this script: an attempt runs until the model stops.
 #
-# Exits: 0 attempt made; 96 the wall test did not pass; 95 the attempt's model calls did not complete (no completed
+# Exits: 0 attempt made; 90 deferred to another run of the arm (no attempt); 96 the wall test did not pass; 95 the attempt's model calls did not complete (no completed
 # call, or its last call did not answer 200: an infrastructure hold, e.g. the spend cap's 402); 94 opencode reported an
 # error event (e.g. the proxy unreachable mid-attempt) or did not end on a finished step; else opencode's own exit.
 set -u
@@ -17,6 +17,11 @@ arm=${P100_ARM:?}; model=${P100_MODEL:?}
 CAND=$(pwd -P)
 card=$(cat)
 tag=$(printf '%s\n' "$card" | awk -F': ' '/^language:/{l=$2} /^slot:/{s=$2} END{print l"_"s}')
+# a card handed to another run of this arm (runs/deferred-<arm>.tags, one <language>_<slot> per line) is not attempted
+# by the arm's first run: no model call, no job directory touched; exit 90 and the table drops the row (not an attempt)
+if [ -z "${P100_RUN:-}" ] && [ -f "$P100/runs/deferred-$arm.tags" ] && grep -qx "$tag" "$P100/runs/deferred-$arm.tags"; then
+  echo "deferred: this card's attempt runs in $(cat "$P100/runs/deferred-$arm.run" 2>/dev/null)" >&2; exit 90
+fi
 LOGS="$P100/logs/$arm"; J="$P100/agents/$arm/$tag"
 mkdir -p "$LOGS"; rm -rf "$J"; mkdir -p "$J/home/.config" "$J/home/.cache" "$J/home/.state" "$J/tmp" "$J/data" && chmod 700 "$J" || exit 97
 label="$arm/$tag"

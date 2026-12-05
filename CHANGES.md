@@ -559,3 +559,7 @@ The brief and native controls cover unsigned widening of the Asset format tag an
 ### Scala table blobs revision 5
 
 The external grader now checks each signed integer width and a wider unsigned writer. An older implementation accepting signed narrower inputs passed revision 4.
+
+### Scala table blobs revision 6
+
+The reader now receives well-formed extension fields across scalar widths, enum identities and text. Separate cases exercise ID-table exhaustion, first-use order and duplicate fields. The brief bounds the graph behavior to the checked Catalog and Asset declarations.

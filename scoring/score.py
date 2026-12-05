@@ -129,7 +129,9 @@ def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
     rows = compare_cases.cases(slot, ledger)
     ids = [case["id"] for case in manifest["cases"]]
     verdict, cause, outcomes = compare_cases.suite(rows, results, bridged(manifest), ids)
-    if verdict == "red":
+    if verdict in ("red", "timeout"):
+        # a missing tool is a hold whatever else happened: it outranks a timeout elsewhere
+        # in the suite as well as a red (hold beats timeout beats red)
         for cid, what, detail in outcomes:
             if what == "wrong" and detail.startswith("exited "):
                 text = (results / cid / "stderr").read_bytes().decode("utf-8", "replace")

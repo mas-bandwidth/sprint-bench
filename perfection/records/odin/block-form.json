@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "4bb9e71fc743a7e2dc66d7446812eb290232fbf84b4ab43c1b658f08dc54dc16",
-     "source": "johnny/unscored-78@f0761238:reviews/johnny-odin.tsv",
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-odin.tsv",
      "blockers": "G: block-form.md tells every header, digest, extent, and field failure to print bad_layout, and the f03 referee does that for a one-byte-short valid block, but SPEC-TABLES.md section 19.2 names that s"
     },
     "rowan": {

@@ -74,10 +74,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "fix",
+     "verdict": "pass",
      "bound_brief_sha256": "e1a7d73b9f5f686f0942db65dbaa5bf1c0fb07fcb801cfd579646e99fc0a7122",
-     "source": "johnny/unscored-78@f0761238:reviews/johnny-scala.tsv",
-     "blockers": "A: table-blobs.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-scala.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "fix",
@@ -96,11 +96,6 @@
   "no_open_defect": {
    "status": "open",
    "defects": [
-    {
-     "source": "johnny review",
-     "state": "open",
-     "note": "A: table-blobs.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
-    },
     {
      "source": "rowan review",
      "state": "open",

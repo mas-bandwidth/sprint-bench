@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "0c16c1a75ee96c58981129281a18f6b6983c517f413e46518e54692169464607",
-     "source": "johnny/unscored-78@f0761238:reviews/johnny-kotlin.tsv",
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-kotlin.tsv",
      "blockers": "A: table-unbounded-lists.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
     },
     "rowan": {

@@ -75,7 +75,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0",
-     "source": "relayed by coordinator 2026-12-04 (not yet in his table)",
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-c2.tsv",
      "blockers": ""
     },
     "rowan": {
@@ -102,8 +102,7 @@
   }
  },
  "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted",
-  "johnny's pass is relayed, not yet in that reviewer's own record"
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
  ],
  "approved": false,
  "perfected": false

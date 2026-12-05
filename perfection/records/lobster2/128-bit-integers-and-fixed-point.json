@@ -82,8 +82,8 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "2352271980962bc6fc40db3b3a1f33832c7fd48bd1549fb539c87d3fd1c6bddf",
-     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
-     "blockers": "B: 128-bit-integers-and-fixed-point.md cites tools/line_bridge.py, which is absent at BASE."
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-lobster2.tsv",
+     "blockers": "B: tools/line_bridge.py is cited for the driver token line but is absent from the schema tree at BASE c2b8f453 (no tools/ directory), a path outside the card and the pin."
     },
     "rowan": {
      "verdict": "pass-pending-rereview",
@@ -105,7 +105,7 @@
     {
      "source": "johnny review",
      "state": "open",
-     "note": "B: 128-bit-integers-and-fixed-point.md cites tools/line_bridge.py, which is absent at BASE."
+     "note": "B: tools/line_bridge.py is cited for the driver token line but is absent from the schema tree at BASE c2b8f453 (no tools/ directory), a path outside the card and the pin."
     },
     {
      "source": "ruling 2026-12-05: zero dependencies",

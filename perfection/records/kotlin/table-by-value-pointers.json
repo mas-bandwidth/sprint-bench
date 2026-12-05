@@ -74,10 +74,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "fix",
+     "verdict": "pass",
      "bound_brief_sha256": "dd95ea4c40a81fec6f9f8091c33ffa79227218c636dcdec2c390a288d3938c01",
-     "source": "johnny/unscored-78@f0761238:reviews/johnny-kotlin.tsv",
-     "blockers": "A: table-by-value-pointers.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-kotlin.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "fix",
@@ -96,11 +96,6 @@
   "no_open_defect": {
    "status": "open",
    "defects": [
-    {
-     "source": "johnny review",
-     "state": "open",
-     "note": "A: table-by-value-pointers.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
-    },
     {
      "source": "rowan review",
      "state": "open",

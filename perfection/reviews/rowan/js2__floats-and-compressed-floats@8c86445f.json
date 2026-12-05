@@ -1,0 +1,97 @@
+{
+ "card": "js2/floats-and-compressed-floats",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8c86445fc2b8d13cac86e30d525b7305278abf7c",
+ "revision": 2,
+ "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+ "brief_sha256": "930e4fd978ce3da1a00883932e02f674362e205f1bab184b2cec56b6a2baa2a0",
+ "cases_file": "scoring/cases/js2/p04-floats-compressed.jsonl",
+ "cases_sha256": "3bb76d48dd5cc6ef9f1173fa0401a75042fabd6e019ebe49e074dcf34bd059ba",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "fail"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker",
+   "claim": "The brief requires three distinct wire refusals (past_end, trailing_data, nonzero_padding) and an order (trailing_data before nonzero_padding), but the bridge maps all three to the one ledger reason `wire`, so a solution that swaps any of them, or returns one token for all wire damage, passes every scored row.",
+   "evidence": "scoring/tools/line_bridge.py:49 `_WIRE = {\"past_end\": \"wire\", \"nonzero_padding\": \"wire\", \"trailing_data\": \"wire\", ...}` used for p04 at :58; ledger rows 31,32,34,36,37,45,55,56,59 all expect `{\"ok\":false,\"reason\":\"wire\"}`. Mutant that swaps trailing_data and nonzero_padding in p04DecodeCompressed: 0 of 56 scored rows red.",
+   "suggested_fix": "Keep the three tokens distinct for p04 in SPEC_TO_LEDGER and set each wire row's expected reason to its own token (31,32,37,55 past_end; 34,36,59 trailing_data; 45,56 nonzero_padding). Add one row for the stated order, e.g. decode [0,10]@0.01 bytes `e80700` -> trailing_data."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "blocker",
+   "claim": "The float32 fold and the ceil, the brief's central compressed-float arithmetic, are not discriminated: a fold done entirely in double (no Math.fround anywhere) and a fold that uses Math.round instead of ceil both pass all 56 scored rows. Only the operands-frounded/result-not variant is caught.",
+   "evidence": "Recomputed every compressed row (11-14, 38-62) with three folds: reference float32 fold 0 red; pure-double fold 0 red; round-instead-of-ceil 0 red; operands-only fround red on 40,41,44-47,57,58. Every scored triple has an integral float32 `values` and the same steps in double (0.3/0.1 in double is 2.9999999999999996, ceil 3).",
+   "suggested_fix": "Add rows on triples where the folds differ, e.g. min 0, max 0.3, resolution 0.01 (float32 values 30.000002 -> steps 31, 5 bits; double and round both give 30): encode step 31 -> ok `1f` bits 5, decode `1f` -> ok 31. And min 0, max 2.1, resolution 0.3 (float32 steps 7, 3 bits; double gives 8, 4 bits): decode `07` -> ok 7 bits 3, encode 8 -> value_out_of_range."
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "blocker",
+   "claim": "The brief asks for exported helpers that read and write one field at a bit cursor for the two-field CompressedProbe packet, with names and shapes left to the solver; nothing external reaches them. Every referee row is a single field starting at bit 0, so a codec that cannot read a field at a non-byte-aligned offset passes the referee, and only the solver's own gate test covers it.",
+   "evidence": "Card, THE TASK: `export helpers that read or write one field at a bit cursor the module keeps itself (their names and shapes are yours ...)`. scoring/js2/driver_p04.mjs calls only p04DecodeFloat32/64, p04EncodeFloat32/64, p04DecodeCompressed, p04EncodeCompressed; no ledger row carries more than one field.",
+   "suggested_fix": "Either pin a call surface for the two-field read/write and add referee rows for it (for example a `compressed_probe` layout: decode `013802` -> steps 1,142 bits 24; decode `e93b02` -> value_out_of_range; encode 1,142 -> `013802`), or remove the helper requirement and state that the two-field proof is gate-only."
+  },
+  {
+   "id": "R4",
+   "check": "standalone",
+   "severity": "blocker",
+   "claim": "The brief names a referee file the solver cannot see: `node driver.mjs <path to slot_p04-floats-compressed.mjs> ...`. No driver.mjs exists at BASE. The solver needs nothing from it (the call surface is spelled out in full), so this is a blocker only under the review rule on outside citations, not a practical obstacle.",
+   "evidence": "Card, TRIAL DRIVER CONTRACT, first line. BASE js2 tree holds runtime.mjs and runtime/slot_*.mjs only; `git ls-tree -r` at 3096874 shows no driver.mjs.",
+   "suggested_fix": "Reword to `The referee imports this one module under Node v26 and calls:` without naming the driver file."
+  },
+  {
+   "id": "R5",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The cited line for the rounding-to-infinity record is off by one: compressed_float.txt:438 is the record's `param min` line; its `name` line is 437.",
+   "evidence": "third_party/serialize.py/conformance/compressed_float.txt:437 `name compressed-float-refuse-decode-rounding-to-infinity`.",
+   "suggested_fix": "Cite :437, or cite the record by name only."
+  }
+ ],
+ "checks_detail": {
+  "a": "Required refusals: non_finite_float, value_out_of_range, past_end, trailing_data, nonzero_padding. non_finite_float is pinned alone by rows 15,16,24,25,29,30,33,35,60 and value_out_of_range (ledger compressed_above_steps) by 13,14,40,41,47,49,52,54,57,58,62; rows 33,35 pin non_finite before trailing, 57,58 pin range before the end rule, 62 pins range before non_finite. past_end, trailing_data and nonzero_padding all collapse to `wire` (line_bridge.py:49,58): no row is satisfied by only one of them. Blocker R1.",
+  "b": "The six trial functions are each reached: p04DecodeFloat32 (1,15,17,21,23,24,31-34), p04EncodeFloat32 (2,16,18,22,25), p04DecodeFloat64 (7,19,26,29,35-37), p04EncodeFloat64 (8,20,27,28,30), p04DecodeCompressed (11,13,38,40,42,44,45,48,49,51,52,55-62), p04EncodeCompressed (12,14,39,41,43,46,47,50,53,54). Not reached: the two-field CompressedProbe cursor helpers (R3) and the `js2SlotP04FloatsCompressed` marker not claiming implemented:false. The .go hook and the carries file are told to stay unchanged, so there is nothing to reach there.",
+  "c": "No scored row is answered by the driver or bridge. line_bridge.tokens passes p04 params and input through as strings; driver_p04.mjs validates token shape only (decimal regex accepts all six triples including the 39-digit ones; step regex; 8/16 hex digits) and every scored request reaches the candidate, the empty packet of row 32 as a zero-length Uint8Array. The driver itself fails a throw, a wrong return shape, a non-lowercase hex string, and a float bits count other than 32/64, all of which the brief states.",
+  "d": "Tokens checked against the corpus at BASE: non_finite_float (float.txt:122; compressed_float.txt record at 437-442), value_out_of_range on read (compressed_float.txt:110), past_end (bits.txt:154), trailing_data and nonzero_padding (end.txt:11,14; string.txt:137). The corpus has no write-side compressed refusal; the brief's value_out_of_range on encode is its own contract, disclosed against SPEC 5.1 row 10's recommended `invalid_value`, and driver_p04.mjs accepts only value_out_of_range there, as the brief says. PACKET-WIRE-ALGORITHM 3.4 at BASE has no non-finite refusal in its pseudocode; the brief supplies the rule and the corpus record pins it. No disagreement found.",
+  "e": "Present at BASE: docs/SPEC.md (4.3 at line 1319, 4.6 at 1483, 5.1 at 2617), docs/PACKET-WIRE-ALGORITHM.md (1.1, 1.4, 2.1, 2.4, 2.5, 3, 3.3, 3.4, 6), internal/codegen/js2/{js2.go,runtime.go,runtime.mjs,slots.go,foundation_test.go}, compiler/carries.go, examples/Wire.schema (CompressedProbe at 201-205, as quoted), testdata/wire/compressed_probe.{bin,bits} (013802, 24), conformance float/compressed_float/bits/end/string.txt, and all four PATHS files. Helpers js2run, fixtureHex, fixtureBits, slotHook, classifyField, isFiniteF32/F64 and the listed runtime.mjs top-level names exist as described. Not at BASE: the referee's driver.mjs (R4).",
+  "f": "Mutants against the 56 scored rows (row numbers are ledger lines): big-endian float bytes: red 1,2,7,8,15,17-24,26-29,33,35. float64 high group first: 7,19,26,29,35. float64 not implemented: 7,8,19,20,26-30,35. signed 32-bit `<<` without `>>> 0`: 23,24,33,51,52,53. refuse NaN but accept infinities: 24,35. no non-finite check on read: 15,24,29,33,35; on write: 16,25,30. trailing check before non-finite: 33,35. accept trailing bytes: 34,36,59. no padding check: 45,56. end rule before the range check: 57,58. clamp or skip the read range check: 13,40,49,52,57,58,62. no write range check: 14,41,47,54. no upper clamp at 4294967040: 51-54. no compressed non-finite refusal: 60. report byte-rounded bits: 12,39,43,46. operands-only fround: 40,41,44-47,57,58. NOT caught by any row: swap or merge of past_end/trailing_data/nonzero_padding (R1); fold in double with no fround (R2); Math.round in place of ceil (R2). Hard-coding the public vectors fails: scored triples -100..100@0.01, -1..1@0.001, 0..10@0.1, 0..8388609@1, 0..1e10@1 are not in the brief.",
+  "g": "All 56 scored expected replies reproduced from the brief alone with an independent model (0 mismatches). Derived by hand the likeliest slips: row 39/40 (200/f32(0.01) is 20000.00045 in double and must fround to 20000, else steps 20001), row 42 (2/f32(0.001) = 1999.9999 -> ceil 2000, 11 bits), rows 51-54 (1e10 clamps to 4294967040, 32 bits), rows 60-62 (steps 16777214; step 16777214 dequantizes to +inf in float32, 16777213 is finite, 16777215 is above steps and refused first). The six smoke_control rows (3,4,5,6,9,10) are skipped by compare_cases.py:212."
+ },
+ "unverified": [
+  "The scorer and the DONE-WHEN gate were not run (no Linux scorer, no node on this host); that the js2 package compiles under -tags schema_leg_js2 at BASE and that both stub tests fail there is read from the stub source only.",
+  "Expected values were recomputed with a Python float32 model, not with Node's Math.fround.",
+  "No JavaScript implementation of this codec was found at BASE (the only non-stub .mjs/.js/.ts file is internal/codegen/js2/runtime.mjs, which has a bit reader/writer and isFiniteF32/F64 but no compressed-float fold); Go and Python reference code elsewhere in BASE was not searched line by line."
+ ],
+ "inputs_read": [
+  "cards/js2/floats-and-compressed-floats.md@8c86445fc2b8d13cac86e30d525b7305278abf7c",
+  "scoring/cases/js2/p04-floats-compressed.jsonl@8c86445fc2b8d13cac86e30d525b7305278abf7c",
+  "scoring/js2/driver_p04.mjs@8c86445fc2b8d13cac86e30d525b7305278abf7c",
+  "scoring/tools/line_bridge.py@8c86445fc2b8d13cac86e30d525b7305278abf7c",
+  "scoring/tools/trial_other.py@8c86445fc2b8d13cac86e30d525b7305278abf7c",
+  "scoring/tools/compare_cases.py@8c86445fc2b8d13cac86e30d525b7305278abf7c",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md",
+  "BASE:docs/SPEC.md (4.3, 4.6, 5.1 headings and row 10)",
+  "BASE:examples/Wire.schema",
+  "BASE:internal/codegen/js2/slot_p04-floats-compressed.go",
+  "BASE:internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
+  "BASE:internal/codegen/js2/slot_p04-floats-compressed_test.go",
+  "BASE:compiler/carries_js2_p04-floats-compressed.go",
+  "BASE:internal/codegen/js2/foundation_test.go",
+  "BASE:internal/codegen/js2/runtime.go",
+  "BASE:internal/codegen/js2/runtime.mjs (top-level names)",
+  "BASE:internal/codegen/js2/slots.go",
+  "BASE:internal/codegen/js2/js2.go (classifyField)",
+  "BASE:testdata/wire/compressed_probe.bin",
+  "BASE:testdata/wire/compressed_probe.bits",
+  "BASE:third_party/serialize.py/conformance/{float,compressed_float,end,bits,string}.txt"
+ ]
+}

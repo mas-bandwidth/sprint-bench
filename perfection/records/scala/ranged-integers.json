@@ -76,7 +76,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "d3243a553f4b3168c40e984bcbb4230dc57aed5b49c245dcc5fbbaa54e1aa40e",
-     "source": "johnny/unscored-78@f0761238:reviews/johnny-scala.tsv",
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-scala.tsv",
      "blockers": ""
     },
     "rowan": {

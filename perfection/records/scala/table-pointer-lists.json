@@ -75,8 +75,8 @@
     },
     "johnny": {
      "verdict": "pass",
-     "bound_brief_sha256": "60d23e1103d259ad0de45fbcecf82d52e203d4a228245b797da70f0e76782275",
-     "source": "relayed by coordinator 2026-12-04 (not yet in his table)",
+     "bound_brief_sha256": "cc16469535abe8b558af84fea01b9f67d84fb148a5e9afafc7491f9e62fa9af6",
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-scala.tsv",
      "blockers": ""
     },
     "rowan": {
@@ -102,9 +102,7 @@
    ]
   }
  },
- "flags": [
-  "johnny's pass is relayed, not yet in that reviewer's own record"
- ],
+ "flags": [],
  "approved": false,
  "perfected": false
 }

@@ -4,6 +4,7 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: e35229aaec013b5878b1445d450708ff95cf1378
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-97a597ca-fd00-48f9-a0c3-575b48727fc9
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -68,7 +69,7 @@ Both tests fail at base and pass only through this slot's codec. Unit tests use 
   - `fn p07_encode(counted: bool, min: u64, max: u64, values: u64[:], out: u8[>..]&) -> i64, i64`
   - `fn p07_decode(counted: bool, min: u64, max: u64, raw: u8[:], out: u64[>..]&) -> i64, i64`
 - For a fixed array `counted` is false and `min == max` is its length. `p07_encode` appends the packet bytes to `out` and returns `0, bits`; it returns status `5` (`invalid_value`, appending nothing) for a wrong count or an element past `uint16`. `p07_decode` appends the elements to `out` and returns `0, bits`; on refusal it appends nothing and returns the status table's code, with the count check before the field read and the end checks after it.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens arrive as one line on stdin, and as program arguments after `--`): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`. BITS is the logical bit position just after the last element.
+- The referee's driver passes the request as a token line (tokens arrive as one line on stdin, and as program arguments after `--`): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`. BITS is the logical bit position just after the last element.
 
 ## PUBLIC TEXT
 

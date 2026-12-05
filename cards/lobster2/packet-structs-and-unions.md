@@ -4,6 +4,7 @@ feature: packet structs and unions
 slot: p08-packet-structs-unions
 base: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-2d3ca571-d90b-45dc-ae9a-d3f9f163f706
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -58,7 +59,7 @@ THE TASK.
   | 4 | `value_out_of_range` | a union tag of 3 on decode |
   | 5 | `invalid_value` | a write-side value outside its field's domain |
 
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv after `--` and as a matching line on stdin): `encode ArmsDisagree LEAD FLAG A B TAIL` returns `ok BITS HEX`; `decode ArmsDisagree HEX` returns `ok BITS LEAD FLAG A B TAIL`; `encode HoldsUneven LEAD TAG ARM TAIL` returns `ok BITS HEX`; `decode HoldsUneven HEX` returns `ok BITS LEAD TAG ARM TAIL`. Numbers are unsigned decimal with no leading zeros; HEX is lowercase with two digits per byte, and an empty packet is `-`.
+- The referee's driver passes the request as a token line (tokens as argv after `--` and as a matching line on stdin): `encode ArmsDisagree LEAD FLAG A B TAIL` returns `ok BITS HEX`; `decode ArmsDisagree HEX` returns `ok BITS LEAD FLAG A B TAIL`; `encode HoldsUneven LEAD TAG ARM TAIL` returns `ok BITS HEX`; `decode HoldsUneven HEX` returns `ok BITS LEAD TAG ARM TAIL`. Numbers are unsigned decimal with no leading zeros; HEX is lowercase with two digits per byte, and an empty packet is `-`.
 
 PUBLIC TEXT. Technical description only: the packet struct/union codec, its refusals and the tests that prove it. No process, no tooling, no people; list the edited files in PATHS.
 

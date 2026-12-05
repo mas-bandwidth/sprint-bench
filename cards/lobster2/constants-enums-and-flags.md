@@ -4,6 +4,7 @@ feature: constants enums and flags
 slot: p01-const-enum-flags
 base: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-75b478d2-8922-4cab-825d-e60839d8c378
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -57,7 +58,7 @@ THE TASK.
 
 - `p01_encode`: ok returns `(0, packet_bytes, 13)`: the two packet bytes. `2` when the state or mask is out of domain.
 - `p01_decode`: ok returns `(0, state, mask)`. `1` for every malformed packet above.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv after `--` and as a matching line on stdin): `encode Sample STATE MASK` returns `ok 13 HEX`, `decode Sample HEX` returns `ok 13 STATE MASK`, a malformed packet returns `refuse wire` and an out-of-domain writer argument returns `refuse invalid_value`. HEX is lowercase hexadecimal, a hyphen for zero bytes.
+- The referee's driver passes the request as a token line (tokens as argv after `--` and as a matching line on stdin): `encode Sample STATE MASK` returns `ok 13 HEX`, `decode Sample HEX` returns `ok 13 STATE MASK`, a malformed packet returns `refuse wire` and an out-of-domain writer argument returns `refuse invalid_value`. HEX is lowercase hexadecimal, a hyphen for zero bytes.
 
 PUBLIC TEXT. Technical description only: the constants/enum/flags codec, its refusals and the tests that prove it. No process, no tooling, no people; list the edited files in PATHS.
 

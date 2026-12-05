@@ -4,6 +4,7 @@ feature: table scalars
 slot: t01-table-scalars
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-276b4dc3-a999-425f-af0a-bf4faebd921a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -78,7 +79,7 @@ The one refusal token is `wire_damaged`, for every damaged frame and every out-o
   - `pub enum Reason { Wire }` (exactly this one variant: the driver matches it; derives are up to you)
   - `pub fn encode(alpha: i64, beta: i64, gamma: i64, delta: i64) -> Result<(Vec<u8>, u64), Reason>` — `Ok((bytes, bits))` with `bits` eight times the byte count; `Err(Reason::Wire)` for a value outside its field's declared range.
   - `pub fn decode(raw: &[u8]) -> Result<(i64, i64, i64, i64, u64), Reason>` — `Ok((alpha, beta, gamma, delta, bits))`; `Err(Reason::Wire)` for every damaged frame above.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv and as a matching line on stdin): `encode Pilot alpha=INT beta=INT gamma=INT delta=INT` returns `ok BITS HEX`; `decode Pilot HEX` (lowercase hex, a hyphen for an empty packet) returns `ok alpha=INT beta=INT gamma=INT delta=INT`. Field tokens appear in the order shown, integers in canonical signed decimal. A refusal returns `refuse wire_damaged`.
+- The referee's driver passes the request as a token line (tokens as argv and as a matching line on stdin): `encode Pilot alpha=INT beta=INT gamma=INT delta=INT` returns `ok BITS HEX`; `decode Pilot HEX` (lowercase hex, a hyphen for an empty packet) returns `ok alpha=INT beta=INT gamma=INT delta=INT`. Field tokens appear in the order shown, integers in canonical signed decimal. A refusal returns `refuse wire_damaged`.
 
 Return exactly these replies and never panic: a panic, a missing function or any other reply shape is a failed case.
 

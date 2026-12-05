@@ -4,6 +4,7 @@ feature: packet structs and unions
 slot: p08-packet-structs-unions
 base: e35229aaec013b5878b1445d450708ff95cf1378
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-d1fabb69-0ebb-484f-a79c-b5a9885d936c
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -72,7 +73,7 @@ Both tests fail at base and pass only through this slot's codec. Unit tests use 
   - `fn p08_encode_holds(lead: u64, tag: u64, arm: u64, tail: u64, out: u8[>..]&) -> i64, i64`
   - `fn p08_decode_holds(raw: u8[:], out: u64[>..]&) -> i64, i64`
 - Each encode appends the packet bytes to `out` and returns `0, bits`; on refusal it appends nothing and returns the status table's code. Each decode appends the fields in wire order to `out` (`[lead, flag, a, b, tail]` for ArmsDisagree, `[lead, tag, arm, tail]` for HoldsUneven) and returns `0, bits`, with `bits` the logical packet bits before final-byte padding; on refusal it appends nothing.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens arrive as one line on stdin, and as program arguments after `--`): `encode ArmsDisagree LEAD FLAG A B TAIL` returns `ok BITS HEX`; `decode ArmsDisagree HEX` returns `ok BITS LEAD FLAG A B TAIL`; `encode HoldsUneven LEAD TAG ARM TAIL` returns `ok BITS HEX`; `decode HoldsUneven HEX` returns `ok BITS LEAD TAG ARM TAIL`. Numbers are unsigned decimal with no leading zeros; HEX is lowercase with two digits per byte, and an empty packet is `-`.
+- The referee's driver passes the request as a token line (tokens arrive as one line on stdin, and as program arguments after `--`): `encode ArmsDisagree LEAD FLAG A B TAIL` returns `ok BITS HEX`; `decode ArmsDisagree HEX` returns `ok BITS LEAD FLAG A B TAIL`; `encode HoldsUneven LEAD TAG ARM TAIL` returns `ok BITS HEX`; `decode HoldsUneven HEX` returns `ok BITS LEAD TAG ARM TAIL`. Numbers are unsigned decimal with no leading zeros; HEX is lowercase with two digits per byte, and an empty packet is `-`.
 
 ## PUBLIC TEXT
 

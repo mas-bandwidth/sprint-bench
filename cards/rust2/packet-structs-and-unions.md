@@ -4,6 +4,7 @@ feature: packet structs and unions
 slot: p08-packet-structs-unions
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-643d1a4b-964f-48b7-a1a7-089d7d23d63d
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -82,7 +83,7 @@ Every refusal is named by the trial surface's own tokens: `past_end` (a short fi
   - `pub enum Reason { PastEnd, NonzeroPadding, TrailingData, ValueOutOfRange, InvalidValue }` (exactly these five variants: the driver matches them exhaustively; derives are up to you)
   - `pub fn encode_arms(lead: u64, flag: u64, a: u64, b: u64, tail: u64) -> Result<(Vec<u8>, u64), Reason>` and `pub fn decode_arms(raw: &[u8]) -> Result<(u64, u64, u64, u64, u64, u64), Reason>` returning `Ok((bits, lead, flag, a, b, tail))`.
   - `pub fn encode_holds(lead: u64, tag: u64, arm: u64, tail: u64) -> Result<(Vec<u8>, u64), Reason>` and `pub fn decode_holds(raw: &[u8]) -> Result<(u64, u64, u64, u64, u64), Reason>` returning `Ok((bits, lead, tag, arm, tail))`.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv and as a matching line on stdin): `encode ArmsDisagree LEAD FLAG A B TAIL` returns `ok BITS HEX`; `decode ArmsDisagree HEX` returns `ok BITS LEAD FLAG A B TAIL`; `encode HoldsUneven LEAD TAG ARM TAIL` returns `ok BITS HEX`; `decode HoldsUneven HEX` returns `ok BITS LEAD TAG ARM TAIL`. Numbers are unsigned decimal with no leading zeros; HEX is lowercase with two digits per byte, and an empty packet is `-`. BITS counts the logical packet bits before final-byte padding. A refusal returns `refuse <token>`.
+- The referee's driver passes the request as a token line (tokens as argv and as a matching line on stdin): `encode ArmsDisagree LEAD FLAG A B TAIL` returns `ok BITS HEX`; `decode ArmsDisagree HEX` returns `ok BITS LEAD FLAG A B TAIL`; `encode HoldsUneven LEAD TAG ARM TAIL` returns `ok BITS HEX`; `decode HoldsUneven HEX` returns `ok BITS LEAD TAG ARM TAIL`. Numbers are unsigned decimal with no leading zeros; HEX is lowercase with two digits per byte, and an empty packet is `-`. BITS counts the logical packet bits before final-byte padding. A refusal returns `refuse <token>`.
 
 Return exactly these replies and never panic: a panic, a missing function or any other reply shape is a failed case.
 

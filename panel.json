@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948",
+ "digest": "064649011aaf769811d8b5ae01ca395894f3079b052eed9652dbb0ba716a8c36",
  "version": "3",
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "cards": [
@@ -503,8 +503,8 @@
    "card": "goose2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "309efff1a93720c88fd5d0108bcba455e466cec2fb7cd91f33a9c150dadcfc3a",
+   "revision": 2,
+   "brief_sha256": "237135971c4c32bc485911e1fe2efd0a6e8371690e7b35d446c417e118007308",
    "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
    "pinned_cases_sha256": ""
   },
@@ -512,8 +512,8 @@
    "card": "goose2/packet-structs-and-unions",
    "slot": "p08-packet-structs-unions",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "1fc088fd32ebd719007cde654cc628de68115f3230c8a0f74a664b6db7a896ac",
+   "revision": 2,
+   "brief_sha256": "8feb13b621c9cbca57dd99c6634888e9b6082159d34549a00ee280637f3f566e",
    "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
    "pinned_cases_sha256": ""
   },
@@ -854,8 +854,8 @@
    "card": "lobster2/constants-enums-and-flags",
    "slot": "p01-const-enum-flags",
    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-   "revision": 1,
-   "brief_sha256": "d1074093b3b3dbafdf1706634f8188c800a906d4b29162f821c1dd414c55cfc3",
+   "revision": 2,
+   "brief_sha256": "8caed9723cfb05a8505d80d5c2218f4b58dd8e292c1b510907c23fe5126ba233",
    "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
    "pinned_cases_sha256": ""
   },
@@ -881,8 +881,8 @@
    "card": "lobster2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-   "revision": 1,
-   "brief_sha256": "8a1af75afe1487474074fd09c260a31ecf3a80e932f291ef0ec6039868672ab7",
+   "revision": 2,
+   "brief_sha256": "3c67f6b40e0c8effa9345da83ed8c491da2622efeda59428801662adbbee5f85",
    "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
    "pinned_cases_sha256": ""
   },
@@ -890,8 +890,8 @@
    "card": "lobster2/packet-structs-and-unions",
    "slot": "p08-packet-structs-unions",
    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-   "revision": 1,
-   "brief_sha256": "a74d88d9b0e1a85d8d5b667a3dc5811a9d9342f57e05e7f7115fe9ba366434b3",
+   "revision": 2,
+   "brief_sha256": "8333601788ac9dc55472e281d5da345a6e9f18a6764fe92e3c20a1cc55655dfc",
    "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
    "pinned_cases_sha256": ""
   },
@@ -1304,8 +1304,8 @@
    "card": "rust2/constants-enums-and-flags",
    "slot": "p01-const-enum-flags",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
-   "brief_sha256": "f33c7d4c8edab6584d472c32224024537f6be296c7bdbb93a16cc023529031e3",
+   "revision": 2,
+   "brief_sha256": "e8a5ba46523d078cbbeba0876c5dd28e3a7bcb75a309f32e648450683d56c755",
    "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
    "pinned_cases_sha256": ""
   },
@@ -1331,8 +1331,8 @@
    "card": "rust2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 2,
-   "brief_sha256": "b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a",
+   "revision": 3,
+   "brief_sha256": "a01a351959cfc4457ada04411ad835008dbc13843546709a4ff32ed551e2b1b8",
    "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
    "pinned_cases_sha256": "153a9e0aa0bb2a93b14b53560996071e488c3b49f028a063ec22238fe38b78fd"
   },
@@ -1340,8 +1340,8 @@
    "card": "rust2/packet-structs-and-unions",
    "slot": "p08-packet-structs-unions",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
-   "brief_sha256": "7f63165743b9a170f5f74f33b18a34e2959b0d858a69eb37d263492168e68d1b",
+   "revision": 2,
+   "brief_sha256": "c0f82a80441aeb3ed647652748e2edcd75952ba7476f2a57216927e5d0dd6c59",
    "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
    "pinned_cases_sha256": ""
   },
@@ -1367,8 +1367,8 @@
    "card": "rust2/table-scalars",
    "slot": "t01-table-scalars",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
-   "brief_sha256": "fe07f85d12fc1aa0f02272ccb4fd11f6287e0867be93b7244a64f6d897c31ff8",
+   "revision": 2,
+   "brief_sha256": "3dcec4256b61595b4df0a92197e8a2ad36fc31b90bb1d97dd8a7b9c33e855fc1",
    "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
    "pinned_cases_sha256": ""
   },

@@ -4,6 +4,7 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-803d6226-a65e-40f2-8b5f-80e82b129f12
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -54,7 +55,7 @@ THE TASK.
   | 4 | `value_out_of_range` | a read count code beyond the declared span |
   | 5 | `invalid_value` | a write-side count or element outside its domain |
 
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv after `--` and as a matching line on stdin): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For a fixed array MIN and MAX both equal its length. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`.
+- The referee's driver passes the request as a token line (tokens as argv after `--` and as a matching line on stdin): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For a fixed array MIN and MAX both equal its length. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`.
 
 PUBLIC TEXT. Technical description only: the packet array codec, its refusals and the tests that prove it. No process, no tooling, no people; list the edited files in PATHS.
 

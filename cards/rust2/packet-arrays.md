@@ -4,10 +4,10 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
+revision: 4
 canary: sprint-cards-3b662300-0fe3-41bb-9fc6-616894ef4163
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 153a9e0aa0bb2a93b14b53560996071e488c3b49f028a063ec22238fe38b78fd
+cases_sha256: cbef12638f9df39011051384de1bac7e4bbd64be0455c6976de8af551deb23e2
 ---
 tier: pro
 BASE: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
@@ -76,7 +76,7 @@ Every refusal is named by the trial surface's own tokens: `value_out_of_range` (
   - `pub enum Reason { PastEnd, NonzeroPadding, TrailingData, ValueOutOfRange, InvalidValue }` (exactly these five variants: the driver matches them exhaustively; derives are up to you)
   - `pub fn encode(counted: bool, min: u64, max: u64, values: &[u64]) -> Result<(Vec<u8>, u64), Reason>` — for a fixed array `counted` is false and `min == max` is its length; `Ok((bytes, bits))` with `bits` the logical bit count.
   - `pub fn decode(counted: bool, min: u64, max: u64, raw: &[u8]) -> Result<(Vec<u64>, u64), Reason>` — `Ok((values, bits))`.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv and as a matching line on stdin): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`.
+- The referee's driver passes the request as a token line (tokens as argv and as a matching line on stdin): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`.
 
 Return exactly these replies and never panic: a panic, a missing function or any other reply shape is a failed case.
 

@@ -1,0 +1,101 @@
+{
+  "receipt": "control-wrong",
+  "card": "odin/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 2,
+  "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+  "brief_sha256": "6c130d541b6f77f12188db7689cc6ca683a2bd68a436681cd5c1a81996b6c062",
+  "cases_sha256": "bafd2e2fb6a2674a3422097353b5c9f311c371dd88c0cbe249a0a3a239402b96",
+  "scoring_sha256": "5fc205642d818eb12e7a0977ac1121e6c4e42644f046f8692486b83f47b88120",
+  "reference_sha256": "49b47b86df729d43b95d01901799d36c88fc982b36ddabd93cdfb59cb6e5b4d6",
+  "panel": "d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "b1",
+  "utc": "2026-12-05T05:20:44Z",
+  "checkout": "122aa5444101fb70588eac820a3d7c7409fe538a",
+  "command": "./run.sh --diagnose odin/ranged-integers <solution>",
+  "reference_source": "reference written from the brief and BASE",
+  "submitted": {
+    "internal/codegen/odin/runtime/slot_p03-ranged-int.odin": "4c0ab3dd4b97544336da6fb75c14062e1973e0fcd30b3fff288980f735b0c605",
+    "internal/codegen/odin/slot_p03-ranged-int.go": "7960423c1317d04fe21c8a3312d6a13e2fd00f43258a73ba7d43e55c6fe32711",
+    "internal/codegen/odin/slot_p03-ranged-int_test.go": "0d59b35897600d6de621620b90cf578d60a17e38e8c5134c890691032db83e90"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/odin/runtime/slot_p03-ranged-int.odin",
+    "op": "flip-comparison",
+    "line": 34,
+    "diff": "line 34: if min > max { -> if min >= max {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 34,
+      "before": "if min > max {",
+      "after": "if min >= max {",
+      "start": 8,
+      "old": ">",
+      "new": ">="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0009",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"5\", \"bits\": 0}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/odin/runtime/slot_p03-ranged-int.odin",
+      "op": "flip-comparison",
+      "diff": "line 34: if min > max { -> if min >= max {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0009",
+      "cause": "gate test failure: --- FAIL: TestSlot_Odin_P03RangedInt",
+      "seconds": 30.2
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 30.2,
+  "verdict": {
+    "card": "odin/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 2,
+    "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 48,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Odin_P03RangedInt",
+    "panel": "d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0009",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"5\", \"bits\": 0}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0036",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"lead\": \"4\", \"integer\": \"777\", \"bits\": 10}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0037",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"lead\": \"777\", \"integer\": \"-3\", \"bits\": 10}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Odin_P03RangedInt\n=== PAUSE TestSlot_Odin_P03RangedInt\n=== RUN   TestSlot_Odin_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Odin_P03RangedIntNegativeControl\n=== CONT  TestSlot_Odin_P03RangedInt\n=== CONT  TestSlot_Odin_P03RangedIntNegativeControl\n--- PASS: TestSlot_Odin_P03RangedIntNegativeControl (0.97s)\n=== NAME  TestSlot_Odin_P03RangedInt\n    slot_p03-ranged-int_test.go:124: odin test in /tmp/TestSlot_Odin_P03RangedInt3437768195/001: exit status 1\n        [INFO ] --- [2026-12-05 05:20:23] Starting test runner with 4 threads. Set with -define:ODIN_TEST_THREADS=n.\n        [INFO ] --- [2026-12-05 05:20:23] The random seed sent to every test is: 489372411192384. Set with -define:ODIN_TEST_RANDOM_SEED=n.\n        [INFO ] --- [2026-12-05 05:20:23] Memory tracking is enabled. Tests will log their memory usage if there's an issue.\n        [INFO ] --- [2026-12-05 05:20:23] < Final Mem/ Total Mem> <  Peak Mem> (#Free/Alloc) :: [package.test_name]\n        [ERROR] --- [2026-12-05 05:20:23] [p03_card_test.odin:66:expect_round_trip()] singleton: decode refusal Wire\n        [ERROR] --- [2026-12-05 05:20:23] [p03_card_test.odin:67:expect_round_trip()] singleton: decoded 0, want 42\n        \n        Finished 4 tests in 1.486186ms. 1 test failed.\n         - schema_runtime.p03_round_trips   \tsingleton: decoded 0, want 42\n        \n        To run only the failed test, use:\n        \t-define:ODIN_TEST_NAMES=schema_runtime.p03_round_trips,\n        \n        If your terminal supports OSC 52, you may use -define:ODIN_TEST_CLIPBOARD to have this copied directly to your clipboard.\n        \n--- FAIL: TestSlot_Odin_P03RangedInt (1.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/odin\t1.009s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0009: mismatch\ndiagnose: 48 scored cases (the ledger has 48 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"5\", \"bits\": 0}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\ncase-0031: exit=0 ok\ncase-0032: exit=0 ok\ncase-0033: exit=0 ok\ncase-0034: exit=0 ok\ncase-0035: exit=0 ok\ncase-0036: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"lead\": \"4\", \"integer\": \"777\", \"bits\": 10}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0037: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"lead\": \"777\", \"integer\": \"-3\", \"bits\": 10}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\n{\"card\": \"odin/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 2, \"base\": \"d636f55229b9fd50b23d5ec573b9b0f99f6a6357\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 48, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Odin_P03RangedInt\", \"panel\": \"d639c80bb145a7f74e1fa0ac17cd0c9fa15f5de58ffc36b79600f019824d66ff\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

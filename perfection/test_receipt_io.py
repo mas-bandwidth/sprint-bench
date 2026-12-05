@@ -127,7 +127,7 @@ class ReceiptBoundary(unittest.TestCase):
         pub = json.loads(self.prover.path(self.card, "mutant-red").read_text())
         receipt_io.check_public(pub)
         for field, value in (("detail", "mismatch: expected {} got {}"), ("output_tail", MARK),
-                             ("stderr_tail", MARK), ("reference_source", "/home/x/keep"), ("utc", "2026-12-05T00:00:00Z"),
+                             ("stderr_tail", MARK), ("reference_source", "/".join(("", "home", "x", "keep"))), ("utc", "2026-12-05T00:00:00Z"),
                              ("named_case", {"case": "case-0001", "detail": MARK}), ("verdict", {"verdict": "fail", "cause": MARK}),
                              ("case_ids", [MARK]), ("mutants", [{"verdict": "fail", "diff": MARK}]), ("red_kind", MARK)):
             with self.subTest(field=field), self.assertRaises(ValueError):

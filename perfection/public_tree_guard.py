@@ -9,11 +9,20 @@ sprint-bench is public. It must never hold:
     path and SHA-256 in perfection/public-ledgers.sha256;
   - an archive (gzip, zip, xz, bzip2, 7z, tar), which could hide either of the above;
   - a proof receipt under perfection/receipts/ that holds raw grader output, expected values or a
-    host other than a neutral platform label (receipt_io.check_public).
+    host other than a neutral platform label (receipt_io.check_public);
+  - a machine's name or a user's home directory in any text file. Always refused: names under .local
+    or .ts.net, tailnet names (tail<hex>), and /home/<user>/ or /Users/<user>/ paths. When a private
+    host list is present, each name on it is refused too, as a whole word (hyphens and underscores delimit) in any case, with or without
+    its hyphens. The list is never in this repository (that would publish it): it is read from the file
+    $SPRINT_BENCH_PRIVATE_HOSTS names, else ~/.config/sprint-bench/private-hosts; one name per line,
+    # comments allowed. Public CI has no list and runs the generic checks alone. Name dictionary-word
+    hosts in a host-like form (e.g. its .lan or user@ spelling) so prose does not trip the check.
 The files checked are the ones Git tracks (all regular files when ROOT is not a Git checkout).
 """
 import hashlib
 import json
+import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -26,6 +35,36 @@ ALLOWLIST = "perfection/public-ledgers.sha256"
 ROW_KEYS = ("request", "case", "input")
 ARCHIVE_SUFFIXES = (".tgz", ".tar", ".gz", ".zip", ".xz", ".bz2", ".7z", ".zst")
 ARCHIVE_MAGIC = (b"\x1f\x8b", b"PK\x03\x04", b"\xfd7zXZ\x00", b"BZh", b"7z\xbc\xaf\x27\x1c", b"\x28\xb5\x2f\xfd")
+
+
+# Generic host and home-path shapes: no fleet names are needed to recognise these.
+GENERIC_HOSTS = re.compile(
+    r"(?<![\w.-])(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:local|ts\.net)(?![\w-])"
+    r"|(?<![\w-])tail[0-9a-f]{4,}(?![\w-])"
+    r"|(?<![\w$}.~])/(?:home|Users)/[a-z_][a-z0-9_.-]*/", re.I)
+
+
+def private_hosts(environ=None) -> list[str]:
+    """The private host list, when one is present on this machine ([] otherwise)."""
+    environ = os.environ if environ is None else environ
+    named = environ.get("SPRINT_BENCH_PRIVATE_HOSTS", "")
+    path = Path(named) if named else Path(environ.get("HOME", "/nonexistent")) / ".config/sprint-bench/private-hosts"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        if named:  # named and unreadable: fail closed rather than silently check less
+            raise SystemExit(f"public tree guard: SPRINT_BENCH_PRIVATE_HOSTS names {named}, which cannot be read")
+        return []
+    return [line.split("#", 1)[0].strip() for line in text.splitlines() if line.split("#", 1)[0].strip()]
+
+
+def host_pattern(hosts: list[str]):
+    """One regex for the generic shapes and every listed name (whole word, any case, hyphens optional)."""
+    names = sorted({h.lower() for h in hosts if h}, key=len, reverse=True)
+    if not names:
+        return GENERIC_HOSTS
+    listed = "|".join("-?".join(re.escape(part) for part in name.split("-")) for name in names)
+    return re.compile(GENERIC_HOSTS.pattern + r"|(?<![A-Za-z0-9])(?:" + listed + r")(?![A-Za-z0-9])", re.I)
 
 
 def tracked(root: Path) -> list[str]:
@@ -82,9 +121,11 @@ def carries_ledger_rows(data: bytes) -> bool:
     return False
 
 
-def problems(root: Path) -> list[str]:
+def problems(root: Path, hosts: list[str] | None = None) -> list[str]:
+    """Every problem in the tree; hosts is the private host list (read from this machine when None)."""
     root = Path(root)
     allowed = allowlist(root)
+    pattern = host_pattern(private_hosts() if hosts is None else hosts)
     found = []
     for name in tracked(root):
         path = root / name
@@ -94,6 +135,12 @@ def problems(root: Path) -> list[str]:
         if name.lower().endswith(ARCHIVE_SUFFIXES) or data.startswith(ARCHIVE_MAGIC) or data[257:262] == b"ustar":
             found.append(f"{name}: an archive; sprint-bench holds no archives")
             continue
+        if b"\0" not in data[:8192]:  # text: no machine names or home directories
+            hit = pattern.search(data.decode("utf-8", "replace"))
+            if hit:
+                line = data[:hit.start()].count(b"\n") + 1
+                found.append(f"{name}:{line}: a machine name or home directory ({len(hit.group(0))} characters); "
+                             "use a neutral label such as linux-x86_64 or bench-a")
         if name.startswith("perfection/receipts/") and name.endswith(".json"):
             try:
                 receipt_io.check_public(json.loads(data))

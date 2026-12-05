@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "01d9bd912be6fb049fc08e27e6f03121e210af233d63aad5cd3b6d6ed9a3b30c",
+ "digest": "9ed1afa5e11ac95fee01c9b4ea4420a62c0595cd779a34f3e4de1e44d8c6ec40",
  "version": "3",
  "scoring_sha256": "8f46a58f8ce7a3be9e0e11358c8881ceeb233b63f5a61e930d495f3754b300fd",
  "cards": [
@@ -1058,7 +1058,7 @@
    "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
    "revision": 2,
    "brief_sha256": "9f38e3489e0c66bf206019e66877cae280a0535e7e71398719315cb24a797c39",
-   "cases_sha256": "3badf5c14c9d20a5bceaa256758f50b3eeff9a52318da2cb336264b270c685eb"
+   "cases_sha256": "393a516e81b38bed0d9d9ed5619ddbd2acb2a9a76c4986cb6beb4b29cef3ea6f"
   },
   {
    "card": "odin/table-scalars",

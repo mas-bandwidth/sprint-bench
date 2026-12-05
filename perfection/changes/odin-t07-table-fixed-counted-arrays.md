@@ -32,8 +32,9 @@
   package, beside a small reader built once per unit, and answers `describe` requests from
   `array_shapes`. Requests of every other op go to the runtime slot unchanged.
   `scoring/test_trial_native.py` holds the recipe.
-- Ledger: the card has its own, `scoring/cases/odin/t07-table-fixed-counted-arrays.jsonl`, with 51
-  cases:
+- Ledger: the card has its own ledger of 51 cases, kept with the private referee and pinned by the
+  card's `cases_sha256` (it replaces the shared slot ledger for this card; the shared one is
+  unchanged):
   - eight values decoded and encoded (each count bound, integer extremes, the birth state, each
     field riding alone, a label of 0 against its default of 1);
   - five lawful files no canonical writer produces (fields stored at birth values, a short fixed
@@ -50,5 +51,5 @@ from SPEC-TABLES at BASE, and the format's reference implementation at the head 
 repository; for the emitter rows, the checker's IR for each unit. Through the scorer: BASE is fail
 (gate fail, referee red); a reference implementation is pass. An emitter that declares no element
 is fail at case-0041, one that writes 0 for a counted array's minimum is fail at case-0041, and a
-runtime that refuses unknown fields is fail at case-0019; all three pass the public gate. Receipts:
-`perfection/receipts/odin/table-fixed-and-counted-arrays/`.
+runtime that refuses unknown fields is fail at case-0019; all three pass the public gate. The receipts are
+kept with the private referee.

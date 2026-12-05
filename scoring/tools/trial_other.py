@@ -130,6 +130,13 @@ def recipe(lang, slot, root):
         if not driver.exists():
             raise ValueError(f"unsupported trial pair: {lang}/{slot}")
     assets = [(filename, driver)]
+    if lang == "go2" and slot == "p02-int-bits":
+        assets.append(("trial_template.go", root / "go2/driver_p02_template.go"))
+        compiler = """sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > foundation.go
+sed 's/{{.Package}}/main/g' "$runtime/$slot.go.tmpl" > slot_template.go
+printf 'module trial\n\ngo 1.26\n' > go.mod
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_template.go foundation.go slot_template.go "$slot.go"
+"""
     if lang == "goose2" and slot in {"t01-table-scalars", "t04-table-strings-bytes"}:
         assets.append(("table_transport.goose", root / "goose2/table_transport.goose"))
     if lang == "c2" and slot in TOKEN_SLOTS:

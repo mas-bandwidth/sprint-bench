@@ -3,6 +3,7 @@ language: go2
 feature: integer bits
 slot: p02-int-bits
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-24ea4b40-2b5a-4de7-8b83-b425884b255b
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -60,13 +61,24 @@ Refusals (each must refuse, never mask or clamp):
 NegativeControl: copy `probebits.bin` into `t.TempDir()`, drop its last byte, read the copy through the `ProbeBits` field sequence, and require a refusal (the test fails if every read accepts). Do it inside a `go2run` module or through the standalone file; either way the refusal must come from the slot's runtime code.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE).
-- The referee copies only `internal/codegen/go2/runtime/slot_p02-int-bits.go` next to its own `driver.go` (`package main`; it declares `main` and helpers whose names start with `trial`), writes `go.mod` (`module trial`, `go 1.26`), and builds with `CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go slot_p02-int-bits.go`. So the file is `package main`, with no `func main`, no build constraint, standard-library imports only, and every package-level name other than the two below starting with `p02`. A missing function fails the build. It defines:
+- For standalone calls the referee copies `internal/codegen/go2/runtime/slot_p02-int-bits.go` next to its own `driver.go` (`package main`; it declares `main` and helpers whose names start with `trial`), writes `go.mod` (`module trial`, `go 1.26`), and compiles it with the driver and the rendered template surface below, with CGO disabled and module downloads off. So the file is `package main`, with no `func main`, no build constraint, standard-library imports only, and every package-level name other than the two below starting with `p02`. A missing function fails the build. It defines:
   - `func p02Decode(widths []int, in []byte) (values []uint64, bits int, reason string)`
   - `func p02Encode(widths []int, values []uint64) (out []byte, bits int, reason string)`
 - `widths` is one packet's fields in declaration order, each the field's wire width in bits (a `bits(N)` field is N, a bare `uint32` is 32). The values are the raw unsigned field values.
 - `reason` is `""` on success, otherwise exactly one of these tokens, which the driver prints as the refusal (any other string fails the case): `past_end` (a read past the packet end; `third_party/serialize.py/conformance/bits.txt:154`), `trailing_data` (a whole byte left after the object; `third_party/serialize.py/conformance/end.txt:39`) and `nonzero_padding` (a nonzero unused bit in the final byte, `third_party/serialize.py/conformance/end.txt:66`, or nonzero align padding, `third_party/serialize.py/conformance/align.txt:86`); `value_out_of_range` for a value, length or step off its declared range, used in BOTH directions here (the corpus's read-side spelling, `third_party/serialize.py/conformance/string.txt:121`; this card's contract also uses it on write). These are the conformance corpus's tokens, and they are what the referee scores. docs/PACKET-WIRE-ALGORITHM.md §3 END says only `REFUSE`, and docs/SPEC.md §5.1 says only "refused" for these rows; SPEC §5.1 row 10's recommended `out_of_range` (read) and `invalid_value` (write), which it names for compressed and ranged floats, are not what the referee accepts.
 - `p02Decode` reads the fields LSB-first from `in` as one packet, in stream order: a read past the end is `"past_end"`; after the last field, a whole byte left over is `"trailing_data"` and a nonzero unused bit in the final byte is `"nonzero_padding"`. On success it returns one value per width and `bits` = the sum of the widths. (A width outside [1,64] must also refuse with one of these tokens; the referee sends none.)
 - `p02Encode` refuses with `"value_out_of_range"` when `len(values) != len(widths)`, a width is outside [1,64], or a value does not fit its width (`value >= 2^N` for N < 64). Otherwise it packs the values LSB-first, low 32 bits first in a field wider than 32, zero-pads the final byte, and returns `out` of `(bits + 7) / 8` bytes with `bits` = the sum of the widths.
+
+## Rendered template call surface
+
+The referee also renders the slot template and shared foundation into the same Go package, exactly as the test module substitutes the package name. Provide the following helpers in the slot template. All write helpers return an error and all read helpers return a value and an error.
+
+- `p02WriteBits(w *BitWriter, value uint64, n int) error`, and `p02ReadBits(r *BitReader, n int) (uint64, error)`
+- `p02WriteUint(w *BitWriter, value uint64, n int) error`, and `p02ReadUint(r *BitReader, n int) (uint64, error)`
+- `p02WriteInt(w *BitWriter, value int64, n int) error`, and `p02ReadInt(r *BitReader, n int) (int64, error)`
+- `p02WriteBool(w *BitWriter, value bool) error`, and `p02ReadBool(r *BitReader) (bool, error)`
+
+Widths of bare integers are 8, 16, 32 or 64. The driver can stream several calls through one writer or reader in declaration order. It observes the bit count before finishing a write. It checks the exact error types named in the task. The standalone driver also checks the decode bit count and exact refusal names on other width vectors.
 
 ## PUBLIC TEXT
 

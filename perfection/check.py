@@ -216,6 +216,12 @@ def derive(ev: dict, card: str) -> dict:
         else:
             reviewers[who] = {"verdict": "none", "bound_brief_sha256": "", "source": "",
                               "note": f"{len(unbound)} verdict(s) on other bytes: not counted" if unbound else ""}
+    # Rowan's first-pass reviews proved too lenient (they passed revisions an independent reviewer
+    # failed). A Rowan pass counts only from the adversarial-v2 standard; an earlier pass is shown,
+    # not counted, until the card is read again.
+    rowan_pending = reviewers["rowan"]["verdict"] == "pass" and "[adversarial-v2]" not in reviewers["rowan"]["source"]
+    if rowan_pending:
+        reviewers["rowan"] = dict(reviewers["rowan"], verdict="pass-pending-rereview")
     passed = [w for w in REQUIRED_REVIEWERS if reviewers[w]["verdict"] == "pass" and reviewers[w]["source"]]
     review = {"status": "pass" if len(passed) == len(REQUIRED_REVIEWERS) else
               ("fail" if any(reviewers[w]["verdict"] in ("fix", "drop") for w in REVIEWERS) else "open"),
@@ -234,7 +240,10 @@ def derive(ev: dict, card: str) -> dict:
     held = (ev.get("selection", {}).get(card) or {}).get("decision") == "hold"
     blocked = [d for d in defects if d["state"] == "open" and not d["source"].endswith(" review")]
     relayed = [w for w in REQUIRED_REVIEWERS if "relayed" in reviewers[w].get("source", "")]
-    flags = ([f"{w}'s pass is relayed, not yet in that reviewer's own record" for w in relayed] +
+    others_pass = all(reviewers[w]["verdict"] == "pass" for w in REQUIRED_REVIEWERS if w != "rowan")
+    flags = ((["approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"]
+              if rowan_pending and others_pass and proved["status"] == "pass" else []) +
+             [f"{w}'s pass is relayed, not yet in that reviewer's own record" for w in relayed] +
              (["approved on its reviews and proof, pending an open defect: " + blocked[0]["note"][:120]]
               if blocked and review["status"] == "pass" and proved["status"] == "pass" else []))
     approved = review["status"] == "pass" and proved["status"] == "pass" and not held and not blocked

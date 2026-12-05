@@ -64,7 +64,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "pass",
+   "status": "open",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -79,9 +79,9 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
-     "source": "perfection/reviews/rowan/python2__constants-enums-and-flags.json",
+     "source": "perfection/reviews/rowan/python2__constants-enums-and-flags.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {
@@ -101,7 +101,9 @@
    ]
   }
  },
- "flags": [],
- "approved": true,
+ "flags": [
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
+ ],
+ "approved": false,
  "perfected": false
 }

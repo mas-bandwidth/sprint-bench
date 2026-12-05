@@ -97,7 +97,7 @@
     "rowan": {
      "verdict": "fix",
      "bound_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
-     "source": "perfection/reviews/rowan/goose2__128-bit-integers-and-fixed-point@served.json",
+     "source": "perfection/reviews/rowan/goose2__128-bit-integers-and-fixed-point@served.json [first-pass review, superseded standard]",
      "blockers": "R1 (unambiguous)"
     },
     "emma": {

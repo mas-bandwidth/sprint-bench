@@ -2,12 +2,12 @@
 language: scala
 feature: table scalars
 slot: t01-table-scalars
-revision: 6
+revision: 7
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-2e7f6469-3752-4fa1-9444-f3dd72ddb9cc
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 061c9227dbedd64c7e5f28bcb775325a2e26a7fe28d216b4398a1c1ba40a9245
+cases_sha256: 829c70316f1a0b0d6b7429754e081ff1dcc153cd8215cdfcdf1634dbe716851d
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -27,7 +27,7 @@ THE TASK
 Emit Form-1 scalar field bodies and default elision using IR kinds and values. Compare the encoded edge fields and default root with the manifest's oracle family.
 The generator is also run against an independently compiled Pilot declaration with reordered fields, different signed and unsigned widths, and different defaults. Both declarations use the same package, root, field names and trial entry point. Derive field order, kind, width, limits and elided values from the checked declaration. The request carries the values to encode or the bytes to decode. It carries no schema description.
 Shared inputs: testdata/wire/tables/scalars_default.bin testdata/wire/tables/scalars_edges.bin.
-In testdata/conformance/tables/MANIFEST.txt, the rows previous_form_scalars_default and previous_form_scalars_edges identify archived Form-1 SimState inputs. Use those files for field-level checks of scalar byte order and default elision. Use tables/t01pilot/Pilot.schema for a round trip of the complete Pilot root. On read, skip the complete value of a well-formed entry with an undeclared field ID using its wire kind, then continue reading subsequent entries (§4). Materialize defaults for absent declared fields. Refuse wire_damaged if any trailer field ID is never referenced by the field stream (§3).
+In testdata/conformance/tables/MANIFEST.txt, the rows previous_form_scalars_default and previous_form_scalars_edges identify archived Form-1 SimState inputs. Use those files for field-level checks of scalar byte order and default elision. Use tables/t01pilot/Pilot.schema for a round trip of the complete Pilot root. On read, skip the complete value of a well-formed entry with an undeclared field ID using its wire kind, then continue reading subsequent entries (§4). Materialize defaults for absent declared fields. The first use of each trailer ID follows directory order, including inside a skipped field. Each distinct ID has one directory entry and every entry must be used. The same ID can occur in different table bodies, but a single body cannot repeat a field. The root's end marker immediately precedes the directory. Refuse wire_damaged on a violation (§3).
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Truncate a fixed-width scalar body within its declared extent.
 NegativeControl: Reverse a multi-byte scalar's native byte order and detect the altered value.

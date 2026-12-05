@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Scala table-scalars r7
+
+Both declarations now check Form-1 directory first-use order, uniqueness across nested field scopes, and the boundary after the root terminator. Earlier observations retain their original pins.
+
 ## Scala table-scalars r6
 
 The private scorer exercises unused trailer IDs and foreign scalar fields between known fields on both declarations. The brief makes the corresponding traversal and trailer checks explicit. Previous runs remain attached to their original revisions.

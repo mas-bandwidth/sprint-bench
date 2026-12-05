@@ -31,8 +31,10 @@ runner flag) that only the ledger rows of the card that needs it carry, so a row
 without it is translated exactly as before:
   "native_reason": true      p04, p07: the driver's own refusal token is graded
                              unmapped (the wire faults stay apart)
-  "surface": "template"      p07: the token line ends in "template" and the
-                             template-surface refusal names are graded as given
+  "surface": "template"      go2 rendered template (tools/trial_other.py): the slot's
+                             token line with "template" last (p02 adds the field kinds
+                             before it), and a refusal name is graded as given (p07:
+                             its template-surface names)
   "initial_buffer": HEX      p02 native ABI encode: the caller-owned buffer is
                              passed in and the driver returns it after the write
   "lua_load"/"goose_load": "module"   t01 / t04: "@module" leads the token line
@@ -334,11 +336,13 @@ def tokens(slot, req):
         return ["rust-slot-marker"]
     if op not in ("decode", "encode"):
         raise ValueError("op")
-    if slot == "p02-int-bits" and "go_surface" in p:
+    if p.get("surface") == "template" and slot == "p02-int-bits":
         fields = p["schema"]["fields"]
         widths = ",".join(str(f["width"]) for f in fields)
         values = hexarg(inp["bytes"]) if op == "decode" else ",".join(str(inp[f["name"]]) for f in fields)
-        return [op, widths, values, p["go_surface"], ",".join(f["kind"] for f in fields)]
+        return [op, widths, values, ",".join(f["kind"] for f in fields), "template"]
+    if p.get("surface") == "template" and slot != "p07-packet-arrays":
+        return tokens(slot, dict(req, params={k: v for k, v in p.items() if k != "surface"})) + ["template"]
     if slot in FLAT_TABLES:
         return table_tokens(slot, req)
     if slot == "p05-int128-fixed":
@@ -396,6 +400,11 @@ def answer(slot, req, line, observe_bits=False):
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
     parts = line.split(" ")
+    if req["params"].get("surface") == "template" and slot != "p02-int-bits":
+        if len(parts) == 2 and parts[0] == "refuse" and REASON.fullmatch(parts[1]):
+            return {"ok": False, "reason": parts[1]}
+        return answer(slot, dict(req, params={k: v for k, v in req["params"].items() if k != "surface"}),
+                      line, observe_bits)
     if slot == "p02-int-bits" and req["params"].get("native_abi") is True:
         if len(parts) < 2 or parts[0] != "ok":
             raise ValueError("native status")
@@ -417,7 +426,7 @@ def answer(slot, req, line, observe_bits=False):
                 raise ValueError("native decode result")
             value.update(bits=int(parts[2]), values=parts[3:])
         return {"ok": True, "value": value}
-    if slot == "p02-int-bits" and "go_surface" in req["params"]:
+    if slot == "p02-int-bits" and req["params"].get("surface") == "template":
         if len(parts) == 2 and parts[0] == "refuse" and REASON.fullmatch(parts[1]):
             return {"ok": False, "reason": parts[1]}
         if req["op"] == "decode":

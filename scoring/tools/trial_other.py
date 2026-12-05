@@ -8,6 +8,7 @@ so each language builds and runs it exactly as it builds and runs p03; a
 language whose bridged build differs sets an entry in _BRIDGED_OVERRIDES.
 """
 
+import json
 from pathlib import Path
 
 import hook_go_jvm_cs
@@ -100,6 +101,87 @@ _LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\");
                     "exit \"$status\"; }; lobster2_reply")
 _BRIDGED_OVERRIDES["lobster2"] = {s: (_RECIPES["lobster2"][2], _LOBSTER2_RUNNER, "driver.lobster") for s in BRIDGED}
 
+# go2 rendered slot templates. A go2 slot whose card asks for code in
+# runtime/<slot>.go.tmpl gets a trusted go2/driver_<tag>_template.go. The build
+# renders the shared runtime.go.tmpl and the slot's .go.tmpl as package main into
+# template/, beside that driver, and builds them apart from the standalone file
+# (their names may repeat the standalone file's) as driver_template. A request
+# whose params carry "surface": "template" is answered by driver_template: the
+# bridged slots' token line ends in "template" (tools/line_bridge.py); p03 reads
+# the request itself. A template that does not compile (go build exit 1) leaves
+# a driver_template that refuses every template request as template_build_failed,
+# so the standalone rows are still scored and the first template row is a named
+# mismatch; any other go build ending (a signal, a missing tool) ends the build.
+GO2_TEMPLATE_SURFACE = "template"
+_GO2_TEMPLATE_BUILD = """/bin/mkdir template
+/usr/bin/sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > template/foundation.go
+/usr/bin/sed 's/{{.Package}}/main/g' "$runtime/$slot.go.tmpl" > template/slot_template.go
+/bin/mv trial_template.go template/driver.go
+set +e
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver_template ./template
+status=$?
+set -e
+if [ "$status" -eq 1 ]; then
+    /bin/mv trial_template_fallback.sh driver_template
+    /bin/chmod 755 driver_template
+elif [ "$status" -ne 0 ]; then
+    exit "$status"
+fi
+"""
+# Bridged slots: the bridge's token line ends in "template" for a template request.
+_GO2_TEMPLATE_RUNNER = ('trial_go2_route() { last=; for last in "$@"; do :; done; '
+                        'if [ "$last" = template ]; then exec ./driver_template "$@"; fi; '
+                        'exec ./driver "$@"; }; trial_go2_route')
+# p03: the driver reads the JSON request; the route reads its params.surface.
+_GO2_TEMPLATE_P03_ROUTE = ("import json, os, sys\n"
+                           "params = json.load(open(os.environ['SPRINT_BENCH_REQUEST'], 'rb')).get('params')\n"
+                           "sys.exit(0 if isinstance(params, dict) and params.get('surface') == 'template' else 1)")
+
+
+def go2_template_driver(root, slot):
+    """The trusted template driver of a go2 slot, or None when the slot has none."""
+    driver = Path(root) / "go2" / f"driver_{slot.split('-', 1)[0]}_template.go"
+    return driver if driver.is_file() else None
+
+
+def _card_paths(root, lang, slot):
+    """PATHS of the one card of this language and slot ([] when there is none)."""
+    for card in sorted((Path(root).parent / "cards" / lang).glob("*.md")):
+        text = card.read_text(encoding="utf-8")
+        if not text.startswith("---\n") or "\n---\n" not in text[4:]:
+            continue
+        front, body = text[4:].split("\n---\n", 1)
+        if f"slot: {slot}" not in front.splitlines():
+            continue
+        for line in body.splitlines():
+            if line.startswith("PATHS: "):
+                return [path.strip() for path in line[len("PATHS: "):].split(",")]
+        return []
+    return []
+
+
+def go2_template_problem(root, lang, slot, ledger):
+    """"" when a go2 card's rendered template is scored, else why the pair is unsupported.
+
+    A go2 card whose PATHS name a .go.tmpl asks for code the standalone driver never
+    compiles. It is staged only with its trusted template driver and with at least
+    one ledger row on the template surface; otherwise a candidate that leaves the
+    template at the BASE stub could be green.
+    """
+    if lang != "go2" or not any(path.endswith(".go.tmpl") for path in _card_paths(root, lang, slot)):
+        return ""
+    if go2_template_driver(root, slot) is None:
+        return (f"unsupported trial pair: {lang}/{slot}: its PATHS name a .go.tmpl and "
+                f"go2/driver_{slot.split('-', 1)[0]}_template.go is missing")
+    for line in Path(ledger).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            params = json.loads(line).get("request", {}).get("params")
+            if isinstance(params, dict) and params.get("surface") == GO2_TEMPLATE_SURFACE:
+                return ""
+    return (f"unsupported trial pair: {lang}/{slot}: its PATHS name a .go.tmpl and its ledger "
+            f'has no row with "surface": "{GO2_TEMPLATE_SURFACE}"')
+
+
 # These assets are public protocol adapters and compiler inputs, selected here
 # by name. Candidate files are opened only by the argv executed by the runner.
 def recipe(lang, slot, root):
@@ -144,15 +226,17 @@ def recipe(lang, slot, root):
         if not driver.exists():
             raise ValueError(f"unsupported trial pair: {lang}/{slot}")
     assets = [(filename, driver)]
+    template_assets = []
     if lang == "lua2" and slot == "t01-table-scalars":
         assets.append(("assemble_t01.py", root / lang / "assemble_t01.py"))
-    if lang == "go2" and slot == "p02-int-bits":
-        assets.append(("trial_template.go", root / "go2/driver_p02_template.go"))
-        compiler = """sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > foundation.go
-sed 's/{{.Package}}/main/g' "$runtime/$slot.go.tmpl" > slot_template.go
-printf 'module trial\n\ngo 1.26\n' > go.mod
-CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_template.go foundation.go slot_template.go "$slot.go"
-"""
+    template_driver = go2_template_driver(root, slot) if lang == "go2" else None
+    if template_driver is not None:
+        assets.append(("trial_template.go", template_driver))
+        reply = '{"ok":false,"reason":"template_build_failed"}' if slot == P03 else "refuse template_build_failed"
+        template_assets.append(("trial_template_fallback.sh", f"#!/bin/sh\nprintf '%s\\n' '{reply}'\n"))
+        compiler += _GO2_TEMPLATE_BUILD
+        if slot != P03:
+            runner = _GO2_TEMPLATE_RUNNER
     if lang == "goose2" and slot in {"t01-table-scalars", "t04-table-strings-bytes"}:
         assets.append(("table_transport.goose", root / "goose2/table_transport.goose"))
     if lang == "c2" and slot in TOKEN_SLOTS:
@@ -190,7 +274,7 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     build = ["/bin/sh", "-c", setup + env + compiler, "trial-build"]
     for name, source in assets:
         build.extend([name, source.read_text(encoding="utf-8")])
-    for name, text in probe_assets:
+    for name, text in template_assets + probe_assets:
         build.extend([name, text])
     if hook_native.applies(lang, slot):
         # The brief's slot hook contract, observed under the BASE package (tools/hook_native.py).
@@ -198,7 +282,10 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         for name, text in hook_native.sources(lang, slot):
             build.extend([name, text])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
-    if slot == P03:
+    if slot == P03 and template_driver is not None:
+        launch = ["/bin/sh", "-c", head + 'if /usr/bin/python3 -I -c "$1"; then exec ./driver_template < "$SPRINT_BENCH_REQUEST"; fi\n'
+                  + f'exec {runner} < "$SPRINT_BENCH_REQUEST"', "trial-launch", _GO2_TEMPLATE_P03_ROUTE]
+    elif slot == P03:
         launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_BENCH_REQUEST"']
     else:
         # The runner text stays a positional argument; the inner shell appends the tokens.

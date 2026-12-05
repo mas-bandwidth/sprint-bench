@@ -36,7 +36,7 @@ func trialHexOut(b []byte) string {
 
 func main() {
 	args := os.Args[1:]
-	if len(args) != 3 && len(args) != 5 {
+	if len(args) != 3 {
 		trialDie()
 	}
 	var widths []int
@@ -47,12 +47,9 @@ func main() {
 		}
 		widths = append(widths, n)
 	}
-	if len(args) == 5 && args[3] == "template" {
-        trialTemplate(args[0], strings.Split(args[4], ","), widths, args[2])
-    }
-    switch args[0] {
+	switch args[0] {
 	case "decode":
-		values, bits, reason := p02Decode(widths, trialUnhex(args[2]))
+		values, _, reason := p02Decode(widths, trialUnhex(args[2]))
 		switch reason {
 		case "":
 		case "past_end", "trailing_data", "nonzero_padding":
@@ -67,7 +64,7 @@ func main() {
 		for i, v := range values {
 			parts[i] = strconv.FormatUint(v, 10)
 		}
-		if len(args) == 5 { trialSay("ok " + strconv.Itoa(bits) + " " + strings.Join(parts," ")) }; trialSay("ok " + strings.Join(parts, " "))
+		trialSay("ok " + strings.Join(parts, " "))
 	case "encode":
 		texts := strings.Split(args[2], ",")
 		if len(texts) != len(widths) {

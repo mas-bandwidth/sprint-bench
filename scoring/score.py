@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import secrets
 import shutil
 import subprocess
@@ -246,6 +247,10 @@ def grade() -> int:
         r = phase("stage")
         if r.returncode != 0:
             sys.stderr.write(f"stage failed ({r.returncode}):\n{r.stderr}")
+            unsupported = re.search(r"^sprint-bench: (unsupported trial pair: .+)$", r.stderr, re.M)
+            if unsupported:  # the trusted stage refused the pair (trial_other.go2_template_problem): a hold
+                print("REFEREE_VERDICT=hold")
+                print("REFEREE_HOLD=" + unsupported.group(1))
             return 2
         r = phase("plan")
         if r.returncode != 0:

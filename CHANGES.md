@@ -552,3 +552,7 @@ Install the ledger matching the card digest into the grading package and regener
 ## Kotlin table blobs, revision 3
 
 The referee compiles the blob hook on two declarations and grades both generated artifacts. The brief defines the supported writer and input variations. Earlier results retain their original revision.
+
+## Kotlin table blobs, revision 4
+
+The reader exercises unsigned integer widening, explicit null pointers and stored-kind framing on both generated declarations.

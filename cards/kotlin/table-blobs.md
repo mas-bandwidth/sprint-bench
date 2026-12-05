@@ -6,8 +6,8 @@ base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-1d7599cb-e429-4d84-9895-155a9c9db866
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-revision: 3
-cases_sha256: 3467a98f370897bc6b564abb9e4f430dc3b55bbf1a03130ee98d3d3c221c328b
+revision: 4
+cases_sha256: 6802915405f737fbde70c01fc175984ffed625f6b146c1cc92af49b17a6c267a
 ---
 tier: pro
 BASE: 6fdf1beabd6d540e61db226adebfa034dd6805fd
@@ -27,7 +27,9 @@ Implement Form-1 blob lookup and canonical writing for the Asset and Catalog dec
 
 Read docs/SPEC-TABLES.md §§2.5, 3–4, 16 and 22 for the directory, node indices, id trailer, JSON values and canonical write order. Inputs cover a Catalog and its optional acyclic Asset chain. A scalar name is a bounded string; kind is a uint32; blob fields are nullable pointers to bytes or string. Values respect declared scalar bounds. Each table node in this task has at most one incoming pointer. A null blob, a present string or byte blob of length zero, and two distinct blobs with equal contents are all distinct cases. Allocate a new blob node for each present pointer when writing; resolve reads by node index, not by the payload bytes. Decode returns the declared default for an absent field.
 
-The reader also encounters an undeclared uint32 or inline string field, or a known string field written as a different kind. Skip an undeclared uint32 at its four-byte wire width and an undeclared string at its framed byte length, validating UTF-8. A truncated undeclared integer or malformed stored string returns wire_damaged. For a single incompatible known field, return kind_mismatch. For a single repeated pointer to one blob node, return blob_shared. A dangling directory reference or a blob node with the wrong target type returns wire_damaged. Inputs include valid Form-1 frames and these single-fault families. The task does not require support for other table forms, shared table objects, unrelated field families or a general compatibility checker.
+On read, an explicit pointer index of zero means null for both table and blob targets. It consumes no directory node. For Asset.kind, accept unsigned 8-bit and 16-bit stored integers by zero-extension to the declared uint32. Accept the declared uint32 unchanged. A signed integer of any width or a wider unsigned integer is incompatible, including when the value would fit. These read-side evolution rules do not change the canonical writer's declared type.
+
+The reader also encounters an undeclared uint32 or inline string field, or a known string field stored with a different integer or byte-array kind. Skip an undeclared uint32 at its four-byte wire width and an undeclared string at its framed byte length, validating UTF-8. Determine the framing from the stored kind before comparing it with a known field. An undefined kind, a truncated stored integer or invalid UTF-8 returns wire_damaged, including at a named field. A well-framed incompatible known field returns kind_mismatch. For a single repeated pointer to one blob node, return blob_shared. A dangling directory reference or a blob node with the wrong target type returns wire_damaged. Inputs include valid Form-1 frames and these single-fault families. The task does not require support for other table forms, shared table objects, unrelated field families or a general compatibility checker.
 
 PUBLIC WITNESSES
 

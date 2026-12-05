@@ -511,7 +511,8 @@ def judge_control(name: str, scored: dict) -> dict:
 
 # ---- watch mode ---------------------------------------------------------------------------
 
-def passes(runs: Path) -> list[dict]:
+def finished(runs: Path) -> list[dict]:
+    """Every attempt a runs file records as finished (any verdict): its kept tree is final."""
     out = []
     if not runs.is_file():
         return out
@@ -520,31 +521,67 @@ def passes(runs: Path) -> list[dict]:
             e = json.loads(line)
         except ValueError:
             continue
-        if isinstance(e, dict) and e.get("verdict") == "pass" and isinstance(e.get("card"), str):
+        if isinstance(e, dict) and isinstance(e.get("verdict"), str) and isinstance(e.get("card"), str):
             out.append(e)
     return out
 
 
+ARM = re.compile(r"^(?P<arm>.+?)(?:-rerun\d+|-\d+)?\.json\.jsonl$")
+
+
+def discover(runs_dir: Path, keep_root: Path) -> list[tuple[Path, Path]]:
+    """(runs file, kept trees) for every arm's runs file in runs_dir, re-runs included:
+    <arm>[-rerunN|-N].json.jsonl keeps its trees in keep_root/<arm>."""
+    out = []
+    for runs in sorted(runs_dir.glob("*.json.jsonl")):
+        m = ARM.match(runs.name)
+        if m:
+            out.append((runs, keep_root / m.group("arm")))
+    return out
+
+
+def passes(runs: Path) -> list[dict]:
+    return [e for e in finished(runs) if e["verdict"] == "pass"]
+
+
 def watch(prover: Prover, pairs: list[tuple[Path, Path]], langs: set[str] | None, jobs: int,
           poll: float = 60, once: bool = False, sleep=time.sleep) -> dict:
-    """Process every card as its pass appears in any watched runs file (earlier pairs preferred)."""
-    started: dict[str, str] = {}
+    """Prove every card from the kept trees as their attempts finish, until one tree is green.
+
+    A card's candidates are the kept trees of every finished attempt in the watched runs
+    files: attempts the sweep scored pass first, then the rest (a sweep verdict can be wrong:
+    an environment fault scored as a fail). Trees are tried one at a time per card, each once
+    for its PATHS digest; a card stops at its first green reference. A tree that changes
+    (a re-run kept over it) is tried again."""
+    tried: set[tuple[str, str]] = set()
+    green: set[str] = set()
     results: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         futures = {}
         while True:
-            for runs, keep in pairs:
-                for e in passes(runs):
-                    card = e["card"]
-                    lang = card.split("/")[0]
-                    if card in started or (langs and lang not in langs):
-                        continue
-                    tree = keep / f"{lang}_{e.get('slot', '')}"
-                    if not tree.is_dir():
-                        continue
-                    started[card] = str(tree)
+            entries = []
+            for runs, keep in (pairs() if callable(pairs) else pairs):
+                for e in finished(runs):
+                    entries.append((e["verdict"] != "pass", e, runs, keep))
+            entries.sort(key=lambda t: t[0])  # stable: sweep passes first, file order kept
+            for _, e, runs, keep in entries:
+                card = e["card"]
+                lang = card.split("/")[0]
+                if card in green or card in futures or (langs and lang not in langs):
+                    continue
+                tree = keep / f"{lang}_{e.get('slot', '')}"
+                if not tree.is_dir():
+                    continue
+                try:
                     c = load_card(prover.root, card)
-                    futures[card] = pool.submit(prover.prove, c, tree, f"{runs.name} {tree}")
+                except (OSError, StopIteration, AttributeError, ValueError) as exc:
+                    prover.log(f"{card}: cannot load ({exc!r})")
+                    continue
+                key = (card, files_digest(read_reference(c, tree)))
+                if key in tried:
+                    continue
+                tried.add(key)
+                futures[card] = pool.submit(prover.prove, c, tree, f"{runs.name} {tree}")
             for card, f in list(futures.items()):
                 if f.done():
                     try:
@@ -552,8 +589,16 @@ def watch(prover: Prover, pairs: list[tuple[Path, Path]], langs: set[str] | None
                     except Exception as exc:  # keep watching; record why this card stopped
                         results[card] = {"card": card, "error": repr(exc)}
                         prover.log(f"{card}: error {exc!r}")
+                    if ((results[card].get("reference-green") or {}).get("verdict")) == "pass":
+                        green.add(card)
                     del futures[card]
-            if once and not futures:
+            if once and not futures and all(
+                    (e["card"] in green or (langs and e["card"].split("/")[0] not in langs)
+                     or not (keep / f"{e['card'].split('/')[0]}_{e.get('slot', '')}").is_dir()
+                     or (e["card"], files_digest(read_reference(load_card(prover.root, e["card"]),
+                                                                keep / f"{e['card'].split('/')[0]}_{e.get('slot', '')}")))
+                     in tried)
+                    for _, e, runs, keep in entries):
                 return results
             sleep(poll if not once else 0.05)
 
@@ -682,6 +727,8 @@ def main(argv=None) -> int:
     ap.add_argument("--source", default="")
     ap.add_argument("--out", type=Path, default=HERE / "receipts")
     ap.add_argument("--watch", nargs=2, action="append", metavar=("RUNS_JSONL", "KEEP_DIR"))
+    ap.add_argument("--watch-dir", nargs=2, metavar=("RUNS_DIR", "KEEP_ROOT"),
+                    help="watch every <arm>[-rerunN|-N].json.jsonl in RUNS_DIR, trees in KEEP_ROOT/<arm>")
     ap.add_argument("--base", action="store_true", help="base-red for every card of --langs")
     ap.add_argument("--langs", default="")
     ap.add_argument("--jobs", type=int, default=2)
@@ -697,8 +744,10 @@ def main(argv=None) -> int:
     if a.summary:
         (a.out / "SUMMARY.md").write_text(summary(a.out), encoding="utf-8")
         return 0
-    if a.watch:
-        watch(prover, [(Path(r), Path(k)) for r, k in a.watch], langs, a.jobs, once=a.once)
+    if a.watch or a.watch_dir:
+        fixed = [(Path(r), Path(k)) for r, k in (a.watch or [])]
+        rd = [Path(x) for x in a.watch_dir] if a.watch_dir else None
+        watch(prover, (lambda: fixed + discover(*rd)) if rd else fixed, langs, a.jobs, once=a.once)
         return 0
     if a.base:
         cards = [f"{p.parent.name}/{p.stem}" for p in sorted((ROOT / "cards").glob("*/*.md"))

@@ -217,6 +217,33 @@ class ProverTest(Base):
         self.assertEqual(set(res), {CARD})
         self.assertEqual(res[CARD]["reference-green"]["verdict"], "pass")
 
+    def test_watch_tries_a_failed_attempts_tree_and_stops_at_green(self):
+        import shutil
+        runs, keep, keep2 = self.tmp / "runs.jsonl", self.tmp / "keep", self.tmp / "keep2"
+        shutil.copytree(self.tree, keep / "python2_p03-ranged-int")
+        rt = keep / "python2_p03-ranged-int" / prove.implementation_files(self.card)[0]
+        rt.write_text("broken\n")  # this arm's tree is red
+        shutil.copytree(self.tree, keep2 / "python2_p03-ranged-int")  # this one is green, though its run says fail
+        runs.write_text(json.dumps({"card": CARD, "slot": "p03-ranged-int", "verdict": "pass"}) + "\n")
+        runs2 = self.tmp / "runs2.jsonl"
+        runs2.write_text(json.dumps({"card": CARD, "slot": "p03-ranged-int", "verdict": "fail"}) + "\n")
+        res = prove.watch(self.prover, [(runs, keep), (runs2, keep2)], None, 2, once=True, sleep=lambda s: None)
+        self.assertEqual(res[CARD]["reference-green"]["verdict"], "pass")
+        ref = json.loads((self.tmp / "receipts/python2/ranged-integers/reference-green.json").read_text())
+        self.assertIn("runs2.jsonl", ref["reference_source"])
+
+
+    def test_discover_maps_reruns_to_their_arm(self):
+        d = self.tmp / "runs"
+        d.mkdir()
+        for n in ("agent-dsflash.json.jsonl", "agent-dsflash-rerun1.json.jsonl", "agent-dsv4pro-1.json.jsonl",
+                  "agent-dsv4pro.order", "stock-dsflash.json"):
+            (d / n).write_text("")
+        got = {r.name: k.name for r, k in prove.discover(d, self.tmp / "keep")}
+        self.assertEqual(got, {"agent-dsflash.json.jsonl": "agent-dsflash",
+                               "agent-dsflash-rerun1.json.jsonl": "agent-dsflash",
+                               "agent-dsv4pro-1.json.jsonl": "agent-dsv4pro"})
+
 
 class MutantTest(unittest.TestCase):
     def test_operators_and_spread(self):

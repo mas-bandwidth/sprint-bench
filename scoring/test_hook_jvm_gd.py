@@ -16,7 +16,10 @@ import trial_gd
 import trial_jvm
 
 T07 = "t07-table-fixed-counted-arrays"
-PRIVATE_LEDGERS = {("kotlin", "t04-table-strings-bytes")}
+# Languages whose own ledger is held by the private referee: the card pins its digest, the bytes are not public.
+PRIVATE_LEDGERS = {("kotlin", "t04-table-strings-bytes"), ("kotlin", "t01-table-scalars"),
+                   ("scala", "t01-table-scalars"), ("kotlin", "t06-table-by-value-pointers"),
+                   ("scala", "t08-table-unbounded-lists"), ("scala", "t09-table-pointer-lists")}
 
 
 class SecondDeclarations(unittest.TestCase):

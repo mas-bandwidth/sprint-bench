@@ -1,7 +1,7 @@
 # perfect-100 sweep: the scoring and harness environment on a bench (sourced by the runner scripts).
-# The SDK is /opt/nova/sdk or /home/nova/sdk, whichever the bench has; the fleet's env.sh puts its bin first.
+# The SDK is /opt/nova/sdk or ~/sdk, whichever the bench has; the fleet's env.sh puts its bin first.
 P100="$HOME/perfect-100"
-for s in /opt/nova/sdk /home/nova/sdk; do [ -f "$s/env.sh" ] && { SDK=$s; . "$s/env.sh"; break; }; done
+for s in /opt/nova/sdk "$HOME/sdk"; do [ -f "$s/env.sh" ] && { SDK=$s; . "$s/env.sh"; break; }; done
 export SDK
 export SPRINT_BENCH_CACHE="$P100/cache"
 export COURSIER_CACHE="$P100/cache/coursier"

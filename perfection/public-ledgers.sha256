@@ -1,39 +1,42 @@
-121e539388236a5fa6ca29bccbf2d1bcda2caad618cd915c3dad88ee97d36013  scoring/cases/c2/p07-packet-arrays.jsonl
-261d271b85cb8041d2d160d1723857d87b46a16ba80468b19c31a7c0ed3dc849  scoring/cases/c2/t01-table-scalars.jsonl
-be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3  scoring/cases/cpp2/p07-packet-arrays.jsonl
-3cb509f1a2632ccc903a6779bba1e063287e3c8e11e714de977e6b22e0cc5aee  scoring/cases/cpp2/t01-table-scalars.jsonl
+# The public case ledgers: each an original public release blob, first published at the commit named above it.
+# Format: a '# origin <commit> <path>' line, then '<sha256>  <path>'. perfection/test_public_ledgers.py checks every pair.
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/f01-fixed-form-core.jsonl
 dffb48463fbb63332b624c54e79072226cfcdef07239919b2b883bc2a1fef04f  scoring/cases/f01-fixed-form-core.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/f03-block-form.jsonl
 3f304ae7a52089e1d31f01074d698effb6679f28f60a6a7f47c31b2c9431df6a  scoring/cases/f03-block-form.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/f04-cook-form.jsonl
 1e165cc01b6a557b12e060941014dcb40e81380c99ef481a6db19237a229aa14  scoring/cases/f04-cook-form.jsonl
-031176f44f1f26e3f66b51ead617b0a81e0e452fe4d3ff0476d493d014cba545  scoring/cases/go2/p07-packet-arrays.jsonl
-5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05  scoring/cases/js2/p02-int-bits.jsonl
-3bb76d48dd5cc6ef9f1173fa0401a75042fabd6e019ebe49e074dcf34bd059ba  scoring/cases/js2/p04-floats-compressed.jsonl
-20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2  scoring/cases/kotlin/t01-table-scalars.jsonl
-ad21b5c584619302a92fb4c6c30d3b1d7f4e422eb46803662fcf698c89f54d9b  scoring/cases/kotlin/t06-table-by-value-pointers.jsonl
-988f6ed6edc9aaeba6b3ce7d04f5c81d84a1739b7b91da2a4cb0b816310a7e63  scoring/cases/lobster2/p07-packet-arrays.jsonl
-83b4f76cd6d2c41a8bee72b94af568c7231998ba1ef94fb3e412d76f6828755b  scoring/cases/lobster2/t01-table-scalars.jsonl
-e37b7eb5e4b300758b76417f15d0e4203d8bd140e0b14cbdfa08149002df87f5  scoring/cases/lobster2/t04-table-strings-bytes.jsonl
-e6649a08327db9b5e84e0078bda434f4f11165232eaed350d129138640667cbe  scoring/cases/lua2/p03-ranged-int.jsonl
-bafd2e2fb6a2674a3422097353b5c9f311c371dd88c0cbe249a0a3a239402b96  scoring/cases/odin/p03-ranged-int.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p01-const-enum-flags.jsonl
 1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3  scoring/cases/p01-const-enum-flags.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p02-int-bits.jsonl
 b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29  scoring/cases/p02-int-bits.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p03-ranged-int.jsonl
 e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0  scoring/cases/p03-ranged-int.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p04-floats-compressed.jsonl
 c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915  scoring/cases/p04-floats-compressed.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p05-int128-fixed.jsonl
 9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d  scoring/cases/p05-int128-fixed.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p06-strings-bytes.jsonl
 4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2  scoring/cases/p06-strings-bytes.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p07-packet-arrays.jsonl
 c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc  scoring/cases/p07-packet-arrays.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/p08-packet-structs-unions.jsonl
 58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b  scoring/cases/p08-packet-structs-unions.jsonl
-e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420  scoring/cases/python2/p08-packet-structs-unions.jsonl
-6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557  scoring/cases/rust2/t04-table-strings-bytes.jsonl
-20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2  scoring/cases/scala/t01-table-scalars.jsonl
-74f0f6387477ac7c3c95a6bc8b77dd8fcc806c38eab2ecd27cc47f30c56276f9  scoring/cases/scala/t08-table-unbounded-lists.jsonl
-9481a109226cf45aef5bd7e96d0798979985c50d2ca47dbf6e281eaf62e8671d  scoring/cases/scala/t09-table-pointer-lists.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t01-table-scalars.jsonl
 2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4  scoring/cases/t01-table-scalars.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t04-table-strings-bytes.jsonl
 ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f  scoring/cases/t04-table-strings-bytes.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t05-table-blobs.jsonl
 f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b  scoring/cases/t05-table-blobs.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t06-table-by-value-pointers.jsonl
 698b3cfa42ce4151e07336b95bfdedc3b69912d4cc452073ea81d202cb1e3ad2  scoring/cases/t06-table-by-value-pointers.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t07-table-fixed-counted-arrays.jsonl
 393a516e81b38bed0d9d9ed5619ddbd2acb2a9a76c4986cb6beb4b29cef3ea6f  scoring/cases/t07-table-fixed-counted-arrays.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t08-table-unbounded-lists.jsonl
 785c35cfacf2e8ff40c6c3ed7226d81e7f5a2756377a73551c620e2ce55a864b  scoring/cases/t08-table-unbounded-lists.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t09-table-pointer-lists.jsonl
 04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae  scoring/cases/t09-table-pointer-lists.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t12-table-optionals.jsonl
 7eb70613ee3c0ce06b32227725c4f3cf65ab1169a121dbee5a0ff8adc879e91b  scoring/cases/t12-table-optionals.jsonl
+# origin 2a3f49b0118e1c8fc064c9e8bb8cea92c6772cbf scoring/cases/t13-table-unions-table-arms.jsonl
 ee1b8016bd3c4b4d07a1f198e75da6267a48815866c7c4a3e6c9e8cebc8573e7  scoring/cases/t13-table-unions-table-arms.jsonl

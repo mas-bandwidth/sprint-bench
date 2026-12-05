@@ -441,10 +441,10 @@ Void under panel 1: exactly these four results (scored by this repository's runn
 
 | card (r1) | model | run | recorded | on re-score with the fixed runner |
 |---|---|---|---|---|
-| scala/fixed-form-core | MiniMax-M4 | amd1-m4-nolimit | gate 1, referee green | pass (gate pass, referee green) |
-| scala/fixed-form-core | deepseek-v4-pro | amd1-dsv4pro-nolimit | gate 1, referee green | pass |
-| scala/floats-and-compressed-floats | MiniMax-M4 | amd1-m4-nolimit | gate 1, referee green | pass |
-| scala/floats-and-compressed-floats | deepseek-v4-pro | amd1-dsv4pro-nolimit | gate 1, referee green | pass |
+| scala/fixed-form-core | MiniMax-M4 | bench-a-m4-nolimit | gate 1, referee green | pass (gate pass, referee green) |
+| scala/fixed-form-core | deepseek-v4-pro | bench-a-dsv4pro-nolimit | gate 1, referee green | pass |
+| scala/floats-and-compressed-floats | MiniMax-M4 | bench-a-m4-nolimit | gate 1, referee green | pass |
+| scala/floats-and-compressed-floats | deepseek-v4-pro | bench-a-dsv4pro-nolimit | gate 1, referee green | pass |
 
 These four are the whole void set for this defect. The evidence supports no more: each was
 replayed, and each re-scores as pass with the pinned offline cache. The runner did not keep
@@ -497,9 +497,9 @@ for every outcome, from every model. The results recorded on it in the runs exam
 
 | model | run | recorded | note |
 |---|---|---|---|
-| deepseek-v4-pro | amd1-dsv4pro-nolimit | gate green, referee red | the defect itself: the runtime imports a generated file |
-| deepseek-flash | amd1-dsflash-900s | gate green, referee red | the defect itself: all four replies correct, refusals end in two newlines |
-| deepseek-flash | amd1-dsflash-diag | pass | void with the revision; it is not a revision 2 pass |
+| deepseek-v4-pro | bench-a-dsv4pro-nolimit | gate green, referee red | the defect itself: the runtime imports a generated file |
+| deepseek-flash | bench-a-dsflash-900s | gate green, referee red | the defect itself: all four replies correct, refusals end in two newlines |
+| deepseek-flash | bench-a-dsflash-diag | pass | void with the revision; it is not a revision 2 pass |
 | MiniMax-M4, deepseek-flash, deepseek-v4-pro | four timed-out or stopped runs | timeout | void with the revision |
 
 ### PATHS named files that do not exist at BASE: 17 cards, revision 2
@@ -533,16 +533,16 @@ No brief or ledger change came out of this.
 
 | card | model | run | what the solution got wrong | standing |
 |---|---|---|---|---|
-| rust2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | amd1-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly | the red stands |
-| lobster2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | amd1-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` | the red stands |
-| js2/128-bit-integers-and-fixed-point r1 | deepseek-flash | amd1-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` | **void**: revision 1 of this card is void for every outcome (its `PATHS` line, above). The error was real; the result does not count |
+| rust2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | bench-a-dsv4pro-900s | declares `Reason::NonZeroPadding`; the brief gives `NonzeroPadding` and says the driver matches the five variants exactly | the red stands |
+| lobster2/128-bit-integers-and-fixed-point r1 | deepseek-v4-pro | bench-a-dsv4pro-900s | accepts a `uint128` write of a negative value and of a value above `2^128 - 1`; the brief says both refuse as `invalid_value` | the red stands |
+| js2/128-bit-integers-and-fixed-point r1 | deepseek-flash | bench-a-dsflash-900s | reads the token line as `LAYOUT OP ...`; the brief gives `encode uint128 VALUE` | **void**: revision 1 of this card is void for every outcome (its `PATHS` line, above). The error was real; the result does not count |
 
 ### Leads examined, not card defects (left unchanged)
 
 | card (r1) | model | run | finding |
 |---|---|---|---|
-| scala/integer-bits | deepseek-v4-pro | amd1-dsv4pro-900s | Every case exits 1: the solution's hand-written JSON reader has no array case and the request's `params` holds one. The brief promises "one UTF-8 JSON request line" and shows `"params":...`; a reader of JSON must read JSON. Two other models pass from the same brief. The red stands. A later revision could show the `params` shape. |
-| gdscript/strings-and-bytes | deepseek-v4-pro | amd1-dsv4pro-900s | 16 of 19 cases wrong, starting with the decode of `hello`; the brief states the request and reply shapes these cases use, and two other models pass from it. No brief or gate fault was found. The red stands. |
+| scala/integer-bits | deepseek-v4-pro | bench-a-dsv4pro-900s | Every case exits 1: the solution's hand-written JSON reader has no array case and the request's `params` holds one. The brief promises "one UTF-8 JSON request line" and shows `"params":...`; a reader of JSON must read JSON. Two other models pass from the same brief. The red stands. A later revision could show the `params` shape. |
+| gdscript/strings-and-bytes | deepseek-v4-pro | bench-a-dsv4pro-900s | 16 of 19 cases wrong, starting with the decode of `hello`; the brief states the request and reply shapes these cases use, and two other models pass from it. No brief or gate fault was found. The red stands. |
 | lua2/ranged-integers | — | — | Proven in the ledger, two recorded passes, no gap on record for the current text. Unchanged. |
 
 ### C++ integer bits, revision 2

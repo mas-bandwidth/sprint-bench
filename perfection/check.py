@@ -82,6 +82,26 @@ def load_external(root: Path) -> dict:
     return out
 
 
+def card_language(card: str) -> str:
+    """The language a card is written in, for every card-name shape in this tree.
+
+    <language>/<stem> (two parts), port/<family>/<language>/<stem> (four parts, the port cards),
+    or a bare <stem> (the policy cards, which name no language directory).
+    """
+    parts = card.split("/")
+    if len(parts) == 4 and parts[0] == "port":
+        return parts[2]
+    return parts[0] if len(parts) > 1 else ""
+
+
+def card_dir(card: str) -> Path:
+    """The card name as a relative path, refusing anything that is not plain path parts."""
+    parts = card.split("/")
+    if not card or any(p in ("", ".", "..") for p in parts):
+        raise ValueError(f"not a card name: {card!r}")
+    return Path(*parts)
+
+
 PIN = "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267"  # the frozen scorer commit the deployed-route controls name
 
 
@@ -93,7 +113,7 @@ def deployed_controls(ev: dict, card: str, briefs: set) -> dict:
     built from. All four must come from one reference and one batch manifest.
     """
     row = ev["rows"][card]
-    key = card.split("/")[0] + "@" + row["slot"]
+    key = card_language(card) + "@" + row["slot"]
     mine = [r for r in ev.get("external", {}).get(key, [])
             if r.get("route") == "w24-deployed" and r.get("scorer_commit") == PIN
             and r.get("base") == row["base"] and r.get("revision") == row["revision"]
@@ -178,10 +198,9 @@ def external_proof(ev: dict, card: str, briefs: set) -> dict:
 
 
 def receipts(ev: dict, card: str) -> dict:
-    lang, stem = card.split("/")
     got = {}
     for name in prove.BAR:
-        path = ev["root"] / "perfection" / "receipts" / lang / stem / (name + ".json")
+        path = ev["root"] / "perfection" / "receipts" / card_dir(card) / (name + ".json")
         r = None
         if path.is_file():
             try:
@@ -195,8 +214,7 @@ def receipts(ev: dict, card: str) -> dict:
 
 
 def pointer(card: str, name: str) -> str:
-    lang, stem = card.split("/")
-    return f"perfection/receipts/{lang}/{stem}/{name}.json"
+    return f"perfection/receipts/{card_dir(card).as_posix()}/{name}.json"
 
 
 def derive(ev: dict, card: str) -> dict:
@@ -352,8 +370,8 @@ def problems(record: dict, ev: dict) -> list[str]:
 
 
 def record_path(root: Path, card: str) -> Path:
-    lang, stem = card.split("/")
-    return root / "perfection" / "records" / lang / (stem + ".json")
+    path = card_dir(card)
+    return root / "perfection" / "records" / path.parent / (path.name + ".json")
 
 
 def page(records: list[dict]) -> str:

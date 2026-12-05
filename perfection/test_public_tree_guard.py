@@ -8,6 +8,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -26,6 +27,10 @@ class PublicTreeGuardTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+        # no private host list from this machine: each test names the list it means
+        patch = mock.patch.object(guard, "private_hosts", lambda environ=None: [])
+        patch.start()
+        self.addCleanup(patch.stop)
         self.put("scoring/cases/p01-const-enum-flags.jsonl", PUBLIC)
         self.put(guard.ALLOWLIST, f"{hashlib.sha256(PUBLIC).hexdigest()}  scoring/cases/p01-const-enum-flags.jsonl\n")
         self.put("scoring/test_example.py", 'self.assertEqual(got["expected"], 1)\n')
@@ -84,7 +89,48 @@ class PublicTreeGuardTest(unittest.TestCase):
                 self.assertEqual(len(guard.problems(self.root)), 1)
 
     def test_this_tree_is_clean(self):
-        self.assertEqual(guard.problems(HERE.parent), [])
+        self.assertEqual(guard.problems(HERE.parent, hosts=[]), [])
+
+    # Planted names are built from parts so this file itself holds none of them whole.
+    def test_generic_host_names_and_home_paths_are_refused_without_a_list(self):
+        planted = {"docs/a.md": "ssh " + "box7" + ".local" + " to run it\n",
+                   "docs/b.md": "reach " + "runner" + ".tail" + "0abc12.ts" + ".net" + "\n",
+                   "docs/c.tsv": "x\tthe tailnet is " + "tail" + "9f3e21" + "\n",
+                   "docs/d.sh": "cd " + "/home" + "/someone/perfect-100\n",
+                   "docs/e.txt": "wrote " + "/Users" + "/someone/tmp/out\n"}
+        for rel, text in planted.items():
+            with self.subTest(rel=rel):
+                self.put(rel, text)
+                found = guard.problems(self.root, hosts=[])
+                self.assertEqual(len(found), 1, found)
+                self.assertIn(rel + ":1: a machine name or home directory", found[0])
+                (self.root / rel).unlink()
+        for fine in ('Path.home() / ".local/share/x"', '"$J/home/go/pkg/mod"', "~/.local/bin", "linux-x86_64 bench-a",
+                     "$HOME/sdk", "localhost", "tailor-made"):
+            with self.subTest(fine=fine):
+                self.put("docs/fine.txt", fine + "\n")
+                self.assertEqual(guard.problems(self.root, hosts=[]), [])
+
+    def test_names_on_the_private_list_are_refused(self):
+        hosts = ["box-" + "seven", "orchid" + "lab"]
+        for text in ("ran on box-" + "seven today", "arm BOX" + "SEVEN-dsflash", "(Orchid" + "Lab, darwin-arm64)"):
+            with self.subTest(text=text):
+                self.put("VOID.tsv", "card\t" + text + "\n")
+                self.assertEqual(len(guard.problems(self.root, hosts=hosts)), 1)
+                self.assertEqual(guard.problems(self.root, hosts=[]), [], "the name is only known from the list")
+        self.put("VOID.tsv", "card\tbox-sevenfold orchidlabs\n")  # whole words only
+        self.assertEqual(guard.problems(self.root, hosts=hosts), [])
+
+    def test_the_private_list_is_read_from_this_machine_only(self):
+        self.addCleanup(mock.patch.stopall)
+        mock.patch.stopall()  # the real reader, against a planted environment
+        listed = self.root.parent / (self.root.name + "-hosts")
+        listed.write_text("# fleet\nbox-" + "seven  # bench\n\n")
+        self.addCleanup(listed.unlink)
+        self.assertEqual(guard.private_hosts({"SPRINT_BENCH_PRIVATE_HOSTS": str(listed)}), ["box-" + "seven"])
+        self.assertEqual(guard.private_hosts({"HOME": str(self.root / "nobody")}), [])
+        with self.assertRaises(SystemExit):
+            guard.private_hosts({"SPRINT_BENCH_PRIVATE_HOSTS": str(self.root / "absent")})
 
 
 if __name__ == "__main__":

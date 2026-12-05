@@ -29,7 +29,7 @@
    "check": "unambiguous",
    "severity": "minor",
    "claim": "The brief's description of which goose binary to use for `goose check` is circular ('GOOSE, else goose on PATH, else $GOOSE') and does not name the BASE helper that does it; the real fallback is two fixed SDK paths.",
-   "evidence": "card line 61 '(`GOOSE`, else `goose` on PATH, else `$GOOSE`)'; BASE internal/codegen/goose2/foundation_test.go:52-71 gooseBinary(t): GOOSE, PATH, then /home/nova/sdk/goose-v2026.2/goose, /opt/nova/sdk/goose-v2026.2/goose",
+   "evidence": "card line 61 '(`GOOSE`, else `goose` on PATH, else `$GOOSE`)'; BASE internal/codegen/goose2/foundation_test.go:52-71 gooseBinary(t): GOOSE, PATH, then <home>/sdk/goose-v2026.2/goose, /opt/nova/sdk/goose-v2026.2/goose",
    "suggested_fix": "Say: 'with `gooseBinary(t)` from foundation_test.go, the binary goose2run uses'."
   },
   {

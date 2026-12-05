@@ -16,9 +16,9 @@ observation to the same suite:
   returned nil (a panic in the hook is recovered and reported as S false).
 - launch: a request with op "registered-slot" runs that program; every
   other request runs the original driver launch, unchanged.
-- case: the scorer appends one row asking for that observation to the
-  slot's case ledger (ledger_row below, outside the ledger's own numbering),
-  expecting R and S true; ledgers and card revisions are unchanged.
+- case: the scorer appends that observation after the slot's ledger cases
+  (hook_rows below; hook_cases.py names it case-hook-0), expecting R and S
+  true; ledgers and card revisions are unchanged.
 
 So BASE's unimplemented hook, a missing or misnamed registration, or a
 panicking hook gives a completed reply that differs from the ledger: a named
@@ -80,10 +80,9 @@ def request(slot: str) -> dict:
     return {"v": 1, "slot": slot, "op": OP, "params": {}, "input": {}}
 
 
-def ledger_row(lang: str, slot: str, canary: str) -> dict:
-    """The row the scorer appends to the slot's suite to ask for this card's hook observation."""
-    return {"canary": canary, "slot": slot, "request": request(slot),
-            "expected": expected(lang, slot), "score_ready": True}
+def hook_rows(lang: str, slot: str) -> list[dict]:
+    """The scorer-owned case for this card (scoring/tools/hook_cases.py names it case-hook-0)."""
+    return [{"request": request(slot), "expected": expected(lang, slot)}]
 
 
 def access_source(lang: str) -> str:

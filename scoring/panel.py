@@ -45,7 +45,23 @@ def card_rows() -> list[dict]:
                      # declares none: the pin decides whether the card is graded at all, so it
                      # is part of the card's identity and of the panel digest
                      "pinned_cases_sha256": meta.get("cases_sha256", "").strip()})
-    return rows
+    for path in sorted((ROOT / "cards" / "port").glob("*/*/*.md")):
+        front, body = path.read_bytes()[4:].split(b"\n---\n", 1)
+        meta = dict(line.split(": ", 1) for line in front.decode().splitlines() if ": " in line)
+        card = path.relative_to(ROOT / "cards").with_suffix("").as_posix()
+        rows.append({"card": card, "slot": meta["slot"], "base": meta["base"],
+                     "revision": int(meta["revision"]), "brief_sha256": sha(body),
+                     "cases_sha256": meta["cases_sha256"], "pinned_cases_sha256": meta["cases_sha256"],
+                     "base_files_sha256": meta["base_files_sha256"], "owned": meta["owned"]})
+    for path in sorted((ROOT/"cards").glob("*.md")):
+        front,body=path.read_bytes()[4:].split(b"\n---\n",1)
+        meta=dict(line.split(": ",1) for line in front.decode().splitlines() if ": " in line)
+        if meta.get("family") != "policy":
+            continue
+        rows.append(dict(card=path.stem,slot=meta["slot"],base=meta["base"],revision=int(meta["revision"]),
+                         brief_sha256=sha(body),cases_sha256=meta["cases_sha256"],pinned_cases_sha256=meta["cases_sha256"],
+                         bundle_sha256=meta["bundle_sha256"],owned=meta["owned"],family="policy"))
+    return sorted(rows, key=lambda row: row["card"])
 
 
 def scoring_digest() -> str:

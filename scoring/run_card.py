@@ -30,6 +30,7 @@ from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(ROOT / "scoring" / "tools"))
 from tools.case_ledger import ledger_path
 import toolchains  # noqa: E402
 import candidate_wall  # noqa: E402
@@ -60,6 +61,17 @@ def parse_card(path: Path) -> dict:
         if ": " in line:
             k, v = line.split(": ", 1)
             meta[k.strip()] = v.strip()
+    if meta.get("family") == "policy":
+        import policy_adapter
+        if path.parent.resolve() != (ROOT/"cards").resolve() or path.stem != meta.get("slot"):
+            raise ValueError("policy card metadata differs from its catalog path")
+        meta["card_id"] = path.stem
+        policy_adapter.validate(meta)
+        if f"PATHS: {meta['owned']}" not in body.splitlines() or "DONE-WHEN: sh gate.sh" not in body.splitlines():
+            raise ValueError("policy task differs from the pinned owned path or gate")
+        meta["base_sha"] = meta["base"]
+        meta["done_when"] = "sh gate.sh"
+        return meta
     base = re.search(r"^BASE: ([0-9a-f]{40})$", body, re.M)
     done = re.search(r"^DONE-WHEN: (.+)$", body, re.M)
     if not base or not done:
@@ -69,7 +81,28 @@ def parse_card(path: Path) -> dict:
         raise ValueError(f"{path}: card metadata and pinned BASE must match the catalog")
     meta["base_sha"] = base.group(1)
     meta["done_when"] = done.group(1)
+    if "library" in meta:
+        key = path.relative_to(ROOT / "cards").with_suffix("").parts
+        if (key != ("port", meta["library"], meta["language"], meta.get("unit"))
+                or meta["slot"] != f"port-{meta['library']}-{meta['unit']}"):
+            raise ValueError("port identity differs from its catalog path")
+        if ("PATHS: " + meta.get("owned", "")) not in body.splitlines():
+            raise ValueError("port card owned path differs from the brief")
+        if not re.fullmatch(r"[a-f0-9]{64}", meta.get("cases_sha256", "")):
+            raise ValueError("port card requires a pinned private ledger")
+        meta["card_id"] = "/".join(key)
     return meta
+
+
+def export_card(meta: dict, dest: Path) -> None:
+    if meta.get("family") == "policy":
+        import policy_adapter
+        return policy_adapter.export_base(meta,dest)
+    if "library" in meta:
+        import port_adapter
+        port_adapter.export_base(meta, dest)
+    else:
+        schema_export(meta["base_sha"], meta["language"], dest)
 
 
 def schema_export(base_sha: str, lang: str, dest: Path) -> None:
@@ -407,6 +440,12 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
     lang, slot = meta["language"], meta["slot"]
     out = {"gate_exit": None, "gate": "hold", "gate_cause": "", "referee": "not-run", "referee_case": "",
            "referee_cause": "", "referee_red_kind": None, "referee_diagnostic": "", "verdict": "hold", "cause": "", "gate_output": "", "referee_output": ""}
+    if meta.get("family") == "policy":
+        import policy_adapter
+        return policy_adapter.score(meta,candidate,gate_timeout,referee_timeout)
+    if "library" in meta:
+        import port_adapter
+        return port_adapter.score(meta, candidate, gate_timeout, referee_timeout)
     held = toolchains.hold_reason(lang)
     if held:
         out["gate_cause"] = out["cause"] = held
@@ -508,7 +547,7 @@ def main() -> int:
     try:
         panel = panel_id()
         resolved = card_path.resolve(strict=True)
-        if (resolved.parent.parent != ROOT/"cards" or resolved.suffix != ".md"
+        if (not resolved.is_relative_to(ROOT/"cards") or resolved.suffix != ".md"
                 or card_path.is_symlink() or not any(x["card"] == resolved.relative_to(ROOT/"cards").with_suffix("").as_posix()
                                                      for x in json.loads((ROOT/"panel.json").read_bytes())["cards"])):
             raise ValueError("card does not belong to the verified scorer panel")
@@ -522,7 +561,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="sprint-bench-run-") as td:
         candidate = Path(td) / "candidate"
         try:
-            schema_export(meta["base_sha"], lang, candidate)
+            export_card(meta, candidate)
             overlay(solution_arg, candidate)
         except (OSError, ValueError, RecursionError) as exc:
             print(json.dumps({"verdict": "hold", "cause": "cannot prepare submission: " + str(exc)}))
@@ -531,18 +570,23 @@ def main() -> int:
         scored = score_candidate(meta, candidate, diagnose=diagnose)
         sys.stdout.write(scored["gate_output"][-4000:])
         sys.stdout.write(scored["referee_output"])
-        ledger = ledger_path(ROOT / "scoring", lang, slot)
-        cases = sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger.is_file() else 0
+        ledger = None if "library" in meta or meta.get("family") == "policy" else ledger_path(ROOT / "scoring", lang, slot)
+        cases = (sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger and ledger.is_file()
+                 else scored.get("cases", 0))
         # the one ordered case list the referee judges: the ledger's cases, then the scorer's hook cases
         try:
             sys.path.insert(0, str(ROOT / "scoring" / "tools"))
             import hook_cases
-            case_list = hook_cases.case_list(lang, slot, ledger)
-            case_ids, case_list_sha = [c.id for c in case_list], hook_cases.case_list_sha256(case_list)
+            if "library" in meta or meta.get("family") == "policy":
+                case_ids = [f"case-{i:04d}" for i in range(cases)]
+                case_list_sha = scored["case_list_sha256"]
+            else:
+                case_list = hook_cases.case_list(lang, slot, ledger)
+                case_ids, case_list_sha = [c.id for c in case_list], hook_cases.case_list_sha256(case_list)
         except Exception:  # an unreadable or refused ledger: the referee has already held it
             case_ids, case_list_sha = [], ""
         result = {
-            "card": f"{lang}/{card_path.stem}",
+            "card": meta.get("card_id", f"{lang}/{card_path.stem}"),
             "slot": slot,
             "revision": int(meta.get("revision", 1)),
             "base": meta["base_sha"],

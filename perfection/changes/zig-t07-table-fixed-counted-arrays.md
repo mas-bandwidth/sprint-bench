@@ -30,8 +30,9 @@
   array shapes, scalar fields between them), compiles both outputs with Zig, and answers
   `describe` requests from the constants. Requests of every other op go to the runtime slot
   unchanged. `scoring/test_trial_native.py` holds the recipe.
-- Ledger: the card has its own, `scoring/cases/zig/t07-table-fixed-counted-arrays.jsonl`, with 51
-  cases:
+- Ledger: the card has its own ledger of 51 cases, kept with the private referee and pinned by the
+  card's `cases_sha256` (it replaces the shared slot ledger for this card; the shared one is
+  unchanged):
   - eight values decoded and encoded (each count bound, integer extremes, the birth state, each
     field riding alone, a label of 0 against its default of 1);
   - five lawful files no canonical writer produces (fields stored at birth values, a short fixed
@@ -48,4 +49,4 @@ a codec written for this card from SPEC-TABLES at BASE. The second is the format
 implementation at the head of the schema repository; for the emitter rows, the checker's IR for
 each unit. Through the scorer: BASE is fail; a reference implementation is pass. A mutant that
 refuses unknown fields and a mutant that names a fixed array's over-extent count `wire_damaged`
-are both fail on the new cases. Receipts: `perfection/receipts/zig/table-fixed-and-counted-arrays/`.
+are both fail on the new cases. The receipts are kept with the private referee.

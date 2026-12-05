@@ -29,7 +29,7 @@ class ScriptingHookTests(unittest.TestCase):
                 self.assertEqual(json.loads(observed[0].payload)["op"], "registered-slot")
                 self.assertTrue(observed[0].expected["value"]["registered"])
                 if lang in ("lua2", "moo2"):
-                    self.assertEqual(len(observed), 2)
+                    self.assertEqual(len(observed), 3 if (lang, slot) == ("moo2", "p04-floats-compressed") else 2)
                     self.assertEqual(json.loads(observed[1].payload)["op"], "assembled-runtime")
                 for case in observed:
                     self.assertNotIn("expected", json.loads(case.payload))

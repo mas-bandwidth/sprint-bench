@@ -55,7 +55,12 @@ def hook_rows(lang, slot):
         observed["callable"] = True
     registration = _row(slot, "registered-slot", {}, observed)
     if lang in ("lua2", "moo2"):
-        return [registration, _local_native_row(lang, slot)]
+        rows = [registration, _local_native_row(lang, slot)]
+        if lang == "moo2" and slot == "p04-floats-compressed":
+            # Both examples are specified by this card, including the float32 rounding edge.
+            rows.append(_row(slot, "assembled-runtime", {"tokens": ["0", "10", "0.01", "-1", "0.7", "0.01"]},
+                             {"pairs": [1000, 10, 171, 8]}))
+        return rows
     import hook_scripting_ext as ext
     return [registration, *ext.native_recipe(lang, slot)[0]]
 
@@ -149,6 +154,30 @@ else
 end
 '''
 
+MOO_FOLD = '''
+if select("#", ...) == 0 then
+    scripting_report("loaded")
+else
+    local standalone = require("./slot_p04-floats-compressed")
+    if type(standalone) ~= "table" or type(standalone.compressed_steps) ~= "function" then
+        print('{"ok":true,"value":{"missing_export":true}}')
+    else
+        local args = {...}
+        local results = {}
+        for i = 1, #args, 3 do
+            local pair = {standalone.compressed_steps(args[i], args[i + 1], args[i + 2])}
+            if #pair ~= 2 or type(pair[1]) ~= "number" or type(pair[2]) ~= "number" then
+                print('{"ok":true,"value":{"invalid_return":true}}')
+                return
+            end
+            results[#results + 1] = tostring(pair[1])
+            results[#results + 1] = tostring(pair[2])
+        end
+        print('{"ok":true,"value":{"pairs":[' .. table.concat(results, ",") .. ']}}')
+    end
+end
+'''
+
 
 def _native_recipe(lang, slot):
     """Return build additions and the request-only observer command (from repository root)."""
@@ -172,7 +201,12 @@ def _native_recipe(lang, slot):
         build = ""
     else:
         body = f'\nlocal entry = "{name}"\n' + REPORT
-        body += MOO_TOKEN if tag in TOKEN_EXAMPLES else 'scripting_report("loaded")\n'
+        if tag in TOKEN_EXAMPLES:
+            body += MOO_TOKEN
+        elif tag == "p04":
+            body += MOO_FOLD
+        else:
+            body += 'scripting_report("loaded")\n'
         command = ["moo", "scripting-native.moo", "-a"]
         assets = [("scripting-tail.moo", body)]
         build = '\n/bin/cat assembled-runtime.moo scripting-tail.moo > scripting-native.moo\n'

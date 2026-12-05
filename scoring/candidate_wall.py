@@ -22,7 +22,48 @@ def overlaps(a, b):
     return a.is_relative_to(b) or b.is_relative_to(a)
 
 
-def command(argv, cwd, env, request=None, protected=()):
+def identity(uid=None, gid=None):
+    """Synthetic /etc/passwd and /etc/group text naming only the wall's own uid and gid.
+
+    Some tools look up the current user and stall without an entry (dotnet build waits
+    forever verifying workloads). The host's own files are never exposed: the wall sees
+    root and one invented account for the uid/gid it runs as, with home /tmp/home."""
+    uid = os.getuid() if uid is None else uid
+    gid = os.getgid() if gid is None else gid
+    users = ['root:x:0:0:root:/root:/usr/sbin/nologin']
+    groups = ['root:x:0:']
+    if uid != 0:
+        users.append(f'bench:x:{uid}:{gid}:bench:/tmp/home:/bin/sh')
+    if gid != 0:
+        groups.append(f'bench:x:{gid}:')
+    return '\n'.join(users) + '\n', '\n'.join(groups) + '\n'
+
+
+def identity_fds(uid=None, gid=None):
+    """Two pipe read ends holding identity(): bwrap reads them for --ro-bind-data.
+
+    The text is far below a pipe's capacity, so each write end is written and
+    closed before bwrap starts. The caller passes the read ends to the child
+    (pass_fds) and closes them after it has started."""
+    fds = []
+    try:
+        for text in identity(uid, gid):
+            r, w = os.pipe()
+            fds.append(r)
+            with os.fdopen(w, 'wb') as out:
+                out.write(text.encode())
+    except BaseException:
+        for fd in fds:
+            os.close(fd)
+        raise
+    return tuple(fds)
+
+
+def command(argv, cwd, env, request=None, protected=(), identity_files=None):
+    """The bwrap argv for one submitted command.
+
+    identity_files is (passwd_fd, group_fd) from identity_fds(); with it the wall
+    has a synthetic /etc/passwd and /etc/group. run() always provides them."""
     binary = Path('/usr/bin/bwrap')
     if sys.platform != 'linux' or not binary.is_file():
         raise WallError('Linux with /usr/bin/bwrap is required to score submitted code')
@@ -64,7 +105,11 @@ def command(argv, cwd, env, request=None, protected=()):
     clean = dict(PATH=os.pathsep.join(dict.fromkeys(paths + ['/usr/local/bin', '/usr/bin', '/bin'])),
                  LANG='C.UTF-8', HOME='/tmp/home', TMPDIR='/tmp', GOPROXY='off',
                  GOSUMDB='off', GOTOOLCHAIN='local', COURSIER_MODE='offline',
-                 DOTNET_CLI_TELEMETRY_OPTOUT='1')
+                 DOTNET_CLI_TELEMETRY_OPTOUT='1',
+                 # HOME is new in every wall, so dotnet takes each run for its first and checks
+                 # its workload manifests, which it cannot do offline; it then warns and, with
+                 # no passwd entry, stalled. The check says nothing about the submission.
+                 DOTNET_SKIP_WORKLOAD_INTEGRITY_CHECK='1')
     for key in ('JAVA_HOME', 'JUNIT_CONSOLE', 'GODOT', 'GOOSE', 'GOOSE_STDLIB', 'LOBSTER', 'DOTNET_ROOT', 'GOROOT'):
         if env.get(key) and any(Path(env[key]).is_relative_to(r) for r in roots):
             clean[key] = env[key]
@@ -75,6 +120,10 @@ def command(argv, cwd, env, request=None, protected=()):
             raise WallError('expected a dedicated Scala cache')
         bind(cache, Path('/scala-cache'))
         clean['COURSIER_CACHE'] = '/scala-cache'
+    if identity_files is not None:
+        passwd_fd, group_fd = identity_files
+        args.extend(['--ro-bind-data', str(passwd_fd), '/etc/passwd',
+                     '--ro-bind-data', str(group_fd), '/etc/group'])
     args.extend(['--bind', str(cwd), '/work', '--chdir', '/work'])
     if request is not None:
         if request.is_symlink() or not request.is_file():
@@ -91,13 +140,18 @@ def command(argv, cwd, env, request=None, protected=()):
 
 
 def run(argv, cwd, env, timeout, request=None, *, protected=()):
+    fds = ()
     try:
-        cmd = command(argv, Path(cwd), env, request, protected)
+        fds = identity_fds()
+        cmd = command(argv, Path(cwd), env, request, protected, identity_files=fds)
         proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, start_new_session=True, close_fds=True,
-                                env={'PATH': '/usr/bin:/bin', 'LANG': 'C'})
+                                pass_fds=fds, env={'PATH': '/usr/bin:/bin', 'LANG': 'C'})
     except (OSError, ValueError) as exc:
         raise WallError(str(exc)) from exc
+    finally:
+        for fd in fds:
+            os.close(fd)
     deadline = None if timeout is None else time.monotonic() + timeout
     streams = [bytearray(), bytearray()]
     try:

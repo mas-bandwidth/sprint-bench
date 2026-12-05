@@ -1,7 +1,7 @@
 # Scorer findings from the perfection controls
 
 Found by `perfection/prove.py` running the bar's controls through `./run.sh --diagnose`
-(scorer digest `7561d740…6582`, panel `sprint-bench-panel-2` `7cba4fe3…5c0b`). Findings F2 and F3 led to the scorer change of panel 3; F1 and F4 are open. Each finding names the receipts that show it.
+(scorer digest `7561d740…6582`, panel `sprint-bench-panel-2` `7cba4fe3…5c0b`). Findings F2 and F3 led to the scorer change of panel 3; F4 is fixed in the scorer after it; F1 is open. Each finding names the receipts that show it.
 
 ## F1. The gate's terminal result lines can be forged from the solver's test file
 
@@ -76,47 +76,41 @@ Every receipt made under panel 2 is bound to the old scorer digest and is stale:
 being made again on panel 3, and `control-duplicate-reply-twice` is being given a transform for
 every language so each family has its own duplicate-result receipt.
 
-## F4. csharp2 cannot be scored in the wall: dotnet hangs without /etc/passwd, and the gate calls the hang a failure
+## F4. csharp2 could not be scored in the wall (fixed in the scorer)
 
-**This makes every csharp2 result on a host like bench-a a false fail (10 cards).**
+**What happened.** `scoring/candidate_wall.py` exposed nothing of `/etc` but `alternatives` and
+`ld.so.cache`, and gave every wall a fresh `HOME`. dotnet took each run for its first and checked
+its workload manifests, which it cannot do offline; with no passwd entry for the current uid it
+then never finished (`An issue was encountered verifying workloads. For more information, run
+"dotnet workload update".`). The card's gate test killed `dotnet build` at its 60-second limit and
+printed `--- FAIL:` for both tests, and `judge_gate` scored that as **fail** (`gate test failure`);
+the referee's build hung to its limit (`REFEREE_VERDICT=timeout`). Every csharp2 base-red receipt
+showed `referee: timeout`, and every csharp2 solve result on such a host was a false fail. A
+second environment fault had the same effect once the build ran: the gate runs the built app host,
+which finds the runtime only through `DOTNET_ROOT`; without it the app prints `You must install
+.NET to run this application.` and exits 131, which the gate also scored as **fail**.
 
-**What happens.** `scoring/candidate_wall.py` binds `/usr`, `/bin`, `/sbin`, `/lib*`,
-`/etc/alternatives` and `/etc/ld.so.cache`, and nothing else of `/etc`. Inside that wall
-`dotnet build` (SDK 10.0.403 at `/home/nova/sdk`) never finishes: it prints `An issue was
-encountered verifying workloads. For more information, run "dotnet workload update".` and
-waits. With `/etc/passwd` and `/etc/group` bound read-only it builds in 3 seconds.
+**Fix (scorer digest changes).**
 
-- **Gate.** The card's own Go test runs `dotnet build Prog.csproj` with a 60-second limit and
-  reports `dotnet [build Prog.csproj -v q] failed: signal: killed` as a `--- FAIL:` for both
-  tests. `judge_gate` sees two named FAIL lines and a nonzero exit and returns **fail** ("gate
-  test failure"). `toolchains.infra_signature` does not know the dotnet workload message, so an
-  environment hang is scored as the solution's failure. It should be a hold.
-- **Referee.** The referee's `dotnet build driver.csproj` hangs until the build limit (240 s):
-  `REFEREE_VERDICT=timeout`. Every csharp2 `base-red` receipt shows `referee: timeout`
-  (`perfection/receipts/csharp2/*/base-red.json`, about 250 s each), so no csharp2 card can meet
-  bar item 1 ("BASE red at the referee") or ever score pass on this host.
-- **Tonight's sweep.** All eight agent-dsflash csharp2 results so far are `fail` with exactly
-  this gate output (`gate_output` in `~/perfect-100/runs/agent-dsflash.json.jsonl` on bench-a).
-  They are infrastructure, not model failures.
+- The wall has a synthetic `/etc/passwd` and `/etc/group` (`candidate_wall.identity`): `root` and
+  one invented account `bench` for the uid and gid the wall runs as, home `/tmp/home`, handed to
+  bwrap as `--ro-bind-data` from pipes. The host's own files are never bound.
+- The wall sets `DOTNET_SKIP_WORKLOAD_INTEGRITY_CHECK=1`: the check says nothing about the
+  submission, and without it dotnet prints the workload warning on every build.
+- `toolchains.INFRA_SIGNATURES` names the dotnet workload message and the app host's
+  missing-runtime messages, so a gate or a referee build that shows them is a **hold**, never a
+  fail (`judge_gate`: "any infrastructure signature in the output holds").
+- Operators must export `DOTNET_ROOT` (the SDK directory; the wall passes it when it lies inside a
+  toolchain root); without it csharp2 now holds instead of failing.
 
-**Reproduction (bench-a).** With the scorer's own wall, a two-file project:
+Tests: `scoring/test_candidate_wall.py` `SyntheticIdentityTests` (the entries, the fds, the bwrap
+arguments, the fds closed after start; no real wall) and `RealWallTests.test_current_user_resolves_to_the_synthetic_entry`
+(Linux scoring host); `scoring/test_toolchains.py` (the stalled-build gate output and the missing
+runtime hold; an ordinary csharp2 failure stays red).
 
-```
-cd sprint-bench; python3 -I - <<'PY'
-import sys, os, subprocess; sys.path.insert(0, "scoring"); import candidate_wall
-from pathlib import Path
-d = Path("/path/to/dir/with/driver.csproj+driver.cs+slot_p03-ranged-int.cs")
-argv = ["dotnet", "build", "driver.csproj", "-c", "Release", "--nologo", "-o", "out"]
-cmd = candidate_wall.command(argv, d, dict(os.environ)); i = cmd.index("--")
-subprocess.run(cmd, timeout=60)                                                   # TimeoutExpired
-subprocess.run(cmd[:i] + ["--ro-bind", "/etc/passwd", "/etc/passwd",
-                          "--ro-bind", "/etc/group", "/etc/group"] + cmd[i:], timeout=60)  # rc 0 in 3 s
-PY
-```
-
-Binding `/etc/hosts` + `/etc/resolv.conf`, or `/etc/ssl`, does not help; `/etc/passwd` +
-`/etc/group` (or all of `/etc`) does. Outside the wall with only the network unshared
-(`bwrap --dev-bind / / --unshare-net`) the same build takes 3 s, so the network is not the
-cause. Not fixed here (scoring/ is not ours to edit): the fix is a scorer change (bind
-`/etc/passwd` and `/etc/group`, or give the wall a synthetic passwd entry), plus the dotnet
-message in `infra_signature`, then a re-score of every csharp2 result.
+**Proof (Linux scoring host, panel regenerated from the fixed tree).** `./run.sh --diagnose
+csharp2/ranged-integers <empty dir>`: gate **fail** (`unimplemented: csharp2-p03-ranged-int`),
+referee **red** (build error CS0117, cases not run), verdict fail, in 7 s. The PATHS files of all
+ten csharp2 trees kept from the agent-dsflash sweep each score **pass** (gate pass, referee green):
+the ten `fail` results that sweep recorded for csharp2 were this fault, not the model's. The
+csharp2 receipts in this directory are made again on the fixed scorer.

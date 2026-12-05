@@ -14,4 +14,5 @@ requirement changed.
 
 **Proof.** `perfection/receipts/rust2/128-bit-integers-and-fixed-point/`: the unmodified BASE is not
 green, a reference is green at gate and referee on every row, and mutants of the reference are
-red at the referee with a named case.
+red at the referee with a named case (`case-0004`, a mismatch). Every verdict is the one the
+revision 1 receipts held: the change of words changes no behaviour.

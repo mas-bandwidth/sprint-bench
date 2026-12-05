@@ -100,6 +100,11 @@ os.execv(godot, [godot, "--headless", "--no-header", "--audio-driver", "Dummy",
 def recipe(slot, root):
     if slot not in SLOTS:
         raise ValueError(f"unqualified GDScript trial slot: {slot}")
+    if slot == "t08-table-unbounded-lists":
+        spec = importlib.util.spec_from_file_location("gd_t08", root / "tools/gd_t08.py")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        return adapter.recipe(_GODOT)
     if slot != "p03-ranged-int":
         main = _SURFACE.replace("SLOT", slot)
         build = _BUILD + '/bin/cp internal/codegen/gdscript/runtime/*.gd .trial-gd/\n'

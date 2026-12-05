@@ -1,9 +1,21 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import port_adapter as port
 
 
 class TranscriptTest(unittest.TestCase):
+    def test_revision_specific_port_ledger(self):
+        meta = {"library":"fixed", "unit":"atan2", "cases_sha256":"a"*64}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertEqual(port.private_ledger(root, meta), root/"fixed"/"vectors"/"atan2.vec")
+            selected = root/"ledgers"/("a"*64 + ".vec")
+            selected.parent.mkdir()
+            selected.write_bytes(b"")
+            self.assertEqual(port.private_ledger(root, meta), selected)
+
     def test_compare_all_complete_responses(self):
         rows = port.case_rows(b"# comment\nfirst => ~1.00 same\nsecond => text\n")
         self.assertEqual(port.judge("x", rows, 0, b"GOT 1.0005 same\nGOT text\nTRANSCRIPT x: 2 lines\n"),

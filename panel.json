@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-qualification-ports-policy-2",
- "digest": "3a6c8f57896183230a71ac9cc7b159e62884864632e515b1d18ae642ab9e5b43",
- "version": "qualification-ports-policy-2",
- "scoring_sha256": "14dead6e4b784f8d057cda369feab06728be491073128e0165ce07ba83922657",
+ "panel": "sprint-bench-panel-exp-log-r2-development",
+ "digest": "db1f7d5bdc29c91a0b77a6eba66710ec639b0fb579193be24177da57dfe59040",
+ "version": "exp-log-r2-development",
+ "scoring_sha256": "8e6d12d25eecc193299db3b7393fafb4a9c272cd667510f79eaf807f07f97e19",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -1205,10 +1205,10 @@
    "card": "port/fixed/cpp2/exp-log",
    "slot": "port-fixed-exp-log",
    "base": "3e6edb1a496aab2edb2904a8c8aa3e5172acccab",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "36b142dbcab03d1e775cfbdbe0201f7bd9d0c90bc1999efc9d71ce888fd2d1cc",
-   "cases_sha256": "229fcc78c842bef15df9f804e78ec071977c02480b750c29e5665e01ef2a208b",
-   "pinned_cases_sha256": "229fcc78c842bef15df9f804e78ec071977c02480b750c29e5665e01ef2a208b",
+   "cases_sha256": "868462710ee14d900b5a09eac58255fc670f50578f08c51c1dc955c3c7a8e376",
+   "pinned_cases_sha256": "868462710ee14d900b5a09eac58255fc670f50578f08c51c1dc955c3c7a8e376",
    "base_files_sha256": "a959d4e205023ef46e631fe39cbd78c491e4ce6feceb5e5d73fee664d6c41858",
    "owned": "fixed/exp_log.hpp"
   },
@@ -1833,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-qualification-ports-policy-1",
-  "digest": "7b761557c2afee0c6d79e7807971dccfbe25720e055bcf609e2cdbcf98409542"
+  "panel": "sprint-bench-panel-3",
+  "digest": "f2ee3e4d1ecce0c234adaddb0548fac2014c18e6362f4b534c46bd89aad78b7f"
  }
 }

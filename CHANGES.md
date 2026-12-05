@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## C++ fixed exp-log revision 2
+
+The grader now checks the published precedence of the power special cases. The public task, BASE and implementation surface are unchanged. Earlier grades refer to revision 1.
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

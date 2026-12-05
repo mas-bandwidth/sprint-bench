@@ -6,10 +6,10 @@ slot: port-fixed-exp-log
 base: 3e6edb1a496aab2edb2904a8c8aa3e5172acccab
 base_repo: mas-bandwidth/sprint-card-corpus
 base_ref: port-bases/fixed
-revision: 1
+revision: 2
 owned: fixed/exp_log.hpp
 base_files_sha256: a959d4e205023ef46e631fe39cbd78c491e4ce6feceb5e5d73fee664d6c41858
-cases_sha256: 229fcc78c842bef15df9f804e78ec071977c02480b750c29e5665e01ef2a208b
+cases_sha256: 868462710ee14d900b5a09eac58255fc670f50578f08c51c1dc955c3c7a8e376
 ---
 tier: pro
 BASE: 3e6edb1a496aab2edb2904a8c8aa3e5172acccab

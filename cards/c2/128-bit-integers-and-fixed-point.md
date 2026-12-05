@@ -4,6 +4,7 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: c8552ba62114ae951e3d9f789f5c688995c6f3bc
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-d213428a-786c-4f56-9c49-bc81c828931f
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---

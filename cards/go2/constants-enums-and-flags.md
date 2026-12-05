@@ -4,6 +4,8 @@ feature: constants enums and flags
 slot: p01-const-enum-flags
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: ecc8f9f9d9dd5d203fdd788f5e6f2abcb2c6ef450857ecc7d6843f13d4af3bac
 canary: sprint-cards-3f84e11e-71cd-4350-8b9c-71ccb2cf5dc6
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -31,7 +33,7 @@ The shared runtime `internal/codegen/go2/runtime.go.tmpl` (outside PATHS, render
 
 ## THE STANDARD
 
-Work from `docs/PORT-GO2.md`, `docs/SPEC.md` §4.2–§4.3 and `docs/PACKET-WIRE-ALGORITHM.md` §1.1, §2.4, §3.3 and §3 (END). Packet-end rules are `docs/SPEC-CONFORMANCE.md` under "Packet end and the logical bit count". The trial layout is this 13-bit packet, fields in declaration order, LSB-first, no padding between fields:
+Work from `docs/PORT-GO2.md`, `docs/SPEC.md` §4.2–§4.3 and `docs/PACKET-WIRE-ALGORITHM.md` §1.1, §2.2 and §3.1 (the constant and reserved rows), §2.4 and §3.3 (the enum and flags rows) and §3 (END). Packet-end rules are `docs/SPEC-CONFORMANCE.md` under "Packet end and the logical bit count". The trial layout is this 13-bit packet, fields in declaration order, LSB-first, no padding between fields:
 
 ```text
 package flagtrial

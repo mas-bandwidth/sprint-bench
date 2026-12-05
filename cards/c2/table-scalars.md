@@ -1,6 +1,6 @@
 ---
 language: c2
-revision: 3
+revision: 4
 cases_sha256: 05a18b2a58aee5815d2ff8cf2da2dc61039f9bfd4bc8326b4277a41342340638
 feature: table scalars
 slot: t01-table-scalars

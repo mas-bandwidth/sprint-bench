@@ -1,7 +1,13 @@
-/* Compiled as C11 or C++20. The slot owns the reply until we copy it to stdout. */
+/* Compiled as C11 or C++20. The slot owns the reply until we copy it to stdout.
+   As C11 the slot header sees what every generated c2 unit header gives it:
+   <stdint.h> and the foundation c2_runtime.h are included before it. */
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifndef __cplusplus
+#include <stdint.h>
+#include "c2_runtime.h"
+#endif
 #include SLOT_HEADER
 
 int main(int argc, char **argv) {

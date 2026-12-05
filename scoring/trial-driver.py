@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 import compare_cases as comparator
+import hook_cases
 
 
 def directory(name):
@@ -27,28 +28,27 @@ def stage(lang, slot, staged):
     build, launch = recipe(lang, slot, ROOT)
     from case_ledger import ledger_path
     ledger = ledger_path(ROOT, lang, slot)
-    comparator.cases(slot, ledger)
+    hook_cases.case_list(lang, slot, ledger)
     (staged / "tools").mkdir(exist_ok=True)
     shutil.copyfile(__file__, staged / "trial-driver.py")
     shutil.copyfile(ROOT / "run-referee.sh", staged / "run-referee.sh")
     (staged / "run-referee.sh").chmod(0o700)
     shutil.copyfile(ROOT / "tools/compare_cases.py", staged / "tools/compare_cases.py")
+    # the one case list: the ledger's cases, then the scorer's own hook cases (tools/hook_cases.py)
+    for name in ("hook_cases",) + hook_cases.FAMILIES:
+        if (ROOT / "tools" / f"{name}.py").is_file():
+            shutil.copyfile(ROOT / "tools" / f"{name}.py", staged / "tools" / f"{name}.py")
     shutil.copyfile(ledger, staged / "ledger.jsonl")
     (staged / "commands.json").write_text(json.dumps({"build": build, "launch": launch}))
 
 
-def case_id(index):
-    return f"case-{index:04d}"
-
-
-def plan(rows, staged, output, lang, slot):
+def plan(case_list, staged, output, lang, slot):
     commands = json.loads((staged / "commands.json").read_bytes())
     cases = []
-    for index, (request, _) in enumerate(rows):
-        name = case_id(index)
-        filename = name + ".json"
-        (output / filename).write_bytes(request)
-        cases.append({"id": name, "request": filename})
+    for case in case_list:
+        filename = case.id + ".json"
+        (output / filename).write_bytes(case.payload)
+        cases.append({"id": case.id, "request": filename})
     # The JVM bridge specializes a bounded type inside its observation.
     compiles_type = lang in {"kotlin", "scala"} and slot in {"p03-ranged-int", "p06-strings-bytes"}
     compiles_type |= lang == "zig" and slot == "p06-strings-bytes"
@@ -56,6 +56,7 @@ def plan(rows, staged, output, lang, slot):
         "build": {"argv": commands["build"], "timeout_seconds": 240},
         "launch": {"argv": commands["launch"]},
         "cases": cases,
+        "case_list_sha256": hook_cases.case_list_sha256(case_list),
         "max_request_bytes": comparator.LIMIT,
         "max_response_bytes": 512 * 1024,
         "case_timeout_seconds": 60 if compiles_type else 15,
@@ -68,7 +69,7 @@ def via_bridge(staged):
     return any("line_bridge.py" in str(arg) for arg in launch)
 
 
-def judge(rows, results, bridged=False, diagnose=False):
+def judge(case_list, results, bridged=False, diagnose=False):
     """"green", "red" or "incomplete". Red is a complete suite with a wrong case; a build
     or case that did not finish on its own (killed, a missing tool, out of time, no
     record, more than one) is incomplete, never red."""
@@ -86,10 +87,11 @@ def judge(rows, results, bridged=False, diagnose=False):
             return "red"
     except FileNotFoundError:
         return "incomplete"
-    verdict, cause, outcomes = comparator.suite(rows, results, bridged)
+    rows = [(case.payload, case.expected) for case in case_list]
+    verdict, cause, outcomes = comparator.suite(rows, results, bridged, [case.id for case in case_list])
     if verdict == "red" and diagnose:
         index = next(i for i, (_, what, _) in enumerate(outcomes) if what == "wrong")
-        comparator.report_failure(case_id(index), outcomes[index][2], rows[index][1], None)
+        comparator.report_failure(case_list[index].id, outcomes[index][2], rows[index][1], None)
     return {"green": "green", "red": "red"}.get(verdict, "incomplete")
 
 
@@ -108,12 +110,16 @@ def main():
     if phase == "stage":
         stage(os.environ["SPRINT_BENCH_TAG_lang"], slot, staged)
         return 0
-    rows = comparator.cases(slot, staged / "ledger.jsonl")
+    rows = hook_cases.case_list(os.environ["SPRINT_BENCH_TAG_lang"], slot, staged / "ledger.jsonl")
     if phase == "plan":
         plan(rows, staged, directory("PLAN"), os.environ["SPRINT_BENCH_TAG_lang"], slot)
         return 0
     if phase != "judge":
         raise ValueError("unknown referee phase")
+    planned = json.loads((directory("PLAN") / "plan.json").read_bytes())
+    if planned.get("case_list_sha256") != hook_cases.case_list_sha256(rows) or \
+            [c["id"] for c in planned["cases"]] != [case.id for case in rows]:
+        raise ValueError("the judge's case list is not the planned one")
     said = judge(rows, directory("RESULTS"), via_bridge(staged), diagnose=sys.argv[1:] == ["--diagnose"])
     if said == "incomplete":
         print("SPRINT-CARDS-REFEREE-INCOMPLETE")

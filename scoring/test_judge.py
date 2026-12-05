@@ -119,7 +119,7 @@ class BothWitnessesTest(unittest.TestCase):
     GATE = {"pass": (0, out(f"--- PASS: {A} (0.1s)", f"--- PASS: {B} (0.1s)", "PASS")),
             "fail": (1, out(f"--- FAIL: {A} (0.1s)", f"--- PASS: {B} (0.1s)", "FAIL"))}
     REFEREE = {"green": ("REFEREE_VERDICT=green\n", 0),
-               "red": ("REFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\n", 1),
+               "red": ("REFEREE_VERDICT=red\nREFEREE_RED=case-0003: mismatch\n", 1),
                "timeout": ("REFEREE_VERDICT=timeout\nREFEREE_TIMEOUT=case-0006 ran out of time\n", 3),
                "hold": ("REFEREE_VERDICT=hold\nREFEREE_HOLD=signal 9: case-0002 did not finish on its own\n", 2)}
 
@@ -154,10 +154,10 @@ class BothWitnessesTest(unittest.TestCase):
 
     def test_joint_failure_keeps_the_referee_case(self):
         got = self.run_pair("fail", "red")
-        self.assertEqual((got["verdict"], got["referee_case"]), ("fail", "case-0004: mismatch"))
+        self.assertEqual((got["verdict"], got["referee_case"]), ("fail", "case-0003: mismatch"))
         self.assertIn(A, got["gate_cause"])
         self.assertEqual(got["cause"], got["gate_cause"])  # the gate decided; the referee's witness is beside it
-        self.assertEqual(got["referee_cause"], "referee: case-0004: mismatch")
+        self.assertEqual(got["referee_cause"], "referee: case-0003: mismatch")
         self.assertEqual(got["referee_red_kind"], "mismatch")
 
     def test_every_pair_keeps_its_witnesses(self):
@@ -264,8 +264,10 @@ class JudgeProcessTest(unittest.TestCase):
         import tempfile
         import score
         sys.path.insert(0, str(Path(score.__file__).parent / "tools"))
-        import compare_cases
-        rows = compare_cases.cases(self.SLOT, panel.ROOT / "scoring" / "cases" / (self.SLOT + ".jsonl"))
+        import hook_cases
+        from case_ledger import ledger_path
+        rows = [(c.payload, c.expected) for c in
+                hook_cases.case_list(self.LANG, self.SLOT, ledger_path(panel.ROOT / "scoring", self.LANG, self.SLOT))]
         expected = {payload: want for payload, want in rows}
         self.assertGreaterEqual(len(expected), 6)
 

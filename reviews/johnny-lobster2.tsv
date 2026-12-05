@@ -9,3 +9,4 @@ lobster2/ranged-integers	johnny	fix	no	no	no	yes	yes	A: ranged-integers.md defin
 lobster2/strings-and-bytes	johnny	fix	no	no	no	yes	yes	E: strings-and-bytes.md requires embedded_nul and value_out_of_range, but the referee scores interior_null and length_out_of_range.		
 lobster2/table-scalars	johnny	fix	yes	no	yes	no	no	B: table-scalars.md cites tools/line_bridge.py, which is absent at BASE.		
 lobster2/table-strings-and-bytes	johnny	fix	yes	yes	no	no	no	B: this revision still cites tools/line_bridge.py, which is absent from the pinned BASE tree, so the trial driver depends on a path outside the card and the repository.	2	09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af
+lobster2/integer-bits	johnny	fix	no	no	no	no	yes	G: width 64 fits every value under the brief, but the ledger refuses bits(64) and uint64 of 2^64 as range	2	22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e

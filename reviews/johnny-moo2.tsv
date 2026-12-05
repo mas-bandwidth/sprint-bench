@@ -1,11 +1,12 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-moo2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes	
-moo2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes	
-moo2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
-moo2/integer-bits	johnny	pass	yes	no	no	no	yes	
-moo2/packet-arrays	johnny	pass	yes	no	no	no	yes	
-moo2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes	
-moo2/ranged-integers	johnny	pass	yes	no	no	no	yes	
-moo2/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
-moo2/table-scalars	johnny	pass	yes	no	no	no	yes	
-moo2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+moo2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes			
+moo2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes			
+moo2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes			
+moo2/integer-bits	johnny	pass	yes	no	no	no	yes			
+moo2/packet-arrays	johnny	pass	yes	no	no	no	yes			
+moo2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes			
+moo2/ranged-integers	johnny	pass	yes	no	no	no	yes			
+moo2/strings-and-bytes	johnny	pass	yes	no	no	no	yes			
+moo2/table-scalars	johnny	pass	yes	no	no	no	yes			
+moo2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			
+moo2/integer-bits	johnny	pass	yes	no	no	no	yes		2	f5f08e066b1126358d5e70bb486708d2f17697df6c1f07fb2dd27a8cda2ebd4b

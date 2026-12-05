@@ -1,12 +1,13 @@
-card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
-gdscript/floats-and-compressed-floats	johnny	fix	no	no	no	yes	yes	A: floats-and-compressed-floats.md trial reason compressed_above_steps is absent at BASE; compressed_float.txt refuses integer above steps as value_out_of_range.
-gdscript/integer-bits	johnny	fix	no	no	no	yes	yes	A: integer-bits.md tells surface to return wire and range in place of corpus tokens such as past_end.
-gdscript/ranged-integers	johnny	pass	yes	no	no	no	yes	
-gdscript/strings-and-bytes	johnny	fix	no	no	no	yes	yes	A: strings-and-bytes.md uses interior_null and length_out_of_range, absent at BASE; corpus tokens are embedded_nul and value_out_of_range.
-gdscript/table-blobs	johnny	pass	yes	no	no	no	yes	
-gdscript/table-by-value-pointers	johnny	fix	yes	no	no	no	no	D: Graph.schema Scene needs unlanded keys (strings, ranged ints, defaults, counted arrays) and the brief does not keep that support local.
-gdscript/table-fixed-and-counted-arrays	johnny	fix	yes	no	no	no	no	D: Stream.schema and Basket.schema need t01 table:scalar (and t17 table:default on label) plus unions/pointers the brief does not keep local.
-gdscript/table-pointer-lists	johnny	fix	yes	no	no	no	no	D: Shared.schema []*Photo and *Photo add table:table-by-value routed to t06, so table-pointer-lists.md cannot Generate an independent projection.
-gdscript/table-scalars	johnny	fix	yes	no	no	no	no	D: Pilot.schema defaults add table:default routed to t17, so Generate of the named pilot cannot succeed inside the t01 files.
-gdscript/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	
-gdscript/table-unbounded-lists	johnny	fix	yes	no	yes	no	no	D: Wides.schema []uint128 needs t03 table:wide and *WideTail needs t06, and tables/lists needs further unlanded slots, none kept local.
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+gdscript/floats-and-compressed-floats	johnny	fix	no	no	no	yes	yes	A: floats-and-compressed-floats.md trial reason compressed_above_steps is absent at BASE; compressed_float.txt refuses integer above steps as value_out_of_range.		
+gdscript/integer-bits	johnny	fix	no	no	no	yes	yes	A: integer-bits.md tells surface to return wire and range in place of corpus tokens such as past_end.		
+gdscript/ranged-integers	johnny	pass	yes	no	no	no	yes			
+gdscript/strings-and-bytes	johnny	fix	no	no	no	yes	yes	A: strings-and-bytes.md uses interior_null and length_out_of_range, absent at BASE; corpus tokens are embedded_nul and value_out_of_range.		
+gdscript/table-blobs	johnny	pass	yes	no	no	no	yes			
+gdscript/table-by-value-pointers	johnny	fix	yes	no	no	no	no	D: Graph.schema Scene needs unlanded keys (strings, ranged ints, defaults, counted arrays) and the brief does not keep that support local.		
+gdscript/table-fixed-and-counted-arrays	johnny	fix	yes	no	no	no	no	D: Stream.schema and Basket.schema need t01 table:scalar (and t17 table:default on label) plus unions/pointers the brief does not keep local.		
+gdscript/table-pointer-lists	johnny	fix	yes	no	no	no	no	D: Shared.schema []*Photo and *Photo add table:table-by-value routed to t06, so table-pointer-lists.md cannot Generate an independent projection.		
+gdscript/table-scalars	johnny	fix	yes	no	no	no	no	D: Pilot.schema defaults add table:default routed to t17, so Generate of the named pilot cannot succeed inside the t01 files.		
+gdscript/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			
+gdscript/table-unbounded-lists	johnny	fix	yes	no	yes	no	no	D: Wides.schema []uint128 needs t03 table:wide and *WideTail needs t06, and tables/lists needs further unlanded slots, none kept local.		
+gdscript/integer-bits	johnny	pass	yes	no	no	no	yes		2	5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8

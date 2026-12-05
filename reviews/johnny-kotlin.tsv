@@ -11,3 +11,4 @@ kotlin/table-pointer-lists	johnny	pass	yes	no	no	no	yes		1	1bd51ce2a5d9b3e30db3c
 kotlin/table-scalars	johnny	fix	yes	no	no	yes	yes	A: table-scalars.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.		
 kotlin/table-strings-and-bytes	johnny	fix	yes	no	yes	yes	yes	A: table-strings-and-bytes.md names interior_null and invalid_utf8 as SPEC-TABLES §4 classes, but those tokens are absent; kind-12 ill-formed text or a zero byte is wire_damaged.		
 kotlin/table-unbounded-lists	johnny	fix	yes	no	no	yes	yes	A: table-unbounded-lists.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable.		
+kotlin/integer-bits	johnny	pass	yes	no	no	no	yes		2	d5850208fdb49203176ad4e33e6612c71057c5a0ee26d2c6ffa0d6280a37e51d

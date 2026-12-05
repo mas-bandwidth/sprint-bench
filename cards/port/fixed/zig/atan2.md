@@ -6,10 +6,10 @@ slot: port-fixed-atan2
 base: 49fd5ea588f800960908e770c6ef15f9f90a8b02
 base_repo: mas-bandwidth/sprint-card-corpus
 base_ref: port-bases/fixed
-revision: 2
+revision: 3
 owned: src/atan2.zig
 base_files_sha256: d28302742c8cf629f2c5ed8726500d9fcb8f8c87e21eef40b3b1a01239002e6e
-cases_sha256: cc86c7d874167e7f3907a2d7254bdc058f72f63f992df226508f3df18936eb6b
+cases_sha256: 6142e5e86debfebf0fb43ead15884598afd22672d5ff8ef8c88a3718e09db6fb
 ---
 tier: pro
 BASE: 49fd5ea588f800960908e770c6ef15f9f90a8b02

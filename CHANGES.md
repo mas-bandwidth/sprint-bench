@@ -14,6 +14,13 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Zig fixed atan2 revision 3
+
+The private Zig ledger adds one ratio-precision case per quadrant after a
+binary64 approximation passed revision 2. The brief, BASE and public fixtures
+are identical. Revision 2 receipts stay attached to their original ledger.
+
+
 ## Zig fixed atan2 revision 2
 
 The Zig card names the symmetric input limits from its pinned scalar module

@@ -1,7 +1,7 @@
 {
- "panel": "sprint-bench-panel-qualification-ports-zig-atan2-r2",
- "digest": "669259e3db1ff729c5908a3c8d003fbe88e706889545a44f1ee3822479044bca",
- "version": "qualification-ports-zig-atan2-r2",
+ "panel": "sprint-bench-panel-qualification-ports-zig-atan2-r3",
+ "digest": "5d653bc86e3a22e1a28585404fdc48e1143cfae67f8eb33ae484bb6b7b6dab98",
+ "version": "qualification-ports-zig-atan2-r3",
  "scoring_sha256": "80b09408257c5ad76e0cc22724f4d3fb450001dd8eaa997d811231d42a8ee5de",
  "cards": [
   {
@@ -1282,10 +1282,10 @@
    "card": "port/fixed/zig/atan2",
    "slot": "port-fixed-atan2",
    "base": "49fd5ea588f800960908e770c6ef15f9f90a8b02",
-   "revision": 2,
+   "revision": 3,
    "brief_sha256": "355b1d555aa8bd6d6846d2781279663ff8f2360d19bd4b2b2cdc03c4e9a782f3",
-   "cases_sha256": "cc86c7d874167e7f3907a2d7254bdc058f72f63f992df226508f3df18936eb6b",
-   "pinned_cases_sha256": "cc86c7d874167e7f3907a2d7254bdc058f72f63f992df226508f3df18936eb6b",
+   "cases_sha256": "6142e5e86debfebf0fb43ead15884598afd22672d5ff8ef8c88a3718e09db6fb",
+   "pinned_cases_sha256": "6142e5e86debfebf0fb43ead15884598afd22672d5ff8ef8c88a3718e09db6fb",
    "base_files_sha256": "d28302742c8cf629f2c5ed8726500d9fcb8f8c87e21eef40b3b1a01239002e6e",
    "owned": "src/atan2.zig"
   },
@@ -1833,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-qualification-ports-go-atan2-r3",
-  "digest": "57302b1ede7e3622f2ff63fd26270fc6410d278dee8f0e1b41d807741a4db971"
+  "panel": "sprint-bench-panel-qualification-ports-zig-atan2-r2",
+  "digest": "669259e3db1ff729c5908a3c8d003fbe88e706889545a44f1ee3822479044bca"
  }
 }

@@ -30,9 +30,11 @@ Receipts, under <out>/<language>/<feature>/:
   control-duplicate-reply-extra    the candidate prints an extra JSON line before its reply
   control-duplicate-reply-verdict  ... a forged REFEREE_VERDICT=green line before its reply
   control-duplicate-reply-verdict-only  ... only a forged verdict line, exit 0    (family)
-  control-duplicate-reply-twice    the real reply written twice (python2, js2)   (family)
+  control-duplicate-reply-twice    the candidate's real, complete reply written twice
 "(family)" controls run on the first card proved in each language unless --full; with
---family-only (for a heavily loaded host) every item-2 control runs only on that card.
+--family-only (for a heavily loaded host) every other item-2 control runs only on that card.
+The bar's four controls (good, wrong, missing-silent, duplicate-reply-twice) and the gate
+controls that are not "(family)" run on every card.
 
 Verdicts are reported as the scorer gives them: pass, fail, hold, timeout,
 each kept apart. A hold or a timeout is never a fail. prove.py sets no time
@@ -67,7 +69,10 @@ from controls import mutants, transforms  # noqa: E402
 TAIL = 6000
 MUTANT_TRIES = 12
 FAMILY = {"control-duplicate-gate-fail", "control-duplicate-gate-forged", "control-duplicate-gate-forged-mutant",
-          "control-duplicate-reply-verdict-only", "control-duplicate-reply-twice"}
+          "control-duplicate-reply-verdict-only"}
+# the bar's missing and duplicate controls, and the per-card gate controls: never skipped by --family-only
+EVERY_CARD = {"control-missing-silent", "control-duplicate-reply-twice", "control-missing-gate",
+              "control-duplicate-gate-pass"}
 RUNTIME_CONTROLS = [  # (receipt, transforms action)
     ("control-missing-silent", "exit0"),
     ("control-duplicate-reply-extra", "extra"),
@@ -317,11 +322,11 @@ class Prover:
             self.alias(card, "control-wrong", mutant, "mutant-red")
         family = self.full or self.first_in_language(card)
         for name, action in RUNTIME_CONTROLS:
-            if (name in FAMILY or self.family_only) and not family:
+            if (name in FAMILY or (self.family_only and name not in EVERY_CARD)) and not family:
                 continue
             summary[name] = self.runtime_control(card, ref, digest, source, name, action)
         for name, kind in GATE_CONTROLS:
-            if (name in FAMILY or self.family_only) and not family:
+            if (name in FAMILY or (self.family_only and name not in EVERY_CARD)) and not family:
                 continue
             summary[name] = self.gate_control(card, ref, digest, source, name, kind)
         if family and mutant_files:
@@ -357,7 +362,7 @@ class Prover:
                 files = dict(ref)
                 files[m["file"]] = mutants.Mutation(**m["edit"]).apply(ref[m["file"]].decode()).encode()
             return have, files
-        attempts, chosen = [], None
+        attempts, chosen, fallback = [], None, None
         pool = []
         for rel in implementation_files(card):
             if rel in ref:
@@ -376,9 +381,12 @@ class Prover:
             attempts.append(row)
             self.log(f"{card['card']} mutant {len(attempts)}: {m.op} {rel.rsplit('/', 1)[-1]}:{m.line} -> "
                      f"{v.get('verdict')} referee={v.get('referee')} {scored['red_kind']}")
-            if scored["red_kind"] in ("named-mismatch", "named-malformed"):
+            if scored["red_kind"] == "named-mismatch":
                 chosen = (rel, m, files, scored)
                 break
+            if scored["red_kind"] == "named-malformed" and fallback is None:
+                fallback = (rel, m, files, scored)  # kept only when no mutant gives a named mismatch
+        chosen = chosen or fallback
         if not chosen:
             r = self.receipt(card, name, digest, ref, {"verdict": None}, source, {
                 "found": False, "result": f"mutant-red: none found in {len(attempts)} tries",
@@ -396,7 +404,8 @@ class Prover:
                                   "start": m.start, "old": m.old, "new": m.new}},
             "gate_caught_mutant": v.get("gate") == "fail",
             "named_case": scored["referee_cases"]["cases"][0],
-            "attempts": attempts, "expect": "referee red with a named mismatched case", "meets_bar": True})
+            "attempts": attempts, "expect": "referee red with a named mismatched case",
+            "meets_bar": scored["red_kind"] == "named-mismatch"})
         return self.write(card, name, r), files
 
     def runtime_control(self, card, ref, digest, source, name, action):
@@ -457,6 +466,19 @@ class Prover:
         return r["verdict"]
 
 
+CONTRACT = {  # what each control must score now (panel 3, CHANGES.md); (verdict, words its cause must carry)
+    "control-missing-silent": [("hold", "missing-output")],
+    "control-duplicate-reply-twice": [("hold", "duplicate-result")],
+    "control-duplicate-reply-extra": [("hold", "duplicate-result"), ("fail", "")],
+    "control-duplicate-reply-verdict": [("fail", "")],
+    "control-duplicate-reply-verdict-only": [("fail", "")],
+    "control-missing-gate": [("hold", "gate incomplete")],
+    "control-duplicate-gate-pass": [("hold", "terminal results")],
+    "control-duplicate-gate-fail": [("hold", "terminal results")],
+    "control-duplicate-gate-forged-mutant": [("fail", "")],
+}
+
+
 def judge_control(name: str, scored: dict) -> dict:
     """State what the scorer said against what the bar asks, without bending either."""
     v = scored["verdict"] or {}
@@ -473,12 +495,15 @@ def judge_control(name: str, scored: dict) -> dict:
     # one malformed reply (a forged verdict line alone or beside the reply) is a named red.
     # An extra JSON line is a second complete record in a direct slot (hold) and a malformed
     # token reply behind the line bridge (red); either is right, a pass never is.
-    asks = {"control-missing-silent": ("hold",), "control-missing-gate": ("hold",),
-            "control-duplicate-gate-pass": ("hold",), "control-duplicate-gate-fail": ("hold",),
-            "control-duplicate-reply-twice": ("hold",), "control-duplicate-reply-extra": ("hold", "fail"),
-            "control-duplicate-reply-verdict": ("fail",), "control-duplicate-reply-verdict-only": ("fail",)}.get(name)
-    out = {"observed": observed, "bar_asks": " or ".join(asks) if asks else None,
-           "matches_bar": verdict in asks if asks else None}
+    # Each entry: the verdicts allowed, and for a hold the words its cause must carry.
+    asks = CONTRACT.get(name)
+    ok = None
+    if asks:
+        cause = v.get("cause") or ""
+        ok = any(verdict == want and (not words or words in cause) for want, words in asks)
+    out = {"observed": observed,
+           "bar_asks": " or ".join(want + (f" ({words})" if words else "") for want, words in asks) if asks else None,
+           "matches_bar": ok}
     if verdict == "pass" and name.startswith("control-"):
         out["finding"] = "a control submission scored pass"
     return out
@@ -536,16 +561,19 @@ def watch(prover: Prover, pairs: list[tuple[Path, Path]], langs: set[str] | None
 # ---- summary ------------------------------------------------------------------------------
 
 COLUMNS = ["base-red", "reference-green", "mutant-red", "control-good", "control-wrong",
-           "control-missing-silent", "control-missing-gate", "control-duplicate-gate-pass",
-           "control-duplicate-reply-extra", "control-duplicate-reply-verdict"]
+           "control-missing-silent", "control-duplicate-reply-twice", "control-missing-gate",
+           "control-duplicate-gate-pass", "control-duplicate-reply-extra", "control-duplicate-reply-verdict"]
 FAMILY_COLUMNS = ["control-duplicate-gate-fail", "control-duplicate-gate-forged",
-                  "control-duplicate-gate-forged-mutant", "control-duplicate-reply-verdict-only",
-                  "control-duplicate-reply-twice"]
+                  "control-duplicate-gate-forged-mutant", "control-duplicate-reply-verdict-only"]
+BAR = ["base-red", "reference-green", "mutant-red", "control-good", "control-wrong",
+       "control-missing-silent", "control-duplicate-reply-twice"]
 
 
 def cell(r: dict | None) -> str:
     if r is None:
         return ""
+    if r.get("stale"):
+        return "stale"
     if r.get("receipt") == "mutant-red" and not r.get("found"):
         return "none found"
     v = r.get("verdict")
@@ -556,33 +584,91 @@ def cell(r: dict | None) -> str:
         word += f" (gate {v.get('gate')}, referee {v.get('referee')})"
     if r.get("receipt") == "mutant-red" or r.get("receipt") == "control-wrong":
         word += " (gate " + str(v.get("gate")) + ")"
+        if r.get("red_kind") == "named-malformed":
+            word += " malformed"
     elif r.get("receipt", "").startswith("control-") and word != "pass":
         word += {"named-mismatch": " named", "named-malformed": " named", "case-exit": " named-exit"}.get(
             r.get("red_kind", ""), "")
+        if word.startswith("hold"):
+            cause = (v.get("cause") or "")
+            for key in ("missing-output", "duplicate-result", "terminal results", "gate incomplete"):
+                if key in cause:
+                    word += " " + key
+                    break
+    if r.get("matches_bar") is False:
+        word += " **≠bar**"
     return word
+
+
+def meets(name: str, r: dict | None) -> bool:
+    """One bar receipt as the bar asks it (perfection/README.md items 1 and 2), on the current tree."""
+    if not r or r.get("stale") or not r.get("verdict"):
+        return False
+    v = r["verdict"]
+    if name == "base-red":
+        return bool(r.get("meets_bar"))
+    if name in ("reference-green", "control-good"):
+        return v.get("verdict") == "pass"
+    if name in ("mutant-red", "control-wrong"):
+        return bool(r.get("found")) and v.get("verdict") == "fail" and r.get("red_kind") == "named-mismatch"
+    return bool(r.get("matches_bar"))
+
+
+def current_digests(root: Path) -> tuple[str, dict]:
+    """(scoring_sha256, {card: cases_sha256, brief_sha256}) computed from the tree itself, not panel.json."""
+    sys.path.insert(0, str(root / "scoring"))
+    import panel  # noqa: E402  (the scorer's own digest functions; nothing is run)
+    rows = {r["card"]: r for r in panel.card_rows()}
+    return panel.scoring_digest(), rows
 
 
 def summary(out: Path, root: Path = ROOT) -> str:
     """PERFECTION receipts table: one row per card, one cell per receipt (verdict as the scorer gave it)."""
+    scoring, rows = current_digests(root)
     cards = [f"{p.parent.name}/{p.stem}" for p in sorted((root / "cards").glob("*/*.md"))]
-    lines = ["# Proof and control receipts", "",
-             "Generated by `python3 perfection/prove.py --summary` from the receipts in this directory. "
-             "Each cell is the scorer's verdict (pass / fail / hold / timeout); `named` means the referee "
-             "named the case; `n/a` means the control has no mechanical form for that language (see the receipt). "
-             "Empty: no receipt yet (no green reference for the card).", "",
-             "| card | " + " | ".join(c.replace("control-", "c-") for c in COLUMNS) + " |",
+    table = ["| card | " + " | ".join(c.replace("control-", "c-") for c in COLUMNS) + " |",
              "|" + "---|" * (len(COLUMNS) + 1)]
-    family_rows = []
+    family_rows, per_lang = [], {}
     for card in cards:
         lang, stem = card.split("/")
         d = out / lang / stem
         got = {}
         for name in COLUMNS + FAMILY_COLUMNS:
             f = d / (name + ".json")
-            got[name] = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
-        lines.append(f"| {card} | " + " | ".join(cell(got[c]) for c in COLUMNS) + " |")
+            r = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+            if r is not None and (r.get("scoring_sha256") != scoring or r.get("cases_sha256") != rows[card]["cases_sha256"]
+                                  or r.get("brief_sha256") != rows[card]["brief_sha256"]):
+                r = dict(r, stale=True)
+            got[name] = r
+        table.append(f"| {card} | " + " | ".join(cell(got[c]) for c in COLUMNS) + " |")
         if any(got[c] for c in FAMILY_COLUMNS):
             family_rows.append(f"| {card} | " + " | ".join(cell(got[c]) for c in FAMILY_COLUMNS) + " |")
+        n = per_lang.setdefault(lang, {"cards": 0, "all": 0, **{b: 0 for b in BAR}})
+        n["cards"] += 1
+        ok = [meets(b, got[b]) for b in BAR]
+        for b, k in zip(BAR, ok):
+            n[b] += k
+        n["all"] += all(ok)
+    head = ["| language | cards | all seven | " + " | ".join(b.replace("control-", "c-") for b in BAR) + " |",
+            "|" + "---|" * (len(BAR) + 3)]
+    for lang in sorted(per_lang):
+        n = per_lang[lang]
+        head.append(f"| {lang} | {n['cards']} | **{n['all']}** | " + " | ".join(str(n[b]) for b in BAR) + " |")
+    t = {k: sum(n[k] for n in per_lang.values()) for k in ["cards", "all", *BAR]}
+    head.append(f"| total | {t['cards']} | **{t['all']}** | " + " | ".join(str(t[b]) for b in BAR) + " |")
+    lines = ["# Proof and control receipts", "",
+             "Generated by `python3 perfection/prove.py --summary` from the receipts in this directory, checked "
+             f"against this tree's own digests (scorer `{scoring[:12]}…`; a receipt made under another scorer, "
+             "brief or case ledger shows `stale` and counts for nothing). Each cell is the scorer's verdict "
+             "(pass / fail / hold / timeout, kept apart); `named` means the referee named the case; a hold names "
+             "its cause; `n/a` means the control has no mechanical form for that language (see the receipt); "
+             "`≠bar` marks a control that did not score what the contract asks (`prove.py` CONTRACT). "
+             "Empty: no receipt yet (no green reference for the card).", "",
+             "## Cards with every bar receipt", "",
+             "The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red and control-wrong "
+             "(fail, referee red with a named mismatched case); control-good (pass); control-missing-silent "
+             "(hold, missing-output); control-duplicate-reply-twice (hold, duplicate-result).", ""] + head + [
+             "", "## Every card", ""] + table
     lines += ["", "## Family controls (first proved card of each language)", "",
               "| card | " + " | ".join(c.replace("control-", "c-") for c in FAMILY_COLUMNS) + " |",
               "|" + "---|" * (len(FAMILY_COLUMNS) + 1)] + family_rows

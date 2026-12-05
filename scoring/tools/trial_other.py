@@ -10,6 +10,8 @@ language whose bridged build differs sets an entry in _BRIDGED_OVERRIDES.
 
 from pathlib import Path
 
+import hook_native
+
 P03 = "p03-ranged-int"
 TOKEN_SLOTS = frozenset({"p01-const-enum-flags", "p05-int128-fixed", "p07-packet-arrays", "p08-packet-structs-unions",
                          "t01-table-scalars", "t04-table-strings-bytes"})
@@ -169,6 +171,11 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     build = ["/bin/sh", "-c", setup + env + compiler, "trial-build"]
     for name, source in assets:
         build.extend([name, source.read_text(encoding="utf-8")])
+    if hook_native.applies(lang, slot):
+        # The brief's slot hook contract, checked under the BASE package (tools/hook_native.py).
+        build[2] += hook_native.step(lang, slot, '"${runtime%/runtime}"', ".trial-other/hookprobe")
+        for name, text in hook_native.sources(lang, slot):
+            build.extend([name, text])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
     if slot == P03:
         launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_BENCH_REQUEST"']

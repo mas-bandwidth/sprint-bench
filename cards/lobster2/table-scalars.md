@@ -4,8 +4,8 @@ feature: table scalars
 slot: t01-table-scalars
 base: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 schema: https://github.com/mas-bandwidth/schema
-revision: 4
-cases_sha256: f84d71eb03bfaf2bd15b2d7b702959bf16db23647e7e3e5d42ee27570ef48d3e
+revision: 5
+cases_sha256: 381598134422c569fe748d2321b84e4d0cb788e281882c06172b336f888b46a8
 canary: sprint-cards-654a8eee-15fa-417f-a0ca-6591ed901592
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -43,6 +43,7 @@ table Pilot
 A Form-1 packet is the form byte `1`, then one entry per field whose value differs from its declared default (a field holding its default is elided), then the terminator `0`, then the id table, then the field count as an unsigned 64-bit little-endian integer. Each entry is a natural-number reference (the field's 1-based position in the id table), a one-byte kind, and the value at its kind's constant little-endian width. The id table holds one 8-byte FNV-1a-64 hash of each written field's name, little-endian, in entry order; the trailing count is the number of ids. Kind codes: `2` int8, `3` int16, `4` int32, `5` int64, `6` uint8, `7` uint16, `8` uint32, `9` uint64. This card's frames carry only the eight integer kinds `2..9`. A natural number is canonical unsigned LEB128: minimal, at most 64 bits. The reader:
 - looks at the first byte before anything else: `2` is refused `message_form_as_file`, any other byte but `1` is refused `newer_form`, and an empty packet is `wire_damaged` (§3);
 - applies the declared default to every elided field;
+- accepts field entries in any order, regardless of their position in the declaration. In the order the entries appear in the body, their references must be consecutive starting at 1, and every ID in the trailer must be used. Skipped unknown fields count toward both rules. Refuse a first use out of order or an unused ID as `wire_damaged` (§3);
 - accepts a stored kind inside the field's own signed (`2..5`) or unsigned (`6..9`) family at or below the declared kind (a lawful widening, §4) and refuses any other kind from `2..9` under a declared field `kind_mismatch` (the other family, or a kind above the declared one);
 - refuses a landed value outside its field's declared `min..max` `out_of_range` (§4), never clamping;
 - SKIPS an entry whose id names no declared field (an unknown field from a newer writer, §4): it steps over the value at its kind's width and lands the declared fields as usual; the unknown entry is held to every damage rule below like any other entry;

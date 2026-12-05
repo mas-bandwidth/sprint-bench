@@ -541,3 +541,7 @@ Go integer bits revision 3 corrects the explanation of a negative signed value a
 ## Lobster table-scalars revision 4
 
 The external grader checks every returned scalar and both native bit counts. Revision 3 outcomes are void across models. The private case digest identifies the revised expectations.
+
+## Lobster table-scalars revision 5
+
+The reader must consume every trailer field ID in first-use order, including unknown fields. The revised reference and ledger exercise lawful field reordering and both damaged-frame refusals. Revision 4 outcomes are void across models.

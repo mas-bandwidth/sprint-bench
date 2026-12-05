@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Scala table-scalars r5
+
+The private scorer now checks each integer field’s declared range on both generated declarations, including accepted endpoints, and checks reads with undeclared fields. The brief identifies the two archived SimState fixtures by manifest row and distinguishes their use from the Pilot round trip. Results from r4 and earlier remain attached to their original revisions.
+
 ## Scala table-scalars r4
 
 The brief now names the table declaration type and completion key used by the pinned Scala generator. The 31-case ledger and scorer are identical to r3. Attribute r3 solves to the r3 brief and label replays on r4 separately.

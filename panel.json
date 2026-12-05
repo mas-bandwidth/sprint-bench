@@ -1,7 +1,7 @@
 {
- "panel": "sprint-bench-panel-r02-scala-t01-r4",
- "digest": "99936fe31ba36d38366f99b43186613f3f58ac74d59116e081b74a04261f26c3",
- "version": "r02-scala-t01-r4",
+ "panel": "sprint-bench-panel-r02-scala-t01-r5",
+ "digest": "80a51ceea87bc031d690b58ab9c6d90da137cc6861443f2febfb52b903d62706",
+ "version": "r02-scala-t01-r5",
  "scoring_sha256": "98c298a706f8d4289f70bca4773a3d97d1abfd5f1e4ca63dda4e41ee451113b2",
  "cards": [
   {
@@ -1296,8 +1296,8 @@
    "card": "scala/table-scalars",
    "slot": "t01-table-scalars",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 4,
-   "brief_sha256": "4bfc57444a0bd07cf64044a30776fc61e662fd32f694aa49d287e1230bfadba0",
+   "revision": 5,
+   "brief_sha256": "bd20caa7018345cd8a110b097f7ab5313179dd0d883d2579a89f434296b10a4f",
    "cases_sha256": "20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2"
   },
   {
@@ -1398,7 +1398,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-r02-scala-t01-r3",
-  "digest": "cf5ceff78db776d753e9431ae0736027a12f95fea6ccacf79c85d043a2dc3a2a"
+  "panel": "sprint-bench-panel-r02-scala-t01-r4",
+  "digest": "99936fe31ba36d38366f99b43186613f3f58ac74d59116e081b74a04261f26c3"
  }
 }

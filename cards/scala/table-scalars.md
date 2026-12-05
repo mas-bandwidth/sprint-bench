@@ -2,12 +2,12 @@
 language: scala
 feature: table scalars
 slot: t01-table-scalars
-revision: 4
+revision: 5
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-2e7f6469-3752-4fa1-9444-f3dd72ddb9cc
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 10673c1929fbf3cc98c827d7246a5beb3c5215779d6a37255c46800e12acff04
+cases_sha256: 7e9638da3a28d431fd79f765070e8a48c09b9f9528e7d9c0f25309aa6b51072e
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -27,7 +27,7 @@ THE TASK
 Emit Form-1 scalar field bodies and default elision using IR kinds and values. Compare the encoded edge fields and default root with the manifest's oracle family.
 The generator is also run against an independently compiled Pilot declaration with reordered fields, different signed and unsigned widths, and different defaults. Both declarations use the same package, root, field names and trial entry point. Derive field order, kind, width, limits and elided values from the checked declaration. The request carries the values to encode or the bytes to decode. It carries no schema description.
 Shared inputs: testdata/wire/tables/scalars_default.bin testdata/wire/tables/scalars_edges.bin.
-The table manifest labels scalars_default.bin and scalars_edges.bin previous_form for the current fixed SimState. Use their archived Form-1 root and scalar field bytes for field-level comparisons. Use the public t01pilot/Pilot for the complete Form-1 round trip.
+In testdata/conformance/tables/MANIFEST.txt, the rows previous_form_scalars_default and previous_form_scalars_edges identify archived Form-1 SimState inputs. Use those files for field-level checks of scalar byte order and default elision. Use tables/t01pilot/Pilot.schema for a round trip of the complete Pilot root. On read, skip well-formed entries with undeclared field IDs (§4) and materialize the defaults of absent declared fields.
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Truncate a fixed-width scalar body within its declared extent.
 NegativeControl: Reverse a multi-byte scalar's native byte order and detect the altered value.

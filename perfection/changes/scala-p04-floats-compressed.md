@@ -38,7 +38,8 @@ any of that:
   float64 projection is 24; its top step reconstructs `max` exactly and steps
   24 to 31 fit the five wire bits, so every refusal stays reachable. The
   Kotlin unit is unchanged.
-- Cases: the card has its own ledger, `scoring/cases/scala/p04-floats-compressed.jsonl`,
+- Cases: the card has its own ledger, kept with the private referee and pinned by the card's
+  `cases_sha256`,
   60 rows: the shared float32 and float64 rows that were right, more float
   boundaries (largest finite, signalling NaN, negative infinity, subnormals,
   truncated and over-long packets), and for each compressed declaration both
@@ -61,4 +62,7 @@ unit change applies to this card only. The scoring digest changes with
 
 ## Proof
 
-See `perfection/receipts/scala/floats-and-compressed-floats/`.
+Through the scorer: BASE is fail (gate fail, referee red); a reference implementation is pass
+on every case; mutants of it are fail with a named case among the new rows (a swapped refusal, an
+encoder that clamps off-range values, a wire sized from `Field.Steps`, a decode that omits the
+reconstructed value). The receipts are kept with the private referee.

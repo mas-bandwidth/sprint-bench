@@ -20,6 +20,13 @@ solution against the card's fixed cases. **Report the harness, the
 model and the width with every score** — scores without all three are
 not comparable.
 
+**Where the cards come from.** sprint-bench is our proven and vetted
+set. Its cards are promoted from
+[sprint-corpus](https://github.com/mas-bandwidth/sprint-corpus), the
+source of candidate cards: a large pool with mechanical checks that is
+not itself vetted. A corpus card joins sprint-bench only after it has
+been re-proved, run against real models, and had any defects fixed.
+
 ## Run the whole benchmark
 
 Scoring requires Linux with bubblewrap and the card’s toolchain. See the

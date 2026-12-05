@@ -1,0 +1,56 @@
+{
+  "card": "moo2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 2,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "0179d78d4f0b800bed19468a088e0281a1931a44da1eabd24fca87b26ae35eda",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+  "reference_sha256": "8acfd87ad103ee4344f930d8a72952594cff5db3a5d24170b5ec846fed256651",
+  "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
+  "command": "./run.sh --diagnose moo2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "kept reference, digests in the private manifest",
+  "receipt": "mutant-uint128-write-red",
+  "utc": "2026-12-05T05:05:35Z",
+  "submitted": {
+    "compiler/carries_moo2_p05-int128-fixed.go": "a146089fe189563f6a011ad03b26c286027355aa94bbca753ea513bacea827c7",
+    "internal/codegen/moo2/runtime/slot_p05-int128-fixed.moo": "c239253eebc366baeba3a985bb723ae1eca28f1599a927b75c6bb497ae58983e",
+    "internal/codegen/moo2/slot_p05-int128-fixed.go": "1254111f920373b7e9caa6d15469f7cd4aacb4d52906ef147f029d07602d8fde",
+    "internal/codegen/moo2/slot_p05-int128-fixed_test.go": "0f691bc94b0d396dcdb8797ed90a815ea43cb7513e2acbbeb3180972dc550015"
+  },
+  "mutation": {
+    "file": "internal/codegen/moo2/runtime/slot_p05-int128-fixed.moo",
+    "op": "drop-uint128-write-domain-check",
+    "line": 328,
+    "diff": "line 328: if arg.s < 0 or p05_bitlen_mag(arg.m) > 128 then -> if false then"
+  },
+  "verdict": "fail",
+  "gate": "pass",
+  "referee": "red",
+  "red_kind": "mismatch",
+  "gate_caught_mutant": false,
+  "named_cases": [
+    "case-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"f9ffffffffffffff0100000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"bytes\":\"f9ffffffffffffff0100000000000000\"}}",
+    "case-0007: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"2f000000000000000000000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"bytes\":\"2f000000000000000000000000000000\"}}"
+  ],
+  "result": {
+    "card": "moo2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 2,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 0,
+    "gate": "pass",
+    "gate_cause": "",
+    "referee": "red",
+    "referee_case": "case-0006: mismatch",
+    "referee_cause": "referee: case-0006: mismatch",
+    "referee_red_kind": "mismatch",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "referee: case-0006: mismatch",
+    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
+  }
+}

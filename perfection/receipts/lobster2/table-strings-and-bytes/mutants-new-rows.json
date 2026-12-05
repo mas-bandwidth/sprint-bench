@@ -1,0 +1,73 @@
+{
+ "receipt": "mutants-new-rows",
+ "card": "lobster2/table-strings-and-bytes",
+ "slot": "t04-table-strings-bytes",
+ "revision": 2,
+ "brief_sha256": "09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af",
+ "cases_sha256": "e37b7eb5e4b300758b76417f15d0e4203d8bd140e0b14cbdfa08149002df87f5",
+ "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+ "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05",
+ "command": "./run.sh --diagnose lobster2/table-strings-and-bytes <solution>",
+ "note": "hand-made mutants of the reference, each one removed check; rows case-0005 and later are new in revision 2",
+ "mutants": [
+  {
+   "mutation": "the writer no longer refuses a seq outside 0..1000",
+   "verdict": {
+    "card": "lobster2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 57,
+    "verdict": "fail",
+    "cause": "referee: case-0017",
+    "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05"
+   },
+   "wrong_cases": [
+    "case-0017",
+    "case-0018",
+    "case-0019"
+   ]
+  },
+  {
+   "mutation": "the reader no longer sign-extends a seq stored as int8",
+   "verdict": {
+    "card": "lobster2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 57,
+    "verdict": "fail",
+    "cause": "referee: case-0048",
+    "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05"
+   },
+   "wrong_cases": [
+    "case-0048"
+   ]
+  },
+  {
+   "mutation": "the reader no longer refuses a payload over 24 bytes",
+   "verdict": {
+    "card": "lobster2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 57,
+    "verdict": "fail",
+    "cause": "referee: case-0050",
+    "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05"
+   },
+   "wrong_cases": [
+    "case-0050"
+   ]
+  }
+ ]
+}

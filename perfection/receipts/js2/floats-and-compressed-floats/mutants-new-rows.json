@@ -1,0 +1,130 @@
+{
+ "receipt": "mutants-new-rows",
+ "card": "js2/floats-and-compressed-floats",
+ "slot": "p04-floats-compressed",
+ "revision": 2,
+ "brief_sha256": "930e4fd978ce3da1a00883932e02f674362e205f1bab184b2cec56b6a2baa2a0",
+ "cases_sha256": "3bb76d48dd5cc6ef9f1173fa0401a75042fabd6e019ebe49e074dcf34bd059ba",
+ "scoring_sha256": "8c14a8e42efcc978b123f6d52b2ab26c47c9cdafd04c92603f9a30738889cc8f",
+ "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065",
+ "command": "./run.sh --diagnose js2/floats-and-compressed-floats <solution>",
+ "note": "Hand-made mutants of the reference, one edit each in internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs; scored cases 0000-0013 are the rows carried from the shared ledger, 0014-0055 are new in revision 2. Every named case below is a new row.",
+ "mutants": [
+  {
+   "edit": "float32 decode: the trailing-data test moved before the non-finite test (two adjacent lines swapped)",
+   "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
+   "file_sha256": "bd727e92bc9be104f4533466f943d6b88912f780c4338b60d90f484ecd43bf25",
+   "verdict": {
+    "card": "js2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 62,
+    "verdict": "fail",
+    "cause": "referee: case-0026: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}",
+    "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065"
+   },
+   "referee_named": [
+    "case-0026"
+   ],
+   "referee_cases": [
+    {
+     "case": "case-0026",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+    }
+   ]
+  },
+  {
+   "edit": "compressed fold: the quotient delta / resolution is not rounded to float32 before the clamp and ceil",
+   "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
+   "file_sha256": "83e070bb0ea4108bbfb2547cd07ae76b95a3231ac6c104d50b7ffe57048768ad",
+   "verdict": {
+    "card": "js2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 62,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P04FloatsCompressed, TestSlot_Js2_P04FloatsCompressedNegativeControl",
+    "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065"
+   },
+   "referee_named": [
+    "case-0033",
+    "case-0034",
+    "case-0037",
+    "case-0038",
+    "case-0039",
+    "case-0040",
+    "case-0050",
+    "case-0051"
+   ],
+   "referee_cases": [
+    {
+     "case": "case-0033",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": true, \"value\": {\"integer\": \"20001\", \"bits\": 15}} | stdout: ...{\"ok\":true,\"value\":{\"integer\":\"20001\",\"bits\":15}}"
+    },
+    {
+     "case": "case-0034",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": true, \"value\": {\"bytes\": \"214e\", \"bits\": 15}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"214e\",\"bits\":15}}"
+    },
+    {
+     "case": "case-0037",
+     "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"3\", \"bits\": 2}} got {\"ok\": true, \"value\": {\"integer\": \"3\", \"bits\": 3}} | stdout: ...{\"ok\":true,\"value\":{\"integer\":\"3\",\"bits\":3}}"
+    },
+    {
+     "case": "case-0038",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"integer\": \"4\", \"bits\": 3}} | stdout: ...{\"ok\":true,\"value\":{\"integer\":\"4\",\"bits\":3}}"
+    },
+    {
+     "case": "case-0039",
+     "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"03\", \"bits\": 2}} got {\"ok\": true, \"value\": {\"bytes\": \"03\", \"bits\": 3}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"03\",\"bits\":3}}"
+    },
+    {
+     "case": "case-0040",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": true, \"value\": {\"bytes\": \"04\", \"bits\": 3}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"04\",\"bits\":3}}"
+    },
+    {
+     "case": "case-0050",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+    },
+    {
+     "case": "case-0051",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+    }
+   ]
+  },
+  {
+   "edit": "compressed decode: the finite check on the decoded value removed",
+   "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
+   "file_sha256": "dbbae983bd9ab3d231c6c0d3a8418066485ec97f6db70d1b31aa5b28e6d7f72a",
+   "verdict": {
+    "card": "js2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 62,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P04FloatsCompressed",
+    "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065"
+   },
+   "referee_named": [
+    "case-0053"
+   ],
+   "referee_cases": [
+    {
+     "case": "case-0053",
+     "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"integer\": \"16777214\", \"bits\": 24}} | stdout: ...{\"ok\":true,\"value\":{\"integer\":\"16777214\",\"bits\":24}}"
+    }
+   ]
+  }
+ ]
+}

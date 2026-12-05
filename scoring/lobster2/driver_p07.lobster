@@ -45,12 +45,16 @@ def drv_hex(s: string) -> string:
         i = i + 1
     return out
 
+// A decimal token as an int. A leading "-" is taken, so a negative element reaches the
+// slot's own range check; only a token no 64-bit int can hold is not a number here.
 def drv_dec(t: string) -> int, bool:
     let n = length(t)
-    if n == 0:
+    var i = 0
+    if n > 0 and t[0] == '-':
+        i = 1
+    if i == n:
         return 0, false
     var v = 0
-    var i = 0
     while i < n:
         let d = t[i] - '0'
         if d < 0 or d > 9:
@@ -59,6 +63,8 @@ def drv_dec(t: string) -> int, bool:
         if v < 0:
             return 0, false
         i = i + 1
+    if t[0] == '-':
+        v = 0 - v
     if ("" + v) != t:
         return 0, false
     return v, true
@@ -91,7 +97,7 @@ def drv_main():
         drv_fail()
     let mn, mn_ok = drv_dec(args[2])
     let mx, mx_ok = drv_dec(args[3])
-    if not mn_ok or not mx_ok:
+    if not mn_ok or not mx_ok or mn < 0 or mx < 0:
         drv_fail()
     if args[0] == "encode":
         var values: [int] = []

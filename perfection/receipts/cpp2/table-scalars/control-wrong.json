@@ -2,104 +2,111 @@
   "receipt": "control-wrong",
   "card": "cpp2/table-scalars",
   "slot": "t01-table-scalars",
-  "revision": 1,
+  "revision": 2,
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-  "brief_sha256": "e7707d227ab0ce141a3979f84ea5be464ea4ffc998ea63a2facb747df598e011",
-  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-  "pinned_cases_sha256": "",
-  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "brief_sha256": "30b3c4e68582c5c91e4f447025378cc884403365749479018e68b54f1ade72be",
+  "cases_sha256": "3cb509f1a2632ccc903a6779bba1e063287e3c8e11e714de977e6b22e0cc5aee",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "c2135e2ceb83a73482b050c6239bce363277542486ce785c1a108ccbdc609f23",
-  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:52:23Z",
-  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "utc": "2026-12-05T04:59:28Z",
+  "checkout": "dc01b5474b48386b60b1dd71324d9e99a7597524",
   "command": "./run.sh --diagnose cpp2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_t01-table-scalars",
+  "reference_source": "kept reference, revision-1 solve (private)",
   "submitted": {
     "compiler/carries_cpp2_t01-table-scalars.go": "0c23a83bdcab5581b1f705f1591fccad5945f0665f672a7a116996e7e8a0b06c",
-    "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp": "f6fdcab03239199e424865956917bfe6542a358e97d7c6c66d32b271fd7930a7",
+    "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp": "1d8b2b6a9d07b5620734cb49e283186e911dcb695b9b090e08a21b4bfa1820e5",
     "internal/codegen/cpp2/slot_t01-table-scalars.go": "03543347406417f265d43cfdf576f51bb0551f7c09c78eee8d13423b333253fd",
     "internal/codegen/cpp2/slot_t01-table-scalars_test.go": "de8a8d4ecb2a2a698a8a5755606165f1ca18e0ad5397f109ff127df242f0428b"
   },
   "found": true,
   "mutation": {
     "file": "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp",
-    "op": "flip-comparison",
-    "line": 32,
-    "diff": "line 32: if (*p < '0' || *p > '9') return false; -> if (*p <= '0' || *p > '9') return false;",
+    "op": "swap-refusal-token",
+    "line": 142,
+    "diff": "line 142: if (!d::in_range(v)) return refuse(\"invalid_value\"); -> if (!d::in_range(v)) return refuse(\"out_of_range\");",
     "edit": {
-      "op": "flip-comparison",
-      "line": 32,
-      "before": "if (*p < '0' || *p > '9') return false;",
-      "after": "if (*p <= '0' || *p > '9') return false;",
-      "start": 15,
-      "old": "<",
-      "new": "<="
+      "op": "swap-refusal-token",
+      "line": 142,
+      "before": "if (!d::in_range(v)) return refuse(\"invalid_value\");",
+      "after": "if (!d::in_range(v)) return refuse(\"out_of_range\");",
+      "start": 44,
+      "old": "invalid_value",
+      "new": "out_of_range"
     }
   },
-  "gate_caught_mutant": true,
+  "gate_caught_mutant": false,
   "named_case": {
-    "case": "case-0001",
+    "case": "case-0027",
     "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"bad_request\"} | stdout: ...{\"ok\":false,\"reason\":\"bad_request\"}"
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}"
   },
   "attempts": [
     {
       "file": "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp",
       "op": "swap-refusal-token",
-      "diff": "line 180: if (wire.size() > (size_t)INT64_MAX) return refuse(\"wire_damaged\"); -> if (wire.size() > (size_t)INT64_MAX) return refuse(\"wire_damaged_mutant\");",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 28.7
-    },
-    {
-      "file": "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp",
-      "op": "flip-comparison",
-      "diff": "line 32: if (*p < '0' || *p > '9') return false; -> if (*p <= '0' || *p > '9') return false;",
+      "diff": "line 142: if (!d::in_range(v)) return refuse(\"invalid_value\"); -> if (!d::in_range(v)) return refuse(\"out_of_range\");",
       "verdict": "fail",
-      "gate": "fail",
+      "gate": "pass",
       "referee": "red",
       "red_kind": "named-mismatch",
-      "named": "case-0001",
-      "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_T01TableScalars",
-      "seconds": 23.9
+      "named": "case-0027",
+      "cause": "referee: case-0027: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}",
+      "seconds": 39.3
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 23.9,
+  "seconds": 39.3,
   "verdict": {
     "card": "cpp2/table-scalars",
     "slot": "t01-table-scalars",
-    "revision": 1,
+    "revision": 2,
     "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 1,
-    "gate": "fail",
+    "gate_exit": 0,
+    "gate": "pass",
     "referee": "red",
-    "cases": 3,
+    "cases": 49,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_T01TableScalars",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
+    "cause": "referee: case-0027: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}",
+    "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279"
   },
   "referee_cases": {
     "cases": [
       {
-        "case": "case-0001",
+        "case": "case-0027",
         "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"bad_request\"} | stdout: ...{\"ok\":false,\"reason\":\"bad_request\"}"
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}"
+      },
+      {
+        "case": "case-0028",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}"
+      },
+      {
+        "case": "case-0029",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}"
+      },
+      {
+        "case": "case-0030",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}"
+      },
+      {
+        "case": "case-0031",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}"
       }
     ],
-    "named_cases": 1,
+    "named_cases": 5,
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== RUN   TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Cpp2_T01TableScalars\n=== CONT  TestSlot_Cpp2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Cpp2_T01TableScalarsNegativeControl (0.71s)\n=== NAME  TestSlot_Cpp2_T01TableScalars\n    slot_t01-table-scalars_test.go:237: test binary failed: exit status 1\n        FAIL: length 18 != 26 (got refuse bad_request, expected ok 80 01000000000000000000)\n        FAIL: length 18 != 91 (got refuse bad_request, expected ok 336 010104aec2feff0205030961f40000000000a72046959b6127766aa96b1fbd7691220200000000000000)\n        FAIL: length 18 != 51 (got refuse bad_request, expected ok 176 010103e803002b20ed85bb25c68a0100000000000000)\n        FAIL: length 18 != 51 (got refuse bad_request, expected ok 176 01010318fc002b20ed85bb25c68a0100000000000000)\n        FAIL: length 18 != 55 (got refuse bad_request, expected ok 192 010104a086010000a72046959b6127760100000000000000)\n        FAIL: length 18 != 55 (got refuse bad_request, expected ok 192 0101046079feff00a72046959b6127760100000000000000)\n        FAIL: length 18 != 63 (got refuse bad_request, expected ok 224 010105ffe30b5402000000006aa96b1fbd7691220100000000000000)\n        FAIL: length 18 != 63 (got refuse bad_request, expected ok 224 010105001cf4abfdffffff006aa96b1fbd7691220100000000000000)\n        FAIL: length 18 != 63 (got refuse bad_request, expected ok 224 01010500e40b5402000000006aa96b1fbd7691220100000000000000)\n        FAIL: length 18 != 51 (got refuse bad_request, expected ok 176 010107000000c1a013ec756607520100000000000000)\n        FAIL: length 18 != 51 (got refuse bad_request, expected ok 176 01010760ea00c1a013ec756607520100000000000000)\n        FAIL: length 18 != 139 (got refuse bad_request, expected ok 528 010103e70302046179feff0305fdf69e0bffffffff040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000)\n        12 failure(s)\n--- FAIL: TestSlot_Cpp2_T01TableScalars (1.98s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.998s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0001: mismatch\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"bad_request\"} | stdout: ...{\"ok\":false,\"reason\":\"bad_request\"}\ncase-0002: exit=0 ok\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_T01TableScalars\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== RUN   TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Cpp2_T01TableScalars\n=== CONT  TestSlot_Cpp2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Cpp2_T01TableScalars (0.85s)\n--- PASS: TestSlot_Cpp2_T01TableScalarsNegativeControl (0.87s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.879s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0027: mismatch\ndiagnose: 49 scored cases (the ledger has 49 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}\ncase-0028: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}\ncase-0029: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}\ncase-0030: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}\ncase-0031: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"out_of_range\"}\ncase-0032: exit=0 ok\ncase-0033: exit=0 ok\ncase-0034: exit=0 ok\ncase-0035: exit=0 ok\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\ncase-0048: exit=0 ok\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 49, \"verdict\": \"fail\", \"cause\": \"referee: case-0027: exit=0 mismatch: expected {\\\"ok\\\": false, \\\"reason\\\": \\\"invalid_value\\\"} got {\\\"ok\\\": false, \\\"reason\\\": \\\"out_of_range\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"out_of_range\\\"}\", \"panel\": \"53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

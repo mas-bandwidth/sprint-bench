@@ -341,7 +341,7 @@ def red_kind(witness: str) -> str:
         return "unknown"
     if reason == "mismatch":
         return "mismatch"
-    if re.fullmatch(r"exited \d+", reason):
+    if re.fullmatch(r"exited (\d+|nonzero)", reason):
         return "case-exit"
     if reason == "output limit":
         return "output-limit"

@@ -64,6 +64,23 @@ class SyntheticIdentityTests(unittest.TestCase):
             if arg in ("--ro-bind", "--bind"):
                 self.assertNotIn(setup[n + 1], ("/etc", "/etc/passwd", "/etc/group"))
 
+    def test_dotnet_first_use_mutex_directory_exists_before_any_process(self):
+        # Concurrent first-use dotnet processes in one wall raced creating the shared-memory
+        # mutex directory's parents (NuGet-Migrations, mkdirat ENOENT). The wall now makes it.
+        mutex = "/tmp/home/.dotnet/corefx/Runtime/SharedMemory/.dotnet/shm/session1"
+        with tempfile.TemporaryDirectory() as td, \
+                patch.object(wall.sys, "platform", "linux"), \
+                patch.object(wall.Path, "is_file", lambda self: True):
+            with_dotnet = wall.command(["dotnet", "build"], Path(td), {"PATH": "/usr/bin", "DOTNET_ROOT": "/usr/lib/dotnet"})
+            without = wall.command(["/bin/true"], Path(td), {"PATH": "/usr/bin"})
+        setup = with_dotnet[:with_dotnet.index("--")]
+        n = setup.index(mutex)
+        self.assertEqual(setup[n - 1], "--dir")
+        # after the fresh /tmp and its home, so the tmpfs does not cover it
+        self.assertGreater(n, setup.index("/tmp/home"))
+        self.assertGreater(setup.index("/tmp/home"), setup.index("--tmpfs"))
+        self.assertNotIn(mutex, without)
+
     def test_run_passes_the_fds_and_closes_them(self):
         seen = {}
 

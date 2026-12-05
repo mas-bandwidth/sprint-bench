@@ -88,9 +88,16 @@ def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
             if tail:
                 stderr_tail = f" | stdout: ...{tail}"
         if exit_code != "0" and build_exit == "0":
-            kind, detail = compare_cases.case_outcome(result, expected, bridged(manifest))
+            via = bridged(manifest)
+            kind, detail = compare_cases.case_outcome(result, expected, via)
+            err = (result / "stderr").read_bytes() if (result / "stderr").is_file() else b""
+            # behind the line bridge, the driver's own exit status, as the bridge named it
+            exit_code = compare_cases.driver_exit(exit_code, via, err)
             if kind in ("hold", "timeout"):
                 print(f"{cid}: exit={exit_code} {kind}: {detail or 'ran out of time'}{stderr_tail}")
+                continue
+            if kind == "wrong" and exit_code == "0":
+                print(f"{cid}: exit=0 {detail}: the line bridge could not read the driver's one reply{stderr_tail}")
                 continue
         if exit_code != "0":
             reason = "build failed; case not run" if build_exit != "0" else "case exited nonzero"
@@ -141,16 +148,22 @@ def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
     return verdict, cause, outcomes
 
 
-def diagnostics(results: Path, outcomes, limit: int = 3) -> str:
+def diagnostics(results: Path, outcomes, limit: int = 3, via_bridge: bool = False) -> str:
     """The candidate's own stderr for the cases that did not come out ok, so the reason a case
     held or failed is never lost (exit status and the tail of its stderr; never an expected value)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import compare_cases
     lines = []
     for cid, what, detail in outcomes:
         if what == "ok" or len(lines) >= limit:
             continue
         result = results / cid
         code = (result / "exit").read_text().strip() if (result / "exit").is_file() else "missing"
-        tail = (result / "stderr").read_bytes()[-600:].decode("utf-8", "replace").strip() if (result / "stderr").is_file() else ""
+        err = (result / "stderr").read_bytes() if (result / "stderr").is_file() else b""
+        if via_bridge:
+            # the driver's own exit status, as the line bridge named it on its last line
+            code = compare_cases.driver_exit(code, True, err)
+        tail = err[-600:].decode("utf-8", "replace").strip()
         lines.append(f"REFEREE_DIAGNOSTIC {cid} exit={code} {what} {detail}" + (f"\n{tail}" if tail else ""))
     return "\n".join(lines) + ("\n" if lines else "")
 
@@ -296,7 +309,7 @@ def grade() -> int:
         else:
             own, own_cause, outcomes = referee_suite(results, manifest, slot, final_ledger)
         if own != "green":
-            sys.stderr.write(diagnostics(results, outcomes))
+            sys.stderr.write(diagnostics(results, outcomes, via_bridge=bridged(manifest)))
         # Two readers must agree before anything but a hold is said: the staged judge (its exit
         # status and, for green, this run's nonce) and the parent's own reading of the results.
         if r.returncode == 0 and said_green:

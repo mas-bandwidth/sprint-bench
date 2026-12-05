@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "54398d71586b1d2d64687c3926850fdadaf6b6fd3b5e6d880ada712dbdc7f358",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-kotlin.tsv",
+     "blockers": "A: table-fixed-and-counted-arrays.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
     },
     "rowan": {
      "verdict": "none",
@@ -74,6 +74,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: table-fixed-and-counted-arrays.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
     }
    ],
    "evidence": []

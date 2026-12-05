@@ -39,7 +39,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "d4cb6bd9c31a1533556ca1371e7ae2036f52637b0b9b7545ac6ae5fa1df13040",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-gdscript.tsv",
+     "blockers": "D: Graph.schema Scene needs unlanded keys (strings, ranged ints, defaults, counted arrays) and the brief does not keep that support local."
     },
     "rowan": {
      "verdict": "none",
@@ -68,12 +68,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "D: Graph.schema Scene needs unlanded keys (strings, ranged ints, defaults, counted arrays) and the brief does not keep that support local."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

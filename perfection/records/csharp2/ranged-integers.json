@@ -54,10 +54,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "pass",
+     "bound_brief_sha256": "5f38bbf9cf0cf0505eddc8e66e2255d8645a76a563bda84b817b2cafb6b98fd5",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-csharp2.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

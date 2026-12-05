@@ -45,7 +45,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -54,10 +54,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "d1074093b3b3dbafdf1706634f8188c800a906d4b29162f821c1dd414c55cfc3",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "A: constants-enums-and-flags.md names the refusal token wire for malformed reads, a ledger-private name in place of the conformance corpus tokens."
     },
     "rowan": {
      "verdict": "none",
@@ -74,12 +74,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: constants-enums-and-flags.md names the refusal token wire for malformed reads, a ledger-private name in place of the conformance corpus tokens."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

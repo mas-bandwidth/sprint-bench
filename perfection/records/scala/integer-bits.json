@@ -11,26 +11,28 @@
  "selection": {
   "batch": 1,
   "decision": "admit",
-  "note": "retained reference: workflow canonical"
+  "note": "retained reference: Terra (the workflow canonical tree is a cross-check only)"
  },
  "bar": {
   "proved": {
    "status": "open",
-   "evidence": {},
+   "evidence": {
+    "base-red": "perfection/receipts/scala/integer-bits/base-red.json",
+    "reference-green": "perfection/receipts/scala/integer-bits/reference-green.json"
+   },
    "missing": [
-    "base-red",
-    "reference-green",
     "mutant-red"
    ],
    "one_reference": false,
-   "reference_sha256": "",
-   "base_kind": ""
+   "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
+   "base_kind": "red"
   },
   "judge_isolation": {
    "status": "open",
-   "evidence": {},
+   "evidence": {
+    "control-good": "perfection/receipts/scala/integer-bits/control-good.json"
+   },
    "missing": [
-    "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
@@ -53,8 +55,8 @@
     },
     "johnny": {
      "verdict": "pass",
-     "bound_brief_sha256": "ef3e5430f8f0145726e44096ddea893b723dd047dc27e20dccf838d6b41c4c70",
-     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "bound_brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-scala.tsv",
      "blockers": ""
     },
     "rowan": {

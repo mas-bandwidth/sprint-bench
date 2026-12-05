@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "pass",
+     "bound_brief_sha256": "06c1557037690ad4ac25f542c6040c084bab9a87f064d521fec71910dfb3cd4d",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-scala.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

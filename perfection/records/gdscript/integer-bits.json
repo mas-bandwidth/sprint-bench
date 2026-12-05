@@ -45,7 +45,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -54,10 +54,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-gdscript.tsv",
+     "blockers": "A: integer-bits.md tells surface to return wire and range in place of corpus tokens such as past_end."
     },
     "rowan": {
      "verdict": "none",
@@ -74,12 +74,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: integer-bits.md tells surface to return wire and range in place of corpus tokens such as past_end."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

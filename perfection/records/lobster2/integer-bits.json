@@ -45,7 +45,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -54,10 +54,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "E: integer-bits.md requires past_end, nonzero_padding, trailing_data, and invalid_value, but the referee scores wire and range."
     },
     "rowan": {
      "verdict": "none",
@@ -74,12 +74,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "E: integer-bits.md requires past_end, nonzero_padding, trailing_data, and invalid_value, but the referee scores wire and range."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

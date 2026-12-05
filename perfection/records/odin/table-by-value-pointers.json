@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "pass",
+     "bound_brief_sha256": "dfb5959caf7e2d99fde0b7b738997429cba5f61ea144edb005f0f574406427a8",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-odin.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

@@ -54,10 +54,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "22d6228f69f3ef1f789a226f9cd267814e867e3ee142ec039bb20f1789a9c5a7",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "B: table-strings-and-bytes.md cites tools/line_bridge.py, which is absent at BASE."
     },
     "rowan": {
      "verdict": "none",
@@ -80,6 +80,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "B: table-strings-and-bytes.md cites tools/line_bridge.py, which is absent at BASE."
     }
    ],
    "evidence": []

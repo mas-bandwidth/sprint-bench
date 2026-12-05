@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "pass",
+     "bound_brief_sha256": "f39b00cfd8da8d5589859597bcd5af31d6bd11cce40a00229d9d4d61be6ee8a1",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-zig.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

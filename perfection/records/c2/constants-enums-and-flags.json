@@ -61,7 +61,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0",
-     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "source": "relayed by coordinator 2026-12-04 (not yet in his table)",
      "blockers": ""
     },
     "rowan": {

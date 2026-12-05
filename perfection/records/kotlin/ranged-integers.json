@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "pass",
+     "bound_brief_sha256": "ac07768c84b053ad4d28e7fc214e62543de94a8430462488f3352124999e086c",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-kotlin.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

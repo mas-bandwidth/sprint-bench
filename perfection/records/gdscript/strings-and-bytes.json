@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "b5b462918664602a74eaac0c03e06df2c0568462071219ffd3161df021f20132",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-gdscript.tsv",
+     "blockers": "A: strings-and-bytes.md uses interior_null and length_out_of_range, absent at BASE; corpus tokens are embedded_nul and value_out_of_range."
     },
     "rowan": {
      "verdict": "none",
@@ -74,6 +74,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: strings-and-bytes.md uses interior_null and length_out_of_range, absent at BASE; corpus tokens are embedded_nul and value_out_of_range."
     }
    ],
    "evidence": []

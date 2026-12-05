@@ -39,7 +39,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "c1212744d612c71abca984c40a956f28e89706ce7b4b9314f6b01568aae4c857",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-gdscript.tsv",
+     "blockers": "D: Shared.schema []*Photo and *Photo add table:table-by-value routed to t06, so table-pointer-lists.md cannot Generate an independent projection."
     },
     "rowan": {
      "verdict": "none",
@@ -68,12 +68,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "D: Shared.schema []*Photo and *Photo add table:table-by-value routed to t06, so table-pointer-lists.md cannot Generate an independent projection."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "5ff569e43e8e35e1b6e118449a17f56719550bdb7dc2ebb592d2413a046e27ef",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-gdscript.tsv",
+     "blockers": "A: floats-and-compressed-floats.md trial reason compressed_above_steps is absent at BASE; compressed_float.txt refuses integer above steps as value_out_of_range."
     },
     "rowan": {
      "verdict": "none",
@@ -74,6 +74,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: floats-and-compressed-floats.md trial reason compressed_above_steps is absent at BASE; compressed_float.txt refuses integer above steps as value_out_of_range."
     }
    ],
    "evidence": []

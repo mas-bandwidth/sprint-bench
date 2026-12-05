@@ -16,16 +16,16 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | goose2 | 10 | **0** | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | java2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | js2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kotlin | 12 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| kotlin | 12 | **0** | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
 | lobster2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lua2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | moo2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | odin | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | python2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rust2 | 10 | **0** | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| scala | 11 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| scala | 11 | **0** | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
 | zig | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| total | 174 | **0** | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| total | 174 | **0** | 16 | 2 | 0 | 2 | 0 | 0 | 0 |
 
 ## Every card
 
@@ -120,7 +120,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-fixed-and-counted-arrays |  |  |  |  |  |  |  |  |  |  |  |
-| kotlin/table-pointer-lists |  |  |  |  |  |  |  |  |  |  |  |
+| kotlin/table-pointer-lists | fail | pass |  | pass |  |  |  |  |  |  |  |
 | kotlin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |
@@ -187,7 +187,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | scala/block-form |  |  |  |  |  |  |  |  |  |  |  |
 | scala/fixed-form-core |  |  |  |  |  |  |  |  |  |  |  |
 | scala/floats-and-compressed-floats |  |  |  |  |  |  |  |  |  |  |  |
-| scala/integer-bits | stale | stale |  |  |  |  |  |  |  |  |  |
+| scala/integer-bits | fail | pass |  | pass |  |  |  |  |  |  |  |
 | scala/ranged-integers |  |  |  |  |  |  |  |  |  |  |  |
 | scala/strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | scala/table-blobs |  |  |  |  |  |  |  |  |  |  |  |

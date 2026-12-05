@@ -63,8 +63,8 @@
     },
     "johnny": {
      "verdict": "pass",
-     "bound_brief_sha256": "eaa4d170b8c3f4f1c61fa35e6c8122e9d79c35fefc1fd781a187ff0c2fb10b11",
-     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "bound_brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-goose2.tsv",
      "blockers": ""
     },
     "rowan": {

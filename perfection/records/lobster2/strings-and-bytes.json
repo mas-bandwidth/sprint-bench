@@ -54,10 +54,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "5130318f515f0a66f8e16d6a88f372e5ff83b1f96be83ccb1b9a8b6e3be4a57d",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "E: strings-and-bytes.md requires embedded_nul and value_out_of_range, but the referee scores interior_null and length_out_of_range."
     },
     "rowan": {
      "verdict": "none",
@@ -80,6 +80,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "E: strings-and-bytes.md requires embedded_nul and value_out_of_range, but the referee scores interior_null and length_out_of_range."
     }
    ],
    "evidence": []

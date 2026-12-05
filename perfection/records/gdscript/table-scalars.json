@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "f296955172f7b385ec8563e18f981d5692615c161e17cebf78867d8b839edf80",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-gdscript.tsv",
+     "blockers": "D: Pilot.schema defaults add table:default routed to t17, so Generate of the named pilot cannot succeed inside the t01 files."
     },
     "rowan": {
      "verdict": "none",
@@ -74,6 +74,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "D: Pilot.schema defaults add table:default routed to t17, so Generate of the named pilot cannot succeed inside the t01 files."
     }
    ],
    "evidence": []

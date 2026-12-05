@@ -4,7 +4,7 @@ feature: integer bits
 slot: p02-int-bits
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
 schema: https://github.com/mas-bandwidth/schema
-revision: 4
+revision: 5
 cases_sha256: 1ea70fd5dcd30da371c331c18ef1e74a98a2ebc9134e27ec6c39bcbb4825098a
 canary: sprint-cards-51660d10-17fd-4c68-8d08-881ebe64d113
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -46,7 +46,7 @@ The wire for this slot is `docs/SPEC.md` §4.3 (the `bits(N)`, bare `intN`/`uint
 
 ## THE TASK
 
-- `internal/codegen/csharp2/runtime/slot_p02-int-bits.cs`: `namespace Schema`, `public static class P02IntBits` with the trial methods below. The referee compiles it with only its own `driver.cs` (a .NET 10 project with implicit usings disabled), without `Schema.cs`, so the file must use the `System` namespaces only (write its own `using` lines) and must not reference `BitWriter`, `BitReader`, `Refused` or any other foundation type. In the test build it is compiled together with `Schema.cs` and every other `runtime/slot_*.cs` stub in `namespace Schema`, so declare no other namespace-level type: put any helper type or method inside `P02IntBits` (nested and private is fine).
+- `internal/codegen/csharp2/runtime/slot_p02-int-bits.cs`: `namespace Schema`, `public static class P02IntBits` with the trial methods below. The referee first compiles the slot with its own `driver.cs` in an isolated .NET 10 project with implicit usings disabled, so the file must use the `System` namespaces only (write its own `using` lines) and must not reference `BitWriter`, `BitReader`, `Refused` or any other foundation type. The referee also calls `Generate` on a unit with no declarations, compiles every emitted C# file together, and calls both `P02IntBits.Encode` and `P02IntBits.Decode` in that assembly. The generated assembly includes `Schema.cs` and the other runtime files in `namespace Schema`, so declare no other namespace-level type: put any helper type or method inside `P02IntBits` (nested and private is fine).
 - `internal/codegen/csharp2/slot_p02-int-bits.go` registers `registerSlot("p02-int-bits", func(u *ir.Unit) error {...})`. `Generate` never calls a slot hook at this base, so return `nil` from it; keep the `registerSlot` call.
 - `compiler/carries_csharp2_p02-int-bits.go`: leave it without a registration. No carry key names a packet `bits(N)` field (the keys are the `carry*` constants in `compiler/carries.go`), and registering one would claim a construct this card does not carry.
 - `internal/codegen/csharp2/slot_p02-int-bits_test.go`: replace both failing stubs. Call `Generate` on a unit with no declarations (for example `&ir.Unit{Package: "trial"}`) to get `Schema.cs` and every runtime slot file, add a `Program.cs` that exercises `Schema.P02IntBits`, run it with `csharp2run(t, files)` from `foundation_test.go` (it builds and runs the program and fails the test if the program exits nonzero; it returns the program's combined output), and assert its output in Go. Read the fixtures in Go (`readFixture(t, "../../../testdata/wire/probebits.bin")` and so on; the helper `hexBytes` formats bytes as comma-separated literals for a C# array initializer) and pass them in.

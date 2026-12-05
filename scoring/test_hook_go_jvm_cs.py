@@ -42,6 +42,11 @@ class Contract(unittest.TestCase):
             self.assertIn(f'-tags "schema_leg_{lang} {hook.BUILD_TAG}"', script)
             # the driver's own compile step runs first and is unchanged
             self.assertLess(script.index("cd .trial-other\n"), script.index("Registered-success hook observation"))
+            if (lang, slot) == ("csharp2", "p02-int-bits"):
+                self.assertEqual(launch[:3], ["/usr/bin/python3", "-I", ".trial-other/generated_p02.py"])
+                self.assertIn("runtime/*.cs", script)
+                self.assertIn("csharp2.Generate", assets["emit_p02.go"])
+                launch = launch[3:]
             self.assertEqual(launch[:6], ["/usr/bin/python3", "-I", "-c", hook.ROUTE, slot, "/bin/sh"])
             # the bridged slots stay bridged for the original requests
             self.assertEqual(any("line_bridge.py" in arg for arg in launch), slot != trial_other.P03)
@@ -51,7 +56,14 @@ class Contract(unittest.TestCase):
     def test_the_appended_row_asks_for_the_observation_and_expects_success(self):
         for lang, slot, _ in cards():
             rows = hook.hook_rows(lang, slot)
-            self.assertEqual(len(rows), 1)
+            operations = [item["request"]["op"] for item in rows]
+            if (lang, slot) == ("csharp2", "p02-int-bits"):
+                self.assertEqual(operations, ["registered-slot", "generated-encode", "generated-decode"])
+                encoded, decoded = rows[1:]
+                self.assertEqual(encoded["expected"]["value"]["bytes"], decoded["request"]["input"]["bytes"])
+                self.assertEqual(encoded["request"]["input"], decoded["expected"]["value"])
+            else:
+                self.assertEqual(operations, ["registered-slot"])
             row = rows[0]
             self.assertEqual(set(row), {"request", "expected"})
             self.assertEqual(row["request"], {"v": 1, "slot": slot, "op": "registered-slot", "params": {}, "input": {}})

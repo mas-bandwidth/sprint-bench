@@ -533,3 +533,7 @@ The private cases now exercise wide-field range checks, full-field boundaries, a
 ## C# integer bits, revision 4
 
 The caller supplies a representable total bit count for valid field widths. The public fixture helper produces comma-separated byte literals. The case ledger stays at its revision-3 digest.
+
+## C# integer bits, revision 5
+
+The external scorer now builds the complete C# output returned by the pinned generator and calls both codec methods in that assembly. The isolated C# ABI and registry checks also run. The 33 private ledger observations retain their original digest.

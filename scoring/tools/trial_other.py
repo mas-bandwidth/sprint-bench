@@ -165,6 +165,25 @@ CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_t
         probe, probe_assets = hook_go_jvm_cs.step(lang, slot)
         compiler += probe
 
+    generated_p02 = (lang, slot) == ("csharp2", "p02-int-bits")
+    if generated_p02:
+        assets += [(name, root / lang / name) for name in ("emit_p02.go", "generated_p02.py")]
+        # Preserve the isolated assembly and its exact status cases. The second
+        # project contains every source emitted by the real C# generator.
+        compiler += """
+cd "${runtime%/internal/codegen/csharp2/runtime}"
+/bin/mkdir -p .trial-other/generated/runtime internal/sprintbenchp02emit
+/bin/cp .trial-other/emit_p02.go internal/sprintbenchp02emit/main.go
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOFLAGS=-mod=readonly \
+    go run -tags schema_leg_csharp2 ./internal/sprintbenchp02emit .trial-other/generated/runtime
+cd .trial-other
+/bin/cp driver.cs global.json NuGet.Config generated/
+/usr/bin/sed 's@Include="slot_p03-ranged-int.cs"@Include="runtime/*.cs"@' driver.csproj > generated/driver.csproj
+dotnet build generated/driver.csproj -c Release --nologo -o generated/out \
+    -p:ImportDirectoryBuildProps=false -p:ImportDirectoryBuildTargets=false
+/bin/rm -rf generated/obj
+"""
+
     # Positional parameters preserve the adapters literally. They never enter
     # shell syntax. Keep caches out of the repository copied for each case.
     setup = f"""set -eu
@@ -205,4 +224,6 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         launch = hook_go_jvm_cs.launch(slot, launch)
     if hook_native.applies(lang, slot):
         launch = hook_native.wrap_launch(lang, slot, launch)
+    if generated_p02:
+        launch = ["/usr/bin/python3", "-I", ".trial-other/generated_p02.py", *launch]
     return build, launch

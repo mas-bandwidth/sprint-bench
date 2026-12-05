@@ -82,7 +82,17 @@ def request(slot: str) -> dict:
 
 def hook_rows(lang: str, slot: str) -> list[dict]:
     """The scorer-owned case for this card (scoring/tools/hook_cases.py names it case-hook-0)."""
-    return [{"request": request(slot), "expected": expected(lang, slot)}]
+    rows = [{"request": request(slot), "expected": expected(lang, slot)}]
+    if (lang, slot) == ("csharp2", "p02-int-bits"):
+        # A carry across the byte boundary checks the two methods independently.
+        params = {"schema": {"type": "GeneratedProbe", "fields": [{"name": "n", "kind": "bits", "width": "9"}]}}
+        for operation, given, reply in (
+            ("generated-encode", {"n": "257"}, {"bytes": "0101", "bits": 9}),
+            ("generated-decode", {"bytes": "0101"}, {"n": "257"}),
+        ):
+            rows.append({"request": {"v": 1, "slot": slot, "op": operation, "params": params, "input": given},
+                         "expected": {"ok": True, "value": reply}})
+    return rows
 
 
 def access_source(lang: str) -> str:

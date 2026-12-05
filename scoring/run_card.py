@@ -323,7 +323,7 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
     if len(markers) == 1 and REFEREE_EXIT.get(markers[0]) == returncode:
         if markers[0] == "hold":
             why = re.search(r"^REFEREE_HOLD=(.+)$", stdout, re.M)
-            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ", "signal ", "missing-tool",
+            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ", "output-limit: ", "signal ", "missing-tool",
                                                  "missing case ledger", "case ledger ")):
                 return "hold", "referee: " + why.group(1)  # the submission's own output, not infrastructure
             return "hold", "referee infrastructure: " + (why.group(1) if why else "unnamed")
@@ -354,7 +354,10 @@ def red_kind(witness: str) -> str:
 # is named. Holds and timeouts are never fails. Only a witnessed mismatch is a card-proof
 # witness (a reference's mutant must be red with a named mismatch); the other kinds are fails
 # of the attempt and prove nothing about the card's cases.
-FAIL_KINDS = ("mismatch", "build-error", "case-exit", "malformed-reply")
+FAIL_KINDS = ("mismatch", "build-error", "case-exit", "malformed-reply",
+              "gate-test-failure")   # the public gate's --- FAIL (the referee did not go red)
+# An imposed limit (time, output size) is never a fail: the scorer holds output-limit and
+# reports a time limit as timeout.
 
 
 def fail_kind(result: dict) -> str | None:

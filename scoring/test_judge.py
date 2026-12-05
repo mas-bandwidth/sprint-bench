@@ -552,6 +552,65 @@ class CompleteSuiteTest(JudgeProcessTest):
         self.assertIn("REFEREE_HOLD=missing-tool: case-0003", text)
 
 
+class OutputLimitTest(JudgeProcessTest):
+    """An imposed limit is never a fail: a case or build whose output passed the scorer's
+    limit holds as output-limit, beside a wrong case too, and is never a proof witness."""
+
+    def with_write(self, change):
+        import score
+        real_write = score.write_result
+
+        def write(res_dir, exit_str, trunc, out_bytes, err):
+            exit_str, trunc, out_bytes = change(res_dir.name, exit_str, trunc, out_bytes)
+            real_write(res_dir, exit_str, trunc, out_bytes, err)
+        score.write_result = write
+        try:
+            return self.score(None)
+        finally:
+            score.write_result = real_write
+
+    def test_a_truncated_case_holds(self):
+        code, text = self.with_write(lambda name, e, t, o: (e, True, o[:10]) if name == "case-0002" else (e, t, o))
+        self.assert_hold(code, text)
+        self.assertIn("REFEREE_HOLD=output-limit: case-0002", text)
+        self.assertEqual(run_card.judge_referee(text, code)[1].split(":")[:2], ["referee", " output-limit"])
+
+    def test_an_oversized_reply_holds_even_beside_a_wrong_case(self):
+        big = b'{"ok":true,"value":"' + b"x" * (600 * 1024) + b'"}\n'
+        wrong = b'{"ok":false,"reason":"nope"}\n'
+        code, text = self.with_write(lambda name, e, t, o: (e, t, big) if name == "case-0003" else
+                                     ((e, t, wrong) if name == "case-0001" else (e, t, o)))
+        self.assert_hold(code, text)
+        self.assertIn("REFEREE_HOLD=output-limit: case-0003", text)
+        self.assertNotIn("REFEREE_RED", text)
+
+    def test_a_truncated_build_holds(self):
+        import score
+        real = score.run_case
+
+        def truncated_build(argv, cwd, env, timeout_sec, request=None, protected=()):
+            return ("0\n", True, b"x", b"") if request is None else real(argv, cwd, env, timeout_sec, request, protected)
+        score.run_case = truncated_build
+        saved = (toolchains.hold_reason, sys.argv)
+        import contextlib, io
+        text = io.StringIO()
+        try:
+            toolchains.hold_reason = lambda lang: ""
+            with tempfile.TemporaryDirectory() as candidate:
+                sys.argv = ["score.py", self.LANG, self.SLOT, candidate]
+                with contextlib.redirect_stdout(text), contextlib.redirect_stderr(io.StringIO()):
+                    code = score.main()
+        finally:
+            score.run_case = real
+            toolchains.hold_reason, sys.argv = saved
+        text = text.getvalue()
+        self.assert_hold(code, text)
+        self.assertIn("REFEREE_HOLD=output-limit: the build", text)
+
+    def test_never_a_fail_kind(self):
+        self.assertNotIn("output-limit", run_card.FAIL_KINDS)
+
+
 class MissingRuntimeBesideTimeoutTest(JudgeProcessTest):
     """A runtime that is not installed holds the run even when another case ran out of time,
     in either order: missing-tool outranks timeout."""

@@ -44,6 +44,7 @@ MISSING, DUPLICATE = "missing-output", "duplicate-result"
 # they are ordinary nonzero exits. The bridge names the driver's true exit status on its own
 # last stderr line, written after the driver has gone.
 MISSING_TOOL, SIGNAL = "missing-tool", "signal"
+OUTPUT_LIMIT = "output-limit"
 EXITED_AFTER_REPLY, MALFORMED, BRIDGE_ERROR = "exited-after-reply", "malformed", "bridge-error"
 BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE, 92: MISSING_TOOL, 93: SIGNAL, 94: MISSING,
                95: EXITED_AFTER_REPLY, 96: MALFORMED, 97: BRIDGE_ERROR}
@@ -142,7 +143,8 @@ def case_outcome(result, expected, via_bridge=False):
         # same kind the direct reader names "invalid response"
         return "wrong", "invalid response"
     if truncated:
-        return "wrong", "output limit"
+        # an imposed limit, like a time limit: never a wrong answer, a hold with the limit named
+        return "hold", OUTPUT_LIMIT
     if code != 0:
         # A process that ended with its own nonzero status and gave NO reply answered nothing:
         # that is missing output, held with the exit status kept. With a reply it is a
@@ -153,10 +155,13 @@ def case_outcome(result, expected, via_bridge=False):
     try:
         return ("ok", "") if same(response(stdout, 512 * 1024), expected) else ("wrong", "mismatch")
     except CandidateFailure as exc:
+        if str(exc) == "output limit":
+            return "hold", OUTPUT_LIMIT
         return ("hold", str(exc)) if str(exc) in (MISSING, DUPLICATE) else ("wrong", str(exc))
 
 
-HOLD_TEXT = {MISSING: "printed no record", DUPLICATE: "printed more than one record"}
+HOLD_TEXT = {MISSING: "printed no record", DUPLICATE: "printed more than one record",
+             OUTPUT_LIMIT: "passed the scorer's output limit (an imposed limit, never a failure)"}
 
 
 def suite(rows, results, via_bridge=False, ids=None):

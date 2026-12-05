@@ -123,14 +123,14 @@ class Step(unittest.TestCase):
         if with_go:
             # go build ... -o <out> <dir>: write an observer that prints a fixed reply
             executable(bin_dir / "go", '#!/bin/sh\nwhile [ "$1" != -o ]; do shift; done\n'
-                       'printf "#!/bin/sh\\necho observed\\n" > "$2"\nchmod +x "$2"\n')
+                       'printf "#!/bin/sh\\necho observed\\n" > "$2"\n/bin/chmod +x "$2"\n')
         script = ('set -eu\nruntime="$PWD/internal/codegen/c2/runtime"\n/bin/mkdir .trial-other\ncd .trial-other\n'
                   'while [ "$#" -gt 0 ]; do printf \'%s\' "$2" > "$1"; shift 2; done\n')
         script += hook_native.build_step("c2", "p07-packet-arrays", '"${runtime%/runtime}"')
         argv = ["/bin/sh", "-c", script, "build"]
         for name, text in hook_native.sources("c2", "p07-packet-arrays"):
             argv += [name, text]
-        done = subprocess.run(argv, cwd=repo, env={"PATH": f"{bin_dir}:/usr/bin:/bin"}, capture_output=True)
+        done = subprocess.run(argv, cwd=repo, env={"PATH": str(bin_dir)}, capture_output=True)
         return done.returncode, repo
 
     def test_build_leaves_only_the_observer(self):

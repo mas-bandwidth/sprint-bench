@@ -17,6 +17,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -39,23 +40,13 @@ HOOK_ROWS = [
 
 @contextlib.contextmanager
 def family(rows=HOOK_ROWS, lang=LANG, slot=SLOT):
-    """A stand-in for the first family module, applying to one (language, slot)."""
-    module = types.ModuleType(hook_cases.FAMILIES[0])
+    """Isolate the case list under test while recipes can import their real build helpers."""
+    module = types.ModuleType("hook_case_list_fixture")
     module.applies = lambda l, s: (l, s) == (lang, slot)
     module.hook_rows = lambda l, s: [json.loads(json.dumps(r)) for r in rows]
-    saved = {name: sys.modules.get(name) for name in hook_cases.FAMILIES}
-    for name in hook_cases.FAMILIES:  # only the stand-in applies, whatever the tree holds
-        sys.modules[name] = types.ModuleType(name)
-        sys.modules[name].applies = lambda l, s: False
-    sys.modules[module.__name__] = module
-    try:
+    with mock.patch.object(hook_cases, "FAMILIES", (module.__name__,)), \
+            mock.patch.dict(sys.modules, {module.__name__: module}):
         yield
-    finally:
-        for name, old in saved.items():
-            if old is None:
-                sys.modules.pop(name, None)
-            else:
-                sys.modules[name] = old
 
 
 def ledger():

@@ -27,7 +27,7 @@ def stage(lang, slot, staged):
     build, launch = recipe(lang, slot, ROOT)
     from case_ledger import ledger_path
     ledger = ledger_path(ROOT, lang, slot)
-    comparator.cases(slot, ledger)
+    comparator.cases(slot, ledger, lang)
     (staged / "tools").mkdir(exist_ok=True)
     shutil.copyfile(__file__, staged / "trial-driver.py")
     shutil.copyfile(ROOT / "run-referee.sh", staged / "run-referee.sh")
@@ -105,7 +105,7 @@ def main():
     if phase == "stage":
         stage(os.environ["SPRINT_BENCH_TAG_lang"], slot, staged)
         return 0
-    rows = comparator.cases(slot, staged / "ledger.jsonl")
+    rows = comparator.cases(slot, staged / "ledger.jsonl", os.environ["SPRINT_BENCH_TAG_lang"])
     if phase == "plan":
         plan(rows, staged, directory("PLAN"), os.environ["SPRINT_BENCH_TAG_lang"], slot)
         return 0

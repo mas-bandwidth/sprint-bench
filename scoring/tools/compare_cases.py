@@ -203,7 +203,9 @@ def same(actual, expected):
     return actual == expected
 
 
-def cases(slot, path):
+def cases(slot, path, lang=None):
+    if lang is None:
+        lang = path.parent.name
     ledger = []
     operations = set()
     with path.open("rb") as source:
@@ -226,6 +228,13 @@ def cases(slot, path):
                 pass
             else:
                 raise InfrastructureError("invalid expectation")
+            # The Rust Note decoder returns the consumed bit count as part of its API.
+            # The trusted parent computes the expected count from the complete packet.
+            if lang == "rust2" and slot == "t04-table-strings-bytes" and request["op"] == "decode" and ok:
+                wire = request["input"].get("bytes")
+                if not isinstance(wire, str) or not re.fullmatch(r"(?:[0-9a-f]{2})*", wire):
+                    raise InfrastructureError("invalid packet for bit-count observation")
+                expected = {"ok": True, "value": {**expected["value"], "bits": len(wire) * 4}}
             operations.add((request["op"], ok))
             payload = json.dumps(request, allow_nan=False, separators=(",", ":")).encode() + b"\n"
             if len(payload) > LIMIT:

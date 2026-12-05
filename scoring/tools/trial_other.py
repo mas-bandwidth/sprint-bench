@@ -163,6 +163,10 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     else:
         # The runner text stays a positional argument; the inner shell appends the tokens.
         build.extend(["line_bridge.py", (root / "tools" / "line_bridge.py").read_text(encoding="utf-8")])
-        launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {slot} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_BENCH_REQUEST"',
+        bridge_args = slot
+        if lang == "rust2" and slot == "t04-table-strings-bytes":
+            bridge_args += " --observe-bits"
+            runner += " --observe-bits"
+        launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {bridge_args} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_BENCH_REQUEST"',
                   "trial-launch", runner]
     return build, launch

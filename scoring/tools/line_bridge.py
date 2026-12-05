@@ -129,14 +129,19 @@ def table_tokens(slot, req):
     raise ValueError("bad flat table input")
 
 
-def table_answer(slot, op, rest):
+def table_answer(slot, op, rest, observe_bits=False):
     if op == "encode" and len(rest) == 2:
         raw, n = unhex(rest[1]), bits(rest[0])
-        if n == len(raw) * 4:
+        if observe_bits or n == len(raw) * 4:
             return {"ok": True, "value": {"bytes": raw, "bits": n}}
     fields = FLAT_TABLES[slot][2]
-    if op == "decode" and len(rest) == len(fields):
+    if op == "decode" and len(rest) == len(fields) + int(observe_bits):
         value = {}
+        if observe_bits:
+            key, equals, token = rest[-1].partition("=")
+            if key != "bits" or not equals:
+                raise ValueError("missing returned bit count")
+            value["bits"] = bits(token)
         for (name, kind), field in zip(fields, rest):
             key, equals, token = field.partition("=")
             if key != name or not equals:
@@ -301,7 +306,7 @@ def tokens(slot, req):
     raise ValueError("slot")
 
 
-def answer(slot, req, line):
+def answer(slot, req, line, observe_bits=False):
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
     parts = line.split(" ")
@@ -312,7 +317,7 @@ def answer(slot, req, line):
     op, p = req["op"], req["params"]
     rest = parts[1:]
     if slot in FLAT_TABLES:
-        return table_answer(slot, op, rest)
+        return table_answer(slot, op, rest, observe_bits)
     if slot == "p05-int128-fixed":
         return p05_answer(op, rest)
     if slot == "p08-packet-structs-unions":
@@ -347,6 +352,11 @@ def main(argv):
     if len(argv) < 3:
         return 2
     slot, runner = argv[1], argv[2:]
+    observe_bits = runner[0] == "--observe-bits"
+    if observe_bits:
+        if slot != "t04-table-strings-bytes" or len(runner) < 2:
+            return 2
+        runner = runner[1:]
     req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     toks = tokens(slot, req)
     proc = subprocess.run(runner + toks, input=(" ".join(toks) + "\n").encode("ascii"),
@@ -375,7 +385,7 @@ def main(argv):
     if not out.endswith("\n") or out.count("\n") != 1:
         return 1
     try:
-        record = answer(slot, req, out[:-1].rstrip("\r"))
+        record = answer(slot, req, out[:-1].rstrip("\r"), observe_bits)
     except (ValueError, UnicodeDecodeError):
         return 1
     sys.stdout.write(json.dumps(record, separators=(",", ":")) + "\n")

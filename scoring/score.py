@@ -60,11 +60,11 @@ def write_result(res_dir, exit_str, trunc, out, err):
     (res_dir / "stderr").write_bytes(err)
 
 
-def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
+def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path, lang=None) -> None:
     """Per-case detail for a red verdict: which cases failed, and how."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ledger)
+    rows = compare_cases.cases(slot, ledger, lang)
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
     total = sum(1 for line in ledger.read_text().splitlines() if line.strip())
     print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
@@ -120,13 +120,13 @@ def bridged(manifest: dict) -> bool:
     return any("line_bridge.py" in str(arg) for arg in manifest["launch"]["argv"])
 
 
-def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
+def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path, lang=None):
     """The parent's own reading of every case: (verdict, cause). compare_cases.suite, plus one
     thing only the parent knows: a case that exited nonzero with an infrastructure signature on
     its stderr (a runtime or pinned dependency that is not installed) did not fail on its own."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ledger)
+    rows = compare_cases.cases(slot, ledger, lang)
     ids = [case["id"] for case in manifest["cases"]]
     verdict, cause, outcomes = compare_cases.suite(rows, results, bridged(manifest), ids)
     if verdict == "red":
@@ -274,7 +274,7 @@ def grade() -> int:
         if b_exit != "0\n" or b_trunc:
             own, own_cause = "red", "build: the candidate does not build against the driver"
         else:
-            own, own_cause = referee_suite(results, manifest, slot, final_ledger)
+            own, own_cause = referee_suite(results, manifest, slot, final_ledger, lang)
         # Two readers must agree before anything but a hold is said: the staged judge (its exit
         # status and, for green, this run's nonce) and the parent's own reading of the results.
         if r.returncode == 0 and said_green:
@@ -308,7 +308,7 @@ def grade() -> int:
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=" + own_cause)
             if want_diagnose:
-                diagnose(results, plan_dir, slot, final_ledger)
+                diagnose(results, plan_dir, slot, final_ledger, lang)
             return 2
         if own == "timeout":
             print("REFEREE_VERDICT=timeout")
@@ -318,7 +318,7 @@ def grade() -> int:
             print("REFEREE_VERDICT=red")
             print("REFEREE_RED=" + own_cause)  # the case id and the kind of failure, never a value
             if want_diagnose:
-                diagnose(results, plan_dir, slot, final_ledger)
+                diagnose(results, plan_dir, slot, final_ledger, lang)
             if b_exit != "0\n":
                 sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
             if r.stderr:

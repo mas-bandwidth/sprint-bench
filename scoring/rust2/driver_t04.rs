@@ -75,7 +75,12 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut arguments = std::env::args().skip(1).peekable();
+    let observe_bits = arguments.peek().map(String::as_str) == Some("--observe-bits");
+    if observe_bits {
+        arguments.next();
+    }
+    let args: Vec<String> = arguments.collect();
     let mut line = String::new();
     if io::stdin().read_to_string(&mut line).is_err() {
         die();
@@ -98,7 +103,14 @@ fn main() {
         }
         Some("decode") if args.len() == 3 && args[1] == "Note" => {
             match slot::decode(&unhex_packet(&args[2])) {
-                Ok((t, p, s, _bits)) => say(&format!("ok title=s:{} payload=b:{} seq={s}", hex(&t), hex(&p))),
+                Ok((title, payload, seq, bits)) => {
+                    let fields = format!("ok title=s:{} payload=b:{} seq={seq}", hex(&title), hex(&payload));
+                    if observe_bits {
+                        say(&format!("{fields} bits={bits}"));
+                    } else {
+                        say(&fields);
+                    }
+                }
                 Err(reason) => say(&format!("refuse {}", name(reason))),
             }
         }

@@ -145,6 +145,20 @@ def recipe(lang, slot, root):
     assets = [(filename, driver)]
     if lang == "lua2" and slot == "t01-table-scalars":
         assets.append(("assemble_t01.py", root / lang / "assemble_t01.py"))
+    go_p06 = lang == "go2" and slot == "p06-strings-bytes"
+    if go_p06:
+        for name in ("p06_observe.go", "p06_packet.go", "p06_template.go", "p06_route.py"):
+            assets.append((name, root / "go2" / name))
+        compiler += """
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o p06-packet p06_observe.go p06_packet.go "$slot.go"
+/bin/mkdir p06-rendered
+for template in "$runtime/../runtime.go.tmpl" "$runtime"/*.go.tmpl; do
+    name=${template##*/}
+    sed 's/{{.Package}}/main/g' "$template" > "p06-rendered/${name%.tmpl}"
+done
+/bin/cp p06_observe.go p06_template.go p06-rendered/
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o p06-template ./p06-rendered
+"""
     if lang == "go2" and slot == "p02-int-bits":
         assets.append(("trial_template.go", root / "go2/driver_p02_template.go"))
         compiler = """sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > foundation.go
@@ -205,4 +219,6 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         launch = hook_go_jvm_cs.launch(slot, launch)
     if hook_native.applies(lang, slot):
         launch = hook_native.wrap_launch(lang, slot, launch)
+    if go_p06:
+        launch = ["/usr/bin/python3", "-I", ".trial-other/p06_route.py", *launch]
     return build, launch

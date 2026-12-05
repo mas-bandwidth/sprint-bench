@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+ "digest": "5dc5896c88592d7a28995cc609905e3cb2c23b380d2e49d191692690a041d363",
  "version": "3",
  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
  "cards": [
@@ -488,9 +488,9 @@
    "card": "goose2/table-strings-and-bytes",
    "slot": "t04-table-strings-bytes",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "a436103c8ea339c671eb93b57108a2c912cd54e310573af809262524cbd1b147",
-   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f"
+   "revision": 2,
+   "brief_sha256": "598f4f6a67110cbe64ff941ecd04600504909c5d86038be0fbe97f11adedd7b0",
+   "cases_sha256": "d812c502271ae613a10aa93a66bf559f4f49a01f00f2c28fe3caecfe7524c0a2"
   },
   {
    "card": "java2/128-bit-integers-and-fixed-point",

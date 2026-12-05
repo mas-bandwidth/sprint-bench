@@ -24,7 +24,7 @@ class LedgerTest(unittest.TestCase):
             shared = ledger_path(d, "goose2", slot)
             before = {r["card"]: r for r in panel.card_rows()}
             separate = shared.parent / "goose2" / shared.name
-            separate.parent.mkdir()
+            separate.parent.mkdir(exist_ok=True)
             # Reverse only for this test. All original public cases remain valid.
             separate.write_bytes(b"".join(reversed(shared.read_bytes().splitlines(keepends=True))))
             spec = importlib.util.spec_from_file_location("ledger_test_driver", d / "trial-driver.py")

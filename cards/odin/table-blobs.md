@@ -6,8 +6,8 @@ base: d636f55229b9fd50b23d5ec573b9b0f99f6a6357
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-c6ca98d0-5bf6-433b-bed7-c4a62651c8a2
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-revision: 3
-cases_sha256: f3bd7317a4c8db1f80b7ad5e4aa947198a60e363e78532198915e33959bd8747
+revision: 4
+cases_sha256: 111028a57dee4a16fa613741ea147884a625548f02872a53ed27ac04c855675d
 ---
 tier: pro
 BASE: d636f55229b9fd50b23d5ec573b9b0f99f6a6357
@@ -40,7 +40,7 @@ TRIAL DRIVER CONTRACT (TRUSTED DRIVER SURFACE).
 - In `internal/codegen/odin/runtime/slot_t05-table-blobs.odin`, the referee compiles `main.odin` calling `run_t05 :: proc() -> Packet_Error` with one UTF-8 JSON request line on stdin (`{"v":1,"slot":"t05-table-blobs","op":"decode"|"encode","params":...,"input":...}`; `params`: `{"unit":"blobdemo","root":"Catalog"}` from `tables/blobs/Assets.schema`), expecting one JSON response line on stdout and `.None` return.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (`SPEC-TABLES` §§2–4) and print `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` on decode; base64 for `bytes`; decimal strings for 64/128-bit integers per §16; `{"&node":k,...}` / `{"&node":k}` when a `*T` target is shared across multiple pointer slots in pre-order walk; materialize declared defaults on read).
 - On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding fields matching their §22.2 default/empty condition) and print `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
-- Decode the fixed Catalog reader schema. A Form-1 writer may add an undeclared field. Skip a well-framed unknown scalar by its stored kind and width. A truncated unknown scalar or malformed unknown text is `wire_damaged`. A known field stored with a valid incompatible kind is `kind_mismatch`. An out-of-bounds blob index or a blob pointer to a node of the wrong type is `wire_damaged`; two slots designating the same blob node refuse as `blob_shared`. Equal byte content in distinct nodes and present empty blobs remain valid.
+- Decode the fixed Catalog reader schema. A Form-1 writer may add an undeclared field. Skip a well-framed unknown scalar by its stored kind and width. Validate even skipped scalars: in particular a Boolean byte must be zero or one. Truncated scalars and malformed unknown Booleans or text refuse as `wire_damaged`. Unsigned 8- and 16-bit representations of the known `Asset.kind` widen to its declared uint32. Every entry in the ID trailer must be referenced, in first-use order across the complete wire. Refuse unused or out-of-order entries as `wire_damaged`. A known field stored with a valid incompatible kind is `kind_mismatch`. An out-of-bounds blob index or a blob pointer to a node of the wrong type is `wire_damaged`; two slots designating the same blob node refuse as `blob_shared`. Equal byte content in distinct nodes and present empty blobs remain valid.
 - On refusal, print `{"ok":false,"reason":"<class>"}` and return `.None`.
 
 PUBLIC TEXT. Describe the technical change only; never name people, hosts, or internal tools. Open no PR; never rebase or force-push.

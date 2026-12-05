@@ -24,7 +24,7 @@ def hook_rows(lang, slot):
     assets = ["Asset.caption", "Asset.data", "Catalog.alias", "Catalog.note", "Catalog.thumb"]
     changed = ["Asset.picture", "Inventory.blurb"]
     rows = [
-        ("observe-blob-hook", {"accepted": True, "nil_refused": True}),
+        ("observe-blob-hook", {"accepted": True, "nil_refused": True, "nil_source_refused": True}),
         ("observe-asset-members", {"count": len(assets), "names": assets}),
         ("observe-changed-members", {"count": len(changed), "names": changed}),
     ]

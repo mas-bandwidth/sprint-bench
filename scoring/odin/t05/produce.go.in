@@ -15,10 +15,12 @@ func run() error {
 	}
 	switch os.Args[1] {
 	case "hook":
+		_, nilSourceErr := odin.ObserveBlobSource(nil)
 		observation := struct {
 			Accepted   bool `json:"accepted"`
 			NilRefused bool `json:"nil_refused"`
-		}{odin.ObserveBlobHook(unit) == nil, odin.ObserveBlobHook(nil) != nil}
+			NilSourceRefused bool `json:"nil_source_refused"`
+		}{odin.ObserveBlobHook(unit) == nil, odin.ObserveBlobHook(nil) != nil, nilSourceErr != nil}
 		return json.NewEncoder(os.Stdout).Encode(map[string]any{"ok": true, "value": observation})
 	case "emit":
 		src, err := odin.ObserveBlobSource(unit)

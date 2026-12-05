@@ -10,7 +10,14 @@ ever sees tokens. An empty byte string is the token "-". Hex is lowercase.
   p02-int-bits           (widths: comma list of field widths, declaration order)
     decode WIDTHS HEX            -> "ok V1 V2 ... Vn" (unsigned decimal) | "refuse wire"
     encode WIDTHS V1,V2,...,Vn   -> "ok BITS HEX"                        | "refuse range"
-      (a V that does not fit an unsigned 64-bit integer is the driver's "refuse range")
+      (each V is the request's value text as given; a width is passed as given, 0 and 65
+       included; "value_list": true takes the values from input "values", so their count
+       can differ from the field count. A driver whose language cannot carry a value
+       (above 2^64-1, negative, or not decimal digits; leading zeros are the same
+       number) or a count mismatch to the candidate answers "refuse range" itself.
+       A decode reply carries no bit count: the driver itself checks the count the
+       candidate returned against the sum of the widths and answers
+       "refuse wrong_decode_bits" when they differ.)
   p04-floats-compressed
     decode float32|float64 HEX   -> "ok IEEEBITSHEX" (8 or 16 hex digits) | "refuse REASON"
     encode float32|float64 IEEEBITSHEX -> "ok BITS HEX"                  | "refuse REASON"
@@ -44,6 +51,11 @@ without it is translated exactly as before:
                                       encode reply's BITS is graded as reported
 p08 encode passes the reserved union tag 3 (no arm) to the driver, whose writer
 refuses it.
+
+A driver whose candidate raised an error (an exception, a Lua error, a panic the driver
+recovered) answers the one word "raise": a completed reply, graded as a wrong answer
+({"ok": false, "raised": true} never equals an expected record), so a raised error fails
+the case in every referee.
 
 REASON is [a-z0-9_]+. A driver should send the refusal token the conformance
 corpus third_party/serialize.py/conformance/*.txt at BASE spells (SPEC.md
@@ -368,6 +380,8 @@ def tokens(slot, req):
             return argv
         if op == "decode":
             return [op, widths, hexarg(inp["bytes"])]
+        if p.get("value_list") is True:
+            return [op, widths, ",".join(str(v) for v in inp["values"])]
         return [op, widths, ",".join(str(inp[f["name"]]) for f in fields)]
     if slot == "p04-floats-compressed":
         lay = p["layout"]
@@ -395,6 +409,9 @@ def answer(slot, req, line, observe_bits=False):
         return {"ok": True, "value": {"slot": "" if raw == "-" else bytes.fromhex(raw).decode("utf-8")}}
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
+    if line == "raise":
+        # the candidate raised an error: a completed failure, never equal to an expected record
+        return {"ok": False, "raised": True}
     parts = line.split(" ")
     if slot == "p02-int-bits" and req["params"].get("native_abi") is True:
         if len(parts) < 2 or parts[0] != "ok":

@@ -72,16 +72,16 @@ type Probe
 type Probe
 {
     offset int32  | min = -100, max = 100
-    level  uint16 | min = 10, max = 1000
+    level  uint16 = 10 | min = 10, max = 1000
 }
 """,
     "p04-floats-compressed": """package hookprobe
 
 type Probe
 {
-    single float32
-    double float64
-    packed float32 | min = 0, max = 10, resolution = 0.01
+    f32_value        float32
+    f64_value        float64
+    compressed_value float32 | min = 0, max = 10, resolution = 0.01
 }
 """,
     "p05-int128-fixed": """package hookprobe

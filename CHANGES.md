@@ -234,3 +234,7 @@ No brief or ledger change came out of this.
 ### C++ integer bits, revision 2
 
 The referee can now pass explicit output capacity, inspect the native status and compare the returned bit count on encode and decode. The supplemental C++ ledger is private. Results on revision 1 describe its original, narrower six observations.
+
+## C++ integer-bits revision 3
+
+The private native ABI ledger extends the revision 2 cases with wide unsigned range boundaries, whole-packet extrema, and nonzero trailing bytes. The task and BASE are unchanged. Results on revision 2 are void for this revision.

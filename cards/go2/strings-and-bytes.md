@@ -3,11 +3,9 @@ language: go2
 feature: strings and bytes
 slot: p06-strings-bytes
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-c210c6bf-5752-4731-94f9-8c6c940e74c1
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 99b28314f22a1879a28cd02a3815f48c0da5ef977db548a8b04a80beb1d2f642
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

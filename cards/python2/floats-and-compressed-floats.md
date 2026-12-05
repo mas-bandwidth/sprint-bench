@@ -3,11 +3,9 @@ language: python2
 feature: floats and compressed floats
 slot: p04-floats-compressed
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-6702d679-2da9-4fa2-800b-4b7ee5bf37a7
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 36d84620e33fef8699e614784bee0d6c62e491054e005ddc900739ee06079007
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31

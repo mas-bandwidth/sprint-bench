@@ -1,8 +1,6 @@
 """The go2, java2, python2 and csharp2 suites observe the slot's registered hook returning nil."""
-import hashlib
 import json
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
@@ -10,15 +8,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
-import case_ledger  # noqa: E402
 import compare_cases  # noqa: E402
 import hook_go_jvm_cs as hook  # noqa: E402
 import trial_other  # noqa: E402
 
 CARDS = ROOT.parent / "cards"
-# Revised cards whose own ledgers are not part of this tree yet: the observation row joins
-# their ledger when it lands.
-LEDGER_PENDING = {("go2", "p02-int-bits"), ("java2", "t01-table-scalars"), ("csharp2", "p02-int-bits")}
 
 
 def front(card):
@@ -54,24 +48,23 @@ class Contract(unittest.TestCase):
             seen.add((lang, slot))
         self.assertEqual(len(seen), 40)
 
-    def test_each_ledger_is_the_shared_suite_plus_the_observation(self):
-        for lang, slot, card in cards():
-            meta = front(card)
-            if (lang, slot) in LEDGER_PENDING:
-                self.assertNotEqual(case_ledger.ledger_path(ROOT, lang, slot), ROOT / "cases" / lang / (slot + ".jsonl"))
+    def test_the_appended_row_asks_for_the_observation_and_expects_success(self):
+        for lang, slot, _ in cards():
+            row = hook.ledger_row(lang, slot, "canary-x")
+            self.assertEqual(row["request"], {"v": 1, "slot": slot, "op": "registered-slot", "params": {}, "input": {}})
+            self.assertEqual(row["expected"], {"ok": True, "value": {"registered": True, "returned_success": True}})
+            self.assertEqual((row["slot"], row["canary"], row["score_ready"]), (slot, "canary-x", True))
+            self.assertEqual(hook.expected(lang, slot), row["expected"])
+            # the row is a valid ledger row next to the slot's own suite (p03's codec coverage
+            # rule reads only the ledger's own rows, so it is checked on the other slots)
+            if slot == "p03-ranged-int":
                 continue
-            own = ROOT / "cases" / lang / (slot + ".jsonl")
-            self.assertEqual(case_ledger.ledger_path(ROOT, lang, slot), own)
-            self.assertEqual(own.read_bytes(), hook.ledger_rows(ROOT / "cases" / (slot + ".jsonl"), slot))
-            self.assertEqual(meta["cases_sha256"], hashlib.sha256(own.read_bytes()).hexdigest())
-            self.assertEqual(case_ledger.pin_problem(CARDS, ROOT, lang, slot), "")
-            self.assertGreaterEqual(int(meta["revision"]), 2)
-            rows = compare_cases.cases(slot, own)
-            shared = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
-            self.assertEqual(rows[:-1], shared)
-            request, expected = rows[-1]
-            self.assertEqual(json.loads(request), hook.request(slot))
-            self.assertEqual(expected, {"ok": True, "value": {"registered": True, "returned_success": True}})
+            with tempfile.TemporaryDirectory() as tmp:
+                ledger = Path(tmp) / "ledger.jsonl"
+                ledger.write_bytes((ROOT / "cases" / (slot + ".jsonl")).read_bytes() + json.dumps(row).encode() + b"\n")
+                self.assertEqual(json.loads(compare_cases.cases(slot, ledger)[-1][0]), row["request"])
+        with self.assertRaises(ValueError):
+            hook.ledger_row("rust2", "p05-int128-fixed", "c")
 
     def test_other_languages_are_unchanged(self):
         for lang in ("c2", "cpp2", "rust2", "js2", "lua2", "moo2", "goose2", "lobster2"):

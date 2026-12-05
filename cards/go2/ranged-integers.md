@@ -3,11 +3,9 @@ language: go2
 feature: ranged integers
 slot: p03-ranged-int
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-6f056aa5-5f68-4f55-b944-8374c6fc41a3
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 351541df845a12f78d6d2c01d1467b8b0aa3cf3ce0daa7c3aa6b75aaaf0d871b
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

@@ -3,11 +3,9 @@ language: go2
 feature: packet structs and unions
 slot: p08-packet-structs-unions
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-a28ffa56-9f58-471d-adb5-ee54f5077b71
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: f5ad9fe742d2ea2717752d4be28dc70152dca742115cb7e8ce80c5fea0ac415b
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

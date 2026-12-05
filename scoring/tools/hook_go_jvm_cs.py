@@ -16,8 +16,9 @@ observation to the same suite:
   returned nil (a panic in the hook is recovered and reported as S false).
 - launch: a request with op "registered-slot" runs that program; every
   other request runs the original driver launch, unchanged.
-- ledger: the language's own ledger for the slot is the slot's shared ledger
-  plus one row asking for that observation, expecting R and S true.
+- case: the scorer appends one row asking for that observation to the
+  slot's case ledger (ledger_row below, outside the ledger's own numbering),
+  expecting R and S true; ledgers and card revisions are unchanged.
 
 So BASE's unimplemented hook, a missing or misnamed registration, or a
 panicking hook gives a completed reply that differs from the ledger: a named
@@ -26,9 +27,6 @@ through the scorer's build exit rules.
 """
 
 from __future__ import annotations
-
-import json
-from pathlib import Path
 
 LANGUAGES = frozenset({"go2", "java2", "python2", "csharp2"})
 
@@ -39,8 +37,7 @@ SLOTS = frozenset({
 })
 
 OP = "registered-slot"
-CASE = "hook-registered-success"
-EXPECTED = {"ok": True, "value": {"registered": True, "returned_success": True}}
+KEYS = ("registered", "returned_success")
 
 # Hooks that take a unit (func(*ir.Unit) error); the others are func() error.
 TAKES_UNIT = frozenset({"go2", "csharp2"})
@@ -64,8 +61,29 @@ def applies(lang: str, slot: str) -> bool:
     return lang in LANGUAGES and slot in SLOTS
 
 
+def _check(lang: str, slot: str) -> None:
+    if not applies(lang, slot):
+        raise ValueError(f"no registered-success hook observation for {lang}/{slot}")
+
+
+def keys(lang: str, slot: str) -> tuple[str, ...]:
+    _check(lang, slot)
+    return KEYS
+
+
+def expected(lang: str, slot: str) -> dict:
+    """The reply the brief's contract requires: registered, and the call returned nil."""
+    return {"ok": True, "value": dict.fromkeys(keys(lang, slot), True)}
+
+
 def request(slot: str) -> dict:
     return {"v": 1, "slot": slot, "op": OP, "params": {}, "input": {}}
+
+
+def ledger_row(lang: str, slot: str, canary: str) -> dict:
+    """The row the scorer appends to the slot's suite to ask for this card's hook observation."""
+    return {"canary": canary, "slot": slot, "request": request(slot),
+            "expected": expected(lang, slot), "score_ready": True}
 
 
 def access_source(lang: str) -> str:
@@ -141,8 +159,7 @@ def step(lang: str, slot: str) -> tuple[str, list[tuple[str, str]]]:
     It starts in the build directory .trial-other under the repository and
     returns there, so it follows any language's own compile step.
     """
-    if not applies(lang, slot):
-        raise ValueError(f"no registered-success hook observation for {lang}/{slot}")
+    _check(lang, slot)
     assets = [("hook_probe_main.go", main_source(lang, slot)), ("hook_probe_access.go", access_source(lang))]
     script = f"""
 # Registered-success hook observation, answered by the op "{OP}" request.
@@ -159,15 +176,5 @@ cd .trial-other
 
 
 def launch(slot: str, original: list[str]) -> list[str]:
+    """The card's launch, with the observation request for this slot sent to the probe."""
     return ["/usr/bin/python3", "-I", "-c", ROUTE, slot, *original]
-
-
-def ledger_rows(shared: Path, slot: str) -> bytes:
-    """The language's own ledger: the shared slot ledger, then the observation row."""
-    data = shared.read_bytes()
-    if not data.endswith(b"\n"):
-        raise ValueError(f"{shared} does not end in a newline")
-    first = json.loads(data.split(b"\n", 1)[0])
-    row = {"canary": first["canary"], "slot": slot, "request": request(slot), "expected": EXPECTED,
-           "score_ready": True, "case": CASE}
-    return data + json.dumps(row, separators=(",", ":")).encode() + b"\n"

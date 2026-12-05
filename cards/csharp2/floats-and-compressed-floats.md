@@ -3,11 +3,9 @@ language: csharp2
 feature: floats and compressed floats
 slot: p04-floats-compressed
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-34bd9031-2f91-4555-b3e8-50b3292912a1
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 36d84620e33fef8699e614784bee0d6c62e491054e005ddc900739ee06079007
 ---
 tier: pro
 BASE: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb

@@ -62,7 +62,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -77,10 +77,10 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass-pending-rereview",
+     "verdict": "fix",
      "bound_brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
-     "source": "perfection/reviews/rowan/go2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]",
-     "blockers": ""
+     "source": "perfection/reviews/rowan/go2__128-bit-integers-and-fixed-point@served-v2.json [adversarial-v2]",
+     "blockers": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims)"
     },
     "emma": {
      "verdict": "none",
@@ -91,17 +91,18 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims)"
+    }
+   ],
+   "evidence": []
   }
  },
- "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
- ],
+ "flags": [],
  "approved": false,
  "perfected": false
 }

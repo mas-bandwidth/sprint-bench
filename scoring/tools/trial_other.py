@@ -10,6 +10,8 @@ language whose bridged build differs sets an entry in _BRIDGED_OVERRIDES.
 
 from pathlib import Path
 
+import hook_go_jvm_cs
+
 P03 = "p03-ranged-int"
 TOKEN_SLOTS = frozenset({"p01-const-enum-flags", "p05-int128-fixed", "p07-packet-arrays", "p08-packet-structs-unions",
                          "t01-table-scalars", "t04-table-strings-bytes"})
@@ -148,6 +150,11 @@ CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_t
         assets.append(("materialize_runtime.py", root / "c2/materialize_runtime.py"))
     if lang == "csharp2":
         assets += [(name, root / lang / name) for name in ("NuGet.Config", "global.json", "driver.csproj")]
+    probe_assets = []
+    if hook_go_jvm_cs.applies(lang, slot):
+        # The brief keeps the slot registered and requires its hook to return nil.
+        probe, probe_assets = hook_go_jvm_cs.step(lang, slot)
+        compiler += probe
 
     # Positional parameters preserve the adapters literally. They never enter
     # shell syntax. Keep caches out of the repository copied for each case.
@@ -169,6 +176,8 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     build = ["/bin/sh", "-c", setup + env + compiler, "trial-build"]
     for name, source in assets:
         build.extend([name, source.read_text(encoding="utf-8")])
+    for name, text in probe_assets:
+        build.extend([name, text])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
     if slot == P03:
         launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_BENCH_REQUEST"']

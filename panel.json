@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "1617f624fee7de52efeec8e434f25d83dea6c655c72b384a9709d6e28f4c5372",
+ "digest": "852c2fdc5649b514ec0d4b372a1fc3de40f98575d85bc39a2f2b2d74b4e184e5",
  "version": "3",
  "scoring_sha256": "56a9bee7932a7c7f398a066cad7c06aadf899b28b4f7f8c8b1bf82ce0777b894",
  "cards": [
@@ -1377,8 +1377,8 @@
    "slot": "t07-table-fixed-counted-arrays",
    "base": "e5cd8c88a2265139e890ded32ccb7a58a1e231d3",
    "revision": 2,
-   "brief_sha256": "7b155f7958d46e1d7a60da27768d4e010c59f1299b4442008bd96d5fef79635c",
-   "cases_sha256": "807d776da14b347469daaed2748210c854ea7f07bdf1a6c36ae7c87eef729984"
+   "brief_sha256": "52b6722fd13b391adc765622b420787f751ed0e00e5008f43f176afb5dd5fa12",
+   "cases_sha256": "3badf5c14c9d20a5bceaa256758f50b3eeff9a52318da2cb336264b270c685eb"
   },
   {
    "card": "zig/table-scalars",

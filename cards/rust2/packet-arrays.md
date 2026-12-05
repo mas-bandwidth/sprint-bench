@@ -4,6 +4,7 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-3b662300-0fe3-41bb-9fc6-616894ef4163
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -50,7 +51,7 @@ Assert every element, the bit count and the bytes in both directions; a test tha
 
 - Fixed: `encode fixed 4 4 1,2,3,4` returns `ok 64 0100020003000400`, and decoding that image returns `ok 64 1,2,3,4`.
 - Counted: `encode counted 2 6 1,2` returns `ok 35 0800100000` (the zero count code in 3 bits, then the two elements), and decoding that image returns `ok 35 1,2`.
-- An empty counted list at its minimum: `encode counted 2 6 -` is refused (below the minimum), while `encode counted 0 6 -` returns `ok 3 00`.
+- An empty counted list with different lower bounds: `encode counted 2 6 -` is refused (below the minimum), while `encode counted 0 6 -` returns `ok 3 00`.
 
 ## REFUSALS AND NEGATIVE CONTROL
 
@@ -66,7 +67,7 @@ Assert every element, the bit count and the bytes in both directions; a test tha
 
 ## REFUSAL NAMES
 
-Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read count code beyond the declared span), `invalid_value` (a write-side count or element outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the count check, the field read, then the end checks). On the Rust surface these are the `Reason` variants of the same names.
+Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read count code beyond the declared span), `invalid_value` (a write-side count or element outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the count check, the field read, then the end checks). The referee checks which Rust `Reason` variant the codec returned. Counted arrays whose bounds are equal still use the counted API. Their count field occupies zero bits, including when both bounds are zero.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE)
 

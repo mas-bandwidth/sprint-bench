@@ -1,0 +1,11 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+zig/block-form	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+zig/cook-form	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+zig/fixed-form-core	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+zig/integer-bits	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+zig/ranged-integers	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+zig/table-scalars	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+zig/table-unbounded-lists	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+goose2/integer-bits	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+goose2/packet-arrays	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								
+goose2/strings-and-bytes	fix	hold/fail/hold	not-run	not-run						base-red was hold fail hold								

@@ -38,6 +38,26 @@ model. No time limit on model attempts. An infrastructure break (proxy down, for
 a hold; those cards are re-run, and the re-run is recorded as such. A re-run after a fail is a second attempt, recorded
 beside the first, never replacing it.
 
+## Follow-ups (how the tables were filled)
+
+- **Re-runs after an infrastructure hold.** A hold whose cause is the key proxy or its forward (connection reset,
+  remote disconnected, the harness's proxy-unreachable wall test, a cap refusal) is run again in a new run of the same
+  arm (`<arm>-rerunN`), at most three times; the table marks it `re-run after hold` with `re_run_of` the held attempt.
+- **Re-scores.** An attempt whose kept tree did not finish in the scorer (a referee case at the scorer's own time
+  limit, a gate with no terminal result) is scored again from its kept tree with the bench's sweep scorer: the same
+  attempt, kind `re-score`, with the `scoring_sha256` of the scorer that made it. The 10 csharp2 agent attempts the
+  F4 scorer defect made red (`void-by-scorer-defect`) were re-scored once with the fixed scorer (commit `c43dc12`,
+  scoring digest `c39f8040…2ae9`), with `DOTNET_ROOT` exported as the fix requires; no new model attempt was paid.
+- **Second attempts.** Every card `agent-dsflash` finished red (a real, scored fail) gets one `agent-dsv4pro` attempt
+  and then a second `agent-dsflash` attempt (`agent-dsflash-a2-N`), recorded beside the first, never replacing it.
+- **A second run on bench B.** Bench B runs the arm's cards in name order at width 3; the scored cards of odin, scala
+  and zig were handed to a second run of the same arm (`agent-dsflash-b2`) so their references come sooner. A handed
+  card is never attempted by the first run (the harness exits 90 before any model call) and is not a row.
+- **Stock-harness format failures.** The stock harness asks for one JSON file map. Most of its non-JSON replies are
+  about a hundred tokens long and are a tool call written out as text (the model asks to run `ls` first): the one-shot
+  harness gives it no tools. Those rows have `reached_scorer=no` and are counted under **format**, apart from fails
+  that reached the gate or referee; they say nothing about the card.
+
 <!-- results:begin -->
 
 ## Results (2026-12-05 03:31Z)

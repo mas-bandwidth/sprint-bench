@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+c2/strings-and-bytes	fix	fail	pass	fail	1a129f4be5b6a9fa30635cce48b284ae94c0adadaed38c45e9a2fb76275fb845		TestSlot_C2_P06StringsBytes			missing and duplicate were not run								

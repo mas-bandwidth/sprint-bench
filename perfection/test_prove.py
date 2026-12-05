@@ -38,7 +38,9 @@ class FakeScorer:
         if not files:
             return 1, out("fail", "fail", "red", cause="gate test failure"), ""
         if "perfection control (exit0)" in (runtime or ""):
-            return 1, out("fail", "pass", "red", "case-0000: exit=0 expected one record: stdout must be ...\n"), ""
+            return 1, out("hold", "pass", "hold", cause="referee: missing-output: case-0000 printed no record"), ""
+        if "perfection control (twice)" in (runtime or ""):
+            return 1, out("fail", "pass", "red", "case-0000: exit=0 expected one record\n"), ""
         if "perfection control (gate-missing)" in test:
             return 1, out("hold", "hold", "green", cause="gate incomplete"), ""
         if runtime is not None and runtime != ORIGINAL:
@@ -136,9 +138,12 @@ class ProverTest(Base):
         self.assertEqual(json.loads((d / "control-good.json").read_text())["same_run_as"], "reference-green")
         self.assertEqual(json.loads((d / "control-wrong.json").read_text())["same_run_as"], "mutant-red")
         silent = json.loads((d / "control-missing-silent.json").read_text())
-        self.assertEqual(silent["verdict"]["verdict"], "fail")
-        self.assertEqual(silent["bar_asks"], "hold")
-        self.assertFalse(silent["matches_bar"])
+        self.assertEqual(silent["verdict"]["verdict"], "hold")
+        self.assertEqual(silent["bar_asks"], "hold (missing-output)")
+        self.assertTrue(silent["matches_bar"])
+        twice = json.loads((d / "control-duplicate-reply-twice.json").read_text())
+        self.assertFalse(twice["matches_bar"], "a red where the contract asks a duplicate-result hold")
+        self.assertIn("c-duplicate-reply-twice", prove.summary(self.tmp / "receipts"))
         gate = json.loads((d / "control-missing-gate.json").read_text())
         self.assertTrue(gate["matches_bar"])
         self.assertIn("control-duplicate-gate-forged-mutant", s)
@@ -188,10 +193,16 @@ class ProverTest(Base):
                                  "red_kind": "not-red", "referee_cases": {"cases": []}})
         self.assertIn("finding", r)
         r = prove.judge_control("control-missing-gate",
-                                {"verdict": {"verdict": "hold", "gate": "hold", "referee": "green"},
+                                {"verdict": {"verdict": "hold", "gate": "hold", "referee": "green",
+                                             "cause": "gate incomplete (exit 0): no terminal result for X"},
                                  "red_kind": "not-red", "referee_cases": {"cases": []}})
         self.assertTrue(r["matches_bar"])
         self.assertNotIn("finding", r)
+        r = prove.judge_control("control-missing-silent",
+                                {"verdict": {"verdict": "hold", "gate": "pass", "referee": "hold",
+                                             "cause": "referee infrastructure: build x"},
+                                 "red_kind": "not-red", "referee_cases": {"cases": []}})
+        self.assertFalse(r["matches_bar"], "a hold for another cause is not the missing-output hold")
 
     def test_watch_once(self):
         runs = self.tmp / "runs.jsonl"

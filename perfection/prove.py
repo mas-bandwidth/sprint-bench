@@ -126,7 +126,9 @@ def load_card(root: Path, card: str) -> dict:
 
 def implementation_files(card: dict) -> list[str]:
     """The files a mutant or a runtime control may edit: the runtime file first, then the generator."""
-    runtime = [p for p in card["paths"] if "/runtime/" in p]
+    # the file the referee builds first: go2 names its runtime twice, the .go.tmpl the gate's test
+    # module renders and the .go the referee compiles beside its driver
+    runtime = sorted((p for p in card["paths"] if "/runtime/" in p), key=lambda p: p.endswith(".tmpl"))
     hooks = [p for p in card["paths"] if p.endswith(".go") and not p.endswith("_test.go")
              and not p.startswith("compiler/") and p not in runtime]
     return runtime + hooks

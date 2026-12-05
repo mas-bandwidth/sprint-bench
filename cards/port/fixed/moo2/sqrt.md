@@ -4,6 +4,8 @@ library: fixed
 unit: sqrt
 slot: port-fixed-sqrt
 base: 4abeb54028bdb4274e90201226dcd24cf99ece3f
+base_repo: mas-bandwidth/sprint-card-corpus
+base_ref: port-bases/fixed
 revision: 1
 owned: fixed/sqrt.moo
 base_files_sha256: 0fad258fe8c881a09cc2961863e1f7fec9dc16816701b001a1bc082c65d59cab

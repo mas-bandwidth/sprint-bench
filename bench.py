@@ -137,6 +137,8 @@ def run_one(args, card_path: Path) -> dict:
     if "library" in meta:
         import port_adapter
         held = port_adapter.preflight(meta)
+    elif meta.get("family") == "policy":
+        held = ""
     else:
         held = toolchains.hold_reason(lang)
     if held:
@@ -272,9 +274,9 @@ def main() -> int:
     if not args.api_key_env:
         args.api_key_env = "OPENAI_API_KEY" if args.api == "openai" else "ANTHROPIC_API_KEY"
 
-    cards = sorted(list((ROOT / "cards").glob("*/*.md")) + list((ROOT / "cards/port").glob("*/*/*.md")))
+    cards = sorted((ROOT / "cards").rglob("*.md"))
     if args.lang:
-        cards = [c for c in cards if c.parent.name == args.lang]
+        cards = [c for c in cards if run_card.parse_card(c)["language"] == args.lang]
     if args.cards:
         wanted = set(args.cards.split(","))
         cards = [c for c in cards if c.relative_to(ROOT / "cards").with_suffix("").as_posix() in wanted]

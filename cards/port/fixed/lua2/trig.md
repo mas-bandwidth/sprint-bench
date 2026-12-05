@@ -4,6 +4,8 @@ library: fixed
 unit: trig
 slot: port-fixed-trig
 base: 404aad6759b8a220c1b8ed335d0e7f7e4fee09f1
+base_repo: mas-bandwidth/sprint-card-corpus
+base_ref: port-bases/fixed
 revision: 1
 owned: fixed/trig.lua
 base_files_sha256: d3a024dd2a884213ebc2ad727005b056ebcddce566f54d835a3633d44d84a56f

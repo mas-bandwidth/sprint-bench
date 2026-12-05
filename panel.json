@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-qualification-ports-1",
- "digest": "c3c1269a893e02d570fed29a7b41279fe8cea90d66571364bff76edcc0a10a50",
- "version": "qualification-ports-1",
- "scoring_sha256": "ddab2bf1545fa5c8f48c89f633cde7dddc7150ae1be4dc5bf07e941af03b502e",
+ "panel": "sprint-bench-panel-qualification-ports-policy-1",
+ "digest": "7b761557c2afee0c6d79e7807971dccfbe25720e055bcf609e2cdbcf98409542",
+ "version": "qualification-ports-policy-1",
+ "scoring_sha256": "435248ce2bf2296b16beb98e485cfb9882f20dad5a1ac860c7625f7eed8a0dfa",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -1257,6 +1257,17 @@
    "owned": "fixed/sqrt.moo"
   },
   {
+   "card": "port/fixed/odin/scalar",
+   "slot": "port-fixed-scalar",
+   "base": "e00655a2adee15a3a93234a415ae7843fd05430a",
+   "revision": 1,
+   "brief_sha256": "6f2ee34bf9f2fceee0c0e70ad413ec1ac0eced50105cb5d39a1de1bfd9a338a5",
+   "cases_sha256": "a6e86e619c8f8517da5e9c55293b13a1fda454d7d13047b8ad7ad6e553f3e120",
+   "pinned_cases_sha256": "a6e86e619c8f8517da5e9c55293b13a1fda454d7d13047b8ad7ad6e553f3e120",
+   "base_files_sha256": "f353014858a149b5a9579c1bb4e15dcb582589e6a81486d5e40f79ccc5a19f49",
+   "owned": "fixed/scalar/scalar.odin"
+  },
+  {
    "card": "port/fixed/python2/smoothing",
    "slot": "port-fixed-smoothing",
    "base": "bbc75fef235f369b60f285a06d577495f413f1f6",
@@ -1266,6 +1277,142 @@
    "pinned_cases_sha256": "a7064d3bab9a30b934f98245bce0c3c5fc090fb6e42b5d2d5105e3e975040b27",
    "base_files_sha256": "bef93c5080e8978cb596057f23cf9a54036fb7e720f0dfd875fc645f4bfd0967",
    "owned": "fixed/smoothing.py"
+  },
+  {
+   "card": "port/fixed/zig/atan2",
+   "slot": "port-fixed-atan2",
+   "base": "49fd5ea588f800960908e770c6ef15f9f90a8b02",
+   "revision": 1,
+   "brief_sha256": "3670805eaed28a5cfa070097030eb494861ecfc8895a3430a187dc90112b8c59",
+   "cases_sha256": "b61fd769c829f5a02d3b87be36cc39ff671028c9caf8a92252875ef16800f5ac",
+   "pinned_cases_sha256": "b61fd769c829f5a02d3b87be36cc39ff671028c9caf8a92252875ef16800f5ac",
+   "base_files_sha256": "d28302742c8cf629f2c5ed8726500d9fcb8f8c87e21eef40b3b1a01239002e6e",
+   "owned": "src/atan2.zig"
+  },
+  {
+   "card": "port/reliable/c2/endpoint",
+   "slot": "port-reliable-endpoint",
+   "base": "55b7bcfa3843daaadecd5104b9f1db7c98f0b167",
+   "revision": 1,
+   "brief_sha256": "51cc5a9429aef9be3901c754f8e6493e82f4bfa1e43e019081618e86dce30eb9",
+   "cases_sha256": "6251711835fecd534648f114e31a80385f070bb3b01f3c2162abf9ab78b8125c",
+   "pinned_cases_sha256": "6251711835fecd534648f114e31a80385f070bb3b01f3c2162abf9ab78b8125c",
+   "base_files_sha256": "7b7346a05770ab95882c6a0fddc824ad53213f4247eb703a8311fc30106816ab",
+   "owned": "src/endpoint.c"
+  },
+  {
+   "card": "port/reliable/gdscript/packet-header",
+   "slot": "port-reliable-packet-header",
+   "base": "b09c93a6528e95ba00a74f8923cf3a0ea4bd4e60",
+   "revision": 1,
+   "brief_sha256": "1f8bdc80738dd674c187ec00ef41d45c72ef96c4378ec9a21ac741f12edba750",
+   "cases_sha256": "29a82fb237ae9a8f9aa6e52513df9c1e039e04084a602c304a5c627f23625df3",
+   "pinned_cases_sha256": "29a82fb237ae9a8f9aa6e52513df9c1e039e04084a602c304a5c627f23625df3",
+   "base_files_sha256": "f2a6490304c28d6a657861fcf9636879f2b4ec19d88131c9e431713863ee5ea8",
+   "owned": "src/packet_header.gd"
+  },
+  {
+   "card": "port/reliable/goose2/sequence",
+   "slot": "port-reliable-sequence",
+   "base": "dbd1b8682bcbcd4fcf2128ee73814cbba1c1dd82",
+   "revision": 1,
+   "brief_sha256": "64e8b6856cda51ff9ae89af5b49d90a931364cb2a11038e37f43b9852fa09808",
+   "cases_sha256": "691fd283942068ae23f69cc7d09d0595e3a2ce79205e95fdf7901546299f23da",
+   "pinned_cases_sha256": "691fd283942068ae23f69cc7d09d0595e3a2ce79205e95fdf7901546299f23da",
+   "base_files_sha256": "8d148d7c0b213831281cc4bc2e1682af32ad14869ba627ec9208cd6439475a36",
+   "owned": "reliable/sequence.goose"
+  },
+  {
+   "card": "port/reliable/java2/rtt-stats",
+   "slot": "port-reliable-rtt-stats",
+   "base": "41407c3bd7f6d9cf0934221a94f12ec6a2789fa6",
+   "revision": 1,
+   "brief_sha256": "9e7b1bf3e8ff87f7d7015e4d461916809a9a98e238a4df7e6e70fdff60218295",
+   "cases_sha256": "e2e9468b03a98b6914b735c07f8363c677d54d749ddae2d63201e21dc3964b6c",
+   "pinned_cases_sha256": "e2e9468b03a98b6914b735c07f8363c677d54d749ddae2d63201e21dc3964b6c",
+   "base_files_sha256": "2f45668507ba6a5c097a25466ef71187691f8851ecdd6de8d1169bf196266d1b",
+   "owned": "src/reliable/RttStats.java"
+  },
+  {
+   "card": "port/reliable/js2/fragment-header",
+   "slot": "port-reliable-fragment-header",
+   "base": "5f1ffe35cbc3146c11e156fc95967a40003c42cc",
+   "revision": 1,
+   "brief_sha256": "659ec489ff199f7bff7ea347db14aee5ec8499eef2aa6f2031f2fc78d4177250",
+   "cases_sha256": "059d961c1b6052ddcd69cba1c6eb65df75df09b76e5d02883e077a31812b307a",
+   "pinned_cases_sha256": "059d961c1b6052ddcd69cba1c6eb65df75df09b76e5d02883e077a31812b307a",
+   "base_files_sha256": "f054861d8c389b8bddf28e4cbad3d25cba1dd0cfaed9bbd6aa21227820bad2ba",
+   "owned": "src/fragment.js"
+  },
+  {
+   "card": "port/reliable/kotlin/sequence-buffer",
+   "slot": "port-reliable-sequence-buffer",
+   "base": "acf00c8013b5823ae0f6fb641aea7aca2ee571fd",
+   "revision": 1,
+   "brief_sha256": "2501c05edda86ff1eb231c24a7a3b39557b80a682f056c0734ef31a41b0ca408",
+   "cases_sha256": "12151e974473f405a1eb3989cc1b5d6cfa5a79de42a4d93898a853a00ae84cff",
+   "pinned_cases_sha256": "12151e974473f405a1eb3989cc1b5d6cfa5a79de42a4d93898a853a00ae84cff",
+   "base_files_sha256": "ee4c6cf9c573ff9c44e778664d628e5db7c9d34fec1bb5f4d2510a90dd113ba8",
+   "owned": "src/reliable/SequenceBuffer.kt"
+  },
+  {
+   "card": "port/reliable/rust2/fragment-reassembly",
+   "slot": "port-reliable-fragment-reassembly",
+   "base": "020f88ca402b7d27ef165163a6e64b3f907caff3",
+   "revision": 1,
+   "brief_sha256": "814c9827cef7f7fa27e2bc03fd35f6849f3adb1626001ead3d84e784b7c9ae7c",
+   "cases_sha256": "70050c705b2f2e4fedad2689f5280f35d095237be1c66c81cb998eb9781a6d1a",
+   "pinned_cases_sha256": "70050c705b2f2e4fedad2689f5280f35d095237be1c66c81cb998eb9781a6d1a",
+   "base_files_sha256": "cf200ed25f14ade001164df5b19a6f32b4f41c59d0edef102c166732125af9a9",
+   "owned": "src/reassembly.rs"
+  },
+  {
+   "card": "python-nexus-client-accounts",
+   "slot": "python-nexus-client-accounts",
+   "base": "3a1d22f5120a0134dda428a8e185a9e73787ef41",
+   "revision": 1,
+   "brief_sha256": "7265d8ec78a4dbae5b96fe466f771f981cacf0816fb2567ce8412b4b40d74b19",
+   "cases_sha256": "9f761c4797ac61eb2ce702be2a0926bf483ec5998c44526ebec201300b43c6b2",
+   "pinned_cases_sha256": "9f761c4797ac61eb2ce702be2a0926bf483ec5998c44526ebec201300b43c6b2",
+   "bundle_sha256": "1eda2c99f997360c42821e23f88142cffbba3d1581123aea07dbd1b0f10af848",
+   "owned": "rules/client/accounts.py",
+   "family": "policy"
+  },
+  {
+   "card": "python-nexus-server-conversation",
+   "slot": "python-nexus-server-conversation",
+   "base": "60a6611a67f53fdda9ee0cd95502d8a5ad6626c6",
+   "revision": 1,
+   "brief_sha256": "49f5d0a6c5d6ec67bf7c960299f574feb5166852230902c3f24d49ce2c43ee64",
+   "cases_sha256": "ec300157e0f0a959e32b2fcd1d2b7d5527a91e444b1ea71a0f27e88c124103c4",
+   "pinned_cases_sha256": "ec300157e0f0a959e32b2fcd1d2b7d5527a91e444b1ea71a0f27e88c124103c4",
+   "bundle_sha256": "7205e6a5ab89b14ee57c14cbcfc2f2005cfbfae5f76a153dae2d4a98c0e277ba",
+   "owned": "rules/server/conversation.py",
+   "family": "policy"
+  },
+  {
+   "card": "python-nexus-server-decide",
+   "slot": "python-nexus-server-decide",
+   "base": "54307a5accdc3ec7b5366ec4a64dcf21cbfd565d",
+   "revision": 1,
+   "brief_sha256": "768eb2b4a6972638592aa95db6dec2abb895abfbccbf5586d253563902d2b1c3",
+   "cases_sha256": "38dfe6dfd61bed0a877ee30e971dcb1543f57074c3cb1d459c524d07bf5ff403",
+   "pinned_cases_sha256": "38dfe6dfd61bed0a877ee30e971dcb1543f57074c3cb1d459c524d07bf5ff403",
+   "bundle_sha256": "78cd188e47def61adcd355e015e4ad1c5edd84ae796af539b636edaaaf5572cd",
+   "owned": "rules/server.py",
+   "family": "policy"
+  },
+  {
+   "card": "python-nexus-server-github-git",
+   "slot": "python-nexus-server-github-git",
+   "base": "77feded2e35e5b77253fafc1ca89c858b98eb48d",
+   "revision": 1,
+   "brief_sha256": "be4ae0aa83709d19bba16be2f94ac49f3cafe93cee07d7f6a98e690131a21280",
+   "cases_sha256": "bb95be531c95577a02cfe50f9d6ecbada142914709dc81baa6bda897a286d470",
+   "pinned_cases_sha256": "bb95be531c95577a02cfe50f9d6ecbada142914709dc81baa6bda897a286d470",
+   "bundle_sha256": "012545d5f321b42b158f8cfcbbe88ff0699dc9c7cc99ce74a46dac3c623bb746",
+   "owned": "rules/server/github.py",
+   "family": "policy"
   },
   {
    "card": "python2/128-bit-integers-and-fixed-point",
@@ -1547,6 +1694,54 @@
    "pinned_cases_sha256": ""
   },
   {
+   "card": "starlark-nexus-client-window-prompt",
+   "slot": "starlark-nexus-client-window-prompt",
+   "base": "5d4e2457ed16428a9fa84fa0b0edde2580e56124",
+   "revision": 1,
+   "brief_sha256": "1bc258fe5a1493e29aa96fd2e644589d1727cd5fcc89142de688943821a74b6c",
+   "cases_sha256": "28d508cdd13c7f4bf706618ff7a98923de0d376bcba95f7d98f6b8e261f3254a",
+   "pinned_cases_sha256": "28d508cdd13c7f4bf706618ff7a98923de0d376bcba95f7d98f6b8e261f3254a",
+   "bundle_sha256": "6f2d0a9d97d83080a80a1548fe6a433567dbff9a1feaae25d186dcf1381cd4c7",
+   "owned": "rules/client/window.star",
+   "family": "policy"
+  },
+  {
+   "card": "starlark-nexus-server-fleet",
+   "slot": "starlark-nexus-server-fleet",
+   "base": "d364d7762ffe620bbe7a53d116ea87aabd74f0d9",
+   "revision": 1,
+   "brief_sha256": "c10eb4275dd906d181c7388fbe9341fd671d2f26e1706f02b5123ade8f64c0a6",
+   "cases_sha256": "10fc12b99fad84a9b5e2f24c96bf0da74d57dceab8d4f513973d94837fc1c9af",
+   "pinned_cases_sha256": "10fc12b99fad84a9b5e2f24c96bf0da74d57dceab8d4f513973d94837fc1c9af",
+   "bundle_sha256": "c9c5c1a9babb3b2af93b80e35b976e9004b28848a6f48f20f67b4dbf9fb04f2d",
+   "owned": "rules/server/fleet.star",
+   "family": "policy"
+  },
+  {
+   "card": "starlark-nexus-server-wall",
+   "slot": "starlark-nexus-server-wall",
+   "base": "19b8900c4e2efea618c5d28e21fa1c0bd9bea2fc",
+   "revision": 1,
+   "brief_sha256": "4b4f1486ed8e851883b56cd5588dd7eb76788575eb752767c61f1b20407edece",
+   "cases_sha256": "789ce0b5988fe02fd1e4bf1753c525b2c4e3ff6c0e604d854b33c90fb55ee893",
+   "pinned_cases_sha256": "789ce0b5988fe02fd1e4bf1753c525b2c4e3ff6c0e604d854b33c90fb55ee893",
+   "bundle_sha256": "f2b6000cb44e5ee4e4c6be334df158b7007cb851b97f059599890631dbb3adab",
+   "owned": "rules/server/wall.star",
+   "family": "policy"
+  },
+  {
+   "card": "starlark-nova-sprint-policy",
+   "slot": "starlark-nova-sprint-policy",
+   "base": "439af68354f0e26373025f2ed6f656baa8bfa548",
+   "revision": 1,
+   "brief_sha256": "ab76235664084d0eddbbd28eddac911a268463a27e5d56a07e531bb0587c505b",
+   "cases_sha256": "6b5e5c8d0ff73fcd78add019565233d8be3e7eabc4a635d990b2c7e86cca1bfe",
+   "pinned_cases_sha256": "6b5e5c8d0ff73fcd78add019565233d8be3e7eabc4a635d990b2c7e86cca1bfe",
+   "bundle_sha256": "3ab52750e06980313f888406bd6944f9e48ccc38cbcdeb7a239e52c9396db658",
+   "owned": "rules/default.star",
+   "family": "policy"
+  },
+  {
    "card": "zig/block-form",
    "slot": "f03-block-form",
    "base": "e5cd8c88a2265139e890ded32ccb7a58a1e231d3",
@@ -1638,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-4",
-  "digest": "72e2bdfc7012e474c480e6992199e5b8ec153cbd5e66527a2661213f333e8342"
+  "panel": "sprint-bench-panel-qualification-ports-1",
+  "digest": "c3c1269a893e02d570fed29a7b41279fe8cea90d66571364bff76edcc0a10a50"
  }
 }

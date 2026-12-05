@@ -4,6 +4,8 @@ library: fixed
 unit: smoothing
 slot: port-fixed-smoothing
 base: bbc75fef235f369b60f285a06d577495f413f1f6
+base_repo: mas-bandwidth/sprint-card-corpus
+base_ref: port-bases/fixed
 revision: 1
 owned: fixed/smoothing.py
 base_files_sha256: bef93c5080e8978cb596057f23cf9a54036fb7e720f0dfd875fc645f4bfd0967

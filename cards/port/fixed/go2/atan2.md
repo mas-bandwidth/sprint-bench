@@ -4,6 +4,8 @@ library: fixed
 unit: atan2
 slot: port-fixed-atan2
 base: 7b64949beb3502b9e17a77ab41d6a8770d0ba373
+base_repo: mas-bandwidth/sprint-card-corpus
+base_ref: port-bases/fixed
 revision: 1
 owned: atan2.go
 base_files_sha256: ae91973f835dc7fff0df24242b9bf46d07ae22f81053ac25aeeb34666a9f4a60

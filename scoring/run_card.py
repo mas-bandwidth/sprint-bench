@@ -60,6 +60,17 @@ def parse_card(path: Path) -> dict:
         if ": " in line:
             k, v = line.split(": ", 1)
             meta[k.strip()] = v.strip()
+    if meta.get("family") == "policy":
+        import policy_adapter
+        if path.parent.resolve() != (ROOT/"cards").resolve() or path.stem != meta.get("slot"):
+            raise ValueError("policy card metadata differs from its catalog path")
+        meta["card_id"] = path.stem
+        policy_adapter.validate(meta)
+        if f"PATHS: {meta['owned']}" not in body.splitlines() or "DONE-WHEN: sh gate.sh" not in body.splitlines():
+            raise ValueError("policy task differs from the pinned owned path or gate")
+        meta["base_sha"] = meta["base"]
+        meta["done_when"] = "sh gate.sh"
+        return meta
     base = re.search(r"^BASE: ([0-9a-f]{40})$", body, re.M)
     done = re.search(r"^DONE-WHEN: (.+)$", body, re.M)
     if not base or not done:
@@ -74,6 +85,8 @@ def parse_card(path: Path) -> dict:
         if (key != ("port", meta["library"], meta["language"], meta.get("unit"))
                 or meta["slot"] != f"port-{meta['library']}-{meta['unit']}"):
             raise ValueError("port identity differs from its catalog path")
+        if ("PATHS: " + meta.get("owned", "")) not in body.splitlines():
+            raise ValueError("port card owned path differs from the brief")
         if not re.fullmatch(r"[a-f0-9]{64}", meta.get("cases_sha256", "")):
             raise ValueError("port card requires a pinned private ledger")
         meta["card_id"] = "/".join(key)
@@ -81,6 +94,9 @@ def parse_card(path: Path) -> dict:
 
 
 def export_card(meta: dict, dest: Path) -> None:
+    if meta.get("family") == "policy":
+        import policy_adapter
+        return policy_adapter.export_base(meta,dest)
     if "library" in meta:
         import port_adapter
         port_adapter.export_base(meta, dest)
@@ -423,6 +439,9 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
     lang, slot = meta["language"], meta["slot"]
     out = {"gate_exit": None, "gate": "hold", "gate_cause": "", "referee": "not-run", "referee_case": "",
            "referee_cause": "", "referee_red_kind": None, "referee_diagnostic": "", "verdict": "hold", "cause": "", "gate_output": "", "referee_output": ""}
+    if meta.get("family") == "policy":
+        import policy_adapter
+        return policy_adapter.score(meta,candidate,gate_timeout,referee_timeout)
     if "library" in meta:
         import port_adapter
         return port_adapter.score(meta, candidate, gate_timeout, referee_timeout)
@@ -550,14 +569,14 @@ def main() -> int:
         scored = score_candidate(meta, candidate, diagnose=diagnose)
         sys.stdout.write(scored["gate_output"][-4000:])
         sys.stdout.write(scored["referee_output"])
-        ledger = None if "library" in meta else ledger_path(ROOT / "scoring", lang, slot)
+        ledger = None if "library" in meta or meta.get("family") == "policy" else ledger_path(ROOT / "scoring", lang, slot)
         cases = (sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger and ledger.is_file()
                  else scored.get("cases", 0))
         # the one ordered case list the referee judges: the ledger's cases, then the scorer's hook cases
         try:
             sys.path.insert(0, str(ROOT / "scoring" / "tools"))
             import hook_cases
-            if "library" in meta:
+            if "library" in meta or meta.get("family") == "policy":
                 case_ids = [f"case-{i:04d}" for i in range(cases)]
                 case_list_sha = scored["case_list_sha256"]
             else:

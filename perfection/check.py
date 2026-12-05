@@ -82,6 +82,37 @@ def load_external(root: Path) -> dict:
     return out
 
 
+PIN = "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267"  # the frozen scorer commit the deployed-route controls name
+
+
+def deployed_controls(ev: dict, card: str, briefs: set) -> dict:
+    """The four controls as run on the deployed worker and private referee (route `w24-deployed`).
+
+    Those receipts name the card as <language>@<slot>, the private panel and the private scorer
+    digest; they bind here by BASE, revision, brief, ledger and the public scorer COMMIT they were
+    built from. All four must come from one reference and one batch manifest.
+    """
+    row = ev["rows"][card]
+    key = card.split("/")[0] + "@" + row["slot"]
+    mine = [r for r in ev.get("external", {}).get(key, [])
+            if r.get("route") == "w24-deployed" and r.get("scorer_commit") == PIN
+            and r.get("base") == row["base"] and r.get("revision") == row["revision"]
+            and r.get("brief_sha256") in briefs
+            and r.get("ledger_sha256") in (row["cases_sha256"], row["pinned_cases_sha256"])]
+    want = {"control-good": ("reference", lambda r: r.get("outcome") == "pass"),
+            "control-wrong": ("wrong", lambda r: r.get("outcome") == "fail" and r.get("reason_kind") == "mismatch" and bool(r.get("case_ids"))),
+            "control-missing-silent": ("missing", lambda r: r.get("outcome") == "hold" and r.get("reason_kind") == "missing-output" and bool(r.get("case_ids"))),
+            "control-duplicate-reply-twice": ("duplicate", lambda r: r.get("outcome") == "hold" and r.get("reason_kind") == "duplicate-result" and bool(r.get("case_ids")))}
+    best = {}
+    for ref in sorted({(r.get("reference_sha256"), r.get("manifest_sha256")) for r in mine if r.get("reference_sha256")}):
+        got = {name: next((r for r in mine if r["control"] == control and test(r)
+                           and (r.get("reference_sha256"), r.get("manifest_sha256")) == ref), None)
+               for name, (control, test) in want.items()}
+        if sum(v is not None for v in got.values()) > sum(v is not None for v in best.values()) or not best:
+            best = got
+    return best or {name: None for name in want}
+
+
 def external_proof(ev: dict, card: str, briefs: set) -> dict:
     """What the external receipts prove for this card on this exact revision and scorer.
 
@@ -187,6 +218,10 @@ def derive(ev: dict, card: str) -> dict:
     met, evidence, missing = item(CONTROLS)
     own_iso = {"status": "pass" if not missing and one else "open", "source": "prove.py", "evidence": evidence, "missing": missing}
     their_iso = from_external("controls", CONTROLS)
+    deployed = deployed_controls(ev, card, briefs)
+    if all(deployed[n] is not None for n in CONTROLS):
+        their_iso = {"status": "pass", "source": "stella-w24 deployed route", "missing": [],
+                     "evidence": {n: deployed[n]["_pointer"] for n in CONTROLS}}
     # Which proof stands: the agreed selection may require the retained-reference receipts
     # (then this repository's own prove.py receipts are a cross-check only); otherwise either
     # complete set serves, the external one first.

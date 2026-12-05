@@ -1,5 +1,7 @@
 """Synthetic privacy and compatibility checks for public proof receipts."""
+import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -65,6 +67,28 @@ class ReceiptBoundary(unittest.TestCase):
         public_file.write_text(text)
         archived.write_text("{}")
         self.assertIsNone(self.prover.existing(self.card,"mutant-red","a"*64))
+
+    def test_preflight_binds_the_regular_file_bytes(self):
+        name = "mutant-red"
+        self.prover.write(self.card, name, self.raw(name))
+        path = self.prover.path(self.card, name)
+        canonical = path.read_bytes()
+        self.assertEqual(self.prover.check_public(self.card, name), hashlib.sha256(canonical).hexdigest())
+
+        reformatted = json.dumps(json.loads(canonical), indent=4).encode() + b"\n"
+        self.assertNotEqual(reformatted, canonical)
+        path.write_bytes(reformatted)
+        self.assertIsNone(self.prover.check_public(self.card, name))
+        self.assertEqual(path.read_bytes(), reformatted)
+
+        target = self.tmp / "regular-copy.json"
+        target.write_bytes(canonical)
+        path.unlink()
+        path.symlink_to(target)
+        self.assertIsNone(self.prover.check_public(self.card, name))
+        path.unlink()
+        os.mkfifo(path)
+        self.assertIsNone(self.prover.check_public(self.card, name))
 
     def test_unknown_scalar_types_and_values_are_never_published(self):
         name = "mutant-red"

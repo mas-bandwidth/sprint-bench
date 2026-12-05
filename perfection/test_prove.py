@@ -422,7 +422,8 @@ class ReceiptIdentityTest(unittest.TestCase):
                    "verdict": {"verdict": "pass", "gate": "pass", "referee": "green"}}
             prover.write(self.CARD, name, raw)
             path = prover.path(self.CARD, name)
-            stored = json.loads(path.read_bytes())
+            writer_bytes = path.read_bytes()
+            stored = json.loads(writer_bytes)
             self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "a" * 64))
             for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64), ("cases_sha256", "9" * 64),
                                  ("pinned_cases_sha256", ""), ("case_list_sha256", "9" * 64),
@@ -431,7 +432,7 @@ class ReceiptIdentityTest(unittest.TestCase):
                 # reversed witness: a receipt made under the other value is refused for this card
                 path.write_text(json.dumps(dict(stored, **{field: other})))
                 self.assertIsNone(prover.existing(self.CARD, "reference-green", "a" * 64), field)
-                path.write_text(json.dumps(stored))
+                path.write_bytes(writer_bytes)
                 self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "a" * 64), field)
             self.assertIsNone(prover.existing(self.CARD, "reference-green", "e" * 64))
             # a receipt from before these fields were recorded has no base or pin: refused

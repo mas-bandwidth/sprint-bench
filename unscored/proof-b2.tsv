@@ -1,0 +1,11 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+go2/constants-enums-and-flags	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+go2/floats-and-compressed-floats	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/128-bit-integers-and-fixed-point	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/constants-enums-and-flags	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/floats-and-compressed-floats	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/integer-bits	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/packet-arrays	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/packet-structs-and-unions	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/ranged-integers	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+java2/table-strings-and-bytes	fix	fail/fail/red	not-run	not-run						no kept reference tree								

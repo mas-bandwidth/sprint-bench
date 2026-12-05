@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3-r03-cpp2",
- "digest": "0f2beeef2247d05f37e8f9247cf6a026a0285a9283a56b54bdd16eba7a86325e",
+ "digest": "b904397c049a4b9958cc7f4f9e12dd68e00e631944d1ca6a40f43913cdd0ad74",
  "version": "3-r03-cpp2",
  "scoring_sha256": "0e8fd86d9ec64b8854bd06a30bd8a2d548926f07fd82975d20995f2ce25b8ea7",
  "cards": [
@@ -113,7 +113,7 @@
    "slot": "p02-int-bits",
    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
    "revision": 2,
-   "brief_sha256": "5df5458c611df6589a0515b921cf3ec3963d2a6fe884cba537389a0739bb6581",
+   "brief_sha256": "653324d3e43190a15777621e9d6cb3b34d1f274ecbb33a41a763bf55bbf0e70d",
    "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29"
   },
   {

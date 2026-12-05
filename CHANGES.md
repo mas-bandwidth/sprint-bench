@@ -242,3 +242,7 @@ The brief now specifies integer widening within Pilot's four fields and named fo
 ## Lua table-scalars revision 5
 
 The native reference now checks the closed set of field kinds before it compares a named field with the reader's type. The pinned private ledger checks this classification through both exports. The field-type and wire rules come from §3 of the pinned BASE. Revision 4 results retain their original audit record and are void for revision 5.
+
+## Lua table-scalars revision 6
+
+An unknown field containing a null pointer index is skipped using its canonical LEB128 length. The revised reference and ledger cover the known and unknown field cases independently. Revision 5 scores remain historical.

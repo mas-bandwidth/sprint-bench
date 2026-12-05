@@ -129,6 +129,9 @@ def flat_value(kind, token):
 def table_tokens(slot, req):
     unit, root, fields = FLAT_TABLES[slot]
     params = req["params"]
+    if slot == "t01-table-scalars" and params.get("rust_decode_bits") is True and req["op"] == "decode":
+        original = dict(req, params={k: v for k, v in params.items() if k != "rust_decode_bits"})
+        return ["decode-bits", *table_tokens(slot, original)[1:]]
     if slot == "t01-table-scalars" and params.get("lua_load") == "module":
         native = dict(req, params={k: v for k, v in params.items() if k != "lua_load"})
         return ["@module", *table_tokens(slot, native)]
@@ -370,6 +373,10 @@ def answer(slot, req, line):
     op, p = req["op"], req["params"]
     rest = parts[1:]
     if slot in FLAT_TABLES:
+        if slot == "t01-table-scalars" and op == "decode" and p.get("rust_decode_bits") is True:
+            reply = table_answer(slot, op, rest[:-1])
+            reply["value"]["bits"] = bits(rest[-1])
+            return reply
         return table_answer(slot, op, rest)
     if slot == "p05-int128-fixed":
         return p05_answer(op, rest)

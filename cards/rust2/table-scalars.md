@@ -4,6 +4,8 @@ feature: table scalars
 slot: t01-table-scalars
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
+revision: 3
+cases_sha256: 8bbf71b2cb8a94fcb013a2422ac06befcc47ba6e2bcaf0c87c9f7f3d7a3f586b
 canary: sprint-cards-276b4dc3-a999-425f-af0a-bf4faebd921a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -28,7 +30,7 @@ TAGS: lang=rust2 slot=t01-table-scalars surface=table wave=secondary base_sha=1b
 
 ## THE STANDARD
 
-The wire for this slot is the Form-1 table wire of `docs/SPEC-TABLES.md` §3, the §16 value representation and the §22 canonical writes. The unit is `tables/t01pilot/Pilot.schema`:
+The wire for this slot is the Form-1 table wire of `docs/SPEC-TABLES.md` §3, the §16 value representation and the §22 canonical writes. This task covers a flat integer-only record. Writers may reorder fields, omit defaults, or add unknown integer fields of kinds 2 through 9. Compound values and other known scalar kinds are outside this slot. The unit is `tables/t01pilot/Pilot.schema`:
 
 ```
 table Pilot
@@ -58,34 +60,28 @@ Assert every field value, the bit count and the bytes in both directions; a test
 
 ## REFUSALS AND NEGATIVE CONTROL
 
-`TestSlot_Rust2_T01TableScalars` must also prove refusals through the same codec; every damaged frame refuses as `wire_damaged`:
+Exercise the codec in the two named Go tests, including both endpoints of a field range and a value immediately outside it. The reader resolves each entry through the id table, including fields it skips. Skip a well-framed undeclared integer field, including its payload, and continue with the following known fields. Default any known field that is absent. In the negative control change the id of a present, non-default field into an undeclared id; decoding still succeeds and that field takes its default. The unchanged packet retains its original value.
 
-- a truncated packet (the defaults packet without its last byte);
-- a wrong form byte, a missing or trailing id count, or a duplicate field id;
-- a stored value outside its field's declared range (an `alpha` of 1001 on the wire);
-- an unknown kind byte, or a stored kind from the wrong integer family;
-- an encode argument outside its domain (an `alpha` of 1001, or a missing or misspelled field token — the driver refuses those before the call, so on the Rust surface prove the out-of-domain value).
+The following names form the Rust slot's observable contract. For single-fault inputs:
 
-`TestSlot_Rust2_T01TableScalarsNegativeControl`: take a valid non-default packet in memory, change one byte of its id table so the field reference names no declared field, and require the read to refuse or land on different values than the unmodified packet, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
-
-## REFUSAL NAMES
-
-The one refusal token is `wire_damaged`, for every damaged frame and every out-of-domain encode argument these rules cover. On the Rust surface it is `Reason::Wire`.
+- An encode argument outside a declared inclusive range returns `Reason::InvalidValue` (`invalid_value`, §22.2).
+- A decoded compatible integer outside the declared range returns `Reason::OutOfRange` (`out_of_range`, §4). A known field stored in the other integer family or at a wider kind returns `Reason::KindMismatch` (`kind_mismatch`).
+- A nonempty file whose form byte is 2 returns `Reason::MessageFormAsFile` (`message_form_as_file`); any other non-1 form byte returns `Reason::NewerForm` (`newer_form`). Check the form before the length of the trailer.
+- Empty input, damaged framing, an undefined kind byte, a malformed or unused id-table entry, and a repeated id (declared or undeclared) return `Reason::Wire` (`wire_damaged`). References are first-use ordered. Every id must be consumed exactly once in this flat integer body. An unknown id carrying a supported integer kind is valid.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE)
 
-- The referee copies only `internal/codegen/rust2/runtime/slot_t01-table-scalars.rs` next to its own `driver.rs`, which says `#[path = "slot_t01-table-scalars.rs"] mod slot;` and calls the functions below. It builds with `rustc --edition 2021 -O -o driver driver.rs` (1.98.1, `std` only, no `runtime.rs`). The module must expose:
-  - `pub enum Reason { Wire }` (exactly this one variant: the driver matches it; derives are up to you)
-  - `pub fn encode(alpha: i64, beta: i64, gamma: i64, delta: i64) -> Result<(Vec<u8>, u64), Reason>` — `Ok((bytes, bits))` with `bits` eight times the byte count; `Err(Reason::Wire)` for a value outside its field's declared range.
-  - `pub fn decode(raw: &[u8]) -> Result<(i64, i64, i64, i64, u64), Reason>` — `Ok((alpha, beta, gamma, delta, bits))`; `Err(Reason::Wire)` for every damaged frame above.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv and as a matching line on stdin): `encode Pilot alpha=INT beta=INT gamma=INT delta=INT` returns `ok BITS HEX`; `decode Pilot HEX` (lowercase hex, a hyphen for an empty packet) returns `ok alpha=INT beta=INT gamma=INT delta=INT`. Field tokens appear in the order shown, integers in canonical signed decimal. A refusal returns `refuse wire_damaged`.
+The external driver compiles your runtime module with Rust 1.98.1, edition 2021 and only `std`. Expose the constant `SLOT`, the six public variants of `Reason` named above, and these functions:
 
-Return exactly these replies and never panic: a panic, a missing function or any other reply shape is a failed case.
+- `pub fn encode(alpha: i64, beta: i64, gamma: i64, delta: i64) -> Result<(Vec<u8>, u64), Reason>`
+- `pub fn decode(raw: &[u8]) -> Result<(i64, i64, i64, i64, u64), Reason>`
+
+The last successful result is the logical bit count, eight times the number of bytes. The driver calls the native functions and reports the four fields, the resulting bytes and/or bit count, and the refusal token as appropriate. No JSON parser or command-line program is needed in your submission. The referee also calls the hook registered as `t01-table-scalars` on an empty unit; it must return a nil file map and nil error.
 
 ## PUBLIC TEXT
 
-Describe the technical change only: the Form-1 scalar table codec, its refusals and the tests that prove it. Name no people, hosts or internal tools.
+Describe the Form-1 integer table codec, its refusal rules and its tests.
 
 ## REPORT
 
-List the files in PATHS you changed, the `DONE-WHEN` output and exit status, the refusals proved, and what the negative control detected.
+List the changed paths, both named public test results and the outcome of the negative control.

@@ -525,3 +525,7 @@ The native referee now observes exact packet-end status codes, decoded bit count
 The previous six cases used one packet layout and merged three distinct end-of-packet refusal names. Revision 2 tests other layouts, exact refusal names and the rendered template helpers. It specifies the helper signatures so a fresh implementation has the same call contract as the grader. All outcomes on Go integer-bits revision 1 are superseded.
 
 Go integer bits revision 3 corrects the explanation of a negative signed value and of partial progress during a failed wide-field read. The callable interfaces and observations are identical to revision 2. Receipts continue to identify their original brief revision.
+
+### Rust table scalars revision 3
+
+Revisions 1 and 2 collapse write-range and read-range refusals into framing damage, accept no observable test of decoded bit count, and leave added integer fields unspecified. Revision 3 distinguishes the native refusal cases, scopes the input to the integer Pilot wire, and requires the reader to skip a well-formed unknown integer field. The versioned private ledger checks both directions and the registered hook runs as a separate scorer observation. All previous outcomes belong to the superseded revisions.

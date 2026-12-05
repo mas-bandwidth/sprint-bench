@@ -3,11 +3,9 @@ language: python2
 feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-716a80ea-184e-4079-89a3-14c11c9ee14d
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: a6e35242efe8f523e0191b246890b92a261b2f31f6345fca63f87fe203b2af1b
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31

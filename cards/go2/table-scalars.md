@@ -3,11 +3,9 @@ language: go2
 feature: table scalars
 slot: t01-table-scalars
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-76d8730d-30f8-49f9-87b3-805ee261fb16
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: d283fee31f3ad8ea3a693b2a0cd5795d340187aac4554b0a44683f06f2259a74
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

@@ -3,11 +3,9 @@ language: java2
 feature: ranged integers
 slot: p03-ranged-int
 base: 70fdd43492804abd52db2d1023b802ead400d023
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-dfd7175a-3590-4e5c-96d5-f6b6f36bdb54
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 351541df845a12f78d6d2c01d1467b8b0aa3cf3ce0daa7c3aa6b75aaaf0d871b
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023

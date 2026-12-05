@@ -3,11 +3,9 @@ language: python2
 feature: table scalars
 slot: t01-table-scalars
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
-revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-e6220d18-a9d2-4ed2-84a0-0ff3699724a9
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: d283fee31f3ad8ea3a693b2a0cd5795d340187aac4554b0a44683f06f2259a74
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31

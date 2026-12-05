@@ -12,6 +12,7 @@
  "bar": {
   "proved": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "base-red",
@@ -20,17 +21,42 @@
    ],
    "one_reference": false,
    "reference_sha256": "",
-   "base_kind": ""
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
   },
   "judge_isolation": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
   },
   "completable": {
    "status": "pass",

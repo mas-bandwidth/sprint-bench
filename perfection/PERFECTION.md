@@ -4,22 +4,22 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 
 - cards considered: 174
 - **perfected: 0**
-- **approved (three reviews on the exact revision + development proof): 0**
-- three passing reviews, proof pending: 11
-- batch 1 (agreed selection): 10 to admit once proved, 0 approved so far; 1 held
+- **approved (three reviews on the exact revision + development proof): 3**
+- three passing reviews, proof pending: 8
+- batch 1 (agreed selection): 10 to admit once proved, 3 approved so far; 1 held
 
 | card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| goose2/constants-enums-and-flags [batch 1: admit] | 20 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
+| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | open | open | pass | pass | pass | none |  | yes |  |
+| scala/integer-bits [batch 1: admit] | 31 | 1 | pass | open | open | pass | pass | pass | none |  | yes |  |
 | c2/128-bit-integers-and-fixed-point [batch 1: admit] | 75 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
 | c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
 | go2/128-bit-integers-and-fixed-point [batch 1: admit] | 56 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| goose2/constants-enums-and-flags [batch 1: admit] | 20 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
 | lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
 | python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
 | python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
 | rust2/128-bit-integers-and-fixed-point [batch 1: admit] | 77 | 1 | open | open | pass | pass | pass | pass | none |  |  |  |
-| scala/integer-bits [batch 1: admit] | 31 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
 | scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
 | c2/floats-and-compressed-floats | 55 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/integer-bits | 39 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
@@ -42,7 +42,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | csharp2/128-bit-integers-and-fixed-point |  | 2 | open | open | pass | none | pass | none | none | 1 |  |  |
 | csharp2/constants-enums-and-flags |  | 2 | open | open | pass | none | pass | none | none | 1 |  |  |
 | csharp2/floats-and-compressed-floats |  | 1 | open | open | pass | none | pass | none | none | 1 |  |  |
-| csharp2/integer-bits | 8 | 2 | open | open | pass | fix | pass | fix | none | 3 |  |  |
+| csharp2/integer-bits | 8 | 2 | open | open | pass | fix | pass | pass | none | 2 |  |  |
 | csharp2/packet-arrays |  | 2 | open | open | pass | none | pass | none | none | 1 |  |  |
 | csharp2/packet-structs-and-unions |  | 2 | open | open | pass | none | pass | none | none | 1 |  |  |
 | csharp2/ranged-integers | 68 | 1 | open | open | pass | fix | pass | none | none | 2 |  |  |
@@ -136,7 +136,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | moo2/packet-structs-and-unions | 38 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | moo2/ranged-integers |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | moo2/strings-and-bytes | 58 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
-| moo2/table-scalars | 6 | 2 | open | open | pass | fix | pass | none | none | 1 |  |  |
+| moo2/table-scalars | 6 | 2 | open | open | pass | fix | pass | fix | none | 2 |  |  |
 | moo2/table-strings-and-bytes | 82 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | odin/block-form | 66 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |
 | odin/cook-form | 84 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |

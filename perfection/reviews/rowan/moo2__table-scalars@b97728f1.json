@@ -1,0 +1,34 @@
+{
+ "card": "moo2/table-scalars",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 2,
+ "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+ "brief_sha256": "f6cba4e4663104423f53d045b69d72adbdbe24417769b843a6aaa5fba1bafb1a",
+ "served_brief_sha256": "f6cba4e4663104423f53d045b69d72adbdbe24417769b843a6aaa5fba1bafb1a",
+ "private_referee_revision": "b97728f17dea9cb293fba2010d7122367e58a2dd",
+ "private_cases_sha256": "f7756b98865af71e881e40a5bc74cefc09b8f8eaa4f8456f5ee89d23bd3596e8",
+ "private_cases_count": 29,
+ "public_commit": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
+ "public_body_equals_served": true,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

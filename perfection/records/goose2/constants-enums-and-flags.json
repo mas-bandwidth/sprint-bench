@@ -11,31 +11,59 @@
  "selection": {
   "batch": 1,
   "decision": "admit",
-  "note": "retained reference: Terra"
+  "note": "retained reference: Terra",
+  "proof_source": "stella-w24"
  },
  "bar": {
   "proved": {
-   "status": "open",
+   "status": "pass",
+   "source": "stella-w24",
    "evidence": {
-    "base-red": "perfection/receipts/goose2/constants-enums-and-flags/base-red.json"
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/base-a5fc95d4e82fbe52.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/reference-58e481f03e3f5743.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/wrong-650cfa1f6084af79.json"
    },
-   "missing": [
-    "reference-green",
-    "mutant-red"
-   ],
+   "missing": [],
    "one_reference": true,
-   "reference_sha256": "",
-   "base_kind": "red"
+   "reference_sha256": "94436b21d999c6004c3743407abcc34a44ffdf82f1ffb3a24a014c056a96cccb",
+   "reference_model": "gpt-6.1-terra",
+   "cross_check": {
+    "status": "open",
+    "source": "prove.py",
+    "evidence": {
+     "base-red": "perfection/receipts/goose2/constants-enums-and-flags/base-red.json"
+    },
+    "missing": [
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "base_kind": "red"
+   }
   },
   "judge_isolation": {
    "status": "open",
-   "evidence": {},
+   "source": "stella-w24",
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/reference-58e481f03e3f5743.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/wrong-650cfa1f6084af79.json"
+   },
    "missing": [
-    "control-good",
-    "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "cross_check": {
+    "status": "open",
+    "source": "prove.py",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
   },
   "completable": {
    "status": "pass",
@@ -87,6 +115,6 @@
    ]
   }
  },
- "approved": false,
+ "approved": true,
  "perfected": false
 }

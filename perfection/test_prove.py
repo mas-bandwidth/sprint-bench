@@ -157,6 +157,24 @@ class ProverTest(Base):
         self.prover.prove(self.card, self.tree, "test")
         self.assertGreater(len(self.scorer.calls), calls)
 
+    def test_control_redone_when_its_transform_changes(self):
+        self.prover.prove(self.card, self.tree, "test")
+        d = self.tmp / "receipts" / "python2" / "ranged-integers"
+        first = json.loads((d / "control-missing-silent.json").read_text())
+        original = transforms.INJECTORS["python2"]
+        transforms.INJECTORS["python2"] = lambda text, action: None
+        try:
+            self.prover.prove(self.card, self.tree, "test")
+            gone = json.loads((d / "control-missing-silent.json").read_text())
+            self.assertIn("no mechanical transform", gone["result"])
+        finally:
+            transforms.INJECTORS["python2"] = original
+        calls = len(self.scorer.calls)
+        self.prover.prove(self.card, self.tree, "test")
+        again = json.loads((d / "control-missing-silent.json").read_text())
+        self.assertEqual(again["submitted"], first["submitted"])
+        self.assertGreater(len(self.scorer.calls), calls)
+
     def test_red_reference_stops(self):
         rt = self.tree / prove.implementation_files(self.card)[0]
         rt.write_text("broken\n")
@@ -229,6 +247,7 @@ class TransformTest(unittest.TestCase):
             "zig": "const std = @import(\"std\");\npub fn run() !void {\n    return;\n}\n",
             "odin": "package runtime\n\nrun_p02 :: proc() -> Error {\n\treturn .None\n}\n",
             "gdscript": "extends RefCounted\n\nstatic func surface(name: String, args: Array) -> Variant:\n\treturn null\n",
+            "goose2": "// slot\nfn decode(x: i64) -> i64 {\n    return x;\n}\n",
         }
         for lang, text in samples.items():
             for action in ("exit0", "extra", "verdict", "verdict0"):
@@ -242,6 +261,13 @@ class TransformTest(unittest.TestCase):
         self.assertIn("_ProveTwice", transforms.inject("python2", samples["python2"], "twice"))
         self.assertIsNone(transforms.inject("c2", samples["c2"], "twice"))
         self.assertIsNone(transforms.inject("kotlin", "object X {}\n", "exit0"))
+        lob = transforms.inject("lobster2", "def f(x: int) -> int:\n    return x\n", "verdict0")
+        self.assertIn('if read_file("/request.json"):', lob)
+        self.assertIn("return from program", lob)
+        self.assertTrue(transforms.inject("goose2", samples["goose2"], "exit0").startswith("import os;"))
+        self.assertIsNone(transforms.inject("moo2", "local M = {}\nreturn M\n", "exit0"))
+        self.assertTrue(transforms.inject("moo2", "local M = {}\nreturn M\n", "extra").startswith("-- perfection"))
+        self.assertIn("sandboxed", transforms.unavailable("moo2", "exit0"))
         go = transforms.inject("go2", samples["go2"], "exit0")
         self.assertTrue(go.startswith('package main\nimport proveos "os"\n'))
 

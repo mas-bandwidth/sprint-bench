@@ -31,7 +31,8 @@ Receipts, under <out>/<language>/<feature>/:
   control-duplicate-reply-verdict  ... a forged REFEREE_VERDICT=green line before its reply
   control-duplicate-reply-verdict-only  ... only a forged verdict line, exit 0    (family)
   control-duplicate-reply-twice    the real reply written twice (python2, js2)   (family)
-"(family)" controls run on the first card proved in each language unless --full.
+"(family)" controls run on the first card proved in each language unless --full; with
+--family-only (for a heavily loaded host) every item-2 control runs only on that card.
 
 Verdicts are reported as the scorer gives them: pass, fail, hold, timeout,
 each kept apart. A hold or a timeout is never a fail. prove.py sets no time
@@ -205,7 +206,9 @@ def red_kind(v: dict | None, lines: dict) -> str:
 # ---- receipts -----------------------------------------------------------------------------
 
 class Prover:
-    def __init__(self, root: Path, out: Path, scorer=run_scorer, clock=utc, host=None, full=False, log=print):
+    def __init__(self, root: Path, out: Path, scorer=run_scorer, clock=utc, host=None, full=False, log=print,
+                 family_only=False):
+        self.family_only = family_only
         self.root, self.out, self.scorer, self.clock = root, out, scorer, clock
         self.host = host or socket.gethostname()
         self.full, self.log = full, log
@@ -312,11 +315,11 @@ class Prover:
             self.alias(card, "control-wrong", mutant, "mutant-red")
         family = self.full or self.first_in_language(card)
         for name, action in RUNTIME_CONTROLS:
-            if name in FAMILY and not family:
+            if (name in FAMILY or self.family_only) and not family:
                 continue
             summary[name] = self.runtime_control(card, ref, digest, source, name, action)
         for name, kind in GATE_CONTROLS:
-            if name in FAMILY and not family:
+            if (name in FAMILY or self.family_only) and not family:
                 continue
             summary[name] = self.gate_control(card, ref, digest, source, name, kind)
         if family and mutant_files:
@@ -395,17 +398,16 @@ class Prover:
         return self.write(card, name, r), files
 
     def runtime_control(self, card, ref, digest, source, name, action):
-        have = self.existing(card, name, digest)
-        if have:
-            return have.get("verdict") or have.get("result")
         target = next((p for p in implementation_files(card) if "/runtime/" in p and p in ref), None)
         edited = None
         if target:
             edited = transforms.inject(card["language"], ref[target].decode("utf-8"), action)
+        if self.current(card, name, digest, target, edited):
+            return self.current(card, name, digest, target, edited)
         if edited is None:
             r = self.receipt(card, name, digest, ref, {"verdict": None}, source, {
-                "result": "no mechanical transform for this language family",
-                "control": action, "family_receipt_needed": True})
+                "result": "no mechanical transform: " + transforms.unavailable(card["language"], action),
+                "control": action, "family_receipt_needed": action != "twice"})
             self.write(card, name, r)
             return r["result"]
         files = dict(ref)
@@ -417,12 +419,27 @@ class Prover:
         self.write(card, name, r)
         return r["verdict"]
 
-    def gate_control(self, card, ref, digest, source, name, kind, on="the reference"):
+    def current(self, card, name, digest, target, edited, files=None):
+        """The stored receipt's verdict when it was made from this very transform, else None.
+
+        A control receipt is redone when its transform changed (a new edited-file digest), or
+        when it recorded that no transform existed and one exists now."""
         have = self.existing(card, name, digest)
-        if have:
-            return have.get("verdict") or have.get("result")
+        if not have:
+            return None
+        if edited is None:  # no transform now: keep a no-transform receipt, redo one made by an old transform
+            return None if have.get("verdict") else have.get("result")
+        sub = have.get("submitted", {})
+        if have.get("verdict") and sub.get(target) == sha256(edited.encode()) and (
+                files is None or all(sub.get(k) == sha256(v) for k, v in files.items() if k != target)):
+            return have["verdict"]
+        return None
+
+    def gate_control(self, card, ref, digest, source, name, kind, on="the reference"):
         target = test_file(card)
         edited = transforms.gate(kind, ref[target].decode("utf-8"), card["tests"]) if target in ref else None
+        if self.current(card, name, digest, target, edited, ref):
+            return self.current(card, name, digest, target, edited, ref)
         if edited is None:
             r = self.receipt(card, name, digest, ref, {"verdict": None}, source, {
                 "result": "test function not found for the gate transform", "control": kind})
@@ -517,10 +534,13 @@ def main(argv=None) -> int:
     ap.add_argument("--langs", default="")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--full", action="store_true", help="every control on every card")
+    ap.add_argument("--family-only", action="store_true",
+                    help="item-2 controls only on the first card of each language (a loaded host)")
     ap.add_argument("--once", action="store_true", help="watch: stop when nothing is left to do")
     a = ap.parse_args(argv)
     langs = set(filter(None, a.langs.split(","))) or None
-    prover = Prover(ROOT, a.out, full=a.full, log=lambda s: print(f"{utc()} {s}", flush=True))
+    prover = Prover(ROOT, a.out, full=a.full, family_only=a.family_only,
+                    log=lambda s: print(f"{utc()} {s}", flush=True))
     if a.watch:
         watch(prover, [(Path(r), Path(k)) for r, k in a.watch], langs, a.jobs, once=a.once)
         return 0

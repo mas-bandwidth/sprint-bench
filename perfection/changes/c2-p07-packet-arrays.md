@@ -44,3 +44,6 @@ reference are `fail` on the new rows by name.
 |---|---|---|
 | count prefix fixed at three bits for every counted array | all 21 rows pass | red, first at `case-0044` (`[1..2]`, one element, write) |
 | an empty list refused on write | all 21 rows pass | red at `case-0030` (`[..5]`, empty, write) |
+| an element of 65535 refused on write (`> 65535` made `>= 65535`; the mechanical mutant of `mutant-red.json`) | all 21 rows pass | red at `case-0021` (`[1]`, 65535, write) |
+
+The two hand-made mutants are recorded in `mutant-new-rows.json`.

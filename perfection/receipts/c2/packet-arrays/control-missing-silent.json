@@ -2,19 +2,19 @@
   "receipt": "control-missing-silent",
   "card": "c2/packet-arrays",
   "slot": "p07-packet-arrays",
-  "revision": 1,
+  "revision": 2,
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "130b9959dca0a6500aa24fddc65f53350300d83cb00bd2d6b207e75e4d715923",
-  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "cases_sha256": "121e539388236a5fa6ca29bccbf2d1bcda2caad618cd915c3dad88ee97d36013",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "b8b71958238987de4d3ef4cdfa5e43eb427062d436bb9382fd8cd454b72b44bc",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "db75bd186b5e5a16c1e5c0f414b679bcc47dc9f0422c45c2eeda0956f03a28bf",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:57:46Z",
-  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "utc": "2026-12-05T04:57:55Z",
+  "checkout": "b762d50a570f0900f6e54374b91b506a51be9c2a",
   "command": "./run.sh --diagnose c2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p07-packet-arrays",
+  "reference_source": "../ref",
   "submitted": {
     "compiler/carries_c2_p07-packet-arrays.go": "fc87a3d95849f498371583da1028a140a4fc3bc8799659e4d3fac4b3e4575979",
     "internal/codegen/c2/runtime/slot_p07-packet-arrays.h": "989c41d39ee6fbcbfc805821b788792cd5e40b90c072fb0fccaa1e8697237eac",
@@ -22,72 +22,73 @@
     "internal/codegen/c2/slot_p07-packet-arrays_test.go": "b811de69dc349fda1379fabd75c23b72ddca5fa5a50d046e008e9d96cccbebba"
   },
   "control": "exit0",
+  "transform": "exit0",
   "edited_file": "internal/codegen/c2/runtime/slot_p07-packet-arrays.h",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 20 more printed no record",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 61 more printed no record",
   "bar_asks": "hold (missing-output)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 14.7,
+  "seconds": 45.4,
   "verdict": {
     "card": "c2/packet-arrays",
     "slot": "p07-packet-arrays",
-    "revision": 1,
+    "revision": 2,
     "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
     "gate_exit": 0,
     "gate": "pass",
     "referee": "hold",
-    "cases": 21,
+    "cases": 62,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 20 more printed no record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "cause": "referee: missing-output: case-0000 and 61 more printed no record",
+    "panel": "db75bd186b5e5a16c1e5c0f414b679bcc47dc9f0422c45c2eeda0956f03a28bf"
   },
   "referee_cases": {
     "cases": [
       {
         "case": "case-0000",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0001",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0002",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0003",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0004",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0005",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0006",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       },
       {
         "case": "case-0007",
         "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
+        "detail": "hold: missing-output"
       }
     ],
-    "named_cases": 21,
+    "named_cases": 62,
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_C2_P07PacketArrays\n=== PAUSE TestSlot_C2_P07PacketArrays\n=== RUN   TestSlot_C2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_C2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_C2_P07PacketArrays\n=== CONT  TestSlot_C2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_C2_P07PacketArraysNegativeControl (0.16s)\n--- PASS: TestSlot_C2_P07PacketArrays (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.160s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 20 more printed no record\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\ncase-0012: exit=90 missing-output: the driver exited 0 with no record\ncase-0013: exit=90 missing-output: the driver exited 0 with no record\ncase-0014: exit=90 missing-output: the driver exited 0 with no record\ncase-0015: exit=90 missing-output: the driver exited 0 with no record\ncase-0016: exit=90 missing-output: the driver exited 0 with no record\ncase-0017: exit=90 missing-output: the driver exited 0 with no record\ncase-0018: exit=90 missing-output: the driver exited 0 with no record\ncase-0019: exit=90 missing-output: the driver exited 0 with no record\ncase-0020: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"c2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 21, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 20 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P07PacketArrays\n=== PAUSE TestSlot_C2_P07PacketArrays\n=== RUN   TestSlot_C2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_C2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_C2_P07PacketArrays\n=== CONT  TestSlot_C2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_C2_P07PacketArraysNegativeControl (0.19s)\n--- PASS: TestSlot_C2_P07PacketArrays (0.19s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.196s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 61 more printed no record\ndiagnose: 62 scored cases (the ledger has 62 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 hold: missing-output\ncase-0001: exit=90 hold: missing-output\ncase-0002: exit=90 hold: missing-output\ncase-0003: exit=90 hold: missing-output\ncase-0004: exit=90 hold: missing-output\ncase-0005: exit=90 hold: missing-output\ncase-0006: exit=90 hold: missing-output\ncase-0007: exit=90 hold: missing-output\ncase-0008: exit=90 hold: missing-output\ncase-0009: exit=90 hold: missing-output\ncase-0010: exit=90 hold: missing-output\ncase-0011: exit=90 hold: missing-output\ncase-0012: exit=90 hold: missing-output\ncase-0013: exit=90 hold: missing-output\ncase-0014: exit=90 hold: missing-output\ncase-0015: exit=90 hold: missing-output\ncase-0016: exit=90 hold: missing-output\ncase-0017: exit=90 hold: missing-output\ncase-0018: exit=90 hold: missing-output\ncase-0019: exit=90 hold: missing-output\ncase-0020: exit=90 hold: missing-output\ncase-0021: exit=90 hold: missing-output\ncase-0022: exit=90 hold: missing-output\ncase-0023: exit=90 hold: missing-output\ncase-0024: exit=90 hold: missing-output\ncase-0025: exit=90 hold: missing-output\ncase-0026: exit=90 hold: missing-output\ncase-0027: exit=90 hold: missing-output\ncase-0028: exit=90 hold: missing-output\ncase-0029: exit=90 hold: missing-output\ncase-0030: exit=90 hold: missing-output\ncase-0031: exit=90 hold: missing-output\ncase-0032: exit=90 hold: missing-output\ncase-0033: exit=90 hold: missing-output\ncase-0034: exit=90 hold: missing-output\ncase-0035: exit=90 hold: missing-output\ncase-0036: exit=90 hold: missing-output\ncase-0037: exit=90 hold: missing-output\ncase-0038: exit=90 hold: missing-output\ncase-0039: exit=90 hold: missing-output\ncase-0040: exit=90 hold: missing-output\ncase-0041: exit=90 hold: missing-output\ncase-0042: exit=90 hold: missing-output\ncase-0043: exit=90 hold: missing-output\ncase-0044: exit=90 hold: missing-output\ncase-0045: exit=90 hold: missing-output\ncase-0046: exit=90 hold: missing-output\ncase-0047: exit=90 hold: missing-output\ncase-0048: exit=90 hold: missing-output\ncase-0049: exit=90 hold: missing-output\ncase-0050: exit=90 hold: missing-output\ncase-0051: exit=90 hold: missing-output\ncase-0052: exit=90 hold: missing-output\ncase-0053: exit=90 hold: missing-output\ncase-0054: exit=90 hold: missing-output\ncase-0055: exit=90 hold: missing-output\ncase-0056: exit=90 hold: missing-output\ncase-0057: exit=90 hold: missing-output\ncase-0058: exit=90 hold: missing-output\ncase-0059: exit=90 hold: missing-output\ncase-0060: exit=90 hold: missing-output\ncase-0061: exit=90 hold: missing-output\n{\"card\": \"c2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 62, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 61 more printed no record\", \"panel\": \"db75bd186b5e5a16c1e5c0f414b679bcc47dc9f0422c45c2eeda0956f03a28bf\"}\n",
   "stderr_tail": ""
 }

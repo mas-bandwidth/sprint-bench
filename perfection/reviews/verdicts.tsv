@@ -275,6 +275,13 @@ johnny	zig/strings-and-bytes	pass	f39b00cfd8da8d5589859597bcd5af31d6bd11cce40a00
 johnny	zig/table-fixed-and-counted-arrays	pass	c723a69724aa3c653e5148825e1cf026a5141cfb5cb405144c0f9fc7aa1eb405		johnny/unscored-78@e021d370:reviews/johnny-zig.tsv	
 johnny	zig/table-scalars	pass	fcf7321a2caf8bf582efa3915e9d67dbcccbde3739f83a24615f340ad8887310		johnny/unscored-78@e021d370:reviews/johnny-zig.tsv	
 johnny	zig/table-unbounded-lists	fix	2161bdbbce1e1774fd2b1fbd9834624b0b3b35206533626055f1e7f514604fbb		johnny/unscored-78@e021d370:reviews/johnny-zig.tsv	F: table-unbounded-lists.md requires a declared count limit and a limit-plus-one refusal, but SPEC-TABLES 2.9 and 3 give an unbounded list no count bound; an unfittable count is wire_damaged and an in
+johnny	goose2/floats-and-compressed-floats	pass			johnny/unscored-78@e021d370:reviews/rereview-goose.tsv (no brief digest in the table: unbound, not counted)	
+johnny	java2/table-scalars	pass			johnny/unscored-78@e021d370:reviews/rereview-java.tsv (no brief digest in the table: unbound, not counted)	
+johnny	kotlin/table-strings-and-bytes	pass			johnny/unscored-78@e021d370:reviews/rereview-kotlin.tsv (no brief digest in the table: unbound, not counted)	
+johnny	lua2/table-scalars	pass			johnny/unscored-78@e021d370:reviews/rereview-lua.tsv (no brief digest in the table: unbound, not counted)	
+johnny	moo2/table-scalars	pass			johnny/unscored-78@e021d370:reviews/rereview-moo.tsv (no brief digest in the table: unbound, not counted)	
+johnny	rust2/packet-arrays	pass			johnny/unscored-78@e021d370:reviews/rereview-rust.tsv (no brief digest in the table: unbound, not counted)	
+johnny	scala/table-scalars	pass			johnny/unscored-78@e021d370:reviews/rereview-scala-t01.tsv (no brief digest in the table: unbound, not counted)	
 rowan	c2/128-bit-integers-and-fixed-point	pass	69cce5da6bd89857c405572889a5f4d2025fb5a65f5bfe0987c231911ebc06a2	9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d	perfection/reviews/rowan/c2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]	
 rowan	c2/constants-enums-and-flags	pass	75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0	1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3	perfection/reviews/rowan/c2__constants-enums-and-flags.json [first-pass review, superseded standard]	
 rowan	go2/128-bit-integers-and-fixed-point	pass	9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506	9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d	perfection/reviews/rowan/go2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]	

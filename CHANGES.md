@@ -14,6 +14,15 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## C11 table scalars revision 5
+
+Revision 4 checked the trailer length before recognizing the form byte for short
+inputs. SPEC-TABLES §3 requires recognition as soon as one byte is present. The
+brief, native reference and private grader now cover this order for both short
+and long inputs. All revision 4 results are void. Its development receipts stay
+attached to revision 4. The separate correction to writer range refusals remains
+part of revision 5.
+
 ## C11 table scalars revision 4
 
 Revision 3 used the reader’s range refusal for the writer. At the pinned schema

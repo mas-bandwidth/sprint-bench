@@ -1,7 +1,7 @@
 ---
 language: c2
-revision: 4
-cases_sha256: fbf7ba3822ee14fb7d2b5d797b97b5be96fdbcdb3f03d479f2ace0e1b5fa5776
+revision: 5
+cases_sha256: 5c57c5f7b07b2c62f16d43823e62b23dfac878d57b81ce4b106df7196b80bf28
 feature: table scalars
 slot: t01-table-scalars
 base: c8552ba62114ae951e3d9f789f5c688995c6f3bc
@@ -45,6 +45,8 @@ Keep the four named field tokens in this order. Gamma's token is exact signed de
 Follow `docs/SPEC-TABLES.md` §§3–5, 16 and 22. The file begins with byte 01. Write each nondefault field in declaration order as a one-based ID reference (canonical unsigned LEB128), one kind byte and its little-endian storage-width value. Alpha, beta, gamma and delta use kinds 3, 4, 5 and 7 respectively. Signed fields use two's complement. A single zero reference terminates the root body. Write the distinct used field IDs as 8-byte little-endian entries in first-use order, then the number of entries as one 8-byte little-endian integer. Field IDs use FNV-1a-64 over the field name (exact unsigned multiplication modulo 2^64). Eliding a field also elides its ID if unused elsewhere. At read time resolve each reference through the file's own trailer, prefill all defaults, and validate structural bounds before indexing, allocating or placing values. A missing terminator, damaged trailer, repeated field reference, unused/duplicate ID, truncated payload or noncanonical reference gives `refuse wire_damaged`. Follow §4's range checks without clamping.
 
 The default call `encode Pilot alpha=-7 beta=12345 gamma=0 delta=400` returns `ok 80 01000000000000000000`. A nondefault public example is `encode Pilot alpha=-7 beta=-81234 gamma=4100000003 delta=400`, which returns `ok 336 010104aec2feff0205030961f40000000000a72046959b6127766aa96b1fbd7691220200000000000000`. Check both directions, then exercise each field alone, signed extrema permitted by the schema and values distinct from the public examples. The BASE's `internal/tablewire` and `internal/tabletext` can supply an independent Go test oracle. For NegativeControl, copy a complete nondefault packet into a temporary file and remove the last trailer byte. Require `refuse wire_damaged` and verify that the intact packet still decodes to its original values. Independently duplicate an ID or change a reference beyond the trailer's count while preserving the frame length.
+
+On decode, inspect the form byte before reading the body or trailer (§3). An empty image gives `refuse wire_damaged`. For a nonempty image, form byte 2 gives `refuse message_form_as_file` and any byte other than 1 or 2 gives `refuse newer_form`, regardless of image length. Form 1 still needs a complete body and trailer.
 
 This exercise uses one fixed schema revision. Both sides know the four field identities, their declared wire kinds, and their declared ranges. Files from another revision that introduce unknown field identities or use an older or newer storage kind are outside the grading contract. The cited specification supplies the wire format and range rules for the four declared kinds. No schema migration, type widening, unknown-field skipping, or cross-revision conversion is required.
 

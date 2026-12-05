@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import tempfile
 from pathlib import Path
 
@@ -101,6 +102,18 @@ def project(card, name, raw, archive_digest, names):
             ids.append(case_id)
     public["case_ids"] = ids
     return public
+
+
+def read_regular(path: Path) -> bytes:
+    """Read one regular file through a single descriptor, without following a final symlink."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError("receipt source is not a regular file")
+        with os.fdopen(fd, "rb", closefd=False) as stream:
+            return stream.read()
+    finally:
+        os.close(fd)
 
 
 def atomic_json(path: Path, data: bytes):

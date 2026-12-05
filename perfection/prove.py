@@ -12,6 +12,8 @@ Every receipt is the verdict of this repository's own scorer entry point,
 solution directory and reads the last line of the scorer's stdout. It never
 imports the scorer's judging code or edits scoring/ (it reads the
 case list digest through scoring/tools/hook_cases.py). Raw scorer diagnostics and mutation details are archived by digest outside the checkout.
+The --check-public output pairs each approved file with the SHA-256 of its bytes.
+Verify that digest against the immutable blob selected for publication.
 The public receipt records the card and scorer pins, reference and archive digests,
 validated result categories, and scheduled case IDs. Reruns verify the archive digest
 before replaying mutations.
@@ -258,39 +260,39 @@ class Prover:
                 "case_list_sha256": card["case_list_sha256"],
                 "scoring_sha256": card["scoring_sha256"], "reference_sha256": ref_digest}
 
-    def existing(self, card: dict, name: str, ref_digest: str) -> dict | None:
-        p = self.path(card, name)
-        if not p.is_file():
+    def verified_receipt(self, card: dict, name: str) -> tuple[dict, str] | None:
+        """Return the private original and the SHA-256 of the exact public bytes verified."""
+        if name not in COLUMNS + FAMILY_COLUMNS:
             return None
         try:
-            public = json.loads(p.read_bytes())
+            candidate = receipt_io.read_regular(self.path(card, name))
+            public = json.loads(candidate)
             if not isinstance(public, dict):
                 return None
             archive = public.get("raw_sha256")
             if not receipt_io.text_matches(receipt_io.SHA256, archive):
                 return None
-            data = (self.private_out / (archive + ".json")).read_bytes()
+            data = receipt_io.read_regular(self.private_out / (archive + ".json"))
             if receipt_io.digest(data) != archive:
                 return None
             raw = json.loads(data)
-            if not all(raw.get(k) == v for k, v in self.key(card, ref_digest).items()):
-                return None
             projected = receipt_io.project(card, name, raw, archive, COLUMNS + FAMILY_COLUMNS)
-            if json.dumps(projected, sort_keys=True) != json.dumps(public, sort_keys=True):
+            if candidate != receipt_io.encode(projected):
                 return None
-            return raw
+            return raw, receipt_io.digest(candidate)
         except (OSError, AttributeError, KeyError, TypeError, ValueError):
             return None
 
-    def check_public(self, card: dict, name: str) -> bool:
-        """Require an exact projection of the archived original on this card and scorer."""
-        if name not in COLUMNS + FAMILY_COLUMNS:
-            return False
-        try:
-            public = json.loads(self.path(card, name).read_bytes())
-        except (OSError, ValueError):
-            return False
-        return isinstance(public, dict) and self.existing(card, name, public.get("reference_sha256")) is not None
+    def existing(self, card: dict, name: str, ref_digest: str) -> dict | None:
+        verified = self.verified_receipt(card, name)
+        if verified and verified[0]["reference_sha256"] == ref_digest:
+            return verified[0]
+        return None
+
+    def check_public(self, card: dict, name: str) -> str | None:
+        """Return the SHA-256 that the publisher must match when selecting the public blob."""
+        verified = self.verified_receipt(card, name)
+        return verified[1] if verified else None
 
     def write(self, card: dict, name: str, receipt: dict) -> dict:
         data = receipt_io.encode(receipt)
@@ -848,11 +850,14 @@ def main(argv=None) -> int:
         if not a.card:
             ap.error("--check-public requires --card")
         card = load_card(ROOT, a.card)
+        approved = []
         for name in a.check_public:
-            if not prover.check_public(card, name):
-                print(f"{card['card']} {name}: rejected")
+            digest = prover.check_public(card, name)
+            if digest is None:
+                print(f"{card['card']} {name}: rejected", file=sys.stderr)
                 return 1
-        print(f"{card['card']}: {len(a.check_public)} public receipts verified")
+            approved.append(f"{digest}  {card['card']}/{name}.json")
+        print("\n".join(approved))
         return 0
     if a.summary:
         (a.out / "SUMMARY.md").write_text(summary(a.out), encoding="utf-8")

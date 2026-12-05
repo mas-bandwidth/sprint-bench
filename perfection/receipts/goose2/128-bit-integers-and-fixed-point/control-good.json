@@ -6,15 +6,16 @@
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
   "brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
   "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:01:29Z",
-  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "utc": "2026-12-05T04:41:42Z",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
   "command": "./run.sh --diagnose goose2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p05-int128-fixed",
+  "reference_source": "/home/nova/perfect-100/keep/agent-dsflash/goose2_p05-int128-fixed",
   "submitted": {
     "compiler/carries_goose2_p05-int128-fixed.go": "208217be232dd9e35f920fc0a00642e54df81024f0050daee053bc7e83bf5068",
     "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose": "3e019a405b9f7bcf5a86c22116621c430bdc3898e5ef88d97f50110575fcc076",
@@ -25,7 +26,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 18.5,
+  "seconds": 87.6,
   "verdict": {
     "card": "goose2/128-bit-integers-and-fixed-point",
     "slot": "p05-int128-fixed",
@@ -37,7 +38,7 @@
     "cases": 31,
     "verdict": "pass",
     "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
   },
   "referee_cases": {
     "cases": [],
@@ -45,7 +46,7 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Goose2_P05Int128Fixed\n=== PAUSE TestSlot_Goose2_P05Int128Fixed\n=== RUN   TestSlot_Goose2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Goose2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Goose2_P05Int128Fixed\n=== CONT  TestSlot_Goose2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Goose2_P05Int128FixedNegativeControl (0.02s)\n--- PASS: TestSlot_Goose2_P05Int128Fixed (0.08s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.085s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Goose2_P05Int128Fixed\n=== PAUSE TestSlot_Goose2_P05Int128Fixed\n=== RUN   TestSlot_Goose2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Goose2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Goose2_P05Int128Fixed\n=== CONT  TestSlot_Goose2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Goose2_P05Int128FixedNegativeControl (1.76s)\n--- PASS: TestSlot_Goose2_P05Int128Fixed (2.09s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t2.115s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
   "stderr_tail": "",
   "same_run_as": "reference-green"
 }

@@ -1,0 +1,80 @@
+{
+ "card": "scala/strings-and-bytes",
+ "revision": 1,
+ "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+ "brief_sha256": "06c1557037690ad4ac25f542c6040c084bab9a87f064d521fec71910dfb3cd4d",
+ "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "3362221de8c969d5432c18557cb67115728b12f7390ebee5630ab84788755423",
+ "scored_rank": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": false,
+   "reference_sha256": "",
+   "base_kind": ""
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "open",
+   "solves": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "pass",
+   "defects": [],
+   "evidence": [
+    "perfection/reviews/verdicts.tsv",
+    "perfection/reviews/held.tsv"
+   ]
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

@@ -444,5 +444,59 @@ class ReceiptIdentityTest(unittest.TestCase):
             self.assertFalse(prove.fresh(receipt, "3" * 64, dict(row, **{field: other})), field)
             self.assertFalse(prove.fresh({k: v for k, v in receipt.items() if k != field}, "3" * 64, row), field)
 
+
+class PerfectionCheckTest(unittest.TestCase):
+    """check.py: a record is derived from evidence; a pass without evidence, or a record of
+    another revision, is refused."""
+
+    def setUp(self):
+        import check
+        self.check = check
+        self.ev = check.load_evidence()
+        self.card = "c2/ranged-integers"
+
+    def test_a_derived_record_has_no_problems(self):
+        record = self.check.derive(self.ev, self.card)
+        self.assertEqual(self.check.problems(record, self.ev), [])
+        for key in self.check.IDENTITY:
+            self.assertIn(key, record)
+
+    def test_a_pass_with_no_evidence_is_refused(self):
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["proved"] = {"status": "pass", "evidence": {}, "missing": []}
+        self.assertTrue(any("proved says pass without a receipt" in p for p in self.check.problems(record, self.ev)))
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["proved"] = {"status": "pass", "evidence": {"base-red": "perfection/receipts/nowhere.json"}, "missing": []}
+        self.assertTrue(any("not in the tree" in p for p in self.check.problems(record, self.ev)))
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["completable"] = {"status": "pass", "solves": [], "wrong_answers": [], "suspect": False}
+        self.assertTrue(any("completable says pass without" in p for p in self.check.problems(record, self.ev)))
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["independent_review"]["status"] = "pass"
+        record["bar"]["independent_review"]["reviewers"]["stella"] = {"verdict": "pass", "source": "", "bound_brief_sha256": ""}
+        self.assertTrue(any("without a bound, sourced pass from stella" in p for p in self.check.problems(record, self.ev)))
+
+    def test_a_record_of_another_revision_counts_for_nothing(self):
+        for key, other in (("revision", 99), ("base", "0" * 40), ("brief_sha256", "0" * 64), ("cases_sha256", "0" * 64),
+                           ("pinned_cases_sha256", "0" * 64), ("scoring_sha256", "0" * 64)):
+            record = self.check.derive(self.ev, self.card)
+            record[key] = other
+            found = self.check.problems(record, self.ev)
+            self.assertTrue(any("stale" in p and key in p for p in found), key)
+
+    def test_a_hand_set_approval_is_caught(self):
+        record = self.check.derive(self.ev, self.card)
+        record["approved"] = record["perfected"] = True
+        self.assertTrue(any("not what the evidence gives" in p for p in self.check.problems(record, self.ev)))
+
+    def test_a_verdict_on_other_bytes_is_not_counted(self):
+        ev = dict(self.ev, verdicts=[{"reviewer": w, "card": self.card, "verdict": "pass", "bound_brief_sha256": "0" * 64,
+                                     "bound_cases_sha256": "", "source": "x"} for w in self.check.REQUIRED_REVIEWERS])
+        record = self.check.derive(ev, self.card)
+        self.assertEqual(record["bar"]["independent_review"]["status"], "open")
+        self.assertFalse(record["approved"])
+        ev["verdicts"] = [dict(v, bound_brief_sha256=record["brief_sha256"]) for v in ev["verdicts"]]
+        self.assertEqual(self.check.derive(ev, self.card)["bar"]["independent_review"]["status"], "pass")
+
 if __name__ == "__main__":
     unittest.main()

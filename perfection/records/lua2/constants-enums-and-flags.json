@@ -1,0 +1,91 @@
+{
+ "card": "lua2/constants-enums-and-flags",
+ "revision": 1,
+ "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+ "brief_sha256": "e2e9e951e0b156c38d1d1a97eaf0e303340680ffd652dcf2fabb41cd7c56a648",
+ "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "e2e9e951e0b156c38d1d1a97eaf0e303340680ffd652dcf2fabb41cd7c56a648",
+ "scored_rank": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": ""
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:82"
+    },
+    {
+     "model": "deepseek-flash",
+     "harness": "bench-harness v1 (one completion, no tools)",
+     "evidence": "perfection/runs/stock-dsflash.tsv:181"
+    }
+   ],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "pass",
+   "defects": [],
+   "evidence": [
+    "perfection/reviews/verdicts.tsv",
+    "perfection/reviews/held.tsv"
+   ]
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

@@ -1,0 +1,38 @@
+{
+  "receipt": "reference-green",
+  "card": "scala/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+  "brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "hulk",
+  "utc": "2026-12-05T04:54:33Z",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
+  "command": "./run.sh --diagnose scala/integer-bits <solution>",
+  "reference_source": "canonical reference written from the brief and BASE",
+  "submitted": {
+    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "05ee5f50995b2c2ede01c72dcf66983bf5af7f052a36bbaf985ed3042aeac670",
+    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
+    "internal/codegen/scala/slot_P02IntBits_test.go": "e16025114fee84b49f0f31d221eb9d8778b893ffadce8171ff1294411bb2a006"
+  },
+  "expect": "verdict pass",
+  "meets_bar": false,
+  "paths_missing_from_tree": [],
+  "exit": -15,
+  "seconds": 70.0,
+  "verdict": null,
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "",
+  "stderr_tail": ""
+}

@@ -1,0 +1,89 @@
+{
+ "card": "csharp2/128-bit-integers-and-fixed-point",
+ "revision": 2,
+ "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+ "brief_sha256": "8b9a73103903cf94a64063509312465dc0c089e6068d6dc22530dcc73f4c175e",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "8b9a73103903cf94a64063509312465dc0c089e6068d6dc22530dcc73f4c175e",
+ "scored_rank": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": ""
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:125"
+    }
+   ],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "scorer",
+     "state": "open",
+     "note": "csharp2 grades are held out of every proof on pin 6cd5d4b4: .NET first-use race in the candidate wall; proofs wait for the next pin"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

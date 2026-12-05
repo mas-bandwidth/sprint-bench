@@ -6,13 +6,13 @@
   "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
   "brief_sha256": "77442ab5f4da4b7c1d836581d50a70294fbbcbb62ab54cc2ab147356050694e2",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "470c6948fa9bc3dc2ba69788f1cbe3cccaf0ac2f776cb4f0df816baf9344e906",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:06:07Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T04:36:56Z",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
   "command": "./run.sh --diagnose go2/integer-bits <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p02-int-bits",
   "submitted": {
@@ -55,7 +55,7 @@
       "red_kind": "case-exit",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P02IntBits",
-      "seconds": 11.8
+      "seconds": 26.8
     },
     {
       "file": "internal/codegen/go2/runtime/slot_p02-int-bits.go",
@@ -67,13 +67,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Go2_P02IntBits",
-      "seconds": 10.8
+      "seconds": 26.6
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 10.8,
+  "seconds": 26.6,
   "verdict": {
     "card": "go2/integer-bits",
     "slot": "p02-int-bits",
@@ -85,7 +85,7 @@
     "cases": 6,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Go2_P02IntBits",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
   },
   "referee_cases": {
     "cases": [
@@ -99,7 +99,7 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Go2_P02IntBits\n=== PAUSE TestSlot_Go2_P02IntBits\n=== RUN   TestSlot_Go2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Go2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Go2_P02IntBits\n=== CONT  TestSlot_Go2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Go2_P02IntBitsNegativeControl (0.22s)\n=== NAME  TestSlot_Go2_P02IntBits\n    slot_p02-int-bits_test.go:408: standalone runtime go test failed: exit status 1\n        --- FAIL: TestDecodeProbebits (0.00s)\n            trial_test.go:13: decode refused: nonzero_padding\n        --- FAIL: TestDecodeBench (0.00s)\n            trial_test.go:44: decode refused: nonzero_padding\n        --- FAIL: TestDecodeRefusals (0.00s)\n            trial_test.go:89: padding reason = \"\", want nonzero_padding\n        FAIL\n        FAIL\ttrial\t0.003s\n        FAIL\n--- FAIL: TestSlot_Go2_P02IntBits (0.41s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.413s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"go2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P02IntBits\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Go2_P02IntBits\n=== PAUSE TestSlot_Go2_P02IntBits\n=== RUN   TestSlot_Go2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Go2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Go2_P02IntBits\n=== CONT  TestSlot_Go2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Go2_P02IntBitsNegativeControl (0.50s)\n=== NAME  TestSlot_Go2_P02IntBits\n    slot_p02-int-bits_test.go:408: standalone runtime go test failed: exit status 1\n        --- FAIL: TestDecodeProbebits (0.00s)\n            trial_test.go:13: decode refused: nonzero_padding\n        --- FAIL: TestDecodeBench (0.00s)\n            trial_test.go:44: decode refused: nonzero_padding\n        --- FAIL: TestDecodeRefusals (0.00s)\n            trial_test.go:89: padding reason = \"\", want nonzero_padding\n        FAIL\n        FAIL\ttrial\t0.006s\n        FAIL\n--- FAIL: TestSlot_Go2_P02IntBits (0.99s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.999s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: mismatch\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"go2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P02IntBits\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
   "stderr_tail": "",
   "same_run_as": "mutant-red"
 }

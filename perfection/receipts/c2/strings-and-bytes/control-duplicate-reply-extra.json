@@ -6,13 +6,14 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "f3a522305ecc650cb6e7f2007bf6e3e8d0c271f743a13a8b10090e4eeaf05cbd",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
   "reference_sha256": "ce81470c5441fe9ad91ed61c29659cb77c2a482b8575c55b28d2ffbf0a419b21",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:55:11Z",
-  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "utc": "2026-12-05T04:44:22Z",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
   "command": "./run.sh --diagnose c2/strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p06-strings-bytes",
   "submitted": {
@@ -22,12 +23,13 @@
     "internal/codegen/c2/slot_p06-strings-bytes_test.go": "afc4e34d5efddaf049ce66f4c1226672cb5d092b36c36c7e93d9d798b0d78f31"
   },
   "control": "extra",
+  "transform": "extra",
   "edited_file": "internal/codegen/c2/runtime/slot_p06-strings-bytes.h",
   "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
   "bar_asks": "hold (duplicate-result) or fail",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 10.4,
+  "seconds": 45.1,
   "verdict": {
     "card": "c2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -39,7 +41,7 @@
     "cases": 19,
     "verdict": "fail",
     "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
   },
   "referee_cases": {
     "cases": [
@@ -88,6 +90,6 @@
     "build": null
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_C2_P06StringsBytes\n=== PAUSE TestSlot_C2_P06StringsBytes\n=== RUN   TestSlot_C2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_C2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_C2_P06StringsBytes\n=== CONT  TestSlot_C2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_C2_P06StringsBytesNegativeControl (0.05s)\n--- PASS: TestSlot_C2_P06StringsBytes (0.12s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.125s\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\n{\"card\": \"c2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P06StringsBytes\n=== PAUSE TestSlot_C2_P06StringsBytes\n=== RUN   TestSlot_C2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_C2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_C2_P06StringsBytes\n=== CONT  TestSlot_C2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_C2_P06StringsBytesNegativeControl (0.09s)\n--- PASS: TestSlot_C2_P06StringsBytes (0.18s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.185s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\n{\"card\": \"c2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
   "stderr_tail": ""
 }

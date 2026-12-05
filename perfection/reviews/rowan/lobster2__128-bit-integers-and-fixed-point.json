@@ -1,0 +1,72 @@
+{
+ "card": "lobster2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "2352271980962bc6fc40db3b3a1f33832c7fd48bd1549fb539c87d3fd1c6bddf",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The referee scores two uint128 write refusals (a negative value, a value of 2^128 or more) that the brief states only through the general status-5 row; the brief's itemised invalid_value list, and so the public gate, names only int128 and fixed. A solution can be gate-green and referee-red by wrapping or mis-parsing an out-of-domain uint128.",
+   "evidence": "ledger rows 7 (raw-unsigned-negative: encode uint128 -36893488147419103225 => invalid_value) and 8 (raw-129-bit-write: encode uint128 340282366920938463463374607431768211503 => invalid_value); card THE TASK: 'a write outside its domain refuses as `invalid_value` (an `int128` value below `MIN` or above `MAX`, a scaled fixed raw outside its raw bounds)'; card bullet 'A bare `uint128` is exactly 128 raw bits ... no offset' gives no domain.",
+   "suggested_fix": "Add to the uint128 bullet: 'its write domain is 0..2^128-1; a negative value or one of 2^128 or more refuses as `invalid_value`', and add 'a `uint128` value below 0 or above 2^128-1' to the test's invalid_value list."
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "minor",
+   "claim": "REPORT refers to a digest that neither the brief nor BASE provides.",
+   "evidence": "card REPORT: 'its negative control went red where the digest says'; `docs/briefs/SLOT-DIGESTS.md` (named at docs/PORT-LOBSTER2.md:7 and :259) is absent from BASE (ls-tree docs/briefs is empty).",
+   "suggested_fix": "Say 'its negative control went red as THE TASK describes'."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The negative-control sentence is garbled: its parenthesis mixes the worked example with the instruction, though the requirement (bump the first byte of an accepted fixed record whose offset is below the span; require refusal or a different value) is recoverable.",
+   "evidence": "card THE TASK: 'add one to its offset (the first byte, for the Q8.8 worked example giving offset one past a value the reader accepts \u2014 use a record whose offset is below the span)'.",
+   "suggested_fix": "Rewrite: 'add one to the packet's first byte (its offset becomes one higher); use a record whose offset is below the span, such as the Q8.8 worked example, and require the read to return a different value or refuse'."
+  }
+ ],
+ "unverified": [
+  "Lobster v2026.8 behaviour could not be run: that `lobster --pak` accepts a file of definitions only, that the driver's multiple assignment and `return from program` compile, and that negative tokens after `--` (e.g. -437, -9733) reach command_line_arguments() intact.",
+  "The card front matter carries no revision; 1 taken from docs/README.md ('absent means 1').",
+  "All 31 ledger rows were recomputed with an independent Python model of the brief's rules and agree; no refused row has two competing refusal causes. Not scored (not a defect, noted): int128 write below MIN, int128/fixed zero-bit packet with a trailing byte, any read with both an over-span offset and bad padding.",
+  "third_party/serialize.py/conformance/uint128.txt spells some expected values in hex ('expect value = 0x0123...'); the solver's corpus parser must accept that. The brief does not mention it; visible on reading the file.",
+  "Disclosure: while looking for the card's revision number a grep printed one line of review-src/VOID.tsv for this card (a past run: gate green, referee red, on out-of-domain uint128 writes). R1 was already drafted from the ledger rows 7-8 before that; its severity is my own reading (the status table does state the rule)."
+ ],
+ "inputs_read": [
+  "review-src: cards/lobster2/128-bit-integers-and-fixed-point.md",
+  "scoring/cases/p05-int128-fixed.jsonl",
+  "scoring/lobster2/driver_p05.lobster",
+  "scoring/tools/line_bridge.py",
+  "scoring/tools/trial_other.py",
+  "canaries.json (card line)",
+  "docs/README.md (revision lines)",
+  "BASE: internal/codegen/lobster2/slot_p05-int128-fixed.go",
+  "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster",
+  "internal/codegen/lobster2/slot_p05-int128-fixed_test.go",
+  "compiler/carries_lobster2_p05-int128-fixed.go",
+  "internal/codegen/lobster2/foundation_test.go",
+  "internal/codegen/lobster2/wire.lobster",
+  "internal/codegen/lobster2/lobster2.go (grep)",
+  "internal/codegen/lobster2/slots.go (grep)",
+  "docs/PORT-LOBSTER2.md (grep)",
+  "docs/SPEC.md 4.3, 4.6",
+  "docs/PACKET-WIRE-ALGORITHM.md 1.4, 3",
+  "third_party/serialize.py/conformance/int128.txt, uint128.txt, fixed.txt"
+ ]
+}

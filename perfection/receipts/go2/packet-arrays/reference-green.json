@@ -6,13 +6,13 @@
   "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
   "brief_sha256": "bc1ff43a76efc035cc48317a183b6df7f2f0a05d4f149a635086f5d21969cf9d",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "6f87ca07e2b71e8d429bdc3c956654f7127d255e5a7513d04b183f100795a930",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:07:39Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T04:36:23Z",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
   "command": "./run.sh --diagnose go2/packet-arrays <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p07-packet-arrays",
   "submitted": {
@@ -26,7 +26,7 @@
   "meets_bar": true,
   "paths_missing_from_tree": [],
   "exit": 0,
-  "seconds": 17.2,
+  "seconds": 45.0,
   "verdict": {
     "card": "go2/packet-arrays",
     "slot": "p07-packet-arrays",
@@ -38,7 +38,7 @@
     "cases": 21,
     "verdict": "pass",
     "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
   },
   "referee_cases": {
     "cases": [],
@@ -46,6 +46,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P07PacketArrays\n=== PAUSE TestSlot_Go2_P07PacketArrays\n=== RUN   TestSlot_Go2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Go2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Go2_P07PacketArrays\n=== CONT  TestSlot_Go2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Go2_P07PacketArraysNegativeControl (0.47s)\n--- PASS: TestSlot_Go2_P07PacketArrays (0.48s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.485s\nREFEREE_VERDICT=green\n{\"card\": \"go2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Go2_P07PacketArrays\n=== PAUSE TestSlot_Go2_P07PacketArrays\n=== RUN   TestSlot_Go2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Go2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Go2_P07PacketArrays\n=== CONT  TestSlot_Go2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Go2_P07PacketArrays (2.50s)\n--- PASS: TestSlot_Go2_P07PacketArraysNegativeControl (2.89s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t2.893s\nREFEREE_VERDICT=green\n{\"card\": \"go2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
   "stderr_tail": ""
 }

@@ -1,0 +1,87 @@
+{
+ "card": "goose2/constants-enums-and-flags",
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
+ "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+ "scored_rank": 20,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {
+    "base-red": "perfection/receipts/goose2/constants-enums-and-flags/base-red.json"
+   },
+   "missing": [
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "red"
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:39"
+    }
+   ],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "pass",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "pass",
+     "bound_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+     "source": "perfection/reviews/rowan/goose2__constants-enums-and-flags@served.json",
+     "blockers": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "pass",
+   "defects": [],
+   "evidence": [
+    "perfection/reviews/verdicts.tsv",
+    "perfection/reviews/held.tsv"
+   ]
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

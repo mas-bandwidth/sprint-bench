@@ -6,13 +6,13 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "04f9538f5ff6c709c4c4849acdb1ef5d8434ed4223fba6e703067caeff7d19c1",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "e5aafc6328eb894739242c8923a6a9cdcf8bf40cd89d9ceda2d79d38a53baa1f",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:05:12Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T04:36:47Z",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
   "command": "./run.sh --diagnose cpp2/strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p06-strings-bytes",
   "submitted": {
@@ -28,7 +28,7 @@
   "bar_asks": "hold (gate incomplete)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 12.8,
+  "seconds": 31.8,
   "verdict": {
     "card": "cpp2/strings-and-bytes",
     "slot": "p06-strings-bytes",
@@ -40,7 +40,7 @@
     "cases": 19,
     "verdict": "hold",
     "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_P06StringsBytesNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n--- PASS: TestSlot_Cpp2_P06StringsBytes (1.10s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.104s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P06StringsBytes\n=== PAUSE TestSlot_Cpp2_P06StringsBytes\n=== CONT  TestSlot_Cpp2_P06StringsBytes\n--- PASS: TestSlot_Cpp2_P06StringsBytes (2.36s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t2.410s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_P06StringsBytesNegativeControl\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
   "stderr_tail": ""
 }

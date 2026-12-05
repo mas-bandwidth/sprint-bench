@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""The perfection join: one record per card, derived from evidence, then checked.
+
+  python3 perfection/check.py build   # derive every record from the evidence in this tree, write them and PERFECTION.md
+  python3 perfection/check.py check   # exit 1 unless every stored record equals what the evidence gives now
+
+A record is never written by hand and never holds a bare yes. Each bar item's
+status is computed here from evidence files in this repository, and carries
+pointers to them:
+
+  proved            perfection/receipts/<language>/<feature>/{base-red,reference-green,mutant-red}.json,
+                    fresh for this card revision on this scorer, all from one reference
+  judge_isolation   the four control receipts (good, wrong, missing-silent, duplicate-reply-twice)
+  completable       a pass row in perfection/runs/*.tsv on this card's brief
+  independent_review  perfection/reviews/verdicts.tsv: one row per reviewer verdict, bound to brief digests
+  no_open_defect    no fix or drop verdict on the current revision and no row in perfection/reviews/held.tsv
+
+approved  = stella, johnny and rowan pass on the exact revision + proved.
+perfected = approved + judge_isolation + completable + no_open_defect.
+A record whose identity (BASE, revision, brief, ledger, pinned ledger digest,
+scorer) is not this tree's is stale and counts for nothing.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+import prove  # noqa: E402
+
+REQUIRED_REVIEWERS = ("stella", "johnny", "rowan")
+REVIEWERS = REQUIRED_REVIEWERS + ("emma",)
+PROOF = ("base-red", "reference-green", "mutant-red")
+CONTROLS = ("control-good", "control-wrong", "control-missing-silent", "control-duplicate-reply-twice")
+IDENTITY = ("revision", "base", "brief_sha256", "cases_sha256", "pinned_cases_sha256", "scoring_sha256")
+
+
+def tsv(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def load_evidence(root: Path = ROOT) -> dict:
+    scoring, rows = prove.current_digests(root)
+    here = root / "perfection"
+    served = {r["card"]: r for r in tsv(here / "reviews" / "served-briefs.tsv")}
+    runs = []
+    for path in sorted((here / "runs").glob("*.tsv")):
+        for n, r in enumerate(tsv(path), start=2):
+            runs.append(dict(r, _pointer=f"perfection/runs/{path.name}:{n}"))
+    return {"root": root, "scoring": scoring, "rows": rows, "served": served, "runs": runs,
+            "verdicts": tsv(here / "reviews" / "verdicts.tsv"), "held": tsv(here / "reviews" / "held.tsv"),
+            "ranks": {r["card"]: r["w24_rank"] for r in tsv(here / "reviews" / "scored.tsv")}}
+
+
+def receipts(ev: dict, card: str) -> dict:
+    lang, stem = card.split("/")
+    got = {}
+    for name in prove.BAR:
+        path = ev["root"] / "perfection" / "receipts" / lang / stem / (name + ".json")
+        r = None
+        if path.is_file():
+            try:
+                r = json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                r = None
+        if r is not None and not prove.fresh(r, ev["scoring"], ev["rows"][card]):
+            r = dict(r, stale=True)
+        got[name] = r
+    return got
+
+
+def pointer(card: str, name: str) -> str:
+    lang, stem = card.split("/")
+    return f"perfection/receipts/{lang}/{stem}/{name}.json"
+
+
+def derive(ev: dict, card: str) -> dict:
+    row = ev["rows"][card]
+    served = ev["served"].get(card, {})
+    identity = {"revision": row["revision"], "base": row["base"], "brief_sha256": row["brief_sha256"],
+                "cases_sha256": row["cases_sha256"], "pinned_cases_sha256": row["pinned_cases_sha256"],
+                "scoring_sha256": ev["scoring"]}
+    got = receipts(ev, card)
+    one = prove.same_reference(got)
+
+    def item(names):
+        met = {n: prove.meets(n, got[n]) for n in names}
+        evidence = {n: pointer(card, n) for n in names if met[n]}
+        missing = [n for n in names if not met[n]]
+        return met, evidence, missing
+
+    met, evidence, missing = item(PROOF)
+    proved = {"status": "pass" if not missing and one else "open", "evidence": evidence, "missing": missing,
+              "one_reference": one,
+              "reference_sha256": (got["reference-green"] or {}).get("reference_sha256", "") if met["reference-green"] else "",
+              "base_kind": (got["base-red"] or {}).get("base_kind", "") if met["base-red"] else ""}
+    met, evidence, missing = item(CONTROLS)
+    isolation = {"status": "pass" if not missing and one else "open", "evidence": evidence, "missing": missing}
+
+    briefs = {row["brief_sha256"], served.get("served_brief_sha256", "")} - {""}
+    mine = [r for r in ev["runs"] if r.get("card") == card and r.get("brief_sha256") in briefs]
+    solves = [{"model": r.get("model", ""), "harness": r.get("harness", ""), "evidence": r["_pointer"]}
+              for r in mine if r.get("verdict") == "pass"]
+    wrong = [r["_pointer"] for r in mine if r.get("verdict") == "fail" and "mismatch" in (r.get("cause") or "")]
+    completable = {"status": "pass" if solves else "open", "solves": solves[:6], "wrong_answers": wrong,
+                   "suspect": len(wrong) >= 2}
+
+    reviewers = {}
+    for who in REVIEWERS:
+        bound = [v for v in ev["verdicts"] if v.get("card") == card and v.get("reviewer") == who
+                 and v.get("bound_brief_sha256") in briefs
+                 and v.get("bound_cases_sha256", "") in ("", row["cases_sha256"], row["pinned_cases_sha256"])]
+        unbound = [v for v in ev["verdicts"] if v.get("card") == card and v.get("reviewer") == who and v not in bound]
+        if bound:
+            last = bound[-1]  # verdicts.tsv is in time order: the newest bound verdict stands
+            reviewers[who] = {"verdict": last["verdict"], "bound_brief_sha256": last["bound_brief_sha256"],
+                              "source": last.get("source", ""), "blockers": last.get("blockers", "")}
+        else:
+            reviewers[who] = {"verdict": "none", "bound_brief_sha256": "", "source": "",
+                              "note": f"{len(unbound)} verdict(s) on other bytes: not counted" if unbound else ""}
+    passed = [w for w in REQUIRED_REVIEWERS if reviewers[w]["verdict"] == "pass" and reviewers[w]["source"]]
+    review = {"status": "pass" if len(passed) == len(REQUIRED_REVIEWERS) else
+              ("fail" if any(reviewers[w]["verdict"] in ("fix", "drop") for w in REVIEWERS) else "open"),
+              "reviewers": reviewers}
+
+    defects = [{"source": f"{w} review", "state": "open", "note": reviewers[w].get("blockers", "") or reviewers[w]["verdict"]}
+               for w in REVIEWERS if reviewers[w]["verdict"] in ("fix", "drop")]
+    defects += [{"source": h.get("source", ""), "state": "open", "note": h.get("note", "")}
+                for h in ev["held"] if h.get("card") == card or (h.get("card", "").endswith("/*") and card.startswith(h["card"][:-1]))]
+    if completable["suspect"]:
+        defects.append({"source": "run history", "state": "suspect",
+                        "note": "two or more attempts finished with a wrong answer: check for a flaw"})
+    no_defect = {"status": "open" if defects else "pass", "defects": defects,
+                 "evidence": [] if defects else ["perfection/reviews/verdicts.tsv", "perfection/reviews/held.tsv"]}
+
+    approved = review["status"] == "pass" and proved["status"] == "pass"
+    perfected = approved and isolation["status"] == "pass" and completable["status"] == "pass" and no_defect["status"] == "pass"
+    rank = ev["ranks"].get(card, "")
+    return {"card": card, **identity, "served_brief_sha256": served.get("served_brief_sha256", ""),
+            "scored_rank": int(rank) if rank else None,
+            "bar": {"proved": proved, "judge_isolation": isolation, "completable": completable,
+                    "independent_review": review, "no_open_defect": no_defect},
+            "approved": approved, "perfected": perfected}
+
+
+def problems(record: dict, ev: dict) -> list[str]:
+    """Everything wrong with a stored record: stale identity, a pass without evidence, drift from the evidence."""
+    card = record.get("card", "?")
+    if card not in ev["rows"]:
+        return [f"{card}: no such card in this tree"]
+    out = []
+    fresh = derive(ev, card)
+    for key in IDENTITY:
+        if record.get(key) != fresh[key]:
+            out.append(f"{card}: stale: {key} is {record.get(key)!r}, this tree gives {fresh[key]!r}; the record counts for nothing")
+    bar = record.get("bar", {})
+    for name in ("proved", "judge_isolation"):
+        item = bar.get(name, {})
+        if item.get("status") == "pass" and (not item.get("evidence") or item.get("missing")):
+            out.append(f"{card}: {name} says pass without a receipt for every part")
+        for path in (item.get("evidence") or {}).values():
+            if not (ev["root"] / path).is_file():
+                out.append(f"{card}: {name} points at {path}, which is not in the tree")
+    if bar.get("completable", {}).get("status") == "pass" and not bar["completable"].get("solves"):
+        out.append(f"{card}: completable says pass without a recorded solve")
+    review = bar.get("independent_review", {})
+    if review.get("status") == "pass":
+        for who in REQUIRED_REVIEWERS:
+            r = review.get("reviewers", {}).get(who, {})
+            if r.get("verdict") != "pass" or not r.get("source") or not r.get("bound_brief_sha256"):
+                out.append(f"{card}: independent_review says pass without a bound, sourced pass from {who}")
+    if bar.get("no_open_defect", {}).get("status") == "pass" and bar["no_open_defect"].get("defects"):
+        out.append(f"{card}: no_open_defect says pass and lists a defect")
+    if not out and record != fresh:
+        differs = [k for k in fresh if record.get(k) != fresh[k]]
+        out.append(f"{card}: the stored record is not what the evidence gives now (differs in {', '.join(differs)}); run build")
+    return out
+
+
+def record_path(root: Path, card: str) -> Path:
+    lang, stem = card.split("/")
+    return root / "perfection" / "records" / lang / (stem + ".json")
+
+
+def page(records: list[dict]) -> str:
+    def mark(item):
+        return {"pass": "pass", "fail": "FAIL", "open": "open"}[item["status"]]
+    approved = [r for r in records if r["approved"]]
+    perfected = [r for r in records if r["perfected"]]
+    three = [r for r in records if r["bar"]["independent_review"]["status"] == "pass"]
+    lines = ["# Perfection", "",
+             "Written by `python3 perfection/check.py build` from the evidence in this repository; "
+             "`check` fails when a record and its evidence disagree. The bar is in `perfection/README.md`.", "",
+             f"- cards considered: {len(records)}",
+             f"- **perfected: {len(perfected)}**",
+             f"- **approved (three reviews on the exact revision + development proof): {len(approved)}**",
+             f"- three passing reviews, proof pending: {len([r for r in three if not r['approved']])}", "",
+             "| card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    order = sorted(records, key=lambda r: (not r["perfected"], not r["approved"],
+                                           r["bar"]["independent_review"]["status"] != "pass", r["card"]))
+    for r in order:
+        bar = r["bar"]
+        rv = bar["independent_review"]["reviewers"]
+        lines.append("| " + " | ".join([
+            r["card"], str(r["scored_rank"] or ""), str(r["revision"]), mark(bar["proved"]), mark(bar["judge_isolation"]),
+            mark(bar["completable"]) + (" (suspect)" if bar["completable"]["suspect"] else ""),
+            *(rv[w]["verdict"] for w in REVIEWERS), str(len(bar["no_open_defect"]["defects"]) or ""),
+            "yes" if r["approved"] else "", "yes" if r["perfected"] else ""]) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def build(root: Path = ROOT) -> list[dict]:
+    ev = load_evidence(root)
+    records = [derive(ev, card) for card in sorted(ev["rows"])]
+    for r in records:
+        path = record_path(root, r["card"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
+    (root / "perfection" / "PERFECTION.md").write_text(page(records), encoding="utf-8")
+    return records
+
+
+def check(root: Path = ROOT) -> list[str]:
+    ev = load_evidence(root)
+    out = []
+    for card in sorted(ev["rows"]):
+        path = record_path(root, card)
+        if not path.is_file():
+            out.append(f"{card}: no record")
+            continue
+        out += problems(json.loads(path.read_text(encoding="utf-8")), ev)
+    return out
+
+
+def main(argv: list[str]) -> int:
+    if argv == ["build"]:
+        records = build()
+        print(f"cards {len(records)}; approved {sum(r['approved'] for r in records)}; "
+              f"perfected {sum(r['perfected'] for r in records)}")
+        return 0
+    if argv == ["check"]:
+        found = check()
+        print("\n".join(found[:40]) or "every record matches its evidence")
+        return 1 if found else 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

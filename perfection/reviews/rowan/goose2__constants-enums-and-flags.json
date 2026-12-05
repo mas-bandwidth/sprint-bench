@@ -1,0 +1,85 @@
+{
+ "card": "goose2/constants-enums-and-flags",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
+ "cases_file": "scoring/cases/p01-const-enum-flags.jsonl",
+ "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief cites PACKET-WIRE-ALGORITHM.md \u00a72.4 (WRITE_SCALAR) for 'the constant, reserved, enum and flags rows' and \u00a73.3 for the read side, but the const and reserved rows are in \u00a72.2 WRITE_ITEM and \u00a73.1 READ_ITEM; only enum and flags are in \u00a72.4/\u00a73.3. The brief's own field table states the rules, so nothing is underivable.",
+   "evidence": "BASE docs/PACKET-WIRE-ALGORITHM.md:217-222 ('### 2.2 WRITE_ITEM' ... '| `const(V, N)` | `PUT_VALUE(w, V, N)` |', '| `reserved(N)` | ...'), :394-399 ('### 3.1 READ_ITEM'), :269-270 and :450-451 (enum, flags rows); card THE STANDARD first paragraph.",
+   "suggested_fix": "Cite '\u00a72.2 (WRITE_ITEM: const, reserved), \u00a72.4 (WRITE_SCALAR: enum, flags), \u00a73.1 (READ_ITEM), \u00a73.3 (READ_SCALAR)'."
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "minor",
+   "claim": "'Never hardcode a fixture's bytes or bit counts in the runtime or the test' sits against a task that requires the test to assert the literal packets 0500, 851f, 0400, 0d00, a500, 0520 and the bit count 13. There is no fixture file for this card; a literal-minded solver cannot satisfy both sentences.",
+   "evidence": "card THE STANDARD ('Never hardcode a fixture's bytes or bit counts in the runtime or the test.') vs THE TASK ('encode of state 0, mask 0 is the packet `0500` (13 bits) ... (`851f`)').",
+   "suggested_fix": "Reword to 'The runtime must compute every packet from its arguments; never special-case the packets named below', or delete the sentence."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The goose-check instruction describes the binary lookup as '`GOOSE`, else `goose` on PATH, else `$GOOSE`', which is circular; the helper at BASE falls back to two fixed SDK paths, and the helper itself (gooseBinary, callable from package goose2_test) is not named in the brief's helper list.",
+   "evidence": "card THE TASK first bullet; BASE internal/codegen/goose2/foundation_test.go gooseBinary: os.Getenv(\"GOOSE\"), exec.LookPath(\"goose\"), then '/home/nova/sdk/goose-v2026.2/goose', '/opt/nova/sdk/goose-v2026.2/goose'.",
+   "suggested_fix": "Say 'run `goose check` with `gooseBinary(t)` (foundation_test.go), the binary goose2run uses'."
+  },
+  {
+   "id": "R4",
+   "check": "other",
+   "severity": "minor",
+   "claim": "REPORT asks the solver to 'name the corpus oracles the test proved against', but this card proves against no corpus fixture: the packets are the hex literals in the brief and the slot has no testdata file.",
+   "evidence": "card REPORT last sentence; card THE TASK uses only literal hex; no p01/Sample fixture is cited anywhere in the brief.",
+   "suggested_fix": "Replace with 'list the packets the test asserted', or drop the clause."
+  },
+  {
+   "id": "R5",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Referee refusal coverage is one point per rule: the encode domain is probed only at state 5 and mask 34, the reserved field only at bit 4, the padding only at bit 15, and no accepted case uses state 3. A codec that refuses exactly state==5 or mask==34, or checks only one reserved or one padding bit, passes the referee (the public gate is solver-written, so it cannot be relied on to close this).",
+   "evidence": "scoring/cases/p01-const-enum-flags.jsonl rows 'out-of-enum' (state 5, mask 29), 'out-of-mask' (state 3, mask 34), 'reserved' (5519), 'padding' (4599); accepted rows are 2/25, 4/27, 0/21, 1/31 only.",
+   "suggested_fix": "Add rows: encode state 7, state 8, state 2^64-1, mask 32, mask 2^64-1 -> range; decode with reserved bit 3 set (4d19), padding bit 13 and bit 14 set (4539, 4559), ordinal 5 and 7 (a519, e519) -> wire; one accepted pair with state 3 (6519 <-> 3/25)."
+  }
+ ],
+ "unverified": [
+  "Could not run the scorer or goose: that `goose check` accepts a main-less file with no namespace line, and that the same file compiles when appended after `namespace goose2;` in Runtime(), is taken from goose_spec.md:3490-3493 (a file without a namespace line declares into the global namespace) and runtime_slots.go, not from a run.",
+  "The card has no revision field; revision 1 is assumed (the card file has two commits in review-src: 2a3f49b, bbe71d1).",
+  "That both tests fail at BASE on the public gate is read from the stub (t.Fatalf in both), not run; that the referee fails at BASE is inferred from the comment-only slot file lacking p01_encode/p01_decode."
+ ],
+ "inputs_read": [
+  "review-src/cards/goose2/constants-enums-and-flags.md",
+  "review-src/scoring/cases/p01-const-enum-flags.jsonl",
+  "review-src/scoring/goose2/driver_p01.goose",
+  "review-src/scoring/tools/line_bridge.py",
+  "review-src/scoring/tools/trial_other.py",
+  "review-src/scoring/tools/compare_cases.py (grep)",
+  "review-src/scoring/trial-driver.py (grep)",
+  "BASE:internal/codegen/goose2/slot_p01-const-enum-flags.go",
+  "BASE:internal/codegen/goose2/runtime/slot_p01-const-enum-flags.goose",
+  "BASE:internal/codegen/goose2/slot_p01-const-enum-flags_test.go",
+  "BASE:compiler/carries_goose2_p01-const-enum-flags.go",
+  "BASE:internal/codegen/goose2/foundation_test.go",
+  "BASE:internal/codegen/goose2/runtime_slots.go",
+  "BASE:internal/codegen/goose2/runtime.go (declarations)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md (\u00a72.2, \u00a72.4, \u00a73.1, \u00a73.3, headings)",
+  "BASE:docs/SPEC-CONFORMANCE.md (heading grep)",
+  "BASE:docs/lang/goose/goose_spec.md (imports, namespaces)",
+  "BASE:docs/lang/goose/packages.md"
+ ]
+}

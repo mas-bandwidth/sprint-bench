@@ -1,0 +1,83 @@
+{
+ "card": "kotlin/table-blobs",
+ "revision": 1,
+ "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+ "brief_sha256": "f03f70534c9c14847177783febd8bc08249852bfd881d626d7432e76f49c87e1",
+ "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "b19d06daff0cd19e4658a05da34743e86242ed14e29997b9a246eac65bc295bc",
+ "scored_rank": 15,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": false,
+   "reference_sha256": "",
+   "base_kind": ""
+  },
+  "judge_isolation": {
+   "status": "open",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ]
+  },
+  "completable": {
+   "status": "open",
+   "solves": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "b19d06daff0cd19e4658a05da34743e86242ed14e29997b9a246eac65bc295bc",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "rowan": {
+     "verdict": "fix",
+     "bound_brief_sha256": "b19d06daff0cd19e4658a05da34743e86242ed14e29997b9a246eac65bc295bc",
+     "source": "perfection/reviews/rowan/kotlin__table-blobs@served.json",
+     "blockers": "R1 (unambiguous)"
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (unambiguous)"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "approved": false,
+ "perfected": false
+}

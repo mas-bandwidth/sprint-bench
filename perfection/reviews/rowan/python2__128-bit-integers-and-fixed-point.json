@@ -1,0 +1,72 @@
+{
+ "card": "python2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief describes corpus records as `expect value = <decimal>` then `consumed <bits>`, but two records the solver's gate test must run spell the value in hex (one with a leading minus), and every accepted record carries a further `writer canonical` line the brief does not mention. A parser written from the brief's description fails on these until the solver reads the files; it is self-correcting inside the solver's own test, and no referee case depends on it.",
+   "evidence": "BASE third_party/serialize.py/conformance/int128.txt:80 `expect value = -0x0123456789ABCDEF`; uint128.txt:46 `expect value = 0x0123456789ABCDEFFEDCBA9876543210`; `writer canonical` after every `consumed` line; card PUBLIC VECTORS: \"then `expect value = <decimal>` with `consumed <bits>`\"",
+   "suggested_fix": "In PUBLIC VECTORS say: the value is a decimal or 0x-prefixed hex integer, optionally negative (two records use hex), and accepted records end with a `writer canonical` line to ignore."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The negative-control sentence is garbled: its parenthesis mixes the instruction (add one to the first byte) with a constraint (use a record whose offset is below the span) and an unfinished clause about the Q8.8 worked example. The intent is recoverable and the test is solver-written, so it cannot fail the referee.",
+   "evidence": "card REFUSALS AND NEGATIVE CONTROL: \"add one to its offset (the first byte, for the Q8.8 worked example giving offset one past a value the reader accepts \u2014 use a record whose offset is below the span)\"",
+   "suggested_fix": "Reword: \"take an accepted `fixed` record whose offset is below its span (the Q8.8 worked example `fixed-q8-8-worked-example`, bytes C0 60), add one to the first byte of an in-memory copy, and require the read to refuse or to return a value different from the record's\"."
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Referee coverage is good across all four layouts, both ops and all five refusal tokens, but a few stated behaviours have no scored row: `trailing_data` is scored only for uint128; the zero-bit (MIN == MAX) rule only for ufixed, not int128; an int128 write below MIN is not scored (only above MAX); and no row has both an out-of-span offset and nonzero padding/extra bytes, so the stated check order (field read, then END) is not scored.",
+   "evidence": "scoring/cases/p05-int128-fixed.jsonl: only `raw-complete-packet-end` expects trailing_data; zero-bit rows are `zero-bit-bound-read/-write/-other-write` (ufixed 16,16); int128 invalid_value row is `signed-above-max` only; value_out_of_range rows `respecified-q8-8-spare` (0112, 13 bits, padding zero) and `signed-spare-wide-offset` (128 bits, no padding)",
+   "suggested_fix": "Add rows: decode int128 MIN==MAX with empty bytes and with one byte (trailing_data); encode int128 at MIN-1; decode fixed with offset above span AND nonzero padding expecting value_out_of_range; decode fixed with a trailing byte."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (Linux only). Instead a 20-line reference codec written from the brief alone was run on macOS against all 31 ledger rows through the line_bridge token mapping (31/31 match) and against all 72 records of int128.txt, uint128.txt and fixed.txt at BASE as whole packets (72/72, decode and re-encode).",
+  "That both stub tests fail at BASE and that the python2 package builds under -tags schema_leg_python2 was read from the stubs (t.Fatalf in both), not executed.",
+  "That no BASE test outside PATHS asserts the slot hook still returns unimplemented or that a carry is registered: grep of internal/codegen/python2 (non-slot files) and compiler/ found none, but the full test suite was not run."
+ ],
+ "inputs_read": [
+  "review-src@8d59ea5:cards/python2/128-bit-integers-and-fixed-point.md",
+  "review-src:scoring/cases/p05-int128-fixed.jsonl",
+  "review-src:scoring/tools/line_bridge.py",
+  "review-src:scoring/tools/trial_other.py",
+  "review-src:scoring/tools/compare_cases.py (head)",
+  "review-src:scoring/python2/driver_tokens.py",
+  "review-src:scoring/python2/driver.py",
+  "review-src:docs/README.md (revision rule)",
+  "BASE:internal/codegen/python2/slot_p05-int128-fixed.go",
+  "BASE:internal/codegen/python2/runtime/slot_p05-int128-fixed.py",
+  "BASE:internal/codegen/python2/slot_p05-int128-fixed_test.go",
+  "BASE:compiler/carries_python2_p05-int128-fixed.go",
+  "BASE:internal/codegen/python2/foundation_test.go",
+  "BASE:internal/codegen/python2/slots.go",
+  "BASE:internal/codegen/python2/runtime_stubs_test.go",
+  "BASE:compiler/carries.go (grep)",
+  "BASE:docs/SPEC.md \u00a74.3 rows 1384-1387, \u00a74.6, \u00a75.1 (grep)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md \u00a71.4, \u00a72.1, \u00a73, \u00a76",
+  "BASE:third_party/serialize.py/conformance/int128.txt",
+  "BASE:third_party/serialize.py/conformance/uint128.txt",
+  "BASE:third_party/serialize.py/conformance/fixed.txt"
+ ]
+}

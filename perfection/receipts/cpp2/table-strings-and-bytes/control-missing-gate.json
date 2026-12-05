@@ -6,13 +6,13 @@
   "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
   "brief_sha256": "7c36a2d0a9e3eaef3036488678aef78fc984f81431b1a921a2070e6bfa1adadc",
   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
   "reference_sha256": "fc96c9e6478955adc701321f722d7b2cb897b7715508ded2a8575ae7ffe1ba86",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:05:17Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T04:35:02Z",
+  "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
   "command": "./run.sh --diagnose cpp2/table-strings-and-bytes <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_t04-table-strings-bytes",
   "submitted": {
@@ -28,7 +28,7 @@
   "bar_asks": "hold (gate incomplete)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 9.6,
+  "seconds": 18.8,
   "verdict": {
     "card": "cpp2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -40,7 +40,7 @@
     "cases": 5,
     "verdict": "hold",
     "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_T04TableStringsBytesNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +48,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_T04TableStringsBytes\n=== PAUSE TestSlot_Cpp2_T04TableStringsBytes\n=== CONT  TestSlot_Cpp2_T04TableStringsBytes\n--- PASS: TestSlot_Cpp2_T04TableStringsBytes (0.97s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.975s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Cpp2_T04TableStringsBytes\n=== PAUSE TestSlot_Cpp2_T04TableStringsBytes\n=== CONT  TestSlot_Cpp2_T04TableStringsBytes\n--- PASS: TestSlot_Cpp2_T04TableStringsBytes (1.43s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.443s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_T04TableStringsBytesNegativeControl\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
   "stderr_tail": ""
 }

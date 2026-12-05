@@ -1,0 +1,83 @@
+{
+ "card": "kotlin/table-pointer-lists",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+ "brief_sha256": "1bd51ce2a5d9b3e30db3ca30bfda44d33d8e20680167f9ea1810c0fa285649b5",
+ "cases_file": "scoring/cases/t09-table-pointer-lists.jsonl",
+ "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief lists testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin as a shared input for the refusal, but nothing at BASE says which unit/root it belongs to, and it is not a listdemo Album wire (its id table and its strings 'shared','one','leaf' are another unit's). A solver cannot tie it to the schema this card generates for without guessing; it must craft its own Album refusal instead.",
+   "evidence": "card body line 'Shared inputs: ... testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin'; BASE testdata/conformance/tables/MANIFEST.txt lines 42-43 map only list_shared and list_before_pointer to 'listdemo Album'; testdata/wire/tables/fuzz-vectors/ at BASE holds three .bin files and no INDEX.txt (cited by docs/SPEC-CONFORMANCE.md:145 and SPEC-TABLES.md:9838); git grep pointer_index_past_table at BASE finds no text mention; fixture id table entry 2 is 030c9a5fcc128f0a, Album.cover is 20ea4d408ea719aa.",
+   "suggested_fix": "Name the fixture's unit and root in the brief, or replace it with 'mutate a list slot or cover index of list_shared.bin above node_count+1 (SPEC-TABLES \u00a73.1) and assert wire_damaged', which is what ledger row 5 scores."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee has six rows over two values. It does score list traversal, shared identity inside a list, list-before-pointer numbering (row 2's encode differs byte-for-byte under a pointer-fields-first walk: photos 03 03 04 / cover 02 instead of 02 02 03 / cover 04) and an out-of-range list-slot index. It does not score a null list slot (the point of the BASE list_shared.bin fixture and of the Shared.schema comment), an empty list, a null cover, default elision / default materialisation (which the driver contract demands), or an out-of-range index in the scalar pointer field.",
+   "evidence": "scoring/cases/t09-table-pointer-lists.jsonl rows 1-6: every photos array has three non-null elements, every width/height is non-zero, cover is always non-null; row 5 changes only byte 7 (02 -> 0f, the second list slot); row 6 drops the last trailer byte. Brief: 'eliding non-optional fields equal to their \u00a722.2 elision condition', 'materialize declared scalar defaults on read'.",
+   "suggested_fix": "Add ledger rows: decode+encode of BASE list_shared.bin (null slot beside a shared node) and list_before_pointer.bin (height elided, cover = second element), an empty-photos/null-cover value, and a decode with cover index above node_count+1."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief's gate text asks to compare with 'the independent oracle', but BASE (a trial-clean tree) ships no table-wire or text oracle the Go test can call; the only independent evidence available is the pinned fixture bytes. The wording points at something that is not there, though the next sentences (read fixtures, keep expected bytes separate) make the workable route clear.",
+   "evidence": "card body 'Positive: compare native decoded field values and canonical re-encoding with the independent oracle.'; BASE cmd/schema/main.go offers only 'generate'; BASE has no internal/tabletext or pack engine (ls-tree: 514 files, ir/tablewire.go holds ids and kinds only).",
+   "suggested_fix": "Say 'with the pinned fixture bytes and hand-stated expected field values' instead of 'the independent oracle'."
+  }
+ ],
+ "unverified": [
+  "Did not run the gate or the referee (needs Linux, kotlinc 2.4.21, JUnit console); 'proven' status is taken from the card, not reproduced.",
+  "Did run on macOS: go build -tags schema_leg_kotlin ./cmd/schema at BASE, then generate on a directory holding only tables/lists/Shared.schema: it loads without schema.lock/tables.baseline and fails only with 'kotlin: unsupported table Photo', so the referee's single-file unit is loadable and red at BASE.",
+  "Ledger rows 1-6 were decoded by hand against SPEC-TABLES \u00a73, \u00a73.1 and \u00a716.7 (frame, list body, node table, id table, &node labels) and agree; the exact refusal of row 6 (one trailer byte dropped, entry count then reads 0x617) is taken as wire_damaged from \u00a73 'a trailer it cannot read is wire_damaged' without reading the full trailer-location rules.",
+  "\u00a722.2 elision table and \u00a716.14 writer steps were not read in full; no scored row depends on elision.",
+  "The ledger canary (ede299f8-...) differs from the card canary (523c54cf-...); docs/README.md says each card and case file has its own, so this is taken as intended."
+ ],
+ "inputs_read": [
+  "work/perfect-100/REVIEW-BRIEF.md",
+  "review-src@8d59ea5:cards/kotlin/table-pointer-lists.md",
+  "review-src:scoring/cases/t09-table-pointer-lists.jsonl",
+  "review-src:scoring/trial-driver.py",
+  "review-src:scoring/tools/trial_jvm.py",
+  "review-src:scoring/tools/compare_cases.py",
+  "review-src:scoring/jvm/t09/Shared.schema (identical to BASE tables/lists/Shared.schema)",
+  "review-src:docs/README.md (grep)",
+  "BASE:internal/codegen/kotlin/slot_t09-table-pointer-lists.go",
+  "BASE:internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
+  "BASE:internal/codegen/kotlin/slot_t09-table-pointer-lists_test.go",
+  "BASE:internal/codegen/kotlin/slot_native_test.go",
+  "BASE:internal/codegen/kotlin/slots.go",
+  "BASE:internal/codegen/kotlin/feature/feature.go",
+  "BASE:internal/codegen/kotlin/kotlin.go",
+  "BASE:internal/codegen/kotlin/runtime/Wire.kt (head)",
+  "BASE:compiler/target_kotlin.go",
+  "BASE:cmd/schema/main.go",
+  "BASE:test/conformance/kotlin/TRIAL.md",
+  "BASE:test/conformance/kotlin/trial-driver",
+  "BASE:tables/lists/Shared.schema",
+  "BASE:testdata/conformance/tables/MANIFEST.txt",
+  "BASE:testdata/wire/tables/list_shared.bin",
+  "BASE:testdata/wire/tables/list_before_pointer.bin",
+  "BASE:testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin",
+  "BASE:docs/SPEC-TABLES.md \u00a73 (lines 4730-5000), \u00a73.1 (5626-5975), \u00a716.7 (17459-17640), headings and greps",
+  "BASE:docs/FIXED-FORM-ALGORITHM.md (headings, greps)",
+  "BASE:docs/SPEC-CONFORMANCE.md (greps)",
+  "BASE:ir/table.go, ir/tablewire.go (function lists)",
+  "BASE ls-tree (514 files); sibling t06/t07/t08 slot files (stubs, 7-18 lines)"
+ ]
+}

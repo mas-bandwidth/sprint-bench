@@ -1,0 +1,49 @@
+{
+ "card": "goose2/floats-and-compressed-floats",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 2,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "ef197e37d2763407fea24a66cca7897f809e7a390093b415a41be482f53dbdae",
+ "served_brief_sha256": "1c89eb75e0d71c8980ec9742feab3dd3f416bc83dcfdd99bf24c6d624ea6a283",
+ "private_referee_revision": "8d9c3f7c56a87f9354ea30408eefbc0f1a6cc554",
+ "private_cases_sha256": "ae2fa3f75549896f8891d2ce191ee5b3541816c28278add2fa5f847f32cdc354",
+ "private_cases_count": 50,
+ "public_commit": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
+ "public_body_equals_served": false,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  },
+  {
+   "id": "R4",
+   "check": "other",
+   "severity": "minor"
+  },
+  {
+   "id": "R5",
+   "check": "unambiguous",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

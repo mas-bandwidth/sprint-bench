@@ -1,0 +1,78 @@
+{
+ "card": "csharp2/integer-bits",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "9306f6ec",
+ "revision": 2,
+ "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+ "brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
+ "cases_file": "scoring/cases/p02-int-bits.jsonl",
+ "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker",
+   "claim": "The referee ledger has 6 rows, all over the one width list 9,33,64,32,64, and no row has a trailing whole byte or an invalid width. A solution that never returns trailing_data (3), never refuses a width outside [1,64], or handles only this five-field layout passes the referee; the public gate is written by the solver, so it passes both.",
+   "evidence": "scoring/cases/p02-int-bits.jsonl rows 1-6: every params.schema.fields is widths 9,33,64,32,64; refusal rows are row 3 (25 bytes, truncated), row 4 (26 bytes, last byte 04, nonzero padding), rows 5-6 (encode range). No decode row longer than 26 bytes. Brief: 'Field widths may vary between calls', 'a whole byte follows the last field (trailing_data)', 'Return 5 (invalid_value) if any width is outside [1, 64]'.",
+   "suggested_fix": "Add ledger rows (a csharp2 override ledger scoring/cases/csharp2/p02-int-bits.jsonl is enough): a decode of 27 bytes for the ProbeBits widths expecting reason wire; decode and encode accepts over a second width list (for example 7,13,23,3,32,11,19,48 and a single 1-bit field); an encode refusal of 512 in a 9-bit field and of 2^33 in a 33-bit field; and native_abi rows (driver_p02.cs already supports decode-abi/encode-abi) for width 0 and 65 expecting status 5."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Ledger row 5 (bits64 = 2^64) never reaches the candidate: the driver answers it itself, so only one write-refusal row (row 6, 4294967296 in a 32-bit field) exercises the solution's Encode range check.",
+   "evidence": "scoring/csharp2/driver_p02.cs: 'if (!ulong.TryParse(parts[i], ...)) return Say(\"refuse invalid_value\");' runs before P02IntBits.Encode is called; ledger row 5 input bits64 \"18446744073709551616\".",
+   "suggested_fix": "Keep the row as a driver control but add candidate-reaching refusal rows for N < 32 and 32 < N < 64 (see R1)."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief says the referee observes the exact integer status and, on decode success, the returned bit count. On the path the ledger uses, it does not: the bridge collapses codes 1/2/3 to 'wire' and 4/5 to 'range', and the non-native decode reply omits bits[0]. A solution that returns past_end for nonzero padding, or leaves bits[0] unset in Decode, passes.",
+   "evidence": "scoring/tools/line_bridge.py SPEC_TO_LEDGER['p02-int-bits'] = {**_WIRE, value_out_of_range/invalid_value -> 'range'}; scoring/csharp2/driver_p02.cs decode: 'new StringBuilder(native ? \"ok 0 \" + bits[0] : \"ok\")'; no ledger row sets params.native_abi. Brief: 'The referee observes the exact integer status and, on success, the returned bit count and decoded values'.",
+   "suggested_fix": "Add native_abi rows (exact status, bits and nout are compared there), or reword the brief sentence to say refusals are compared by class."
+  }
+ ],
+ "unverified": [
+  "Could not run the scorer or the gate (reading review): that both fail at BASE and pass with a genuine implementation is not checked by execution.",
+  "Whether two parallel dotnet builds in the gate fit csharp2run's 60 s per-command timeout on the scoring host.",
+  "That docs/PORT-CSHARP2.md's description matches the brief's summary of it (file exists at BASE; contents not compared line by line)."
+ ],
+ "inputs_read": [
+  "sprint-bench@9306f6ec:cards/csharp2/integer-bits.md",
+  "sprint-bench@9306f6ec:scoring/cases/p02-int-bits.jsonl (no scoring/cases/csharp2/ override exists)",
+  "sprint-bench@9306f6ec:scoring/csharp2/driver_p02.cs",
+  "sprint-bench@9306f6ec:scoring/csharp2/driver.csproj",
+  "sprint-bench@9306f6ec:scoring/csharp2/global.json",
+  "sprint-bench@9306f6ec:scoring/tools/line_bridge.py",
+  "sprint-bench@9306f6ec:scoring/tools/compare_cases.py",
+  "sprint-bench@9306f6ec:scoring/tools/trial_other.py",
+  "sprint-bench@9306f6ec:scoring/tools/case_ledger.py",
+  "sprint-bench@9306f6ec:scoring/trial-driver.py",
+  "sprint-bench@9306f6ec:docs/README.md (layout section)",
+  "schema@96c68a4a:internal/codegen/csharp2/slot_p02-int-bits.go",
+  "schema@96c68a4a:internal/codegen/csharp2/runtime/slot_p02-int-bits.cs",
+  "schema@96c68a4a:internal/codegen/csharp2/slot_p02-int-bits_test.go",
+  "schema@96c68a4a:compiler/carries_csharp2_p02-int-bits.go",
+  "schema@96c68a4a:internal/codegen/csharp2/csharp2.go",
+  "schema@96c68a4a:internal/codegen/csharp2/slots.go",
+  "schema@96c68a4a:internal/codegen/csharp2/runtime_slots.go",
+  "schema@96c68a4a:internal/codegen/csharp2/foundation_test.go",
+  "schema@96c68a4a:internal/codegen/csharp2/runtime.go (grep)",
+  "schema@96c68a4a:compiler/carries.go (grep)",
+  "schema@96c68a4a:examples/Wire.schema (ProbeBits)",
+  "schema@96c68a4a:testdata/wire/probebits.bin/.bits",
+  "schema@96c68a4a:testdata/wire/bench_bits.bin/.bits",
+  "schema@96c68a4a:third_party/serialize.py/conformance/bits.txt and the cited lines of end.txt, align.txt, int.txt, compressed_float.txt, string.txt, double.txt",
+  "schema@96c68a4a:docs/PACKET-WIRE-ALGORITHM.md (headings, section 3)",
+  "schema@96c68a4a:docs/SPEC.md (4.3 and 5.1 headings, write-contract rows)"
+ ]
+}

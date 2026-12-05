@@ -1,0 +1,94 @@
+{
+ "card": "kotlin/table-by-value-pointers",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+ "brief_sha256": "dd95ea4c40a81fec6f9f8091c33ffa79227218c636dcdec2c390a288d3938c01",
+ "cases_file": "scoring/cases/t06-table-by-value-pointers.jsonl",
+ "cases_sha256": "698b3cfa42ce4151e07336b95bfdedc3b69912d4cc452073ea81d202cb1e3ad2",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "fail",
+  "fair_brief": "fail",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "fair_brief",
+   "severity": "blocker",
+   "claim": "The brief says marking the handled table declarations in feature.Output.Complete makes Generate succeed on the trial unit. It does not: the referee's unit declares `const MaxLayers = 4`, the checker puts that *ir.Const into File.Decls, and Generate (kotlin.go, outside PATHS) rejects any Decl that is not Complete, a packet struct or an enum. A solver who follows the brief literally gets a green public gate (it calls emitT06TableByValuePointers directly) and a referee build that fails before any case runs.",
+   "evidence": "BASE internal/codegen/kotlin/kotlin.go Generate: `for _, decl := range f.Decls { if complete[decl] { continue } switch ... default: return nil, fmt.Errorf(\"kotlin: %s.schema contains unsupported declaration %T\", ...)`; BASE internal/check/check.go:4915-4918 `case *ast.ConstDecl: ... irf.Decls = append(irf.Decls, e.out)`; scoring/jvm/t06/Graph.schema:12 `const MaxLayers = 4`; scoring/tools/trial_jvm.py compile_unit runs `generator generate --lang kotlin --out emitted unit` with check=True. Reproduced on macOS: BASE built with -tags schema_leg_kotlin and a stub that marks every f.Tables entry Complete, run on the referee's Graph.schema, exits 1 with `kotlin: Graph.schema contains unsupported declaration *ir.Const`; additionally marking the *ir.Const Complete exits 0 (emits Graph.kt, SchemaWireRuntime.kt). Brief line: \"Mark handled `ir.Table` declarations in `feature.Output.Complete` so `Generate` succeeds on table units.\"",
+   "suggested_fix": "Change the brief sentence to: \"Mark in feature.Output.Complete every declaration of the unit your output covers: the tables (File.Tables, *ir.Struct) and the unit's constants in File.Decls (*ir.Const, here MaxLayers), because Generate refuses any File.Decls entry that is neither Complete, a packet type nor an enum.\" Alternatively drop the const from scoring/jvm/t06/Graph.schema (`[..4]Layer`) and say so in the brief; the brief fix is the smaller change."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "No scored case carries a non-default `ground` or a non-empty `layers`: in all four accept rows ground is {depth 0, head null} and layers is [] (both elided on the wire). The variable table nested by value (Layer), a pointer reached through a by-value edge (SPEC-TABLES \u00a722.3 step 5) and sharing between a by-value body's pointer and a root pointer are never exercised; a solution that ignores both fields on decode and encode passes.",
+   "evidence": "scoring/cases/t06-table-by-value-pointers.jsonl rows 1-4: `\"ground\":{\"depth\":0,\"head\":null},\"layers\":[]`; the wire of rows 1 and 3 has no reference to the ids of `ground`, `layers`, `depth` (id tables list only name, version, head, tree, settings, alias, meta, build, tag and the node types' fields).",
+   "suggested_fix": "Add a decode+encode pair whose ground.head names the same ListNode as head (an `&node` definition and reference across a by-value edge) and whose layers holds one element with a non-default depth."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief names a type `ir.Table` that does not exist at BASE. Tables are *ir.Struct values held in ir.File.Tables and ir.Unit.Tables.",
+   "evidence": "brief: \"Mark handled `ir.Table` declarations\"; BASE ir/ir.go: `Tables map[string]*Struct`, `Tables []*Struct`; no `type Table` in BASE ir/.",
+   "suggested_fix": "Say \"the unit's table declarations (ir.File.Tables, type *ir.Struct)\"."
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The refusal fixture the gate is told to use (testdata/wire/pointer-target-type/MANIFEST.tsv) names its schema unit as test/pointer-target-type/reader, and that directory is absent at BASE. The solver must rebuild the two-table schema from the manifest's comment; that is enough (ids are name hashes) but the brief does not say so.",
+   "evidence": "BASE testdata/wire/pointer-target-type/MANIFEST.tsv: `canonical\ttest/pointer-target-type/reader\tNode\tcanonical.bin\tread\t0`, comment `The root is Node in test/pointer-target-type/reader (value uint32; next *Node), which also declares Quant (q uint32)`; BASE test/ holds only conformance, kotlin-packet, packet-*, tables.",
+   "suggested_fix": "Add to the brief: \"The manifest's unit directory is not in this tree; declare its schema in your test from the manifest's header (table Node { value uint32; next *Node }, table Quant { q uint32 }).\""
+  },
+  {
+   "id": "R5",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The driver contract lists `blob_shared` as a refusal class, but the Scene unit has no *bytes or *string slot, so it cannot arise, and no encode refusal is scored at all (both refusal rows are decode, wire_damaged).",
+   "evidence": "brief: \"refusal classes (`blob_shared`, `wire_damaged`)\"; ledger rows 5 and 6: op decode, `{\"ok\":false,\"reason\":\"wire_damaged\"}`; scoring/jvm/t06/Graph.schema has no blob field.",
+   "suggested_fix": "Drop `blob_shared` from this card's contract line."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (Linux only) and no Kotlin solution was built; kotlinc is not on this host. R1 was reproduced with the Go generator alone.",
+  "Expected replies were checked structurally (frame, declaration order, elision, depth-first node numbering, first-use id table, fnv1a64 name ids, wrong-target alias in row 5, one-byte truncation in row 6) with a throwaway parser, not by an independent full encoder; the full-key decode JSON shape (null pointers and default fields written, not omitted) was taken from the brief and \u00a716.2/\u00a716.7 without reading \u00a716.14 in full.",
+  "Whether the public gate's toolchain (Kotlin 2.4.21, JUnit Console, JAVA_HOME/JUNIT_CONSOLE) is present in the solver's environment."
+ ],
+ "inputs_read": [
+  "cards/kotlin/table-by-value-pointers.md",
+  "scoring/cases/t06-table-by-value-pointers.jsonl",
+  "scoring/trial-driver.py",
+  "scoring/tools/trial_jvm.py",
+  "scoring/tools/compare_cases.py",
+  "scoring/jvm/t06/Graph.schema",
+  "scoring/jvm/compile.sh",
+  "BASE:internal/codegen/kotlin/slot_t06-table-by-value-pointers.go",
+  "BASE:internal/codegen/kotlin/runtime/slot_t06-table-by-value-pointers.kt",
+  "BASE:internal/codegen/kotlin/slot_t06-table-by-value-pointers_test.go",
+  "BASE:internal/codegen/kotlin/kotlin.go",
+  "BASE:internal/codegen/kotlin/slots.go",
+  "BASE:internal/codegen/kotlin/feature/feature.go",
+  "BASE:internal/codegen/kotlin/slot_native_test.go",
+  "BASE:internal/codegen/kotlin/kotlin_test.go",
+  "BASE:internal/codegen/kotlin/runtime/Wire.kt (outline)",
+  "BASE:internal/check/check.go (assemble)",
+  "BASE:ir/ir.go",
+  "BASE:test/conformance/kotlin/TRIAL.md",
+  "BASE:test/conformance/kotlin/trial-driver",
+  "BASE:tables/pointers/Graph.schema",
+  "BASE:testdata/wire/pointer-target-type/MANIFEST.tsv and its four .bin",
+  "BASE:testdata/wire/tables/graph_shared.bin",
+  "BASE:testdata/wire/tables/graph_empty.bin",
+  "BASE:testdata/conformance/tables/MANIFEST.txt",
+  "BASE:docs/SPEC-TABLES.md (headings; \u00a716.2 pointer row, \u00a716.7, \u00a722.1-22.5, \u00a73.1 excerpts, refusal-class greps)",
+  "BASE:docs/FIXED-FORM-ALGORITHM.md (headings)"
+ ]
+}

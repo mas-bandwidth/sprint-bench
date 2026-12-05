@@ -6,15 +6,16 @@
   "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
   "brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
   "reference_sha256": "09458f805eb07b34f5766eb2642cfe8fb4d218f3bffad1925be14eb85e5ffcaf",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:53:36Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T04:52:14Z",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
   "command": "./run.sh --diagnose rust2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p05-int128-fixed",
+  "reference_source": "/home/nova/perfect-100/keep/agent-dsflash/rust2_p05-int128-fixed",
   "submitted": {
     "compiler/carries_rust2_p05-int128-fixed.go": "5391ce6a2d5c00fd3b3fec1c2193bb2e9a5e59ec0fe0705f06dcd9859d9ed3be",
     "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs": "10e0ce1f76490dd46e74b7a7d3d2c4a4896cd6c506053c9fdb0b01513661f9d9",
@@ -28,7 +29,7 @@
   "bar_asks": "hold (terminal results)",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 18.2,
+  "seconds": 72.2,
   "verdict": {
     "card": "rust2/128-bit-integers-and-fixed-point",
     "slot": "p05-int128-fixed",
@@ -40,7 +41,7 @@
     "cases": 31,
     "verdict": "hold",
     "cause": "TestSlot_Rust2_P05Int128Fixed has 2 terminal results",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
   },
   "referee_cases": {
     "cases": [],
@@ -48,6 +49,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_P05Int128Fixed\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.00s)\n=== PAUSE TestSlot_Rust2_P05Int128Fixed\n=== RUN   TestSlot_Rust2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Rust2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Rust2_P05Int128Fixed\n=== CONT  TestSlot_Rust2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Rust2_P05Int128FixedNegativeControl (0.12s)\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.164s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"TestSlot_Rust2_P05Int128Fixed has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Rust2_P05Int128Fixed\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.00s)\n=== PAUSE TestSlot_Rust2_P05Int128Fixed\n=== RUN   TestSlot_Rust2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Rust2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Rust2_P05Int128Fixed\n=== CONT  TestSlot_Rust2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Rust2_P05Int128FixedNegativeControl (0.23s)\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.50s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.506s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"TestSlot_Rust2_P05Int128Fixed has 2 terminal results\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
   "stderr_tail": ""
 }

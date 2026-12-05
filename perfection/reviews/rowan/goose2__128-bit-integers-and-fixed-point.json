@@ -1,0 +1,80 @@
+{
+ "card": "goose2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Two write refusals the brief names are left to the solver-written gate only: no ledger row scores an int128 write below MIN, nor a signed fixed raw above its scaled max (the above-max side is scored only for int128 row 11 and ufixed rows 22/27, the below-min side only for fixed row 18 and uint128 row 7). A codec with a one-sided bound check per layout would still pass the referee.",
+   "evidence": "scoring/cases/p05-int128-fixed.jsonl rows 7, 8, 11, 18, 22, 27 are the only invalid_value rows; card line 62 'an `int128` value below `MIN` or above `MAX`, a scaled fixed raw outside its raw bounds'",
+   "suggested_fix": "Add two ledger rows: encode int128 with value = MIN-1 over the row-9 bounds, and encode fixed(11,5) min=-437 max=212 with raw 6785 (212*32+1), both expecting invalid_value."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief's description of which goose binary to use for `goose check` is circular ('GOOSE, else goose on PATH, else $GOOSE') and does not name the BASE helper that does it; the real fallback is two fixed SDK paths.",
+   "evidence": "card line 61 '(`GOOSE`, else `goose` on PATH, else `$GOOSE`)'; BASE internal/codegen/goose2/foundation_test.go:52-71 gooseBinary(t): GOOSE, PATH, then /home/nova/sdk/goose-v2026.2/goose, /opt/nova/sdk/goose-v2026.2/goose",
+   "suggested_fix": "Say: 'with `gooseBinary(t)` from foundation_test.go, the binary goose2run uses'."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "Two corpus records the gate must run spell their value in hex, while the brief says numeric tokens are canonical base-10 and does not mention the corpus spelling; the solver's Go test must convert them before calling the slot. Discoverable on the first test run, so not a blocker.",
+   "evidence": "BASE third_party/serialize.py/conformance/int128.txt record int128-72-bit-span-three-groups 'expect value = -0x0123456789ABCDEF'; uint128.txt record uint128-distinct-halves 'expect value = 0x0123456789ABCDEFFEDCBA9876543210'",
+   "suggested_fix": "Add one sentence to THE TASK: 'two records spell their value in hex (0x...); parse both spellings and hand the slot decimal'."
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The NegativeControl instruction has a garbled parenthesis; its intent (bump the first byte of an accepted fixed record whose offset is below the span, expect refusal or a different value) is still recoverable.",
+   "evidence": "card line 63 '(the first byte, for the Q8.8 worked example giving offset one past a value the reader accepts \u2014 use a record whose offset is below the span)'",
+   "suggested_fix": "Rewrite: 'add one to the packet's first byte (for the Q8.8 worked example c060 this reads as raw -831); use a record whose offset is below the span and whose first byte is not ff'."
+  }
+ ],
+ "unverified": [
+  "Nothing was compiled or run (reading review): that a namespace-less, main-less slot file passes `goose check` alone, and that scoring/goose2/driver_p05.goose type-checks against the eight signatures under goose-v2026.2, are read from docs/lang/goose (goose_spec.md 11.1, packages.md) and not executed.",
+  "That the card fails at BASE and passes with a genuine implementation (the 'proven' claim) was not run; the BASE stubs do t.Fatalf and the slot file is comment-only, so both gate and referee fail at BASE by reading.",
+  "The card's front matter carries no revision field; docs/README.md:209 says absent means 1, so revision is 1."
+ ],
+ "notes": "All 31 ledger rows were recomputed with an independent Python model written from the brief alone (bits = bitlen(span), LSB-first little-endian offset, checks in order past_end, value_out_of_range, nonzero_padding, trailing_data): 31/31 match. All 72 records of the three BASE corpus files (25 int128, 13 uint128, 34 fixed) are consistent with the brief's whole-packet reading (none carries trailing bytes or nonzero padding; all refusals are value_out_of_range or past_end as the brief says). The ledger covers all four layouts, encode and decode, all five tokens, zero-bit bounds, F=0, F>64 and spans up to 128 bits. No Goose 128-bit code exists at BASE (git grep p05_/int128 over *.goose hits only the two comment stubs). Brief signatures, status codes and token line match driver_p05.goose and line_bridge.py p05_tokens/p05_answer. Cited SPEC 4.3/4.6 and PACKET-WIRE-ALGORITHM 1.4/2.1/2.4/3 exist at BASE and agree with the brief.",
+ "inputs_read": [
+  "review-src@8d59ea5:cards/goose2/128-bit-integers-and-fixed-point.md",
+  "review-src:scoring/cases/p05-int128-fixed.jsonl",
+  "review-src:scoring/goose2/driver_p05.goose",
+  "review-src:scoring/tools/line_bridge.py",
+  "review-src:scoring/tools/trial_other.py",
+  "BASE:internal/codegen/goose2/slot_p05-int128-fixed.go",
+  "BASE:internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose",
+  "BASE:internal/codegen/goose2/slot_p05-int128-fixed_test.go",
+  "BASE:compiler/carries_goose2_p05-int128-fixed.go",
+  "BASE:internal/codegen/goose2/foundation_test.go",
+  "BASE:internal/codegen/goose2/runtime.go",
+  "BASE:internal/codegen/goose2/runtime_slots.go",
+  "BASE:third_party/serialize.py/conformance/int128.txt",
+  "BASE:third_party/serialize.py/conformance/uint128.txt",
+  "BASE:third_party/serialize.py/conformance/fixed.txt",
+  "BASE:docs/SPEC.md (4.3, 4.6)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md (1.4, 2.1, 2.4, 3, 3.2, 3.3)",
+  "BASE:docs/lang/goose/goose_spec.md (11.1, strings)",
+  "BASE:docs/lang/goose/packages.md",
+  "review-src:docs/README.md (revision rule)"
+ ]
+}

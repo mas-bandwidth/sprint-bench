@@ -6,13 +6,14 @@
   "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
   "brief_sha256": "912667acf4165c0eb42141ea98f18d8e3cd44714ca9b779d058da8d3f8c7bca9",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
   "reference_sha256": "990c56ae4c953ce13c7585892e49cdc8eb222e15244205f2dc5daee3500edf72",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:52:08Z",
-  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "utc": "2026-12-05T04:41:22Z",
+  "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
   "command": "./run.sh --diagnose c2/ranged-integers <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p03-ranged-int",
   "submitted": {
@@ -54,7 +55,7 @@
       "red_kind": "not-red",
       "named": null,
       "cause": "gate test failure: --- FAIL: TestSlot_C2_P03RangedInt",
-      "seconds": 11.0
+      "seconds": 36.2
     },
     {
       "file": "internal/codegen/c2/runtime/slot_p03-ranged-int.h",
@@ -66,13 +67,13 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl",
-      "seconds": 10.6
+      "seconds": 37.3
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 10.6,
+  "seconds": 37.3,
   "verdict": {
     "card": "c2/ranged-integers",
     "slot": "p03-ranged-int",
@@ -84,7 +85,7 @@
     "cases": 14,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
   },
   "referee_cases": {
     "cases": [
@@ -133,6 +134,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_C2_P03RangedInt\n=== PAUSE TestSlot_C2_P03RangedInt\n=== RUN   TestSlot_C2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_C2_P03RangedIntNegativeControl\n=== CONT  TestSlot_C2_P03RangedInt\n=== CONT  TestSlot_C2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:225: negative control: f0 read did not refuse: \"accepted\"\n--- FAIL: TestSlot_C2_P03RangedIntNegativeControl (0.04s)\n=== NAME  TestSlot_C2_P03RangedInt\n    slot_p03-ranged-int_test.go:190: test binary failed: exit status 1\n        decode -100 0 -1000000 0 -15 0 -2048 0 -600000 0\n        bits 0\n        FAIL decode\n        FAIL bit count\n        FAIL encode length\n        FAIL encode bytes\n        encode ok\n        FAIL shifted\n        roundtrip shifted ok\n        FAIL wide\n        roundtrip wide ok\n        FAIL full\n        roundtrip full ok\n        roundtrip singleton ok\n        refuse span ok\n        refuse padding ok\n        FAIL short\n        refuse short ok\n        refuse long ok\n        refuse singleton ok\n        refuse encode low ok\n        refuse encode high ok\n        \n        stdout:\n        decode -100 0 -1000000 0 -15 0 -2048 0 -600000 0\n        bits 0\n        FAIL decode\n        FAIL bit count\n        FAIL encode length\n        FAIL encode bytes\n        encode ok\n        FAIL shifted\n        roundtrip shifted ok\n        FAIL wide\n        roundtrip wide ok\n        FAIL full\n        roundtrip full ok\n        roundtrip singleton ok\n        refuse span ok\n        refuse padding ok\n        FAIL short\n        refuse short ok\n        refuse long ok\n        refuse singleton ok\n        refuse encode low ok\n        refuse encode high ok\n--- FAIL: TestSlot_C2_P03RangedInt (0.08s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.079s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"0\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"-1\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"c2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_C2_P03RangedInt\n=== PAUSE TestSlot_C2_P03RangedInt\n=== RUN   TestSlot_C2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_C2_P03RangedIntNegativeControl\n=== CONT  TestSlot_C2_P03RangedInt\n=== CONT  TestSlot_C2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:225: negative control: f0 read did not refuse: \"accepted\"\n--- FAIL: TestSlot_C2_P03RangedIntNegativeControl (0.05s)\n=== NAME  TestSlot_C2_P03RangedInt\n    slot_p03-ranged-int_test.go:190: test binary failed: exit status 1\n        decode -100 0 -1000000 0 -15 0 -2048 0 -600000 0\n        bits 0\n        FAIL decode\n        FAIL bit count\n        FAIL encode length\n        FAIL encode bytes\n        encode ok\n        FAIL shifted\n        roundtrip shifted ok\n        FAIL wide\n        roundtrip wide ok\n        FAIL full\n        roundtrip full ok\n        roundtrip singleton ok\n        refuse span ok\n        refuse padding ok\n        FAIL short\n        refuse short ok\n        refuse long ok\n        refuse singleton ok\n        refuse encode low ok\n        refuse encode high ok\n        \n        stdout:\n        decode -100 0 -1000000 0 -15 0 -2048 0 -600000 0\n        bits 0\n        FAIL decode\n        FAIL bit count\n        FAIL encode length\n        FAIL encode bytes\n        encode ok\n        FAIL shifted\n        roundtrip shifted ok\n        FAIL wide\n        roundtrip wide ok\n        FAIL full\n        roundtrip full ok\n        roundtrip singleton ok\n        refuse span ok\n        refuse padding ok\n        FAIL short\n        refuse short ok\n        refuse long ok\n        refuse singleton ok\n        refuse encode low ok\n        refuse encode high ok\n--- FAIL: TestSlot_C2_P03RangedInt (0.13s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.149s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: mismatch\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"0\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"-1\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"c2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
   "stderr_tail": ""
 }

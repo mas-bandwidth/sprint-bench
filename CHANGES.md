@@ -542,3 +542,9 @@ The native referee now observes exact packet-end status codes, decoded bit count
 The previous six cases used one packet layout and merged three distinct end-of-packet refusal names. Revision 2 tests other layouts, exact refusal names and the rendered template helpers. It specifies the helper signatures so a fresh implementation has the same call contract as the grader. All outcomes on Go integer-bits revision 1 are superseded.
 
 Go integer bits revision 3 corrects the explanation of a negative signed value and of partial progress during a failed wide-field read. The callable interfaces and observations are identical to revision 2. Receipts continue to identify their original brief revision.
+
+### Table blobs revision 2
+
+The GDScript, Kotlin, Odin and Scala table-blob cards now require the corrected shared ledger. Revision 1 paired different names in its accepted wire and JSON examples, invalidating all revision-1 outcomes on these four cards. Revision 2 checks each distinct pointer refusal in isolation. The Kotlin and Scala briefs also specify the original declaration pointer the generator needs.
+
+Install the ledger matching the card digest into the grading package and regenerate the deployed panel manifest before qualification. The repository-only checkout holds these cards until the matching ledger is installed.

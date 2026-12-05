@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-4",
- "digest": "cb99ac6f078b19e9020776507b2109f32866730f76030fc868ec73e7e42b328a",
+ "digest": "9e7c241212ff2cb8f100d7ed666dcf5fb3b1da2160c5982ccb729b3f4ccd7d40",
  "version": "4",
  "scoring_sha256": "f8dd70751370ea2a6695423da7b7efc35c12aed7a42a6a38d2e026f58758a36a",
  "cards": [
@@ -314,10 +314,10 @@
    "card": "gdscript/table-blobs",
    "slot": "t05-table-blobs",
    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "4870be4e6384eb2559d819e0b1d4b97f411e60f1076270cf1d27921621ce5c87",
    "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "01119f6a34b86f079874ad10d144433eba11ed1fa35eb858da87f4f4abfd9cc7"
   },
   {
    "card": "gdscript/table-by-value-pointers",
@@ -782,10 +782,10 @@
    "card": "kotlin/table-blobs",
    "slot": "t05-table-blobs",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
-   "brief_sha256": "f03f70534c9c14847177783febd8bc08249852bfd881d626d7432e76f49c87e1",
+   "revision": 2,
+   "brief_sha256": "d6ba0b827c108978041ab483c6a6c8474c52cbef54601c1d05d9c1e19c0be828",
    "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "01119f6a34b86f079874ad10d144433eba11ed1fa35eb858da87f4f4abfd9cc7"
   },
   {
    "card": "kotlin/table-by-value-pointers",
@@ -1169,10 +1169,10 @@
    "card": "odin/table-blobs",
    "slot": "t05-table-blobs",
    "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "73d5d1483b11200da09279e78589b3b4eb07833dd33aac4d54ead2382a5ef3b1",
    "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "01119f6a34b86f079874ad10d144433eba11ed1fa35eb858da87f4f4abfd9cc7"
   },
   {
    "card": "odin/table-by-value-pointers",
@@ -1439,10 +1439,10 @@
    "card": "scala/table-blobs",
    "slot": "t05-table-blobs",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 1,
-   "brief_sha256": "e1a7d73b9f5f686f0942db65dbaa5bf1c0fb07fcb801cfd579646e99fc0a7122",
+   "revision": 2,
+   "brief_sha256": "99944b196de307cdc69a91592b3bf00ce9bc42d0407d53e05b51396038b8c93b",
    "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "01119f6a34b86f079874ad10d144433eba11ed1fa35eb858da87f4f4abfd9cc7"
   },
   {
    "card": "scala/table-pointer-lists",

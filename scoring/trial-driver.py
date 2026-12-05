@@ -51,6 +51,7 @@ def plan(rows, staged, output, lang, slot):
         cases.append({"id": name, "request": filename})
     # The JVM bridge specializes a bounded type inside its observation.
     compiles_type = lang in {"kotlin", "scala"} and slot in {"p03-ranged-int", "p06-strings-bytes"}
+    compiles_type |= lang == "zig" and slot == "p06-strings-bytes"
     manifest = {
         "build": {"argv": commands["build"], "timeout_seconds": 240},
         "launch": {"argv": commands["launch"]},

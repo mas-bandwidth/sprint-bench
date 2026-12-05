@@ -8,8 +8,15 @@ req=json.load(sys.stdin)
 p=req['params']
 payload=req['input']['bytes']
 args=[req['op'],p['layout'],p['max'],payload]
-proc=subprocess.run([sys.argv[1],*args],capture_output=True,check=True,
-                    env=dict(os.environ,P06_OP=args[0],P06_LAYOUT=args[1],P06_MAX=args[2],P06_HEX=args[3]))
+env = dict(os.environ, P06_OP=args[0], P06_LAYOUT=args[1], P06_MAX=args[2],
+           P06_HEX=payload, P06_HEX_TAIL="")
+if os.environ.get("P06_ZIG_SPLIT") == "1":
+    # A 65535-byte packet's hex exceeds Linux's per-argument limit.
+    env["P06_HEX"], env["P06_HEX_TAIL"] = payload[:65536], payload[65536:]
+    args = []
+proc = subprocess.run([sys.argv[1], *args], capture_output=True, env=env)
+if proc.returncode:
+    sys.exit(128 - proc.returncode if proc.returncode < 0 else proc.returncode)
 if not proc.stdout: sys.exit(0)
 line=proc.stdout.decode('ascii').splitlines()
 if len(line)!=1: raise ValueError('native framing')

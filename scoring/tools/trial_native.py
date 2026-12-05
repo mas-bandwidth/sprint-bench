@@ -45,6 +45,15 @@ def recipe(lang, slot, root):
         raise ValueError(f"unqualified native trial pair: {lang}/{slot}")
 
     root = Path(root)
+    if lang == "zig" and slot == "p06-strings-bytes":
+        adapter = root / "zig" / "p06"
+        native = root / "controls" / "native06"
+        files = [adapter / "emit.go.txt", native / "main.zig", adapter / "describe.zig",
+                 native / "bridge.py", adapter / "launch.py"]
+        build = ["/bin/sh", "-c", (adapter / "build.sh").read_text(), "zig-p06",
+                 *(path.read_text() for path in files)]
+        return build, ["/bin/sh", "-c",
+                       'exec /usr/bin/python3 -I ./.trial-native/launch.py < "$SPRINT_BENCH_REQUEST"']
     bridge = ""
     if slot == "p03-ranged-int":
         source = (root / lang / f"driver.{lang}").read_text(encoding="utf-8")

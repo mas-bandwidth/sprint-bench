@@ -8,15 +8,15 @@ each card (a) a reference tree green through the current scorer, (b) a model sol
 
 | arm | harness | model (as the endpoint names it) | hosts, width |
 |---|---|---|---|
-| `agent-dsflash` | p100-harness v1: opencode 1.18.20 (`opencode run --model deepseek/deepseek-flash`) in nova-sandbox, `tools/harness.sh` | `deepseek-flash` (DeepSeek-V4.1-Flash) | bench-a 8 (12 languages), bench-b 3 (5 languages) |
-| `stock-dsflash` | bench-harness v1 (bench.py's stock harness: one completion, no tools) | `deepseek-flash` (DeepSeek-V4.1-Flash) | bench-a 8, bench-b 3 |
+| `agent-dsflash` | p100-harness v1: opencode 1.18.20 (`opencode run --model deepseek/deepseek-flash`) in nova-sandbox, `tools/harness.sh` | `deepseek-flash` (DeepSeek-V4.1-Flash) | bench A 8 (12 languages), bench B 3 (5 languages) |
+| `stock-dsflash` | bench-harness v1 (bench.py's stock harness: one completion, no tools) | `deepseek-flash` (DeepSeek-V4.1-Flash) | bench A 8, bench B 3 |
 | `agent-dsv4pro` | p100-harness v1, `opencode run --model deepseek/deepseek-v4-pro` | `deepseek-v4-pro` (DeepSeek-V4-Pro) | cards `agent-dsflash` did not pass, budget allowing |
 
 - Scorer: sprint-bench main `c805ee4` (branch `rowan/perfect-100` changes nothing under `scoring/` or `cards/`),
   panel `sprint-bench-panel-2`, digest `7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b`
   (`python3 scoring/panel.py check` green on both hosts).
 - Every arm runs `--card-timeout 0`: **no time limit on any model attempt**, and none in the harness.
-- Hosts: bench-a runs c2 cpp2 csharp2 go2 goose2 java2 js2 lobster2 lua2 moo2 python2 rust2; bench-b runs gdscript
+- Benches: bench A runs c2 cpp2 csharp2 go2 goose2 java2 js2 lobster2 lua2 moo2 python2 rust2; bench B runs gdscript
   kotlin odin scala zig (Scala's pinned coursier cache fetched with `scoring/toolchains.py scala fetch` into the
   sweep's own cache). Before any model call, `./run.sh <card> <empty dir>` gave a clean BASE red (verdict fail, named
   gate failures) for one card of every language on its host.

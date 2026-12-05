@@ -1,0 +1,146 @@
+{
+  "receipt": "mutant-red-new-rows",
+  "card": "python2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 2,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
+  "cases_sha256": "e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a",
+  "panel_name": "sprint-bench-panel-3",
+  "command": "./run.sh --diagnose python2/packet-structs-and-unions <solution>",
+  "expect": "hand-made mutants of the reference, each red at the referee with named cases among the rows added in revision 2 (case-0016 onward)",
+  "mutants": [
+    {
+      "mutant": "m1",
+      "mutation": "the write-side width check returns without refusing (every out-of-domain write argument is masked into its field)",
+      "submitted": {
+        "compiler/carries_python2_p08-packet-structs-unions.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+        "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py": "7baf5c0865a90313757b2a157f23eab853d73a92485e315f813b717682dee14b",
+        "internal/codegen/python2/slot_p08-packet-structs-unions.go": "c6def33571d1b6a89fb4e2fe57680437834d49f0fbf2ec81ef3016964b83715c",
+        "internal/codegen/python2/slot_p08-packet-structs-unions_test.go": "b8e7c0836f044b2ae46223d2931e820b29f0474cdb4e7ffe1ff2129a606aa7a5"
+      },
+      "verdict": {
+        "card": "python2/packet-structs-and-unions",
+        "slot": "p08-packet-structs-unions",
+        "revision": 2,
+        "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+        "gate_exit": 1,
+        "gate": "fail",
+        "referee": "red",
+        "cases": 50,
+        "verdict": "fail",
+        "cause": "gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions",
+        "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a"
+      },
+      "referee_red": "case-0024: mismatch",
+      "named_cases": [
+        {
+          "case": "case-0024",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"c012\"}}"
+        },
+        {
+          "case": "case-0025",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 24, \"bytes\": \"270012\"}}"
+        },
+        {
+          "case": "case-0026",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"0712\"}}"
+        },
+        {
+          "case": "case-0027",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 24, \"bytes\": \"670100\"}}"
+        },
+        {
+          "case": "case-0028",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"c700\"}}"
+        },
+        {
+          "case": "case-0029",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"800400\"}}"
+        },
+        {
+          "case": "case-0030",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"c0260000009000\"}}"
+        },
+        {
+          "case": "case-0031",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 21, \"bytes\": \"272400\"}}"
+        },
+        {
+          "case": "case-0032",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"47000000009000\"}}"
+        },
+        {
+          "case": "case-0033",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"070000\"}}"
+        },
+        {
+          "case": "case-0034",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"c7260000000000\"}}"
+        }
+      ],
+      "all_named_cases_are_new_rows": true
+    },
+    {
+      "mutant": "m2",
+      "mutation": "the TAIL width check is removed from both writers (LEAD and the arms are still checked)",
+      "submitted": {
+        "compiler/carries_python2_p08-packet-structs-unions.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+        "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py": "77dd463cb70b5a6a93f5dd15f8fcc582222ad21995a8cbbe709d042df0cef10d",
+        "internal/codegen/python2/slot_p08-packet-structs-unions.go": "c6def33571d1b6a89fb4e2fe57680437834d49f0fbf2ec81ef3016964b83715c",
+        "internal/codegen/python2/slot_p08-packet-structs-unions_test.go": "b8e7c0836f044b2ae46223d2931e820b29f0474cdb4e7ffe1ff2129a606aa7a5"
+      },
+      "verdict": {
+        "card": "python2/packet-structs-and-unions",
+        "slot": "p08-packet-structs-unions",
+        "revision": 2,
+        "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+        "gate_exit": 1,
+        "gate": "fail",
+        "referee": "red",
+        "cases": 50,
+        "verdict": "fail",
+        "cause": "gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions",
+        "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a"
+      },
+      "referee_red": "case-0027: mismatch",
+      "named_cases": [
+        {
+          "case": "case-0027",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 24, \"bytes\": \"670100\"}}"
+        },
+        {
+          "case": "case-0028",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"c700\"}}"
+        },
+        {
+          "case": "case-0033",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"070000\"}}"
+        },
+        {
+          "case": "case-0034",
+          "exit": "0",
+          "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"c7260000000000\"}}"
+        }
+      ],
+      "all_named_cases_are_new_rows": true
+    }
+  ],
+  "meets_bar": true
+}

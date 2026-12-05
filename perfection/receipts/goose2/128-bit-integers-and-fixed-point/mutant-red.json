@@ -2,19 +2,20 @@
   "receipt": "mutant-red",
   "card": "goose2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
-  "revision": 1,
+  "revision": 2,
   "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-  "brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
+  "brief_sha256": "304ccbe94a8ec6c74fee96bdc775bb125dc7bc1489eb517fca7d51c77c89816f",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
   "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:02:05Z",
-  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "utc": "2026-12-05T05:06:41Z",
+  "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
   "command": "./run.sh --diagnose goose2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p05-int128-fixed",
+  "reference_source": "kept reference, digests in the private manifest",
   "submitted": {
     "compiler/carries_goose2_p05-int128-fixed.go": "208217be232dd9e35f920fc0a00642e54df81024f0050daee053bc7e83bf5068",
     "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose": "ed733e9a8e5b0acfa7376186450fc566f8e5e285acf647bbf49b23dddcf3c328",
@@ -48,13 +49,13 @@
       "file": "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose",
       "op": "flip-comparison",
       "diff": "line 31: while i < 4 { -> while i <= 4 {",
-      "verdict": "fail",
+      "verdict": "hold",
       "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
+      "referee": "hold",
+      "red_kind": "not-red",
       "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl",
-      "seconds": 17.6
+      "cause": "referee: missing-output: case-0000 and 18 more printed no record and exited 1",
+      "seconds": 23.3
     },
     {
       "file": "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose",
@@ -66,25 +67,30 @@
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl",
-      "seconds": 18.2
+      "seconds": 23.8
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 18.2,
+  "seconds": 23.8,
   "verdict": {
     "card": "goose2/128-bit-integers-and-fixed-point",
     "slot": "p05-int128-fixed",
-    "revision": 1,
+    "revision": 2,
     "base": "e35229aaec013b5878b1445d450708ff95cf1378",
     "gate_exit": 1,
     "gate": "fail",
+    "gate_cause": "gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl",
     "referee": "red",
+    "referee_case": "case-0000: mismatch",
+    "referee_cause": "referee: case-0000: mismatch",
+    "referee_red_kind": "mismatch",
+    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=0 wrong mismatch\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 68/76 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0003 exit=0 wrong mismatch\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 68/76 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0009 exit=0 wrong mismatch\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 68/76 index and 14/15 slice checks\n",
     "cases": 31,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
   },
   "referee_cases": {
     "cases": [
@@ -133,6 +139,6 @@
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Goose2_P05Int128Fixed\n=== PAUSE TestSlot_Goose2_P05Int128Fixed\n=== RUN   TestSlot_Goose2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Goose2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Goose2_P05Int128Fixed\n=== CONT  TestSlot_Goose2_P05Int128FixedNegativeControl\n    slot_p05-int128-fixed_test.go:488: unmodified packet: got status=\"0\" token=\"ok\" value=\"-0\", want ok \"-832\"\n--- FAIL: TestSlot_Goose2_P05Int128FixedNegativeControl (0.02s)\n=== NAME  TestSlot_Goose2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:441: goose main.goose failed: exit status 1\n        stderr:\n        parsed ok: 35 top-level declarations, 2 file(s)\n        main.goose:18: warning: redundant `as u8`: 48 fits u8 here\n        main.goose:18: warning: redundant `as u8`: 97 fits u8 here\n        main.goose:19: warning: redundant `as u8`: 48 fits u8 here\n        main.goose:19: warning: redundant `as u8`: 97 fits u8 here\n        typechecked ok: 42 specialization(s), 1 struct/0 enum instance(s); optimized -O1: 10 inlined, 0 base case(s), 7 folded, 0 propagated, 0 tail loop(s), 0 reassociated\n        bce: elided 39/41 index and 132/132 slice checks\n        goose runtime error: limited array capacity exceeded (p05.goose:196)\n--- FAIL: TestSlot_Goose2_P05Int128Fixed (0.09s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.094s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 13, \"integer\": \"3456\"}} got {\"ok\": true, \"value\": {\"bits\": 13, \"integer\": \"0\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"integer\": \"229612755275259706975647488459928064097\"}} got {\"ok\": true, \"value\": {\"bits\": 128, \"integer\": \"75259706975647488459928064097\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"integer\": \"1329227995784915872903721614213360446\"}} got {\"ok\": true, \"value\": {\"bits\": 128, \"integer\": \"784915872903721614213360446\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 7, \"integer\": \"1267650600228229401496703205513\"}} got {\"ok\": true, \"value\": {\"bits\": 7, \"integer\": \"228229401496703205513\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=1 case exited nonzero | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=1 case exited nonzero | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0021: exit=0 ok\ncase-0022: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"integer\": \"-19096192246614683066952036541\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"integer\": \"-6614683066952036541\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0023: exit=0 ok\ncase-0024: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 0, \"integer\": \"4246667264\"}} got {\"ok\": true, \"value\": {\"bits\": 0, \"integer\": \"0\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 120, \"integer\": \"915385710232007190125879334948009296\"}} got {\"ok\": true, \"value\": {\"bits\": 120, \"integer\": \"232007190125879334948009296\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\n{\"card\": \"goose2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "se-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 7, \"integer\": \"1267650600228229401496703205513\"}} got {\"ok\": true, \"value\": {\"bits\": 7, \"integer\": \"228229401496703205513\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=1 case exited nonzero | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=1 case exited nonzero | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0021: exit=0 ok\ncase-0022: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"integer\": \"-19096192246614683066952036541\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"integer\": \"-6614683066952036541\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0023: exit=0 ok\ncase-0024: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 0, \"integer\": \"4246667264\"}} got {\"ok\": true, \"value\": {\"bits\": 0, \"integer\": \"0\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 120, \"integer\": \"915385710232007190125879334948009296\"}} got {\"ok\": true, \"value\": {\"bits\": 120, \"integer\": \"232007190125879334948009296\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 68/76 index and 14/15 slice checks\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\nREFEREE_DIAGNOSTIC case-0000 exit=0 wrong mismatch\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 68/76 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0003 exit=0 wrong mismatch\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 68/76 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0009 exit=0 wrong mismatch\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 68/76 index and 14/15 slice checks\n{\"card\": \"goose2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl\", \"referee\": \"red\", \"referee_case\": \"case-0000: mismatch\", \"referee_cause\": \"referee: case-0000: mismatch\", \"referee_red_kind\": \"mismatch\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=0 wrong mismatch\\nparsed ok: 199 top-level declarations, 4 file(s)\\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 68/76 index and 14/15 slice checks\\nREFEREE_DIAGNOSTIC case-0003 exit=0 wrong mismatch\\nparsed ok: 199 top-level declarations, 4 file(s)\\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 68/76 index and 14/15 slice checks\\nREFEREE_DIAGNOSTIC case-0009 exit=0 wrong mismatch\\nparsed ok: 199 top-level declarations, 4 file(s)\\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 68/76 index and 14/15 slice checks\\n\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P05Int128Fixed, TestSlot_Goose2_P05Int128FixedNegativeControl\", \"panel\": \"4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3\"}\n",
   "stderr_tail": ""
 }

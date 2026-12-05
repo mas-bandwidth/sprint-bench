@@ -45,6 +45,20 @@ def recipe(lang, slot, root):
         raise ValueError(f"unqualified native trial pair: {lang}/{slot}")
 
     root = Path(root)
+    if (lang, slot) == ("odin", "f04-cook-form"):
+        import json
+        from case_ledger import ledger_path
+        rows = (json.loads(line) for line in ledger_path(root, lang, slot).read_text().splitlines() if line.strip())
+        schemas = [row["request"]["input"].get("source") for row in rows
+                   if row["request"]["op"] == "generated-layout" and row["request"]["params"].get("unit") == "alternate"]
+        if len(schemas) != 1 or not isinstance(schemas[0], str) or not schemas[0].strip():
+            raise ValueError("missing alternate Odin F04 schema in pinned ledger")
+        adapter = root / "odin" / "f04"
+        def source(name): return (adapter / name).read_text(encoding="utf-8")
+        main = (root / "odin" / "native-main.odin.in").read_text().replace("run_SLOT", "run_f04")
+        build = ["/bin/sh", "-c", source("build.sh"), "odin-f04", main, source("emit.go.txt"),
+                 source("describe.odin"), schemas[0], source("route.py")]
+        return build, ["/usr/bin/python3", "-I", "./.trial-native/route.py"]
     if lang == "zig" and slot == "p06-strings-bytes":
         adapter = root / "zig" / "p06"
         native = root / "controls" / "native06"

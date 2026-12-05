@@ -19,7 +19,7 @@ from typing import NamedTuple
 
 import compare_cases
 
-FAMILIES = ("hook_native", "hook_go_jvm_cs", "hook_scripting", "hook_jvm_gd")
+FAMILIES = ("hook_odin_cook", "hook_native", "hook_go_jvm_cs", "hook_scripting", "hook_jvm_gd")
 HOOK_PREFIX = "case-hook-"
 
 

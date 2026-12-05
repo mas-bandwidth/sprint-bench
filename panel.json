@@ -1,8 +1,8 @@
 {
  "panel": "sprint-bench-panel-4",
- "digest": "0c66076af55d8669d8c930d1a94993d3dde6f1db9c9b8ac1a392c0b5e692c5c8",
+ "digest": "b967a91651a982264b358fa45712820e38bf7e4db6e045371f80563d916a566f",
  "version": "4",
- "scoring_sha256": "098656fe72dd27423275343ac1fa07c37d17709703d0dca234458315a67d0aa1",
+ "scoring_sha256": "061095c77e7f61694199814ac8fa2203fad3ff85cf3d9acffe08d6a8b56ed036",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -1376,10 +1376,10 @@
    "card": "rust2/table-strings-and-bytes",
    "slot": "t04-table-strings-bytes",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
-   "brief_sha256": "d8647fff4eefcd9e63f79b14d3d26fd42e2bc46736a7b5197f214143c42ed780",
-   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
-   "pinned_cases_sha256": ""
+   "revision": 2,
+   "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+   "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+   "pinned_cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557"
   },
   {
    "card": "scala/block-form",

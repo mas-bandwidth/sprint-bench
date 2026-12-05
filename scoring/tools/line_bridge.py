@@ -106,7 +106,9 @@ def flat_token(kind, value):
     if kind == "int64" and type(value) is str and SIGNED.fullmatch(value):
         return value
     if kind == "text" and type(value) is str:
-        return "s:" + value.encode("utf-8").hex()
+        # a lone low surrogate U+DC80..U+DCFF stands for the one byte 0x80..0xFF, so a request
+        # can carry text that is not well-formed UTF-8 to the candidate
+        return "s:" + value.encode("utf-8", "surrogateescape").hex()
     if kind == "bytes" and type(value) is str:
         raw = base64.b64decode(value, validate=True)
         if base64.b64encode(raw).decode("ascii") == value:

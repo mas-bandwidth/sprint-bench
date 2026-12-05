@@ -195,10 +195,22 @@ Families:
   expects `{"registered": true, "returned_success": true}`. BASE's unimplemented hook or a
   missing registration is a named mismatch on `case-hook-0`.
 
+- c2, cpp2, rust2 (`scoring/tools/hook_native.py`; slots p01–p08, t01, t04) and odin p03: an
+  observer compiled into the BASE package (a `go build -overlay` probe file and a small main
+  program) calls the slot hook the brief names. c2 and cpp2: `{"registered": true,
+  "returned_success": true}`. rust2, whose briefs stipulate an empty hook: also
+  `"nil_files": true` (a nil error and a nil output map). odin p03 (a typed hook return):
+  `{"returned_success": true, "nil_unit_refused": true}`. A panicking hook is recovered and
+  observed as not returning success.
+- Not yet exercised, so not in this panel: the scripting family (goose2, js2, lobster2, lua2,
+  moo2 native surfaces), and the odin and zig cards whose briefs do not yet state a callable
+  output API (odin t07, f03, f04; zig p04, t07). Their hook claims stay unverified by the
+  scorer until a later panel.
+
 Tests: `scoring/test_hook_cases.py` (hooks scheduled from an unmodified ledger, the same list at
 plan, judge and parent, non-contiguous ids end to end, a completed false observation is a
 mismatch naming `case-hook-0`, a lost process is a hold, a hook mismatch beside an unfinished
-ledger case is a hold, an id outside the schedule is rejected), `scoring/test_hook_go_jvm_cs.py`.
+ledger case is a hold, an id outside the schedule is rejected), `scoring/test_hook_go_jvm_cs.py`, `scoring/test_hook_native.py`.
 
 ### Card revisions
 

@@ -11,6 +11,7 @@ language whose bridged build differs sets an entry in _BRIDGED_OVERRIDES.
 from pathlib import Path
 
 import hook_go_jvm_cs
+import hook_native
 
 P03 = "p03-ranged-int"
 TOKEN_SLOTS = frozenset({"p01-const-enum-flags", "p05-int128-fixed", "p07-packet-arrays", "p08-packet-structs-unions",
@@ -186,6 +187,11 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         build.extend([name, source.read_text(encoding="utf-8")])
     for name, text in probe_assets:
         build.extend([name, text])
+    if hook_native.applies(lang, slot):
+        # The brief's slot hook contract, observed under the BASE package (tools/hook_native.py).
+        build[2] += hook_native.build_step(lang, slot, '"${runtime%/runtime}"')
+        for name, text in hook_native.sources(lang, slot):
+            build.extend([name, text])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
     if slot == P03:
         launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_BENCH_REQUEST"']
@@ -197,4 +203,6 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     if probe_assets:
         # The op "registered-slot" request reads the hook observation; every other request is unchanged.
         launch = hook_go_jvm_cs.launch(slot, launch)
+    if hook_native.applies(lang, slot):
+        launch = hook_native.wrap_launch(lang, slot, launch)
     return build, launch

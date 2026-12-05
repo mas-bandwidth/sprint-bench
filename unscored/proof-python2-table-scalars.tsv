@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+python2/table-scalars	fix	fail	pass	pass	9597c93e48fa6d00709fc6d47ab0340b25b685aca4eb3f2f7a1cda2336f81d2b					mutant edit still scored pass and missing and duplicate were not run								

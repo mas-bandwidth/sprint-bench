@@ -3,7 +3,7 @@ language: go2
 feature: integer bits
 slot: p02-int-bits
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
-revision: 2
+revision: 3
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-24ea4b40-2b5a-4de7-8b83-b425884b255b
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -35,9 +35,9 @@ The shared runtime `internal/codegen/go2/runtime.go.tmpl` (outside PATHS, render
 Work strictly from `docs/PORT-GO2.md` and the shared standard: docs/SPEC.md §4.3 and §4.6, and docs/PACKET-WIRE-ALGORITHM.md §1.1 (PUT_BITS / GET_BITS), §1.4 (groups wider than 32, PUT_VALUE / GET_VALUE), §2.4 (WRITE_SCALAR rows `bool`, `bits(N)`, bare `intN`/`uintN`), §3 (END) and §6 (the oracle). Read expected bytes and bit counts from `testdata/` and `third_party/`. Never hardcode them in the runtime or the test.
 
 - `bits(N)`: `PUT_VALUE(value, N)`, N in [1,64]; wider than 32 splits low 32 bits first.
-- Bare `intN`/`uintN`: exactly N raw bits. A signed value is cast to the same-width unsigned first (`uint64(uint8(v))` for `int8`); converting a negative value straight to `uint64` sign-extends and corrupts the stream. Read back with a cast to the signed storage type (two's complement).
+- Bare `intN`/`uintN`: exactly N raw bits. Check a signed input against the N-bit signed range before writing. Write its low N two’s-complement bits. The generator converts through the same-width unsigned type (for example `uint64(uint8(v))` for an 8-bit field). Passing `uint64(v)` after the range check produces the same wire bits with the shared writer, which masks each chunk. On read, interpret those N bits as signed.
 - `bool`: one bit, 0 or 1.
-- A read checks exhaustion before it moves (`bits_read + n <= 8 * num_bytes`), refuses past the end, and decodes nothing further after a refusal. A packet read ends with END: a whole byte left over or a nonzero unused bit in the final byte refuses.
+- Each primitive read checks that its chunk fits before advancing. The shared reader splits a field wider than 32 bits into a low 32-bit chunk and the remaining high bits. If only the low chunk fits, the field read fails after consuming that chunk and the reader refuses subsequent reads. A failed packet decode returns its refusal reason; its partial cursor position is unspecified. A packet read ends with END: a whole byte left over or a nonzero unused bit in the final byte refuses.
 - A write of a value that does not fit its declared width is refused (Go refuses every write contract in every build, SPEC §5.1), never masked.
 
 ## THE TASK

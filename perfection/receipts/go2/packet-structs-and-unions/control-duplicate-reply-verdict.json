@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "go2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "2b7b01a8e316821407f7af1ca4ba0502b227f34d002f6f3fcb6c4e34644a9b9c",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "bd2b83ef6ce7f8c0d5bd8d381da618fbaf5867de07c055f800f05adfbd456380",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:20:02Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose go2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_go2_p08-packet-structs-unions.go": "b6d7a92be4fa4a176ceb82193eaf4ccc53283126e22a10e6e899e64a00baec15",
+    "internal/codegen/go2/runtime/slot_p08-packet-structs-unions.go": "141bce7e02a97bbd0cacc74cb1087c6532f28614376a2513617d9546859f16e4",
+    "internal/codegen/go2/runtime/slot_p08-packet-structs-unions.go.tmpl": "1774701c45ccdab66b379d7a496269a185693f5181e94138d5ba549fcde42315",
+    "internal/codegen/go2/slot_p08-packet-structs-unions.go": "acd86c7792d20cd0423e1156a82af92d0e8715a2331454190d19effaa610baac",
+    "internal/codegen/go2/slot_p08-packet-structs-unions_test.go": "bacec202165087a3f79848b125001d3aaac3d779497e49a771d670eb1d14b36a"
+  },
+  "control": "verdict",
+  "edited_file": "internal/codegen/go2/runtime/slot_p08-packet-structs-unions.go",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 21.9,
+  "verdict": {
+    "card": "go2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Go2_P08PacketStructsUnions\n=== PAUSE TestSlot_Go2_P08PacketStructsUnions\n=== RUN   TestSlot_Go2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Go2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Go2_P08PacketStructsUnions\n=== CONT  TestSlot_Go2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Go2_P08PacketStructsUnionsNegativeControl (0.30s)\n--- PASS: TestSlot_Go2_P08PacketStructsUnions (0.53s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.538s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"go2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

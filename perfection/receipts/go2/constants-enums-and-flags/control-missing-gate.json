@@ -11,7 +11,7 @@
   "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
   "panel_name": "sprint-bench-panel-2",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:16:49Z",
+  "utc": "2026-12-05T02:19:41Z",
   "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
   "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
@@ -29,7 +29,7 @@
   "bar_asks": "hold",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 19.9,
+  "seconds": 19.8,
   "verdict": {
     "card": "go2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -49,6 +49,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.46s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.466s\nREFEREE_VERDICT=green\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Go2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.47s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.477s\nREFEREE_VERDICT=green\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Go2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
   "stderr_tail": ""
 }

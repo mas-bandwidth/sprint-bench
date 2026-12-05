@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "goose2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a1fd74cb67f312e0aee6ffd82defdbc942b0e9cb565191a8f82cfc416536f10b",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "36fce0c9c8bd46c49b4d69bf184b8ad8b21a03cbd3a85147ab70061110343a02",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:23:42Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose goose2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_goose2_p03-ranged-int.go": "86f3e05c71a5ebf5e36095257e4063ca05f3ff142036ff07dd77a5204d2ada82",
+    "internal/codegen/goose2/runtime/slot_p03-ranged-int.goose": "c1e180817b72666be18c5a01a59f04d892f76c24e04203af076bab4dbd9e70ff",
+    "internal/codegen/goose2/slot_p03-ranged-int.go": "8727af2d77ee003c93d527775d96512f951ae0b1aa5d03f760b565bddd4e88a1",
+    "internal/codegen/goose2/slot_p03-ranged-int_test.go": "4a8c6ea16e472c8372f13b1661afedcd40bada4e4d4b932b0a05760b64e12a92"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 18.1,
+  "verdict": {
+    "card": "goose2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P03RangedInt\n=== PAUSE TestSlot_Goose2_P03RangedInt\n=== RUN   TestSlot_Goose2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Goose2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Goose2_P03RangedInt\n=== CONT  TestSlot_Goose2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Goose2_P03RangedIntNegativeControl (0.03s)\n--- PASS: TestSlot_Goose2_P03RangedInt (0.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.055s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

@@ -1,0 +1,105 @@
+{
+  "receipt": "control-wrong",
+  "card": "go2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "9a9d934b8630395c02db00fd3f4386f1345774fe85c8484b4118c7972383e506",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "4adeff4ded1e1b6145ec45e7b8fad74465b10252a48af6afd19719333884f85e",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:18:56Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose go2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_go2_p05-int128-fixed.go": "46d575f079647154c1795870c202928f53f01c996d7514cb196c7bb8afbbf2d1",
+    "internal/codegen/go2/runtime/slot_p05-int128-fixed.go": "ba4c7e75d07a0836bc3bc5a25a5d20753f53b33d1f84eeea38f333bb1eb77b25",
+    "internal/codegen/go2/runtime/slot_p05-int128-fixed.go.tmpl": "5fa214520f9afd49dbdf6daab2fec16786791313c570401fb29273103cf5a207",
+    "internal/codegen/go2/slot_p05-int128-fixed.go": "c7fd703b836c96a18cf3251705ef02755ca1088083e8212ccf4449475201a2bf",
+    "internal/codegen/go2/slot_p05-int128-fixed_test.go": "38e971adbe634ec24a6ada59ef3679e043c65762222c8370e3e961bb34c8ab44"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/go2/runtime/slot_p05-int128-fixed.go",
+    "op": "flip-comparison",
+    "line": 23,
+    "diff": "line 23: if n < 1 || n > 32 { -> if n <= 1 || n > 32 {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 23,
+      "before": "if n < 1 || n > 32 {",
+      "after": "if n <= 1 || n > 32 {",
+      "start": 6,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": false,
+  "named_case": {
+    "case": "case-0023",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a00\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":97,\"bytes\":\"f5c2ac54bb4901000080a16a\"}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/go2/runtime/slot_p05-int128-fixed.go",
+      "op": "swap-refusal-token",
+      "diff": "line 105: return \"past_end\" -> return \"trailing_data\"",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 37.0
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_p05-int128-fixed.go",
+      "op": "flip-comparison",
+      "diff": "line 23: if n < 1 || n > 32 { -> if n <= 1 || n > 32 {",
+      "verdict": "fail",
+      "gate": "pass",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0023",
+      "cause": "referee: case-0023: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a00\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":97",
+      "seconds": 31.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 31.9,
+  "verdict": {
+    "card": "go2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "referee: case-0023: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a00\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":97,\"bytes\":",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0023",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a00\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":97,\"bytes\":\"f5c2ac54bb4901000080a16a\"}}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Go2_P05Int128Fixed\n=== PAUSE TestSlot_Go2_P05Int128Fixed\n=== RUN   TestSlot_Go2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Go2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Go2_P05Int128Fixed\n=== CONT  TestSlot_Go2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Go2_P05Int128FixedNegativeControl (0.40s)\n--- PASS: TestSlot_Go2_P05Int128Fixed (0.98s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.987s\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a00\"}} got {\"ok\": true, \"value\": {\"bits\": 97, \"bytes\": \"f5c2ac54bb4901000080a16a\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":97,\"bytes\":\"f5c2ac54bb4901000080a16a\"}}\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\n{\"card\": \"go2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"referee: case-0023: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"bits\\\": 97, \\\"bytes\\\": \\\"f5c2ac54bb4901000080a16a00\\\"}} got {\\\"ok\\\": true, \\\"value\\\": {\\\"bits\\\": 97, \\\"bytes\\\": \\\"f5c2ac54bb4901000080a16a\\\"}} | stdout: ...{\\\"ok\\\":true,\\\"value\\\":{\\\"bits\\\":97,\\\"bytes\\\":\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

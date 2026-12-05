@@ -11,19 +11,84 @@
   "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
   "panel_name": "sprint-bench-panel-2",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:16:59Z",
+  "utc": "2026-12-05T02:20:56Z",
   "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
   "command": "./run.sh --diagnose go2/floats-and-compressed-floats <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p04-floats-compressed",
   "submitted": {
     "compiler/carries_go2_p04-floats-compressed.go": "ea8430ba825ed3f364c8befc24b6e3956188d96411017c4968d915b1aea67376",
-    "internal/codegen/go2/runtime/slot_p04-floats-compressed.go": "4522bf8a19e9147f4fd0b9e50aca75b131409e8fb54c39db6616b9e403487ff4",
+    "internal/codegen/go2/runtime/slot_p04-floats-compressed.go": "e5ce357932f9e5a1e43ee2d3679a912e53d20b68611c20b898c224f48b7f847c",
     "internal/codegen/go2/runtime/slot_p04-floats-compressed.go.tmpl": "2c14190bd44187313faed6980f3a8e906d103cfafe1563d6ecb20d70aee7ae66",
     "internal/codegen/go2/slot_p04-floats-compressed.go": "91f389d397e077c0e9018fa397798003d3ce0939f5910b4f9da6dd75c5cf8174",
     "internal/codegen/go2/slot_p04-floats-compressed_test.go": "1861f0608f5fbf26139f4829b5f3cc7b125a9eab6cf568fb4e74a580913eaae5"
   },
-  "result": "no mechanical transform: no mechanical transform for this language family",
   "control": "verdict",
-  "family_receipt_needed": true,
-  "verdict": null
+  "edited_file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold",
+  "matches_bar": false,
+  "exit": 1,
+  "seconds": 20.5,
+  "verdict": {
+    "card": "go2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 20,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 14,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Go2_P04FloatsCompressed\n=== PAUSE TestSlot_Go2_P04FloatsCompressed\n=== RUN   TestSlot_Go2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Go2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Go2_P04FloatsCompressed\n=== CONT  TestSlot_Go2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Go2_P04FloatsCompressedNegativeControl (0.35s)\n--- PASS: TestSlot_Go2_P04FloatsCompressed (0.77s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.780s\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\n{\"card\": \"go2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
 }

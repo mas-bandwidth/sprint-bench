@@ -11,7 +11,7 @@
   "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
   "panel_name": "sprint-bench-panel-2",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:17:10Z",
+  "utc": "2026-12-05T02:20:02Z",
   "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
   "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
   "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
@@ -29,7 +29,7 @@
   "bar_asks": "hold",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 20.5,
+  "seconds": 21.0,
   "verdict": {
     "card": "go2/constants-enums-and-flags",
     "slot": "p01-const-enum-flags",
@@ -49,6 +49,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.00s)\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== RUN   TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Go2_P01ConstEnumFlagsNegativeControl (0.55s)\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.58s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.588s\nREFEREE_VERDICT=green\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Go2_P01ConstEnumFlags has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.00s)\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== RUN   TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Go2_P01ConstEnumFlagsNegativeControl (0.44s)\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.45s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.454s\nREFEREE_VERDICT=green\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Go2_P01ConstEnumFlags has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
   "stderr_tail": ""
 }

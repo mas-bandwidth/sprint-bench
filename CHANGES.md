@@ -14,6 +14,14 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Reviewed card development integration
+
+Rust packet arrays advances to revision 5, C table strings and bytes to revision 4, and Go fixed atan2 to revision 3. The Go adapter selects the pinned ledger by digest and checks the input domain of revised atan2 fixtures.
+
+## P05 replacement ledger development stage
+
+C, C++, C#, Go, Goose, Java, JavaScript, Lobster, Lua, Moo, Python and Rust adopt the intervening P05 contract clarifications and then the replacement ledger revision. Python also identifies the submitted module entry point directly.
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

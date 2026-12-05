@@ -1,9 +1,30 @@
 import unittest
+import tempfile
+from pathlib import Path
 
 import port_adapter as port
 
 
 class TranscriptTest(unittest.TestCase):
+    def test_go_atan2_declared_domain(self):
+        meta = {"card_id":"port/fixed/go2/atan2", "revision":"2"}
+        limit = (1 << 63) - 1
+        for y, x in [(limit,-limit),(-limit,limit),(0,0)]:
+            self.assertEqual(len(port.checked_rows(meta, f"atan2 {y} {x} => sample".encode())), 1)
+        for y, x in [(-limit-1,0),(0,-limit-1),(limit+1,0),("no",0)]:
+            with self.assertRaisesRegex(ValueError, "outside declared input domain"):
+                port.checked_rows(meta, f"atan2 {y} {x} => sample".encode())
+
+    def test_revision_specific_port_ledger(self):
+        meta = {"library":"fixed", "unit":"atan2", "cases_sha256":"a"*64}
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertEqual(port.private_ledger(root, meta), root/"fixed"/"vectors"/"atan2.vec")
+            selected = root/"ledgers"/("a"*64 + ".vec")
+            selected.parent.mkdir()
+            selected.write_bytes(b"")
+            self.assertEqual(port.private_ledger(root, meta), selected)
+
     def test_compare_all_complete_responses(self):
         rows = port.case_rows(b"# comment\nfirst => ~1.00 same\nsecond => text\n")
         self.assertEqual(port.judge("x", rows, 0, b"GOT 1.0005 same\nGOT text\nTRANSCRIPT x: 2 lines\n"),

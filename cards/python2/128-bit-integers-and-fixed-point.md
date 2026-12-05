@@ -4,8 +4,10 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
 schema: https://github.com/mas-bandwidth/schema
+revision: 3
 canary: sprint-cards-716a80ea-184e-4079-89a3-14c11c9ee14d
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 86c95d4f972e57c3c7522f56140c59cef243132ec8e68266784c439a2b68f1a5
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31
@@ -47,7 +49,7 @@ The two tests are `TestSlot_Python2_P05Int128Fixed` and `TestSlot_Python2_P05Int
 
 Read every corpus file from the repository at test time; never hard-code fixture bytes in the runtime or the test.
 
-- `third_party/serialize.py/conformance/int128.txt`, `uint128.txt` and `fixed.txt` (`docs/PACKET-WIRE-ALGORITHM.md` §6 row 4). Records are separated by blank lines; `#` lines are comments; each record has `operation` (`int128`, `uint128` or `fixed`), `name`, `param` lines (for `fixed`: `integer_bits`, `fraction_bits`, `min`, `max`), `bytes` (space-separated uppercase hex pairs, possibly empty), then `expect value = <decimal>` with `consumed <bits>`, or `expect refused <reason>`. Run every record as one field at bit zero in a whole packet: an accepted record must decode to exactly that value and bit count and re-encode to the same bytes; a refused record must refuse with the record's own token (`value_out_of_range`, `past_end`).
+- `third_party/serialize.py/conformance/int128.txt`, `uint128.txt` and `fixed.txt` (`docs/PACKET-WIRE-ALGORITHM.md` §6 row 4). Records are separated by blank lines; `#` lines are comments; each record has `operation` (`int128`, `uint128` or `fixed`), `name`, `param` lines (for `fixed`: `integer_bits`, `fraction_bits`, `min`, `max`), `bytes` (space-separated uppercase hex pairs, possibly empty), then `expect value = <integer>` (decimal, or `0x` hex with an optional leading minus) with `consumed <bits>` and possibly a `writer canonical` line, or `expect refused <reason>`. Run every record as one field at bit zero in a whole packet: an accepted record must decode to exactly that value and bit count and re-encode to the same bytes; a refused record must refuse with the record's own token (`value_out_of_range`, `past_end`).
 - The `fixed` records' `min`/`max` are whole-unit bounds: `fixed(I,F)` with `min = -100, max = 100` has raw bounds `-100 * 2^F`/`100 * 2^F`.
 
 ## REFUSALS AND NEGATIVE CONTROL
@@ -62,11 +64,11 @@ Read every corpus file from the repository at test time; never hard-code fixture
 
 ## REFUSAL NAMES
 
-Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read offset above its span), `invalid_value` (a write-side value outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the field read, then the end checks).
+Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read offset above its span), `invalid_value` (a write-side value outside its domain), `past_end`, `trailing_data` and `nonzero_padding` (in stream order: the field read first, so `past_end` and then `value_out_of_range` win over the end checks; then §3 `END`, which refuses a whole byte left after the field as `trailing_data` before it checks the final byte's unused bits for `nonzero_padding`).
 
 ## TRIAL DRIVER CONTRACT (PUBLIC RUNTIME CALL SURFACE)
 
-The referee runs `python3 -B driver.py <path to slot_p05-int128-fixed.py> ...` under Python 3.11 or newer, one request per process. The tokens arrive as argv and as a matching line on stdin. The module exposes one function:
+Use Python 3.11 or newer. For each request, a fresh process imports `slot_p05-int128-fixed.py` and calls the following function with the request tokens:
 
 - `run(tokens: list[str]) -> str` returns the reply text without its newline. Each request describes one field at bit zero and one complete packet. Numeric tokens are canonical base-10 integers; byte tokens are lowercase hex, or a single hyphen for empty input or output. Layouts:
   - `encode uint128 VALUE` / `decode uint128 HEX`

@@ -5,7 +5,7 @@ slot: p03-ranged-int
 base: e44817ab4e08228cb2e42533e71db74a309d5bb7
 schema: https://github.com/mas-bandwidth/schema
 revision: 2
-cases_sha256: 440efe6cdad495bc9f98572c3a4bb5edc1a713209d92ee36cc0f4a4be3cda58c
+cases_sha256: e6649a08327db9b5e84e0078bda434f4f11165232eaed350d129138640667cbe
 canary: sprint-cards-2cd88957-e612-40f5-9692-c0cb904018b3
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---

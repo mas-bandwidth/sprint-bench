@@ -1,0 +1,11 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
+zig/block-form	johnny	fix	no	no	yes	no	yes	F: block-form.md requires a Form-4 layout digest and bad_layout for every violation, contradicting cited SPEC-TABLES 19.1-19.2 (SCHMABLK magic, build_version, truncated when the buffer is short of the projection or used extent).
+zig/cook-form	johnny	fix	yes	no	yes	no	yes	F: cook-form.md specifies a Form-5 image, a single order byte, and a RootConfig layout digest, contradicting cited SPEC-TABLES 7.1 (SCHMCOOK header, a u64 byte_order word, and build_version).
+zig/fixed-form-core	johnny	pass	yes	no	no	no	yes	
+zig/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
+zig/integer-bits	johnny	pass	yes	no	no	no	yes	
+zig/ranged-integers	johnny	pass	yes	no	no	no	yes	
+zig/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+zig/table-fixed-and-counted-arrays	johnny	pass	yes	no	no	no	yes	
+zig/table-scalars	johnny	pass	yes	no	no	no	yes	
+zig/table-unbounded-lists	johnny	fix	yes	no	yes	no	yes	F: table-unbounded-lists.md requires a declared count limit and a limit-plus-one refusal, but SPEC-TABLES 2.9 and 3 give an unbounded list no count bound; an unfittable count is wire_damaged and an int32-cap count is count_over_extent_cap, which the driver omits.

@@ -50,3 +50,24 @@ and the six shared rows byte for byte), and by the reference solution run throug
 ## Revision 3
 
 The native decoder receives its own copy of the request widths. It may consume that array while reading. The driver checks the returned field values, bit count and refusal against the layout in the original request. This fixes a false rejection of a decoder that consumed both widths in the public two-field example. The 48 case records and the brief body are unchanged.
+
+## js2/integer-bits: revision 4
+
+**Root cause.** The card's private case ledger was published, so its cases no longer test anything
+a solver could not have read.
+
+**The fix.** A fresh ledger of 49 cases, kept with the private referee and pinned by the card's
+`cases_sha256`. It covers the same classes as before (the declared ProbeBits shape and eleven other
+width lists in both directions, all-ones reads, `past_end`, `nonzero_padding` and `trailing_data`
+on several width lists, writes refused at and accepted below `2^N` at several widths and
+positions) with new values, and no request in it, compared by operation, widths and values or
+bytes, occurs in any earlier ledger of this slot, in this repository's history or among the
+brief's public vectors and worked examples. The brief and the driver are unchanged.
+
+**What it voids.** Every result for js2/integer-bits on revision 3.
+
+**Proof.** Every expected value was derived twice: an encoder and decoder written from
+PACKET-WIRE-ALGORITHM at BASE, and a reference implementation through the scorer, which is pass
+on every case. Mutants that give one refusal token for every bad packet, that misjudge the
+padding, or that skip the width check on write are fail with a named case. The receipts are kept
+with the private referee.

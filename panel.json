@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-next-pin-public-ledgers-development-source",
- "digest": "4c854dc6a37fe85143aeb89fbce0743e5bb92235d706724b6dc8acb3da9aa2e2",
+ "digest": "de7e4d200d6bf648e150a699d7e90ac344183bc837ccf5c2f2191fe1c5a5817d",
  "version": "next-pin-public-ledgers-development-source",
  "scoring_sha256": "8dc33ad5b42ae9ef10106adc9fc7cc45659140b1de644af06380d4c5b4247674",
  "cards": [
@@ -674,10 +674,10 @@
    "card": "js2/integer-bits",
    "slot": "p02-int-bits",
    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-   "revision": 3,
+   "revision": 4,
    "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
    "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05"
+   "pinned_cases_sha256": "954a82f56b05528215c6e1365fb60200ccb4dcb3fc7a1d28e20d910234233de8"
   },
   {
    "card": "js2/packet-arrays",

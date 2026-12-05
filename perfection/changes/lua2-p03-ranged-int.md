@@ -13,7 +13,7 @@ left those helpers unnamed, so nothing outside the solver's own test could call 
   `M.getRanged(r, lo, hi)`, refusing through `M.invalid` / `M.refuse`), and the trial contract
   says the referee uses the file both on its own and assembled. No other requirement changed.
 - Ledger: the card has its own complete ledger, `scoring/cases/lua2/p03-ranged-int.jsonl`
-  (57 scored rows; the shared slot ledger is untouched). It keeps the ten scored shared rows and
+  (59 scored rows; the shared slot ledger is untouched). It keeps the ten scored shared rows and
   adds singletons (encode, decode, a byte too many), the full span, spans where only an unsigned
   comparison is right (`[min, max-1]`, `[-1, max]`, `[0, max]`), a 33-bit range crossing zero, the
   32/33-bit boundary, each refusal the brief names (offset above the span, set padding bits,
@@ -27,6 +27,6 @@ left those helpers unnamed, so nothing outside the solver's own test could call 
 **What it voids.** Every result for lua2/ranged-integers on revision 1.
 
 **Proof.** `perfection/receipts/lua2/ranged-integers/`: the unmodified BASE is red, a reference
-is green at gate and referee on all 57 rows, and mutants of the reference are red at the referee
+is green at gate and referee on all 59 rows, and mutants of the reference are red at the referee
 with a named case among the new rows. Every expected value was derived twice: by an independent
 computation from the pinned spec, and by the reference through the scorer.

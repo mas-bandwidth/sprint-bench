@@ -32,7 +32,7 @@ class TabulateTest(unittest.TestCase):
         col = {c: i for i, c in enumerate(tb.COLUMNS)}
         self.assertEqual([r[col["attempt"]] for r in out], ["1", "1", "2"])
         self.assertEqual([r[col["kind"]] for r in out], ["first", "re-run after hold", "second attempt"])
-        self.assertEqual([r[col["re_run_of"]] for r in out], ["", "arm:1", "arm:2"])
+        self.assertEqual([r[col["re_run_of"]] for r in out], ["", "h/arm:1", "h/arm:2"])
         self.assertEqual([r[col["kept_tree_sha256"]] for r in out][:2], ["", "superseded"])
         self.assertEqual(out[1][col["cause"]], "c x")
         self.assertEqual([out[2][col[k]] for k in ("brief_sha256", "cases_sha256", "scoring_sha256")], ["B", "C", "S"])
@@ -61,7 +61,7 @@ class TabulateTest(unittest.TestCase):
         col = {c: i for i, c in enumerate(tb.COLUMNS)}
         out = tb.rows("arm", "h", "m", "hn", [a], self.root, self.keep, str(rs))
         self.assertEqual([r[col["kind"]] for r in out], ["first", "re-score"])
-        self.assertEqual(out[1][col["attempt"]], "1"); self.assertEqual(out[1][col["re_run_of"]], "arm:1")
+        self.assertEqual(out[1][col["attempt"]], "1"); self.assertEqual(out[1][col["re_run_of"]], "h/arm:1")
         self.assertEqual(out[1][col["scoring_sha256"]], "S3")
 
     def test_digest_marks_missing_and_sorts(self):

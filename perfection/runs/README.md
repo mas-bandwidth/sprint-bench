@@ -40,9 +40,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 03:20Z)
+## Results (2026-12-05 03:25Z)
 
-Spend: $18.69 at registry prices of the $45 ceiling for all arms together (3421 calls; proxy refusals at the cap: 0).
+Spend: $18.76 at registry prices of the $45 ceiling for all arms together (3448 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -50,7 +50,7 @@ re-run and counted under "re-run holds"; a re-score replaces the verdict of the 
 reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
 by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
 time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
-### agent-dsflash, spend $7.40
+### agent-dsflash, spend $7.47
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
@@ -90,15 +90,15 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | goose2 | 1 | 0 | 1 | 6 | 0 | 3 | 0 | 10 |
 | java2 | 1 | 4 | 2 | 4 | 0 | 0 | 0 | 10 |
 | js2 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 11 |
-| kotlin | 1 | 0 | 1 | 8 | 0 | 1 | 0 | 2 |
+| kotlin | 1 | 0 | 2 | 9 | 0 | 1 | 0 | 0 |
 | lobster2 | 1 | 0 | 5 | 5 | 0 | 0 | 0 | 10 |
 | lua2 | 1 | 2 | 2 | 6 | 0 | 0 | 0 | 5 |
 | moo2 | 1 | 1 | 4 | 5 | 0 | 0 | 0 | 4 |
-| odin | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| odin | 1 | 0 | 1 | 4 | 0 | 5 | 0 | 0 |
 | python2 | 1 | 0 | 2 | 8 | 0 | 0 | 0 | 0 |
 | rust2 | 1 | 0 | 0 | 8 | 0 | 2 | 0 | 0 |
-| scala | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 |
-| zig | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| **all** | 1 | **15** | **26** | **90** | **0** | **9** | **1** | **98** |
+| scala | 1 | 0 | 1 | 9 | 0 | 1 | 0 | 0 |
+| zig | 1 | 0 | 1 | 4 | 0 | 2 | 0 | 0 |
+| **all** | 1 | **15** | **30** | **108** | **0** | **17** | **1** | **69** |
 
 <!-- results:end -->

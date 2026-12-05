@@ -273,6 +273,11 @@ def tokens(slot, req):
     op, p, inp = req["op"], req["params"], req["input"]
     if op not in ("decode", "encode"):
         raise ValueError("op")
+    if slot == "p02-int-bits" and "go_surface" in p:
+        fields = p["schema"]["fields"]
+        widths = ",".join(str(f["width"]) for f in fields)
+        values = hexarg(inp["bytes"]) if op == "decode" else ",".join(str(inp[f["name"]]) for f in fields)
+        return [op, widths, values, p["go_surface"], ",".join(f["kind"] for f in fields)]
     if slot in FLAT_TABLES:
         return table_tokens(slot, req)
     if slot == "p05-int128-fixed":
@@ -338,6 +343,15 @@ def answer(slot, req, line):
                 raise ValueError("native decode result")
             value.update(bits=int(parts[2]), values=parts[3:])
         return {"ok": True, "value": value}
+    if slot == "p02-int-bits" and "go_surface" in req["params"]:
+        if len(parts) == 2 and parts[0] == "refuse" and REASON.fullmatch(parts[1]):
+            return {"ok": False, "reason": parts[1]}
+        if req["op"] == "decode":
+            fields = req["params"]["schema"]["fields"]
+            if parts[0] != "ok" or len(parts) != 2 + len(fields):
+                raise ValueError("Go decode result")
+            return {"ok": True, "value": {"bits": bits(parts[1]), "fields": dict(zip(
+                (f["name"] for f in fields), parts[2:]))}}
     if len(parts) == 2 and parts[0] == "refuse" and REASON.match(parts[1]):
         return {"ok": False, "reason": SPEC_TO_LEDGER[slot].get(parts[1], parts[1])}
     if not parts or parts[0] != "ok":

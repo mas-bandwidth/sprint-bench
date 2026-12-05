@@ -11,7 +11,8 @@
 // shared read-side END (Finish), and replies "ok BITS VALUES" (BitsRead after
 // the helper). A write error must be *InvalidValue; a read error must be
 // *Refused with Reason value_out_of_range or past_end; any other error is
-// passed on as a reply the bridge does not accept.
+// passed on as a reply the bridge does not accept. A refused write must
+// preserve both the current bit count and any existing packet prefix.
 package main
 
 import (
@@ -56,18 +57,38 @@ func main() {
 				values = append(values, trialDecimal(s))
 			}
 		}
-		writer := NewBitWriter(make([]byte, (len(values)/4+3)*8))
-		var err error
-		if args[1] == "fixed" {
-			err = p07WriteFixedU16(writer, int(lo), values)
-		} else {
-			err = p07WriteCountedU16(writer, int(lo), int(hi), values)
-		}
-		if err != nil {
-			if _, ok := err.(*InvalidValue); ok {
-				trialSay("refuse invalid_value")
+		write := func(w *BitWriter) error {
+			input := append([]uint64(nil), values...)
+			if args[1] == "fixed" {
+				return p07WriteFixedU16(w, int(lo), input)
 			}
-			trialSay("refuse other_error")
+			return p07WriteCountedU16(w, int(lo), int(hi), input)
+		}
+		bufSize := (len(values)/4 + 3) * 8
+		writer := NewBitWriter(make([]byte, bufSize))
+		if err := write(writer); err != nil {
+			if _, ok := err.(*InvalidValue); !ok {
+				trialSay("refuse unexpected_write_error")
+			}
+			if writer.BitsWritten() != 0 {
+				trialSay("refuse writer_modified_on_refusal")
+			}
+			// Repeat on a nonempty writer. Restoring the cursor to zero would
+			// pass the empty-writer check but discard an earlier field.
+			prefixed := NewBitWriter(make([]byte, bufSize))
+			prefixed.PutBits(5, 3)
+			before := prefixed.BitsWritten()
+			if _, ok := write(prefixed).(*InvalidValue); !ok {
+				trialSay("refuse inconsistent_write_error")
+			}
+			if prefixed.BitsWritten() != before {
+				trialSay("refuse writer_modified_on_refusal")
+			}
+			prefix := prefixed.Finish()
+			if len(prefix) != 1 || prefix[0] != 5 {
+				trialSay("refuse writer_modified_on_refusal")
+			}
+			trialSay("refuse invalid_value")
 		}
 		bits := writer.BitsWritten()
 		out := writer.Finish()

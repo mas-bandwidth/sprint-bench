@@ -4,7 +4,7 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
+revision: 4
 cases_sha256: cee4f9e6d0fb6f2d8fa5f3c2b63696f7db0fe1af3e5dd4625f73403f9d9e2b09
 canary: sprint-cards-45298d1a-6e24-4e3b-9b05-02195f9b600e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -87,7 +87,7 @@ Every refusal is named by the trial surface's own tokens: `value_out_of_range` (
 
 The referee also calls the template helpers of THE TASK step 1, built apart from the standalone file (the two may repeat `p07` names). It renders `internal/codegen/go2/runtime.go.tmpl` and `internal/codegen/go2/runtime/slot_p07-packet-arrays.go.tmpl` with the package name `main`, exactly as `go2run` substitutes it, and builds them with its own `driver.go` (helpers named `trial...`) in one package, with CGO disabled and module downloads off. A missing helper or a signature other than the four above fails the build, and so every case. It sends the same five-token requests with a sixth token `template`:
 
-- `encode`: one fresh `*BitWriter`, one call of `p07WriteFixedU16(w, N, values)` or `p07WriteCountedU16(w, MIN, MAX, values)`; on `nil` it checks `BitsWritten()` and the bytes of `Finish()`. An error must be an `*InvalidValue`.
+- `encode`: one fresh `*BitWriter`, one call of `p07WriteFixedU16(w, N, values)` or `p07WriteCountedU16(w, MIN, MAX, values)`; on `nil` it checks `BitsWritten()` and the bytes of `Finish()`. On `*InvalidValue`, the writer must retain its original bit count and data. The referee checks this both on an empty writer and on one with a partial-byte prefix.
 - `decode`: `NewBitReader` over the packet, one call of `p07ReadFixedU16(r, N)` or `p07ReadCountedU16(r, MIN, MAX)`; on `nil` it checks every element and `BitsRead()`, then `Finish()`. An error must be a `*Refused` whose `Reason` is the token the rules assign (`value_out_of_range` or `past_end`).
 
 ## PUBLIC TEXT
@@ -96,4 +96,4 @@ Describe the technical change only; never name people, hosts or internal tools. 
 
 ## REPORT
 
-Give the red line at base, the full `DONE-WHEN` output and exit code at head, and `git diff --stat`. The files changed are exactly those in PATHS.
+Give the red line at base, the full `DONE-WHEN` output and exit code at head, and `git diff --stat`. Confine changes to PATHS. The compiler carry stub can stay unchanged.

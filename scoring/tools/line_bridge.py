@@ -191,6 +191,9 @@ def p07_answer(req, line):
     parts = line.split(" ")
     decode = req["op"] == "decode"
     if len(parts) == 2 and parts[0] == "refuse":
+        if not decode and req["params"].get("surface") == "template" and parts[1] in {
+                "writer_modified_on_refusal", "inconsistent_write_error", "unexpected_write_error"}:
+            return {"ok": False, "reason": parts[1]}
         if req["params"].get("native_reason") is True:
             variants = {"past_end", "nonzero_padding", "trailing_data", "value_out_of_range", "invalid_value"}
             if parts[1] not in variants:

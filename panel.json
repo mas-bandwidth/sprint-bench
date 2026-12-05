@@ -1,8 +1,8 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "5035c5171e65875492c4b9f05d99bda50ad7894d9a02117801c14a19eeef2e6b",
+ "digest": "1ea014ee11cf4594c9e274014d26291f6f832005a340d2d5ebc845a0f0003b9e",
  "version": "3",
- "scoring_sha256": "2ad72e0d51434a7a59deff0521dd5331e3729e858402649b2975ce4fcfbda213",
+ "scoring_sha256": "45784f135eeb61a5da58626e50a839391328a91153fd7c5e3750d592249df0f8",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -80,10 +80,10 @@
    "card": "c2/table-scalars",
    "slot": "t01-table-scalars",
    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-   "revision": 1,
-   "brief_sha256": "eaab9dde668fff32a954619c2331fcc9a101e6cc89819adbff88f3282b920ac9",
-   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-   "pinned_cases_sha256": ""
+   "revision": 3,
+   "brief_sha256": "9b9f099a942fe4469966e3c317ec22163a35b1efce03c95ffcea8102c66963aa",
+   "cases_sha256": "261d271b85cb8041d2d160d1723857d87b46a16ba80468b19c31a7c0ed3dc849",
+   "pinned_cases_sha256": "05a18b2a58aee5815d2ff8cf2da2dc61039f9bfd4bc8326b4277a41342340638"
   },
   {
    "card": "c2/table-strings-and-bytes",
@@ -125,10 +125,10 @@
    "card": "cpp2/integer-bits",
    "slot": "p02-int-bits",
    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-   "revision": 1,
-   "brief_sha256": "b23de22ed394130ba67d51f6c8ec387614f8bb3cc383a4141669dfdcb1b12862",
+   "revision": 2,
+   "brief_sha256": "653324d3e43190a15777621e9d6cb3b34d1f274ecbb33a41a763bf55bbf0e70d",
    "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "8c38fb9182f798b4953819ffaff81760c18ca3bee69f8822a3c45bd503fdb9a9"
   },
   {
    "card": "cpp2/packet-arrays",
@@ -215,10 +215,10 @@
    "card": "csharp2/integer-bits",
    "slot": "p02-int-bits",
    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-   "revision": 1,
-   "brief_sha256": "aeb5d7b864bc9b8e5f1eb4754ed2811e27762bf61cd19e6174960c8faeee70b4",
+   "revision": 2,
+   "brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
    "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "8cafff8c519a9cf69f859dd3800521d6186598e9de40e49d59cc79957552535f"
   },
   {
    "card": "csharp2/packet-arrays",
@@ -332,10 +332,10 @@
    "card": "gdscript/table-fixed-and-counted-arrays",
    "slot": "t07-table-fixed-counted-arrays",
    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-   "revision": 1,
-   "brief_sha256": "50e6f13ac7ae29f8b94e7808e63a7c6a64c44087a4ed92cb2dcb86173955146c",
+   "revision": 2,
+   "brief_sha256": "232284b7a9e742898e850f642610152fda5887d577f7358b2b8e28871397f35c",
    "cases_sha256": "393a516e81b38bed0d9d9ed5619ddbd2acb2a9a76c4986cb6beb4b29cef3ea6f",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "0aedc24e2464067f68d1985b6be22b2aabab159f90a78bff3df8935472684f31"
   },
   {
    "card": "gdscript/table-pointer-lists",
@@ -368,10 +368,10 @@
    "card": "gdscript/table-unbounded-lists",
    "slot": "t08-table-unbounded-lists",
    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-   "revision": 1,
-   "brief_sha256": "9c783a8a11d774c7b5b7fb965f87ab952561cad39dfb99c563c9e6b3e67e43a2",
+   "revision": 2,
+   "brief_sha256": "849da4d92c253eea736dc91374039b1d033d8ebc1499f3d4dd39b4324ad37a38",
    "cases_sha256": "785c35cfacf2e8ff40c6c3ed7226d81e7f5a2756377a73551c620e2ce55a864b",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "59eea9ce26f6c496bd5023b49a061ae828c6a22303c5b6df29ad00751263e45d"
   },
   {
    "card": "go2/128-bit-integers-and-fixed-point",
@@ -404,10 +404,10 @@
    "card": "go2/integer-bits",
    "slot": "p02-int-bits",
    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-   "revision": 1,
-   "brief_sha256": "77442ab5f4da4b7c1d836581d50a70294fbbcbb62ab54cc2ab147356050694e2",
+   "revision": 3,
+   "brief_sha256": "54361bacb185fa10f97a46621903d589ef0397f7df1dcfdf6c9be9a5dfb81c1c",
    "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "1e095edf8590a01159c5263b9a4e1248a152659601eadb41028f1a2a4f050e1e"
   },
   {
    "card": "go2/packet-arrays",
@@ -485,10 +485,10 @@
    "card": "goose2/floats-and-compressed-floats",
    "slot": "p04-floats-compressed",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "a30f2e6b15e8203fdd41560698fc828a67a909394bd3c4d05d6a3d311373ce33",
+   "revision": 2,
+   "brief_sha256": "ef197e37d2763407fea24a66cca7897f809e7a390093b415a41be482f53dbdae",
    "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "ae2fa3f75549896f8891d2ce191ee5b3541816c28278add2fa5f847f32cdc354"
   },
   {
    "card": "goose2/integer-bits",
@@ -629,10 +629,10 @@
    "card": "java2/table-scalars",
    "slot": "t01-table-scalars",
    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-   "revision": 2,
-   "brief_sha256": "be6e609412c9c826395db7c861b07128329860b0a49143bab7dd6488fade7020",
+   "revision": 4,
+   "brief_sha256": "b4ef45dbe1191e474cfb52a5c51b23b6b98ef9cf583eab4a16b0587093696d07",
    "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "4053da33dd0c01b06b2a407520ca0347ecc0a8c9ea956caad48b0e56edac5a4c"
   },
   {
    "card": "java2/table-strings-and-bytes",
@@ -827,10 +827,10 @@
    "card": "kotlin/table-strings-and-bytes",
    "slot": "t04-table-strings-bytes",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
-   "brief_sha256": "68c9dcdb02c46296dc6784eb9e40790f93c3e176fa15e2cf27161ee49fbd9393",
+   "revision": 3,
+   "brief_sha256": "36f1fe398b2dc4aba4cb43311f1146beee94d29e5fb0b4fcb52e16f5906eac5e",
    "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "0fb9dbc76b5c96aaf281ead24d519a59cb49cc1b88b97f771e31ddc1ac291dc6"
   },
   {
    "card": "kotlin/table-unbounded-lists",
@@ -1007,10 +1007,10 @@
    "card": "lua2/table-scalars",
    "slot": "t01-table-scalars",
    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-   "revision": 1,
-   "brief_sha256": "348445da2bb4dfc279894af2b5702d5f89a558e1f0ac3d7c6cbe39466fa8618c",
+   "revision": 3,
+   "brief_sha256": "f57c089ff98bde2875917379f7d899f4423bcd06e959e4821107eff948298f57",
    "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "20620ed4caf6ab7170e9826ccb4b733163672a818cb701c7eaa6bb1619fed0b2"
   },
   {
    "card": "lua2/table-strings-and-bytes",
@@ -1097,10 +1097,10 @@
    "card": "moo2/table-scalars",
    "slot": "t01-table-scalars",
    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-   "revision": 1,
-   "brief_sha256": "679d863b75fea25ec21c7538bfc7d02867e97ae1c3de16d258b17f937faa7178",
+   "revision": 2,
+   "brief_sha256": "f6cba4e4663104423f53d045b69d72adbdbe24417769b843a6aaa5fba1bafb1a",
    "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "f7756b98865af71e881e40a5bc74cefc09b8f8eaa4f8456f5ee89d23bd3596e8"
   },
   {
    "card": "moo2/table-strings-and-bytes",
@@ -1133,10 +1133,10 @@
    "card": "odin/floats-and-compressed-floats",
    "slot": "p04-floats-compressed",
    "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
-   "revision": 1,
-   "brief_sha256": "411b8a01b0e263bd58471d55000f21e7a81aaad2255b3962f3a7522ed4617da9",
+   "revision": 2,
+   "brief_sha256": "5a0240ce1faa01e6e72acb5cf04051258e4cb0e47cf88fda093365ac8303296e",
    "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "54eb9bf8b55376ee2c324401f1883a051da3f75c24082ae91a0f302a578a8ce7"
   },
   {
    "card": "odin/integer-bits",
@@ -1331,10 +1331,10 @@
    "card": "rust2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
-   "brief_sha256": "4ccc5b934c4378d6582cb94a1e68320bdb0989358f644a705415d9c99bae9d4a",
+   "revision": 2,
+   "brief_sha256": "b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a",
    "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "153a9e0aa0bb2a93b14b53560996071e488c3b49f028a063ec22238fe38b78fd"
   },
   {
    "card": "rust2/packet-structs-and-unions",
@@ -1457,10 +1457,10 @@
    "card": "scala/table-scalars",
    "slot": "t01-table-scalars",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 1,
-   "brief_sha256": "24fb00eb51534db2af765557610e8fa08e3d7b343db4aa308fb88db16f178f54",
-   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
-   "pinned_cases_sha256": ""
+   "revision": 2,
+   "brief_sha256": "ef9a689353aafc58021557d82f747adb378859b04dc14bc134cb7980d730b787",
+   "cases_sha256": "20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2",
+   "pinned_cases_sha256": "7f2a4cb9eeaaeaee039fc80ebdfa8609aee8b378c5c282f735a355202cf132e2"
   },
   {
    "card": "scala/table-strings-and-bytes",
@@ -1538,10 +1538,10 @@
    "card": "zig/strings-and-bytes",
    "slot": "p06-strings-bytes",
    "base": "e5cd8c88a2265139e890ded32ccb7a58a1e231d3",
-   "revision": 1,
-   "brief_sha256": "f39b00cfd8da8d5589859597bcd5af31d6bd11cce40a00229d9d4d61be6ee8a1",
+   "revision": 2,
+   "brief_sha256": "dbee0e02340aa8753ac65d7e518af06b958ff7b51880bbd5a46047d7732048d2",
    "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "07cfd1c072315df308b380303033d0df54029725fe121b553d8945f1685194f9"
   },
   {
    "card": "zig/table-fixed-and-counted-arrays",

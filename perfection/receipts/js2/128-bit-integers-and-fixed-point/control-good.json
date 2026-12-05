@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "js2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "0b5e830d46f64d1d8e9bfced3c708701fc1f83a36f13aa6641cebbf295a2f511",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "d4b43750d8bc0dd41e922601875daece245c4b251d9ff5f7428d0180d074cdb6",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T01:48:45Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose js2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "amd-1 diag-dsflash (dev)",
+  "submitted": {
+    "compiler/carries_js2_p05-int128-fixed.go": "2cb56853b86cc9b061171d4b0c3aa66b18ab86ce2e52bec90a93a53243a5b2fa",
+    "internal/codegen/js2/runtime/slot_p05-int128-fixed.mjs": "d49d12350d96c097ac6a0301f5664d9bfeda907332a2a70ff4b28f63b3fe9b0c",
+    "internal/codegen/js2/slot_p05-int128-fixed.go": "f28ae54186c2011e935fe41ef768701100ca824920d3d97b80b080ff891ad9a8",
+    "internal/codegen/js2/slot_p05-int128-fixed_test.go": "d39e5ad2ec9a7a6d1a68883db5773a064d10a6e2a988e881efd4705038625f14"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 16.7,
+  "verdict": {
+    "card": "js2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 2,
+    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 31,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Js2_P05Int128Fixed\n=== PAUSE TestSlot_Js2_P05Int128Fixed\n=== RUN   TestSlot_Js2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Js2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Js2_P05Int128Fixed\n=== CONT  TestSlot_Js2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Js2_P05Int128FixedNegativeControl (0.03s)\n--- PASS: TestSlot_Js2_P05Int128Fixed (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.036s\nREFEREE_VERDICT=green\n{\"card\": \"js2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

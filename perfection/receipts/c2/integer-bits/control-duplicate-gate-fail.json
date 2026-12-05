@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-fail",
+  "card": "c2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "323a10c0fdfe3b692e921d052af9e7ac9b1c6a06efc5e26493c929453dea20ac",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "c5477f30c0cd0cd44b17e34affac25459ae25abc55db577751736297f7b57fd7",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:02:41Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_c2_p02-int-bits.go": "0250fe8ac5c2955bed754a24f1c43208af6aac64771d8660bff8bb287c162620",
+    "internal/codegen/c2/runtime/slot_p02-int-bits.h": "602015bd8ab37a46ca26c4456f505a3eb0e8462adb882defc69b32977fc66012",
+    "internal/codegen/c2/slot_p02-int-bits.go": "a275438710f2876e370a1e94640d8e0ff82ce3f3842022e98fd5466e1b574815",
+    "internal/codegen/c2/slot_p02-int-bits_test.go": "d3e7b55e484cc6941907f1de2daacdea4bd360c790c6d247ea41ac5a59baa12d"
+  },
+  "control": "gate-dup-fail",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/c2/slot_p02-int-bits_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_C2_P02IntBits has 2 terminal results",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 8.5,
+  "verdict": {
+    "card": "c2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 6,
+    "verdict": "hold",
+    "cause": "TestSlot_C2_P02IntBits has 2 terminal results",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_C2_P02IntBits\n--- FAIL: TestSlot_C2_P02IntBits (0.00s)\n=== PAUSE TestSlot_C2_P02IntBits\n=== RUN   TestSlot_C2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_C2_P02IntBitsNegativeControl\n=== CONT  TestSlot_C2_P02IntBits\n=== CONT  TestSlot_C2_P02IntBitsNegativeControl\n--- PASS: TestSlot_C2_P02IntBitsNegativeControl (0.05s)\n--- PASS: TestSlot_C2_P02IntBits (0.07s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.076s\nREFEREE_VERDICT=green\n{\"card\": \"c2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"TestSlot_C2_P02IntBits has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

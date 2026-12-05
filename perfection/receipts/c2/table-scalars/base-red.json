@@ -1,0 +1,60 @@
+{
+  "receipt": "base-red",
+  "card": "c2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "eaab9dde668fff32a954619c2331fcc9a101e6cc89819adbff88f3282b920ac9",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "empty",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T01:50:27Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/table-scalars <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.4,
+  "verdict": {
+    "card": "c2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_C2_T01TableScalars, TestSlot_C2_T01TableScalarsNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 3,
+    "build": "1 | stderr: ...      |                         ^~~~~~~~"
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_C2_T01TableScalars\n=== PAUSE TestSlot_C2_T01TableScalars\n=== RUN   TestSlot_C2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_C2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_C2_T01TableScalars\n    slot_t01-table-scalars_test.go:12: unimplemented: c2-t01-table-scalars\n--- FAIL: TestSlot_C2_T01TableScalars (0.00s)\n=== CONT  TestSlot_C2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:17: unimplemented: c2-t01-table-scalars\n--- FAIL: TestSlot_C2_T01TableScalarsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.008s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...      |                         ^~~~~~~~\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\ndriver.c: In function \u2018main\u2019:\n<command-line>: error: implicit declaration of function \u2018c2_t01_run\u2019 [-Wimplicit-function-declaration]\ndriver.c:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n<command-line>: error: initialization of \u2018const char *\u2019 from \u2018int\u2019 makes pointer from integer without a cast [-Wint-conversion]\ndriver.c:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n\n{\"card\": \"c2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_T01TableScalars, TestSlot_C2_T01TableScalarsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,85 @@
+{
+  "receipt": "base-red",
+  "card": "c2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "f3a522305ecc650cb6e7f2007bf6e3e8d0c271f743a13a8b10090e4eeaf05cbd",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "empty",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T01:50:21Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/strings-and-bytes <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.9,
+  "verdict": {
+    "card": "c2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 19,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes, TestSlot_C2_P06StringsBytesNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0003",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0004",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0006",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0007",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 12,
+    "build": "1 | stderr: ...collect2: error: ld returned 1 exit status"
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_C2_P06StringsBytes\n=== PAUSE TestSlot_C2_P06StringsBytes\n=== RUN   TestSlot_C2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_C2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_C2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:12: unimplemented: c2-p06-strings-bytes\n--- FAIL: TestSlot_C2_P06StringsBytes (0.00s)\n=== CONT  TestSlot_C2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:17: unimplemented: c2-p06-strings-bytes\n--- FAIL: TestSlot_C2_P06StringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\nbuild exited 1:\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccDdqlOx.o: in function `main':\ndriver.c:(.text+0x326): undefined reference to `p06_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x3bb): undefined reference to `p06_decode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"c2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P06StringsBytes, TestSlot_C2_P06StringsBytesNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

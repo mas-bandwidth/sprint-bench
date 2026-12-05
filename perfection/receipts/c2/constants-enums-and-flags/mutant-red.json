@@ -1,0 +1,91 @@
+{
+  "receipt": "mutant-red",
+  "card": "c2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "facfe111f9991c39e8e8c758429ee9d63b0ae8e71ede44f6de814a86e24f57e3",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:01:51Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_c2_p01-const-enum-flags.go": "bf3d346a1ae7a86f798a999969e44bd72f64ce11e7f1dbacf1dd207a4aceb276",
+    "internal/codegen/c2/runtime/slot_p01-const-enum-flags.h": "37de8030271e4c5452398d6968a1545cdf85b96ee93773580623cd3786fb0378",
+    "internal/codegen/c2/slot_p01-const-enum-flags.go": "72f95bc85c580db15ffe5726cc600e9cadf045448ba65d515620e27145b63385",
+    "internal/codegen/c2/slot_p01-const-enum-flags_test.go": "aecc17703be42c6df3047f61d23e1924ea144d4e2d5d624c84052451e66807ed"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/c2/runtime/slot_p01-const-enum-flags.h",
+    "op": "flip-comparison",
+    "line": 25,
+    "diff": "line 25: if (*s < '0' || *s > '9') { -> if (*s <= '0' || *s > '9') {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 25,
+      "before": "if (*s < '0' || *s > '9') {",
+      "after": "if (*s <= '0' || *s > '9') {",
+      "start": 15,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0004",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/c2/runtime/slot_p01-const-enum-flags.h",
+      "op": "flip-comparison",
+      "diff": "line 25: if (*s < '0' || *s > '9') { -> if (*s <= '0' || *s > '9') {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0004",
+      "cause": "gate test failure: --- FAIL: TestSlot_C2_P01ConstEnumFlags",
+      "seconds": 13.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 13.9,
+  "verdict": {
+    "card": "c2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_C2_P01ConstEnumFlags",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "     BEGINok 13 3 16END:10\n        BEGINok 13 6511END:10\n        BEGINok 13 3 17END:10\n        BEGINok 13 6512END:10\n        BEGINok 13 3 18END:10\n        BEGINok 13 6513END:10\n        BEGINok 13 3 19END:10\n        FAIL want=[ok 13 6514] got=[refuse invalid_value] len=20\n        BEGINok 13 3 20END:10\n        BEGINok 13 6515END:10\n        BEGINok 13 3 21END:10\n        BEGINok 13 6516END:10\n        BEGINok 13 3 22END:10\n        BEGINok 13 6517END:10\n        BEGINok 13 3 23END:10\n        BEGINok 13 6518END:10\n        BEGINok 13 3 24END:10\n        BEGINok 13 6519END:10\n        BEGINok 13 3 25END:10\n        BEGINok 13 651aEND:10\n        BEGINok 13 3 26END:10\n        BEGINok 13 651bEND:10\n        BEGINok 13 3 27END:10\n        BEGINok 13 651cEND:10\n        BEGINok 13 3 28END:10\n        BEGINok 13 651dEND:10\n        BEGINok 13 3 29END:10\n        FAIL want=[ok 13 651e] got=[refuse invalid_value] len=20\n        BEGINok 13 3 30END:10\n        BEGINok 13 651fEND:10\n        BEGINok 13 3 31END:10\n        FAIL want=[ok 13 8500] got=[refuse invalid_value] len=20\n        BEGINok 13 4 0END:9\n        BEGINok 13 8501END:10\n        BEGINok 13 4 1END:9\n        BEGINok 13 8502END:10\n        BEGINok 13 4 2END:9\n        BEGINok 13 8503END:10\n        BEGINok 13 4 3END:9\n        BEGINok 13 8504END:10\n        BEGINok 13 4 4END:9\n        BEGINok 13 8505END:10\n        BEGINok 13 4 5END:9\n        BEGINok 13 8506END:10\n        BEGINok 13 4 6END:9\n        BEGINok 13 8507END:10\n        BEGINok 13 4 7END:9\n        BEGINok 13 8508END:10\n        BEGINok 13 4 8END:9\n        BEGINok 13 8509END:10\n        BEGINok 13 4 9END:9\n        FAIL want=[ok 13 850a] got=[refuse invalid_value] len=20\n        BEGINok 13 4 10END:10\n        BEGINok 13 850bEND:10\n        BEGINok 13 4 11END:10\n        BEGINok 13 850cEND:10\n        BEGINok 13 4 12END:10\n        BEGINok 13 850dEND:10\n        BEGINok 13 4 13END:10\n        BEGINok 13 850eEND:10\n        BEGINok 13 4 14END:10\n        BEGINok 13 850fEND:10\n        BEGINok 13 4 15END:10\n        BEGINok 13 8510END:10\n        BEGINok 13 4 16END:10\n        BEGINok 13 8511END:10\n        BEGINok 13 4 17END:10\n        BEGINok 13 8512END:10\n        BEGINok 13 4 18END:10\n        BEGINok 13 8513END:10\n        BEGINok 13 4 19END:10\n        FAIL want=[ok 13 8514] got=[refuse invalid_value] len=20\n        BEGINok 13 4 20END:10\n        BEGINok 13 8515END:10\n        BEGINok 13 4 21END:10\n        BEGINok 13 8516END:10\n        BEGINok 13 4 22END:10\n        BEGINok 13 8517END:10\n        BEGINok 13 4 23END:10\n        BEGINok 13 8518END:10\n        BEGINok 13 4 24END:10\n        BEGINok 13 8519END:10\n        BEGINok 13 4 25END:10\n        BEGINok 13 851aEND:10\n        BEGINok 13 4 26END:10\n        BEGINok 13 851bEND:10\n        BEGINok 13 4 27END:10\n        BEGINok 13 851cEND:10\n        BEGINok 13 4 28END:10\n        BEGINok 13 851dEND:10\n        BEGINok 13 4 29END:10\n        FAIL want=[ok 13 851e] got=[refuse invalid_value] len=20\n        BEGINok 13 4 30END:10\n        BEGINok 13 851fEND:10\n        BEGINok 13 4 31END:10\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse wireEND:11\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        BEGINrefuse invalid_valueEND:20\n        48 failure(s)\n--- FAIL: TestSlot_C2_P01ConstEnumFlags (0.32s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.320s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"c2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P01ConstEnumFlags\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

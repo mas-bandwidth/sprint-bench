@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-fail",
+  "card": "rust2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "24c7b810fa14b505ad70f0ad16f8af0cc0a9a8e8d5b66e275558c8493a9e94d2",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T01:51:20Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose rust2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "amd-1 diag-v4pro (dev)",
+  "submitted": {
+    "compiler/carries_rust2_p05-int128-fixed.go": "5391ce6a2d5c00fd3b3fec1c2193bb2e9a5e59ec0fe0705f06dcd9859d9ed3be",
+    "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs": "437e2959e3efb6b05e7dfaf099d723854e0bb169f68981956918e759537e4251",
+    "internal/codegen/rust2/slot_p05-int128-fixed.go": "a63e1c31be9a7ecfc214bf314c0e0266f29578e139c8d6853956a106f456959c",
+    "internal/codegen/rust2/slot_p05-int128-fixed_test.go": "43ee739bcbb4d855ba4491f3ee73c8063c9145ac8bc797ead714a1a9783ee2fc"
+  },
+  "control": "gate-dup-fail",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/rust2/slot_p05-int128-fixed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Rust2_P05Int128Fixed has 2 terminal results",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 21.4,
+  "verdict": {
+    "card": "rust2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 31,
+    "verdict": "hold",
+    "cause": "TestSlot_Rust2_P05Int128Fixed has 2 terminal results",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_P05Int128Fixed\n--- FAIL: TestSlot_Rust2_P05Int128Fixed (0.00s)\n=== PAUSE TestSlot_Rust2_P05Int128Fixed\n=== RUN   TestSlot_Rust2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Rust2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Rust2_P05Int128Fixed\n=== CONT  TestSlot_Rust2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Rust2_P05Int128FixedNegativeControl (0.09s)\n--- PASS: TestSlot_Rust2_P05Int128Fixed (0.15s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.156s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"TestSlot_Rust2_P05Int128Fixed has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

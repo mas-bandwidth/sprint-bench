@@ -120,7 +120,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-fixed-and-counted-arrays |  |  |  |  |  |  |  |  |  |  |  |
-| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result |  |  | hold duplicate-result | fail named |
+| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
 | kotlin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |

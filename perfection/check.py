@@ -232,14 +232,19 @@ def derive(ev: dict, card: str) -> dict:
                  "evidence": [] if defects else ["perfection/reviews/verdicts.tsv", "perfection/reviews/held.tsv"]}
 
     held = (ev.get("selection", {}).get(card) or {}).get("decision") == "hold"
-    approved = review["status"] == "pass" and proved["status"] == "pass" and not held
+    blocked = [d for d in defects if d["state"] == "open" and not d["source"].endswith(" review")]
+    relayed = [w for w in REQUIRED_REVIEWERS if "relayed" in reviewers[w].get("source", "")]
+    flags = ([f"{w}'s pass is relayed, not yet in that reviewer's own record" for w in relayed] +
+             (["approved on its reviews and proof, pending an open defect: " + blocked[0]["note"][:120]]
+              if blocked and review["status"] == "pass" and proved["status"] == "pass" else []))
+    approved = review["status"] == "pass" and proved["status"] == "pass" and not held and not blocked
     perfected = approved and isolation["status"] == "pass" and completable["status"] == "pass" and no_defect["status"] == "pass"
     rank = ev["ranks"].get(card, "")
     return {"card": card, **identity, "served_brief_sha256": served.get("served_brief_sha256", ""),
             "scored_rank": int(rank) if rank else None, "selection": ev.get("selection", {}).get(card),
             "bar": {"proved": proved, "judge_isolation": isolation, "completable": completable,
                     "independent_review": review, "no_open_defect": no_defect},
-            "approved": approved, "perfected": perfected}
+            "flags": flags, "approved": approved, "perfected": perfected}
 
 
 def problems(record: dict, ev: dict) -> list[str]:
@@ -309,7 +314,8 @@ def page(records: list[dict]) -> str:
             str(r["scored_rank"] or ""), str(r["revision"]), mark(bar["proved"]), mark(bar["judge_isolation"]),
             mark(bar["completable"]) + (" (suspect)" if bar["completable"]["suspect"] else ""),
             *(rv[w]["verdict"] for w in REVIEWERS), str(len(bar["no_open_defect"]["defects"]) or ""),
-            "yes" if r["approved"] else "", "yes" if r["perfected"] else ""]) + " |")
+            ("yes" if r["approved"] else "") + ("; ".join([""] + r.get("flags", [])) if r.get("flags") else ""),
+            "yes" if r["perfected"] else ""]) + " |")
     return "\n".join(lines) + "\n"
 
 

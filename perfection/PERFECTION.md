@@ -4,23 +4,23 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 
 - cards considered: 174
 - **perfected: 0**
-- **approved (three reviews on the exact revision + development proof): 10**
-- three passing reviews, proof pending: 1
-- batch 1 (agreed selection): 10 to admit once proved, 10 approved so far; 1 held
+- **approved (three reviews on the exact revision + development proof): 8**
+- three passing reviews, proof pending: 3
+- batch 1 (agreed selection): 10 to admit once proved, 8 approved so far; 1 held
 
 | card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | c2/128-bit-integers-and-fixed-point [batch 1: admit] | 75 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
-| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
+| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | open | pass | pass | pass | pass | none |  | yes; johnny's pass is relayed, not yet in that reviewer's own record |  |
 | go2/128-bit-integers-and-fixed-point [batch 1: admit] | 56 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
-| goose2/constants-enums-and-flags [batch 1: admit] | 20 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
-| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | pass | open | pass | pass | pass | none |  | yes |  |
+| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | pass | open | pass | pass | pass | none |  | yes; johnny's pass is relayed, not yet in that reviewer's own record |  |
 | lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
-| rust2/128-bit-integers-and-fixed-point [batch 1: admit] | 77 | 1 | pass | open | pass | pass | pass | pass | none |  | yes |  |
 | scala/integer-bits [batch 1: admit] | 31 | 1 | pass | open | open | pass | pass | pass | none |  | yes |  |
-| scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass | none |  |  |  |
+| goose2/constants-enums-and-flags [batch 1: admit] | 20 | 1 | pass | open | pass | pass | pass | pass | none | 1 | ; approved on its reviews and proof, pending an open defect: the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, th |  |
+| rust2/128-bit-integers-and-fixed-point [batch 1: admit] | 77 | 1 | pass | open | pass | pass | pass | pass | none | 1 | ; approved on its reviews and proof, pending an open defect: the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, th |  |
+| scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass | none |  | ; johnny's pass is relayed, not yet in that reviewer's own record |  |
 | c2/floats-and-compressed-floats | 55 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/integer-bits | 39 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/packet-arrays | 29 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
@@ -69,11 +69,11 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | go2/strings-and-bytes | 42 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | go2/table-scalars | 34 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | go2/table-strings-and-bytes | 85 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
-| goose2/128-bit-integers-and-fixed-point [batch 1: hold] | 71 | 1 | open | open | pass (suspect) | pass | pass | fix | none | 2 |  |  |
+| goose2/128-bit-integers-and-fixed-point [batch 1: hold] | 71 | 1 | open | open | pass (suspect) | pass | pass | fix | none | 3 |  |  |
 | goose2/floats-and-compressed-floats | 1 | 2 | open | open | open | fix | none | none | none | 1 |  |  |
 | goose2/integer-bits |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
-| goose2/packet-arrays |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
-| goose2/packet-structs-and-unions | 36 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
+| goose2/packet-arrays |  | 1 | open | open | pass | none | pass | none | none | 1 |  |  |
+| goose2/packet-structs-and-unions | 36 | 1 | open | open | pass | fix | pass | none | none | 2 |  |  |
 | goose2/ranged-integers | 62 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | goose2/strings-and-bytes |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | goose2/table-scalars | 53 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
@@ -109,16 +109,16 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | kotlin/table-scalars | 33 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |
 | kotlin/table-strings-and-bytes | 12 | 3 | open | open | open | fix | none | none | none | 1 |  |  |
 | kotlin/table-unbounded-lists |  | 1 | open | open | open | none | fix | none | none | 1 |  |  |
-| lobster2/128-bit-integers-and-fixed-point | 14 | 1 | open | open | pass | pass | fix | pass | none | 1 |  |  |
-| lobster2/constants-enums-and-flags |  | 1 | open | open | pass | none | fix | none | none | 1 |  |  |
+| lobster2/128-bit-integers-and-fixed-point | 14 | 1 | open | open | pass | pass | fix | pass | none | 2 |  |  |
+| lobster2/constants-enums-and-flags |  | 1 | open | open | pass | none | fix | none | none | 2 |  |  |
 | lobster2/floats-and-compressed-floats |  | 1 | open | open | pass | none | fix | none | none | 1 |  |  |
 | lobster2/integer-bits |  | 1 | open | open | pass | none | fix | none | none | 1 |  |  |
-| lobster2/packet-arrays | 76 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
-| lobster2/packet-structs-and-unions | 37 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
+| lobster2/packet-arrays | 76 | 1 | open | open | pass | fix | fix | none | none | 3 |  |  |
+| lobster2/packet-structs-and-unions | 37 | 1 | open | open | pass | fix | fix | none | none | 3 |  |  |
 | lobster2/ranged-integers | 61 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
 | lobster2/strings-and-bytes | 87 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
-| lobster2/table-scalars | 46 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
-| lobster2/table-strings-and-bytes | 28 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
+| lobster2/table-scalars | 46 | 1 | open | open | pass | fix | fix | none | none | 3 |  |  |
+| lobster2/table-strings-and-bytes | 28 | 1 | open | open | pass | fix | fix | none | none | 3 |  |  |
 | lua2/constants-enums-and-flags |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | lua2/floats-and-compressed-floats | 78 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | lua2/integer-bits |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
@@ -156,15 +156,15 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | python2/strings-and-bytes |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | python2/table-scalars |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | python2/table-strings-and-bytes |  | 1 | open | open | pass | none | fix | none | none | 1 |  |  |
-| rust2/constants-enums-and-flags |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
+| rust2/constants-enums-and-flags |  | 1 | open | open | pass | none | pass | none | none | 1 |  |  |
 | rust2/floats-and-compressed-floats |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | rust2/integer-bits |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
-| rust2/packet-arrays | 10 | 2 | open | open | pass | fix | pass | pass | none | 1 |  |  |
-| rust2/packet-structs-and-unions | 43 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
+| rust2/packet-arrays | 10 | 2 | open | open | pass | fix | pass | pass | none | 2 |  |  |
+| rust2/packet-structs-and-unions | 43 | 1 | open | open | pass | fix | pass | none | none | 2 |  |  |
 | rust2/ranged-integers |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | rust2/strings-and-bytes | 60 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
-| rust2/table-scalars | 88 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
-| rust2/table-strings-and-bytes | 25 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
+| rust2/table-scalars | 88 | 1 | open | open | pass | fix | pass | none | none | 2 |  |  |
+| rust2/table-strings-and-bytes | 25 | 1 | open | open | pass | fix | pass | none | none | 2 |  |  |
 | scala/block-form |  | 1 | open | open | open | none | fix | none | none | 1 |  |  |
 | scala/fixed-form-core | 81 | 1 | open | open | open | fix | none | none | none | 1 |  |  |
 | scala/floats-and-compressed-floats | 19 | 1 | open | open | open | fix | none | none | none | 1 |  |  |

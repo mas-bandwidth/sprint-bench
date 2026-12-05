@@ -111,11 +111,17 @@
      "source": "johnny review",
      "state": "open",
      "note": "B: table-strings-and-bytes.md cites tools/line_bridge.py, which is absent at BASE."
+    },
+    {
+     "source": "ruling 2026-12-05: zero dependencies",
+     "state": "open",
+     "note": "the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)"
     }
    ],
    "evidence": []
   }
  },
+ "flags": [],
  "approved": false,
  "perfected": false
 }

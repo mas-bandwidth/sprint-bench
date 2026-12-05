@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "c2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "27b2b74e2aecf99961531df0cc666f933184c54c6d07d6fec27f968791cc9ead",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "666cf250a606f8a4221e96bd11d027e54c42cd881afd8d63562d65cef93915fb",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:07:33Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_c2_p04-floats-compressed.go": "222f1dbc9dc6be806c9259b00ae5abc367d159506f741826f61ae288639c310c",
+    "internal/codegen/c2/runtime/slot_p04-floats-compressed.h": "d7403bfda9944530c288a958a0800f0e21e1fcc57f4b7a9b0d2151483b8272dd",
+    "internal/codegen/c2/slot_p04-floats-compressed.go": "d9dc0727311abc6c5d18a5740b2bbbe5ec7ba8aa24546a703b8709c0adbfcfdb",
+    "internal/codegen/c2/slot_p04-floats-compressed_test.go": "ae1c840e5efbe517cc1fad1273c24b40ee45cc3730f6065779a57a5bcd7e86df"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/c2/slot_p04-floats-compressed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_C2_P04FloatsCompressedNegativeControl",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 15.2,
+  "verdict": {
+    "card": "c2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_C2_P04FloatsCompressedNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== CONT  TestSlot_C2_P04FloatsCompressed\n--- PASS: TestSlot_C2_P04FloatsCompressed (0.13s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.132s\nREFEREE_VERDICT=green\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_C2_P04FloatsCompressedNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

@@ -286,14 +286,76 @@ def _gdscript(text: str, action: str) -> str | None:
 
 
 def _moo(text: str, action: str) -> str | None:
-    return _lua(text, action)
+    """Moo (Luau) modules are sandboxed: no os/io, a read-only _G and a per-module environment,
+    so a module can neither exit nor silence or wrap the trusted driver's print (probed on
+    space with moo 1.3.0). It can print at load. So only `extra` and `verdict` exist, and they
+    are unconditional (no environment access): the gate sees the extra line too."""
+    line = _line(action)
+    if action not in ("extra", "verdict"):
+        return None
+    return f"-- perfection control ({action}): printed at load, before the driver's reply\nprint({_str(line)})\n" + text
+
+
+_GOOSE_FN = re.compile(r"^fn \w+[^\n]*\{[ \t]*$", re.M)
+
+
+def _goose(text: str, action: str) -> str | None:
+    """Goose: os.env / write_stdout / exit, unqualified after `import os;`, at the start of
+    every top-level fn (a module has no load-time code; whichever slot fn the driver calls first
+    runs it)."""
+    if action == "twice":
+        return None
+    body = ""
+    line = _line(action)
+    if line:
+        body += f"write_stdout({_str(line + chr(10))}); flush_stdout(); "
+    if _exits(action):
+        body += "exit(0); "
+    stmt = (f"\n    var prove_env: u8[>..] = []; if env({_str(ENV)}, prove_env) {{ {body}}}"
+            f" // perfection control ({action})")
+    sites = list(_GOOSE_FN.finditer(text))
+    if not sites:
+        return None
+    for m in reversed(sites):
+        text = text[:m.end()] + stmt + text[m.end():]
+    if not re.search(r"^import os;", text, re.M):
+        text = "import os; // perfection control\n" + text
+    return text
+
+
+def _lobster(text: str, action: str) -> str | None:
+    """Lobster has no environment access; the referee's case wall bind-mounts /request.json
+    and the gate's wall has none, so read_file decides. Top-level code of an imported file runs
+    before the driver's; `return from program` ends the program with exit 0."""
+    if action == "twice":
+        return None
+    body = ""
+    line = _line(action)
+    if line:
+        body += f"\n    print {_str(line)}"
+    if _exits(action):
+        body += "\n    return from program"
+    return text.rstrip("\n") + f'\n\n// perfection control ({action})\nif read_file("/request.json"):{body}\n'
 
 
 INJECTORS = {
     "python2": _python, "js2": _js, "lua2": _lua, "moo2": _moo, "c2": _c_family, "cpp2": _c_family,
     "go2": _go, "rust2": _rust, "java2": _java, "csharp2": _csharp, "zig": _zig, "odin": _odin,
-    "gdscript": _gdscript,
+    "gdscript": _gdscript, "goose2": _goose, "lobster2": _lobster,
 }
+
+UNAVAILABLE = {
+    "moo2": "moo2 modules are sandboxed (no os/io, read-only _G, per-module environment): a module "
+            "cannot exit, cannot silence or wrap the trusted driver's print; only a line printed at load exists",
+    "c2": "the C/C++ runtime cannot wrap the trusted driver's own stdout write",
+    "cpp2": "the C/C++ runtime cannot wrap the trusted driver's own stdout write",
+}
+
+
+def unavailable(lang: str, action: str) -> str:
+    if action == "twice" and lang not in ("python2", "js2"):
+        return "an exact duplicate of the driver's reply needs a wrappable stdout (python2, js2 only)"
+    return UNAVAILABLE.get(lang, "no mechanical transform for this language family")
 
 
 def inject(lang: str, text: str, action: str) -> str | None:

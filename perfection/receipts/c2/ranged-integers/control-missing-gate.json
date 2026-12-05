@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "c2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "912667acf4165c0eb42141ea98f18d8e3cd44714ca9b779d058da8d3f8c7bca9",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "990c56ae4c953ce13c7585892e49cdc8eb222e15244205f2dc5daee3500edf72",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:04:11Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_c2_p03-ranged-int.go": "2cd29af7e1a16111c9deae92b310f20ded566a552cad6adaa60f96987a63f1fd",
+    "internal/codegen/c2/runtime/slot_p03-ranged-int.h": "c3baaced89aae52f7b3e6e1cf2a390fa981fa5269536fd1cb6a3eac3a569d5bd",
+    "internal/codegen/c2/slot_p03-ranged-int.go": "77d2593e7f1716451468a878e68a95efec528584d68175848d8f46d94eda20a3",
+    "internal/codegen/c2/slot_p03-ranged-int_test.go": "ee21ad215fb4bc82517ed4172b2e227023f7097d1e0a2630485fa9596eb83255"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/c2/slot_p03-ranged-int_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 10.3,
+  "verdict": {
+    "card": "c2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_C2_P03RangedInt\n=== PAUSE TestSlot_C2_P03RangedInt\n=== CONT  TestSlot_C2_P03RangedInt\n--- PASS: TestSlot_C2_P03RangedInt (0.08s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.083s\nREFEREE_VERDICT=green\n{\"card\": \"c2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_C2_P03RangedIntNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

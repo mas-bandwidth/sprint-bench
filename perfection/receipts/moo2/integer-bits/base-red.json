@@ -1,0 +1,75 @@
+{
+  "receipt": "base-red",
+  "card": "moo2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "f5f08e066b1126358d5e70bb486708d2f17697df6c1f07fb2dd27a8cda2ebd4b",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "empty",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:03:33Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose moo2/integer-bits <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 6.2,
+  "verdict": {
+    "card": "moo2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P02IntBits, TestSlot_Moo2_P02IntBitsNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0003",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0004",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 6,
+    "build": "1 | stderr: ..../slot_p02-int-bits.moo:2"
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_Moo2_P02IntBits\n=== PAUSE TestSlot_Moo2_P02IntBits\n=== RUN   TestSlot_Moo2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Moo2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Moo2_P02IntBits\n    slot_p02-int-bits_test.go:9: unimplemented: moo2-p02-int-bits\n--- FAIL: TestSlot_Moo2_P02IntBits (0.00s)\n=== CONT  TestSlot_Moo2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:14: unimplemented: moo2-p02-int-bits\n--- FAIL: TestSlot_Moo2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.002s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ..../slot_p02-int-bits.moo:2\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\nbuild exited 1:\n./slot_p02-int-bits.moo:2: attempt to index nil with 'slot_p02_int_bits'\nstacktrace:\n./slot_p02-int-bits.moo:2\n\n{\"card\": \"moo2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P02IntBits, TestSlot_Moo2_P02IntBitsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

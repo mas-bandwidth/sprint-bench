@@ -1,0 +1,60 @@
+{
+  "receipt": "base-red",
+  "card": "rust2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "fe07f85d12fc1aa0f02272ccb4fd11f6287e0867be93b7244a64f6d897c31ff8",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "empty",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:04:42Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose rust2/table-scalars <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.2,
+  "verdict": {
+    "card": "rust2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T01TableScalars, TestSlot_Rust2_T01TableScalarsNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 3,
+    "build": "1 | stderr: ...For more information about an error, try `rustc --explain E0277`."
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_Rust2_T01TableScalars\n=== PAUSE TestSlot_Rust2_T01TableScalars\n=== RUN   TestSlot_Rust2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Rust2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Rust2_T01TableScalars\n    slot_t01-table-scalars_test.go:11: unimplemented: rust2-t01-table-scalars\n--- FAIL: TestSlot_Rust2_T01TableScalars (0.00s)\n=== CONT  TestSlot_Rust2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:18: unimplemented: rust2-t01-table-scalars\n--- FAIL: TestSlot_Rust2_T01TableScalarsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...For more information about an error, try `rustc --explain E0277`.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\n --> driver.rs:83:69\n   |\n83 |                 (Some(a), Some(b), Some(g), Some(d)) => match slot::encode(a, b, g, d) {\n   |                                                                     ^^^^^^ not found in `slot`\n\nerror[E0425]: cannot find function `decode` in module `slot`\n  --> driver.rs:91:25\n   |\n91 |             match slot::decode(&unhex(&args[2])) {\n   |                         ^^^^^^ not found in `slot`\n\nerror[E0277]: the size for values of type `[u8]` cannot be known at compilation time\n  --> driver.rs:84:25\n   |\n84 |                     Ok((bytes, bits)) => say(&format!(\"ok {bits} {}\", hex(&bytes))),\n   |                         ^^^^^ doesn't have a size known at compile-time\n   |\n   = help: the trait `Sized` is not implemented for `[u8]`\n   = note: all local variables must have a statically known size\n\nerror: aborting due to 5 previous errors\n\nSome errors have detailed explanations: E0277, E0425, E0433.\nFor more information about an error, try `rustc --explain E0277`.\n\n{\"card\": \"rust2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T01TableScalars, TestSlot_Rust2_T01TableScalarsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

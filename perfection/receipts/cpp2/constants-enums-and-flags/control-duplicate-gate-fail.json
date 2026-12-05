@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-fail",
+  "card": "cpp2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "0127b99bbaa12cf4c1f3d3ffce7bc6363fbd5c2a0a5b056276df2d012cc3a37b",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "c4ed8572b05467450767c5db582fa0fb838fb84c91ff28b1af0fe6b0edd9c7ba",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:08:09Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose cpp2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_cpp2_p01-const-enum-flags.go": "1ffbd16957df516d3180086d8ae4602c53296bdfc5170544feafa262308559e3",
+    "internal/codegen/cpp2/runtime/slot_p01-const-enum-flags.hpp": "6ffb1ed18a8d4c417c36b777f17ad7a9d3641144e795a3b18a46c1bd38744cae",
+    "internal/codegen/cpp2/slot_p01-const-enum-flags.go": "d2fa21870a337613b9f1aee852ff4862abbe170407fb4a773c1c776e4aa0e4c6",
+    "internal/codegen/cpp2/slot_p01-const-enum-flags_test.go": "f18526a95988621b4ebee535413a03c701a298916612665cd19728ba967f1adc"
+  },
+  "control": "gate-dup-fail",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/cpp2/slot_p01-const-enum-flags_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 17.5,
+  "verdict": {
+    "card": "cpp2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 16,
+    "verdict": "hold",
+    "cause": "TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P01ConstEnumFlags\n--- FAIL: TestSlot_Cpp2_P01ConstEnumFlags (0.00s)\n=== PAUSE TestSlot_Cpp2_P01ConstEnumFlags\n=== RUN   TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Cpp2_P01ConstEnumFlags\n=== CONT  TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlags (0.79s)\n--- PASS: TestSlot_Cpp2_P01ConstEnumFlagsNegativeControl (0.84s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.847s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P01ConstEnumFlags has 2 terminal results\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

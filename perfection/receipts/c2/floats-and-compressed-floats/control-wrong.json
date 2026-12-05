@@ -1,0 +1,128 @@
+{
+  "receipt": "control-wrong",
+  "card": "c2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "27b2b74e2aecf99961531df0cc666f933184c54c6d07d6fec27f968791cc9ead",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "666cf250a606f8a4221e96bd11d027e54c42cd881afd8d63562d65cef93915fb",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:06:37Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_c2_p04-floats-compressed.go": "222f1dbc9dc6be806c9259b00ae5abc367d159506f741826f61ae288639c310c",
+    "internal/codegen/c2/runtime/slot_p04-floats-compressed.h": "12f7ad69a172c7142d372639a808235844b4ae1fd8f42ba77846696e3933313e",
+    "internal/codegen/c2/slot_p04-floats-compressed.go": "d9dc0727311abc6c5d18a5740b2bbbe5ec7ba8aa24546a703b8709c0adbfcfdb",
+    "internal/codegen/c2/slot_p04-floats-compressed_test.go": "16eda65e384f74f5b4f5161acf44c7535559c7dadf7795a20b1d9edf2ea6bef9"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/c2/runtime/slot_p04-floats-compressed.h",
+    "op": "flip-comparison",
+    "line": 86,
+    "diff": "line 86: if (n < 1 || n > 32) { -> if (n <= 1 || n > 32) {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 86,
+      "before": "if (n < 1 || n > 32) {",
+      "after": "if (n <= 1 || n > 32) {",
+      "start": 10,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": false,
+  "named_case": {
+    "case": "case-0004",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/c2/runtime/slot_p04-floats-compressed.h",
+      "op": "flip-comparison",
+      "diff": "line 52: if (n < 1 || n > 32) { -> if (n <= 1 || n > 32) {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 13.3
+    },
+    {
+      "file": "internal/codegen/c2/runtime/slot_p04-floats-compressed.h",
+      "op": "flip-equality",
+      "diff": "line 45: if (data != NULL && cap != 0) { -> if (data == NULL && cap != 0) {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 12.4
+    },
+    {
+      "file": "internal/codegen/c2/runtime/slot_p04-floats-compressed.h",
+      "op": "off-by-one-constant",
+      "diff": "line 14: P04_OK = 0, -> P04_OK = 1,",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "build",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_C2_P04FloatsCompressedNegativeControl",
+      "seconds": 6.0
+    },
+    {
+      "file": "internal/codegen/c2/runtime/slot_p04-floats-compressed.h",
+      "op": "flip-comparison",
+      "diff": "line 86: if (n < 1 || n > 32) { -> if (n <= 1 || n > 32) {",
+      "verdict": "fail",
+      "gate": "pass",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0004",
+      "cause": "referee: case-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}",
+      "seconds": 13.6
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 13.6,
+  "verdict": {
+    "card": "c2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 20,
+    "verdict": "fail",
+    "cause": "referee: case-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== RUN   TestSlot_C2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_C2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_C2_P04FloatsCompressed\n=== CONT  TestSlot_C2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_C2_P04FloatsCompressedNegativeControl (0.05s)\n--- PASS: TestSlot_C2_P04FloatsCompressed (0.11s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.115s\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"referee: case-0004: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"integer\\\": \\\"33\\\", \\\"bits\\\": 7}} got {\\\"ok\\\": false, \\\"reason\\\": \\\"compressed_above_steps\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"compressed_above_steps\\\"}\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

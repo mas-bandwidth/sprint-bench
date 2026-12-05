@@ -1,0 +1,103 @@
+{
+  "receipt": "mutant-red",
+  "card": "c2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "096bf1e394c2ade8a4f61b0efcf08d4527410b15490210229fa549da42f27fff",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "2e76e89710bf2db901ccc5e30821e54cdc03b167fb6edfa2a4dd65e33855866a",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:07:40Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose c2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_c2_t04-table-strings-bytes.go": "9e7f6c1cd7042a9154f1da3ba10a5727f46bd18fa8255f8a2d5fde1ce6d38088",
+    "internal/codegen/c2/runtime/slot_t04-table-strings-bytes.h": "8c6ca8e606e9379006d3555cf92c69bf6360b717ada30f52408cbce560c73522",
+    "internal/codegen/c2/slot_t04-table-strings-bytes.go": "a19cb7f278d5f20294fced94ca54ff7dcfe6bf9d5f87853e74e544eccf965d4f",
+    "internal/codegen/c2/slot_t04-table-strings-bytes_test.go": "93c83d0ae721f9a45baf2b1a630fbf778b74381afbbcd42c3c719f65b09f05dc"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/c2/runtime/slot_t04-table-strings-bytes.h",
+    "op": "flip-equality",
+    "line": 50,
+    "diff": "line 50: if (n != 0) { -> if (n == 0) {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 50,
+      "before": "if (n != 0) {",
+      "after": "if (n == 0) {",
+      "start": 10,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": true, \"value\": {\"bytes\": \"010c0e042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 328}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010c0e042a00000000296"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/c2/runtime/slot_t04-table-strings-bytes.h",
+      "op": "flip-comparison",
+      "diff": "line 38: if (b->len >= b->cap) { -> if (b->len > b->cap) {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 10.7
+    },
+    {
+      "file": "internal/codegen/c2/runtime/slot_t04-table-strings-bytes.h",
+      "op": "flip-equality",
+      "diff": "line 50: if (n != 0) { -> if (n == 0) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_C2_T04TableStringsBytes",
+      "seconds": 10.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 10.9,
+  "verdict": {
+    "card": "c2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_C2_T04TableStringsBytes",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": true, \"value\": {\"bytes\": \"010c0e042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 328}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010c0e042a00000000296"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_C2_T04TableStringsBytes\n=== PAUSE TestSlot_C2_T04TableStringsBytes\n=== RUN   TestSlot_C2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_C2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_C2_T04TableStringsBytes\n=== CONT  TestSlot_C2_T04TableStringsBytesNegativeControl\n=== NAME  TestSlot_C2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:272: test binary failed: exit status 1\n        FAIL encode-public: got ok 224 010c0e0029601b0c6c2931dae5e9b563d0a9b8cf0200000000000000 (63) want ok 344 01010c066f616b20cf80020e05060300ff1a0029601b0c6c2931dae5e9b563d0a9b8cf0200000000000000 (93)\n        \n--- FAIL: TestSlot_C2_T04TableStringsBytes (0.18s)\n--- PASS: TestSlot_C2_T04TableStringsBytesNegativeControl (0.18s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.185s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": true, \"value\": {\"bytes\": \"010c0e042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 328}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010c0e042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\",\"bits\":328}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\n{\"card\": \"c2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_T04TableStringsBytes\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

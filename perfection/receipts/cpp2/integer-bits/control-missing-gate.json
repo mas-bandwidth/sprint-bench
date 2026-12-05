@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "cpp2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "b23de22ed394130ba67d51f6c8ec387614f8bb3cc383a4141669dfdcb1b12862",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "2439bac5117213364aa710bf728ca96d4653349a0687e23bed452ef4e22a0151",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:06:57Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose cpp2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_cpp2_p02-int-bits.go": "aebe5c4d3c7a15307bf6bf35e48925520d990efb84527864b88702e9e808f2a2",
+    "internal/codegen/cpp2/runtime/slot_p02-int-bits.hpp": "ad7e31a23024f612717a87fe08ada8818a613c8df5b888d6d50bc9e055b7907d",
+    "internal/codegen/cpp2/slot_p02-int-bits.go": "4e0ffd04fd2cd74ebf5b4f47d26000f024450ad547a7330eb5fc3da491caa59c",
+    "internal/codegen/cpp2/slot_p02-int-bits_test.go": "5d3eff8f49248db929cdca4d6fc1da1dacc94d02bea6a23204a67eef1edd5308"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/cpp2/slot_p02-int-bits_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_P02IntBitsNegativeControl",
+  "bar_asks": "hold",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.1,
+  "verdict": {
+    "card": "cpp2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 6,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_P02IntBitsNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P02IntBits\n=== PAUSE TestSlot_Cpp2_P02IntBits\n=== CONT  TestSlot_Cpp2_P02IntBits\n--- PASS: TestSlot_Cpp2_P02IntBits (0.59s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.595s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_P02IntBitsNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

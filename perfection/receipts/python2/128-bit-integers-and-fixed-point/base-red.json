@@ -1,0 +1,85 @@
+{
+  "receipt": "base-red",
+  "card": "python2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
+  "reference_sha256": "empty",
+  "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
+  "panel_name": "sprint-bench-panel-2",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:04:13Z",
+  "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
+  "command": "./run.sh --diagnose python2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 24.7,
+  "verdict": {
+    "card": "python2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Python2_P05Int128Fixed, TestSlot_Python2_P05Int128FixedNegativeControl",
+    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'"
+      }
+    ],
+    "named_cases": 31,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "r: module 'candidate_slot' has no attribute 'run'\ncase-0009: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0010: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0011: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0012: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0013: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0014: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0015: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0016: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0017: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0018: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0019: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0020: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0021: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0022: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0023: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0024: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0025: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0026: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0027: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0028: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0029: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\ncase-0030: exit=1 case exited nonzero | stderr: ...^^^^^^^^^^^^^^^^^^^^^^^^^^   File \"/work/.trial-other/driver.py\", line 14, in main     reply = module.run(tokens)             ^^^^^^^^^^ AttributeError: module 'candidate_slot' has no attribute 'run'\n{\"card\": \"python2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Python2_P05Int128Fixed, TestSlot_Python2_P05Int128FixedNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
+  "stderr_tail": ""
+}

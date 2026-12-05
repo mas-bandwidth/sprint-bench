@@ -1,0 +1,16 @@
+// The first unit for the emitter observation: the probe pair and a type that
+// mixes plain floats with a compressed one.
+package p04probe
+
+type CompressedProbe
+{
+    boundary float32 | min = 0, max = 10, resolution = 0.01
+    offset   float32 | min = -5, max = 5, resolution = 0.001
+}
+
+type Reading
+{
+    level float32
+    total float64
+    ratio float32 | min = 0, max = 1, resolution = 0.3
+}

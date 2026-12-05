@@ -45,6 +45,16 @@ def recipe(lang, slot, root):
         raise ValueError(f"unqualified native trial pair: {lang}/{slot}")
 
     root = Path(root)
+    if lang == "zig" and slot == "p04-floats-compressed":
+        # The card asks for a runtime slot and an emitter: build both, and let
+        # the launcher route each request to the one it names.
+        adapter = root / "zig" / "p04"
+        main = f'pub fn main() !void {{ try @import("slot_{slot}.zig").run(); }}\n'
+        texts = [(adapter / name).read_text(encoding="utf-8")
+                 for name in ("emit.go.txt", "Probe.schema", "Shape.schema", "describe.zig", "launch.py")]
+        build = ["/bin/sh", "-c", (adapter / "build.sh").read_text(encoding="utf-8"),
+                 "zig-p04-build", main, *texts]
+        return build, ["/bin/sh", "-c", "exec /usr/bin/python3 -I ./.trial-native/launch.py"]
     bridge = ""
     if slot == "p03-ranged-int":
         source = (root / lang / f"driver.{lang}").read_text(encoding="utf-8")

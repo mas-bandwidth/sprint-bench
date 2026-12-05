@@ -1,0 +1,16 @@
+// The second unit for the emitter observation: triples whose step count
+// depends on the float32 fold and the ceiling.
+package p04shape
+
+type Gauge
+{
+    fine   float32 | min = 0, max = 0.3, resolution = 0.01
+    count  uint8
+    coarse float32 | min = -100, max = 100, resolution = 0.01
+}
+
+type Span
+{
+    wide float32 | min = 0, max = 16777217, resolution = 1
+    tiny float32 | min = 0, max = 0.5, resolution = 1
+}

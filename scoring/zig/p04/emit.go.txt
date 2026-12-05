@@ -1,0 +1,28 @@
+// Compiled inside the submitted schema checkout. It loads one schema unit
+// with the checkout's own compiler and prints what the submitted emitter
+// returns for it.
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/mas-bandwidth/schema/v3/compiler"
+	"github.com/mas-bandwidth/schema/v3/internal/codegen/zig"
+)
+
+func main() {
+	paths, err := compiler.GatherPaths(os.Args[1:2])
+	if err != nil {
+		panic(err)
+	}
+	unit, err := compiler.New().Load(paths)
+	if err != nil {
+		panic(err)
+	}
+	source, err := zig.EmitP04Floats(unit)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Print(source)
+}

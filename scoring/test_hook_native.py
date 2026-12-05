@@ -95,7 +95,7 @@ class Recipes(unittest.TestCase):
                     # the bridged launch is kept, and still read as bridged by the parent
                     self.assertTrue(any("line_bridge.py" in arg for arg in launch))
         build, launch = trial_other.recipe("js2", "p03-ranged-int", ROOT)
-        self.assertNotIn("hook", build[2] + launch[0])
+        self.assertNotIn(".trial-hook/inspect", build[2] + " ".join(launch))
 
     def test_trial_native_odin(self):
         build, launch = trial_native.recipe("odin", "p03-ranged-int", ROOT)
@@ -130,7 +130,10 @@ class Step(unittest.TestCase):
         argv = ["/bin/sh", "-c", script, "build"]
         for name, text in hook_native.sources("c2", "p07-packet-arrays"):
             argv += [name, text]
-        done = subprocess.run(argv, cwd=repo, env={"PATH": f"{bin_dir}:/usr/bin:/bin"}, capture_output=True)
+        # A Linux worker may have a real Go under /usr/bin. The shell step uses
+        # absolute paths for every utility except the deliberately missing go.
+        path = f"{bin_dir}:/usr/bin:/bin" if with_go else str(bin_dir)
+        done = subprocess.run(argv, cwd=repo, env={"PATH": path}, capture_output=True)
         return done.returncode, repo
 
     def test_build_leaves_only_the_observer(self):

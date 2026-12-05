@@ -548,3 +548,7 @@ Go integer bits revision 3 corrects the explanation of a negative signed value a
 The GDScript, Kotlin, Odin and Scala table-blob cards now require the corrected shared ledger. Revision 1 paired different names in its accepted wire and JSON examples, invalidating all revision-1 outcomes on these four cards. Revision 2 checks each distinct pointer refusal in isolation. The Kotlin and Scala briefs also specify the original declaration pointer the generator needs.
 
 Install the ledger matching the card digest into the grading package and regenerate the deployed panel manifest before qualification. The repository-only checkout holds these cards until the matching ledger is installed.
+
+### Scala table blobs revision 3
+
+The referee runs independently generated artifacts for two declarations. The revised contract names reader evolution and distinguishes incompatible field kinds from damaged pointers and shared blobs. Earlier results remain bound to their earlier revisions.

@@ -16,7 +16,7 @@ import trial_gd
 import trial_jvm
 
 T07 = "t07-table-fixed-counted-arrays"
-PRIVATE_LEDGERS = {("kotlin", "t04-table-strings-bytes")}
+PRIVATE_LEDGERS = {("kotlin", "t04-table-strings-bytes"), ("scala", "t05-table-blobs")}
 
 
 class SecondDeclarations(unittest.TestCase):
@@ -34,7 +34,13 @@ class SecondDeclarations(unittest.TestCase):
                 ledger = case_ledger.ledger_path(ROOT, lang, slot)
                 if (lang, slot) in PRIVATE_LEDGERS:
                     # Held by the private referee: only its digest is public.
-                    self.assertTrue(problem.startswith("missing case ledger"), problem)
+                    if ledger.parent == ROOT / "cases":
+                        self.assertTrue(problem.startswith("missing case ledger"), problem)
+                    else:
+                        self.assertEqual(problem, "")
+                        requests = compare_cases.cases(slot, ledger)
+                        names = {json.loads(request)["params"]["unit"] for request, _ in requests}
+                        self.assertEqual(names, {published, alias})
                     continue
                 if (lang, slot) != ("scala", "t01-table-scalars"):  # its pin is revised with the card elsewhere
                     self.assertEqual(problem, "")
@@ -54,13 +60,17 @@ class SecondDeclarations(unittest.TestCase):
                 tables[name] = sorted(line.split()[0] for line in body.strip().splitlines() if line.strip())
             return package, tables
         primary = {"t01-table-scalars": "jvm/t01/Pilot.schema", "t04-table-strings-bytes": "jvm/t04/Note.schema",
-                   "t06-table-by-value-pointers": "jvm/t06/Graph.schema", "t08-table-unbounded-lists": "jvm/t08/Wides.schema",
+                   "t05-table-blobs": "jvm/t05/Assets.schema", "t06-table-by-value-pointers": "jvm/t06/Graph.schema", "t08-table-unbounded-lists": "jvm/t08/Wides.schema",
                    "t09-table-pointer-lists": "jvm/t09/Shared.schema"}
         for (_, slot), (_, _, path, _) in trial_jvm._SECOND_UNITS.items():
             with self.subTest(slot=slot):
                 a = (ROOT / primary[slot]).read_text(encoding="utf-8")
                 b = (ROOT / path).read_text(encoding="utf-8")
-                self.assertEqual(shape(a), shape(b))
+                if slot == "t05-table-blobs":
+                    self.assertEqual(a.count("thumb *bytes"), 1)
+                    self.assertEqual(a.replace("thumb *bytes", "preview *bytes"), b)
+                else:
+                    self.assertEqual(shape(a), shape(b))
                 self.assertNotEqual(re.sub(r"//[^\n]*", "", a), re.sub(r"//[^\n]*", "", b))
 
     def test_launch_selects_artifact_and_names_the_published_unit(self):

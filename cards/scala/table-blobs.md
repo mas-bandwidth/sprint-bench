@@ -6,8 +6,8 @@ base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-0fc14b8e-2335-41d3-a661-8585061fd271
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-revision: 2
-cases_sha256: 01119f6a34b86f079874ad10d144433eba11ed1fa35eb858da87f4f4abfd9cc7
+revision: 3
+cases_sha256: 3467a98f370897bc6b564abb9e4f430dc3b55bbf1a03130ee98d3d3c221c328b
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -36,7 +36,8 @@ TRIAL DRIVER CONTRACT (PUBLIC FORM-1 TABLE TRANSPORT).
 - The trial harness compiles `./cmd/schema` (`-tags schema_leg_scala`), runs `schema generate --lang scala --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"blobdemo","root":"Catalog"}` from `tables/blobs/Assets.schema`), compiles `emitted/*.scala` into `trial.jar`, and invokes `trial.T05TableBlobs` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. For each table this slot fully handles, append its original `*ir.Struct` pointer from `ir.File.Tables` to `feature.Output.Complete` (a `[]ir.Decl`). The generator checks completion using that same pointer.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (SPEC-TABLES §§2–4) and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` field on table decode; base64 for `bytes`; decimal strings for 64/128-bit integers per §16; `{"&node":k,...}` / `{"&node":k}` when a `*T` target is shared across multiple pointer slots in pre-order walk; materialize declared scalar defaults on read).
 - On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding non-optional fields equal to their §22.2 elision condition) and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
-- On refusal, emit `{"ok":false,"reason":"<class>"}` using SPEC-TABLES §4 refusal classes (`blob_shared`, `wire_damaged`).
+- On refusal, emit `{"ok":false,"reason":"<class>"}` using SPEC-TABLES §4. A present known field stored with a valid incompatible wire kind refuses `kind_mismatch`. A well-formed undeclared scalar field is skipped. Structurally damaged wire (including a truncated undeclared scalar or invalid UTF-8 in an undeclared text field) refuses `wire_damaged`. A blob pointer to the wrong node type or outside the directory is `wire_damaged`; two pointer slots naming the same blob refuse `blob_shared`.
+- Generate for the checked declaration. The same Catalog and Asset unit can rename the Catalog thumbnail bytes-pointer field. Derive its JSON key and wire ID from that field in the checked unit. The package, root, other field types and order, JVM entry point, and request label stay the same.
 
 PUBLIC TEXT
 Keep committed names and comments about the declared format and its observable behavior. Keep bench paths and sprint correspondence out of generated code.

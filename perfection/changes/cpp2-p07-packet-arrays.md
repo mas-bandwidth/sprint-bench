@@ -38,6 +38,8 @@ apart can reuse the same requests.
 **Proof.** Every expected value was derived twice: by an independent bit-level computation from
 `docs/PACKET-WIRE-ALGORITHM.md` §§1–3 at BASE, and by a reference implementation scored green on
 all 56 cases through `./run.sh`. Receipts in `perfection/receipts/cpp2/packet-arrays/`: the
-unmodified BASE is fail (gate fail, referee red), the reference is pass, and a mutant of the
-reference is fail with a named case. A second mutant that fixes the count width at three bits
-passes all 21 slot-wide cases and is red on the new ones, first at `case-0037`.
+unmodified BASE is fail (gate fail, referee red), the reference is pass (gate pass, referee green,
+56 cases), and the mutant is fail with the named case `case-0029`, one of the new cases. That
+mutant (a decimal parser that rejects a leading `0` digit, so a zero minimum is refused) was
+green at the referee on revision 1. A second mutant that fixes the count width at three bits
+passes all 21 slot-wide cases and is red on eleven of the new ones, first at `case-0037`.

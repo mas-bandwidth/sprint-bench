@@ -200,10 +200,21 @@ func main() {
 """
 
 # Construct a fresh Basket from the emitted module and report each array's
-# typed elements (JSON alone drops the int/float distinction).
+# typed live elements (JSON alone drops the int/float distinction). Storage is
+# the slot's choice: a plain array, or a {"count", "items"} capacity whose
+# live prefix is its count, are both read as the elements they hold.
 _T07_READ = """extends SceneTree
 
-func observe(value: Variant) -> Dictionary:
+func live(value: Variant) -> Variant:
+    if value is Dictionary and value.size() == 2 and value.has("count") and value.has("items"):
+        var count: Variant = value["count"]
+        var items: Variant = value["items"]
+        if typeof(count) == TYPE_INT and (items is Array or items is PackedInt32Array or items is PackedInt64Array) and count >= 0 and count <= items.size():
+            return items.slice(0, count)
+    return value
+
+func observe(stored: Variant) -> Dictionary:
+    var value: Variant = live(stored)
     var result := {"type": type_string(typeof(value))}
     if value is Array or value is PackedInt32Array or value is PackedInt64Array:
         result["type"] = "integer-sequence"

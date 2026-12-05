@@ -4,10 +4,10 @@ feature: table fixed and counted arrays
 slot: t07-table-fixed-counted-arrays
 base: 9c9067e00273ecbff7c62822594b9cd88437d872
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
+revision: 2
 canary: sprint-cards-834c2bb0-a7f9-448e-9645-741c8a324d81
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 8ae0ba9749eec9cbeccc9614917a08858ac6265f93785bce4c0025881d3f6af1
+cases_sha256: 0aedc24e2464067f68d1985b6be22b2aabab159f90a78bff3df8935472684f31
 ---
 tier: pro
 BASE: 9c9067e00273ecbff7c62822594b9cd88437d872
@@ -26,7 +26,7 @@ THE TASK (t07-table-fixed-counted-arrays: table fixed counted arrays).
 - On the Form-1 wire both fixed and counted arrays carry the element kind and an element count within the field length. Require exactly the declared count for a fixed array and the inclusive Min..Max for a counted array before iterating; also require the elements to fit the enclosing field.
 - Decode starts with a fresh Basket, as the BASE generator's Load method does. Return only the counted array's live elements.
 - Hooks to fill in:
-  1. `internal/codegen/gdscript/slot_t07-table-fixed-counted-arrays.go`: `slotT07TableFixedCountedArrays() (*Carrier, error)` — return a non-nil Carrier with a registered table:array TableCodec and a callable Default member as required by table.go. The referee checks this registration independently of the Godot runtime surface. It also calls Default on the Basket declaration's `items` and `slots` fields, emits those two members through it in their ordinary table module, and constructs a fresh Basket in headless Godot: `items` must be an integer array holding exactly its minimum count of zeros (two) and `slots` an integer array of three zeros. Any GDScript expression that produces those arrays is accepted.
+  1. `internal/codegen/gdscript/slot_t07-table-fixed-counted-arrays.go`: `slotT07TableFixedCountedArrays() (*Carrier, error)` — return a non-nil Carrier with a registered table:array TableCodec and a callable Default member as required by table.go. The referee checks this registration independently of the Godot runtime surface.
   2. `internal/codegen/gdscript/runtime/slot_t07-table-fixed-counted-arrays.gd`: `status()`, `vector_ops()`, and the runtime codec over `internal/codegen/gdscript/runtime` (pre-wired in `runtime/schema_slots.gd`).
 - Shared corpus vectors to execute via `gdscriptrun (headless Godot 4.7.2)` in `slot_t07-table-fixed-counted-arrays_test.go`:
   - Positive round-trip (`TestSlot_GDScript_T07TableFixedCountedArrays` — decode -> verify fields -> re-encode byte-identical): tables/t07pilot/Basket.schema. Use signed elements, a non-default label, and counts at both bounds. The scope is scalar fixed and counted arrays; the other slots for unions and pointer graphs are independent.

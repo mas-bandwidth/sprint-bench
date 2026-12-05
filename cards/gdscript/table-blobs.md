@@ -2,7 +2,6 @@
 language: gdscript
 feature: table blobs
 slot: t05-table-blobs
-revision: 2
 base: 9c9067e00273ecbff7c62822594b9cd88437d872
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-14a7c069-7409-4dc9-943b-7e18bb94a12e

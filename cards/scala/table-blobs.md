@@ -2,7 +2,6 @@
 language: scala
 feature: table blobs
 slot: t05-table-blobs
-revision: 2
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-0fc14b8e-2335-41d3-a661-8585061fd271

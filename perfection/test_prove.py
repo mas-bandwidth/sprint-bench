@@ -74,7 +74,11 @@ class Base(unittest.TestCase):
         self.scorer = FakeScorer()
         self.logs = []
         self.prover = prove.Prover(prove.ROOT, self.tmp / "receipts", scorer=self.scorer,
-                                   clock=lambda: "2026-12-04T00:00:00Z", host="testhost", log=self.logs.append)
+                                   clock=lambda: "2026-12-04T00:00:00Z", host="testhost", private_out=self.tmp / "archive", log=self.logs.append)
+
+    def archived(self, path):
+        public = json.loads(path.read_bytes())
+        return json.loads((self.prover.private_out / (public["raw_sha256"] + ".json")).read_bytes())
 
     def tearDown(self):
         self.td.cleanup()
@@ -125,26 +129,26 @@ class ProverTest(Base):
     def test_full_card(self):
         s = self.prover.prove(self.card, self.tree, "test")
         d = self.tmp / "receipts" / "python2" / "ranged-integers"
-        ref = json.loads((d / "reference-green.json").read_text())
+        ref = self.archived(d / "reference-green.json")
         self.assertEqual(ref["verdict"]["verdict"], "pass")
         self.assertEqual(set(ref["submitted"]), set(self.card["paths"]))
-        m = json.loads((d / "mutant-red.json").read_text())
+        m = self.archived(d / "mutant-red.json")
         self.assertTrue(m["found"])
         self.assertEqual(m["named_case"]["case"], "case-0003")
         self.assertIn("->", m["mutation"]["diff"])
         # the first attempt that built and went red with a named case is the one kept
         self.assertEqual(m["attempts"][-1]["red_kind"], "named-mismatch")
         self.assertTrue(all(a["red_kind"] != "named-mismatch" for a in m["attempts"][:-1]))
-        self.assertEqual(json.loads((d / "control-good.json").read_text())["same_run_as"], "reference-green")
-        self.assertEqual(json.loads((d / "control-wrong.json").read_text())["same_run_as"], "mutant-red")
-        silent = json.loads((d / "control-missing-silent.json").read_text())
+        self.assertEqual(self.archived(d / "control-good.json")["same_run_as"], "reference-green")
+        self.assertEqual(self.archived(d / "control-wrong.json")["same_run_as"], "mutant-red")
+        silent = self.archived(d / "control-missing-silent.json")
         self.assertEqual(silent["verdict"]["verdict"], "hold")
         self.assertEqual(silent["bar_asks"], "hold (missing-output)")
         self.assertTrue(silent["matches_bar"])
-        twice = json.loads((d / "control-duplicate-reply-twice.json").read_text())
+        twice = self.archived(d / "control-duplicate-reply-twice.json")
         self.assertFalse(twice["matches_bar"], "a red where the contract asks a duplicate-result hold")
         self.assertIn("c-duplicate-reply-twice", prove.summary(self.tmp / "receipts"))
-        gate = json.loads((d / "control-missing-gate.json").read_text())
+        gate = self.archived(d / "control-missing-gate.json")
         self.assertTrue(gate["matches_bar"])
         self.assertIn("control-duplicate-gate-forged-mutant", s)
         # no receipt holds file contents (only digests and the one mutated line)
@@ -165,18 +169,18 @@ class ProverTest(Base):
     def test_control_redone_when_its_transform_changes(self):
         self.prover.prove(self.card, self.tree, "test")
         d = self.tmp / "receipts" / "python2" / "ranged-integers"
-        first = json.loads((d / "control-missing-silent.json").read_text())
+        first = self.archived(d / "control-missing-silent.json")
         original = transforms.INJECTORS["python2"]
         transforms.INJECTORS["python2"] = lambda text, action: None
         try:
             self.prover.prove(self.card, self.tree, "test")
-            gone = json.loads((d / "control-missing-silent.json").read_text())
+            gone = self.archived(d / "control-missing-silent.json")
             self.assertIn("no mechanical transform", gone["result"])
         finally:
             transforms.INJECTORS["python2"] = original
         calls = len(self.scorer.calls)
         self.prover.prove(self.card, self.tree, "test")
-        again = json.loads((d / "control-missing-silent.json").read_text())
+        again = self.archived(d / "control-missing-silent.json")
         self.assertEqual(again["submitted"], first["submitted"])
         self.assertGreater(len(self.scorer.calls), calls)
 
@@ -229,7 +233,7 @@ class ProverTest(Base):
         runs2.write_text(json.dumps({"card": CARD, "slot": "p03-ranged-int", "verdict": "fail"}) + "\n")
         res = prove.watch(self.prover, [(runs, keep), (runs2, keep2)], None, 2, once=True, sleep=lambda s: None)
         self.assertEqual(res[CARD]["reference-green"]["verdict"], "pass")
-        ref = json.loads((self.tmp / "receipts/python2/ranged-integers/reference-green.json").read_text())
+        ref = self.archived(self.tmp / "receipts/python2/ranged-integers/reference-green.json")
         self.assertIn("runs2.jsonl", ref["reference_source"])
 
 
@@ -407,32 +411,33 @@ class ReceiptIdentityTest(unittest.TestCase):
 
     CARD = {"card": "x/y", "language": "x", "feature": "y", "base": "b" * 40, "revision": 2, "brief_sha256": "1" * 64,
             "cases_sha256": "2" * 64, "pinned_cases_sha256": "2" * 64, "case_list_sha256": "4" * 64,
-            "scoring_sha256": "3" * 64}
+            "scoring_sha256": "3" * 64, "panel": "5" * 64, "case_ids": [], "slot": "p02-example"}
 
     def test_reuse_needs_every_field(self):
         import prove
         with tempfile.TemporaryDirectory() as td:
-            prover = prove.Prover.__new__(prove.Prover)
-            prover.out = Path(td)
-            stored = {"receipt": "reference-green", **prove.Prover.key(self.CARD, "r" * 64), "verdict": {"verdict": "pass"}}
-            path = prover.path(self.CARD, "reference-green")
-            path.parent.mkdir(parents=True)
-            path.write_text(json.dumps(stored))
-            self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64))
+            prover = prove.Prover(prove.ROOT, Path(td) / "public", private_out=Path(td) / "archive")
+            name = "reference-green"
+            raw = {**self.CARD, "receipt": name, "reference_sha256": "a" * 64,
+                   "verdict": {"verdict": "pass", "gate": "pass", "referee": "green"}}
+            prover.write(self.CARD, name, raw)
+            path = prover.path(self.CARD, name)
+            stored = json.loads(path.read_bytes())
+            self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "a" * 64))
             for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64), ("cases_sha256", "9" * 64),
                                  ("pinned_cases_sha256", ""), ("case_list_sha256", "9" * 64),
                                  ("scoring_sha256", "9" * 64)):
-                self.assertIsNone(prover.existing(dict(self.CARD, **{field: other}), "reference-green", "r" * 64), field)
+                self.assertIsNone(prover.existing(dict(self.CARD, **{field: other}), "reference-green", "a" * 64), field)
                 # reversed witness: a receipt made under the other value is refused for this card
                 path.write_text(json.dumps(dict(stored, **{field: other})))
-                self.assertIsNone(prover.existing(self.CARD, "reference-green", "r" * 64), field)
+                self.assertIsNone(prover.existing(self.CARD, "reference-green", "a" * 64), field)
                 path.write_text(json.dumps(stored))
-                self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64), field)
-            self.assertIsNone(prover.existing(self.CARD, "reference-green", "s" * 64))
+                self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "a" * 64), field)
+            self.assertIsNone(prover.existing(self.CARD, "reference-green", "e" * 64))
             # a receipt from before these fields were recorded has no base or pin: refused
             old = {k: v for k, v in stored.items() if k not in ("base", "revision", "pinned_cases_sha256")}
             path.write_text(json.dumps(old))
-            self.assertIsNone(prover.existing(self.CARD, "reference-green", "r" * 64))
+            self.assertIsNone(prover.existing(self.CARD, "reference-green", "a" * 64))
 
     def test_summary_freshness_needs_every_field(self):
         import prove

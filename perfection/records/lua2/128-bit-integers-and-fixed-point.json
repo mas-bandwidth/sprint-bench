@@ -30,15 +30,16 @@
    "other": {
     "status": "open",
     "source": "stella-w24",
-    "evidence": {},
+    "evidence": {
+     "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/086-lua2-128-bit-integers-and-fixed-point/reference-ce70dd022d290b49.json",
+     "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/086-lua2-128-bit-integers-and-fixed-point/wrong-8a5efedc55121a16.json"
+    },
     "missing": [
-     "base-red",
-     "reference-green",
-     "mutant-red"
+     "base-red"
     ],
     "one_reference": true,
-    "reference_sha256": "",
-    "reference_model": ""
+    "reference_sha256": "35398f6072f0de08097a341c9b064834b73378b33a53ca3c7701b8b1c80e68b5",
+    "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
    }
   },
   "judge_isolation": {
@@ -54,10 +55,11 @@
    "other": {
     "status": "open",
     "source": "stella-w24",
-    "evidence": {},
+    "evidence": {
+     "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/086-lua2-128-bit-integers-and-fixed-point/reference-ce70dd022d290b49.json",
+     "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/086-lua2-128-bit-integers-and-fixed-point/wrong-8a5efedc55121a16.json"
+    },
     "missing": [
-     "control-good",
-     "control-wrong",
      "control-missing-silent",
      "control-duplicate-reply-twice"
     ]

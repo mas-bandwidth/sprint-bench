@@ -30,15 +30,16 @@
    "other": {
     "status": "open",
     "source": "stella-w24",
-    "evidence": {},
+    "evidence": {
+     "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/reference-ea8dec40b129bc86.json",
+     "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/wrong-0718725038ceb2db.json"
+    },
     "missing": [
-     "base-red",
-     "reference-green",
-     "mutant-red"
+     "base-red"
     ],
     "one_reference": true,
-    "reference_sha256": "",
-    "reference_model": ""
+    "reference_sha256": "04a3b0b22d6eb53f7b7ff436a2a748ef08109c3239d800c40569cb87a79946fa",
+    "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
    }
   },
   "judge_isolation": {
@@ -54,10 +55,11 @@
    "other": {
     "status": "open",
     "source": "stella-w24",
-    "evidence": {},
+    "evidence": {
+     "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/reference-ea8dec40b129bc86.json",
+     "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/wrong-0718725038ceb2db.json"
+    },
     "missing": [
-     "control-good",
-     "control-wrong",
      "control-missing-silent",
      "control-duplicate-reply-twice"
     ]

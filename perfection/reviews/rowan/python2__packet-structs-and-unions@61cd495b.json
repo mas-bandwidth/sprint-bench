@@ -1,0 +1,65 @@
+{
+ "card": "python2/packet-structs-and-unions",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "61cd495b5db323216e0086c98c0a9f1b532ba007",
+ "revision": 2,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
+ "cases_file": "scoring/cases/python2/p08-packet-structs-unions.jsonl",
+ "cases_sha256": "e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief demands that `encode HoldsUneven` with a TAG of 3 refuses as invalid_value, but the referee cannot score it: the bridge raises on any encode tag other than 0, 1, 2, and no ledger row carries one. A codec that packs tag 3 on encode still goes green.",
+   "evidence": "scoring/tools/line_bridge.py p08_tokens: `else: raise ValueError(\"p08 encode tag\")`; ledger rows 25-35 (the invalid_value rows) use tags 0, 1, 2 only. Card, REFUSALS: `a TAG of 3 on encode`.",
+   "suggested_fix": "Let p08_tokens pass a decimal tag above 2 through with arm 0 (request shape {\"tag\":\"3\"}) and add one row expecting {\"ok\":false,\"reason\":\"invalid_value\"}; or leave it to the gate, as now."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief does not say whether an out-of-domain value on the UNTAKEN ArmsDisagree side (A = 2048 with FLAG = 0, B = 8 with FLAG = 1), or a nonzero ARM with TAG = 0, refuses on encode. No ledger row exercises either, so both readings score green; it is an unstated edge, not a scored disagreement.",
+   "evidence": "Card: `an A of 2048 on the taken side` and `the untaken side consumes zero bits`; ledger rows 19 (flag false, a 2047, b 7 -> ok) and 26-29 keep the untaken side in range; the bridge always sends ARM 0 for tag 0 (p08_tokens `if tag == \"0\": arm = \"0\"`).",
+   "suggested_fix": "Add one sentence: the untaken side (and ARM under TAG 0) is not validated on encode, or is; no ledger change needed if left unscored."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (Linux only). Instead a codec written from the brief alone was run through the commit's line_bridge.py tokens()/answer() against all 50 ledger rows: 50 of 50 match, and the five public encode vectors and their decodes reproduce exactly.",
+  "That the gate fails at BASE and that TestRuntimeSlotStubs stays green after the change were read from source (both stubs are t.Fatalf; 36 slot files counted at BASE), not executed.",
+  "The 2-bit tag width was checked against docs/SPEC.md line 1395 (minimal bits for [0, variant count], 0 = None) by reading, not against a BASE fixture: BASE has no wire fixture for Joins.schema."
+ ],
+ "inputs_read": [
+  "REVIEW-BRIEF.md",
+  "sprint-bench@61cd495b:cards/python2/packet-structs-and-unions.md",
+  "sprint-bench@61cd495b:docs/README.md",
+  "sprint-bench@61cd495b:scoring/cases/python2/p08-packet-structs-unions.jsonl",
+  "sprint-bench@61cd495b:scoring/python2/driver_tokens.py",
+  "sprint-bench@61cd495b:scoring/python2/driver.py",
+  "sprint-bench@61cd495b:scoring/tools/line_bridge.py",
+  "sprint-bench@61cd495b:scoring/tools/trial_other.py",
+  "sprint-bench@61cd495b:scoring/tools/case_ledger.py",
+  "sprint-bench@61cd495b:scoring/tools/compare_cases.py (head)",
+  "sprint-bench@61cd495b:scoring/trial-driver.py (routing lines)",
+  "schema@711a162d:internal/codegen/python2/slot_p08-packet-structs-unions.go",
+  "schema@711a162d:internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py",
+  "schema@711a162d:internal/codegen/python2/slot_p08-packet-structs-unions_test.go",
+  "schema@711a162d:compiler/carries_python2_p08-packet-structs-unions.go",
+  "schema@711a162d:internal/codegen/python2/foundation_test.go",
+  "schema@711a162d:internal/codegen/python2/runtime_stubs_test.go",
+  "schema@711a162d:internal/codegen/python2/slots.go",
+  "schema@711a162d:internal/codegen/python2/python2.go (grep)",
+  "schema@711a162d:examples/Joins.schema",
+  "schema@711a162d:docs/PACKET-WIRE-ALGORITHM.md (headings, 1.4, 3, 3.5)",
+  "schema@711a162d:docs/SPEC.md (headings, 4.3 union row)"
+ ]
+}

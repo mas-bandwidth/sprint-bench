@@ -16,31 +16,17 @@
  },
  "bar": {
   "proved": {
-   "status": "open",
-   "source": "prove.py",
+   "status": "pass",
+   "source": "stella-w24",
    "evidence": {
-    "base-red": "perfection/receipts/c2/128-bit-integers-and-fixed-point/base-red.json"
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/075-c2-128-bit-integers-and-fixed-point/base-badf264dfb9ed4e2.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/075-c2-128-bit-integers-and-fixed-point/reference-5e5d87a20db7b767.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/075-c2-128-bit-integers-and-fixed-point/wrong-d75f5b5d7afe438b.json"
    },
-   "missing": [
-    "reference-green",
-    "mutant-red"
-   ],
+   "missing": [],
    "one_reference": true,
-   "reference_sha256": "",
-   "base_kind": "red",
-   "other": {
-    "status": "open",
-    "source": "stella-w24",
-    "evidence": {},
-    "missing": [
-     "base-red",
-     "reference-green",
-     "mutant-red"
-    ],
-    "one_reference": true,
-    "reference_sha256": "",
-    "reference_model": ""
-   }
+   "reference_sha256": "b868e751f5a20cf81f95a9b33b2cac84a246c099f565e82188f66f13e623d4ed",
+   "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
   },
   "judge_isolation": {
    "status": "open",
@@ -55,10 +41,11 @@
    "other": {
     "status": "open",
     "source": "stella-w24",
-    "evidence": {},
+    "evidence": {
+     "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/075-c2-128-bit-integers-and-fixed-point/reference-5e5d87a20db7b767.json",
+     "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/075-c2-128-bit-integers-and-fixed-point/wrong-d75f5b5d7afe438b.json"
+    },
     "missing": [
-     "control-good",
-     "control-wrong",
      "control-missing-silent",
      "control-duplicate-reply-twice"
     ]
@@ -114,6 +101,6 @@
    ]
   }
  },
- "approved": false,
+ "approved": true,
  "perfected": false
 }

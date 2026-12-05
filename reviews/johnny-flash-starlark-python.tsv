@@ -1,0 +1,9 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem	revision	brief_sha256
+python-nexus-client-accounts	johnny	pass	yes	no	no	no	yes			7265d8ec78a4dbae5b96fe466f771f981cacf0816fb2567ce8412b4b40d74b19
+python-nexus-server-conversation	johnny	pass	yes	no	no	no	yes			49f5d0a6c5d6ec67bf7c960299f574feb5166852230902c3f24d49ce2c43ee64
+python-nexus-server-decide	johnny	pass	yes	no	no	no	yes			768eb2b4a6972638592aa95db6dec2abb895abfbccbf5586d253563902d2b1c3
+python-nexus-server-github-git	johnny	pass	yes	no	no	no	yes			be4ae0aa83709d19bba16be2f94ac49f3cafe93cee07d7f6a98e690131a21280
+starlark-nexus-client-window-prompt	johnny	pass	yes	no	no	no	yes			1bc258fe5a1493e29aa96fd2e644589d1727cd5fcc89142de688943821a74b6c
+starlark-nexus-server-fleet	johnny	pass	yes	no	no	no	yes			c10eb4275dd906d181c7388fbe9341fd671d2f26e1706f02b5123ade8f64c0a6
+starlark-nexus-server-wall	johnny	pass	yes	no	no	no	yes			4b4f1486ed8e851883b56cd5588dd7eb76788575eb752767c61f1b20407edece
+starlark-nova-sprint-policy	johnny	pass	yes	no	no	no	yes			ab76235664084d0eddbbd28eddac911a268463a27e5d56a07e531bb0587c505b

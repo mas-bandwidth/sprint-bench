@@ -72,4 +72,19 @@ def recipe(lang, slot, root):
     if bridge:
         command = "/usr/bin/python3 -I ./.trial-native/bridge.py " + command
     launch = ["/bin/sh", "-c", f'exec {command} < "$SPRINT_BENCH_REQUEST"']
+    if (lang, slot) == ("odin", "p04-floats-compressed"):
+        adapter = root / "controls" / "odin04"
+        shape = (adapter / "shape.go.in").read_text(encoding="utf-8")
+        routing = (adapter / "route.py").read_text(encoding="utf-8")
+        build[2] += r'''
+cd "${artifact%/*}"
+mkdir "$artifact/shape-src"
+printf '%s' "$4" > "$artifact/shape-src/main.go"
+printf '%s\n' 'package odin' 'import "github.com/mas-bandwidth/schema/v3/ir"' 'func ObserveP04(u *ir.Unit) error { return emitFloatsCompressed(u) }' > "$artifact/observe.go"
+python3 -c 'import json, os, sys; a=sys.argv[1]; json.dump({"Replace":{os.path.abspath("internal/codegen/odin/zz_trial_p04.go"):a+"/observe.go"}}, sys.stdout)' "$artifact" > "$artifact/overlay.json"
+go build -overlay "$artifact/overlay.json" -mod=readonly -o "$artifact/shape" ./.trial-native/shape-src
+printf '%s' "$5" > "$artifact/route.py"
+'''
+        build.extend((shape, routing))
+        launch = ["/usr/bin/python3", "-I", "./.trial-native/route.py"]
     return build, launch

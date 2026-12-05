@@ -4,8 +4,10 @@ feature: floats and compressed floats
 slot: p04-floats-compressed
 base: d636f55229b9fd50b23d5ec573b9b0f99f6a6357
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-1d0c7920-c3c4-4fab-a93e-b85f5d49ffdb
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 54eb9bf8b55376ee2c324401f1883a051da3f75c24082ae91a0f302a578a8ce7
 ---
 tier: pro
 BASE: d636f55229b9fd50b23d5ec573b9b0f99f6a6357
@@ -42,6 +44,11 @@ TRIAL DRIVER CONTRACT (TRUSTED DRIVER SURFACE).
 - In `internal/codegen/odin/runtime/slot_p04-floats-compressed.odin`, the referee compiles `main.odin` calling `run_p04 :: proc() -> Packet_Error` with one JSON request line on stdin (`params`: `{"layout":"float32"}`, `{"layout":"float64"}`, or `{"layout":"compressed_float","min":"0","max":"10","resolution":"0.1"}`), expecting one JSON line on stdout and `.None` return.
 - For `float32`/`float64`: `decode` reads little-endian `input.bytes` and prints `{"ok":true,"value":{"bits":"<lowercase 8- or 16-hex IEEE-754 big-endian raw bits>"}}`; `encode` reads `input.bits` and prints `{"ok":true,"value":{"bytes":"<little-endian wire hex>","bits":32|64}}`; NaN/Inf returns `{"ok":false,"reason":"non_finite_float"}`; bad byte length returns `{"ok":false,"reason":"wire"}`.
 - For `compressed_float`: `decode` prints `{"ok":true,"value":{"integer":"<dec step>","bits":<bits>}}`; `encode` prints `{"ok":true,"value":{"bytes":"<wire hex>","bits":<bits>}}`; step index above steps on decode or encode prints `{"ok":false,"reason":"compressed_above_steps"}`; bad wire prints `{"ok":false,"reason":"wire"}`.
+
+TRIAL ADDITIONS FOR REVISION 2.
+- Use the existing `emitFloatsCompressed(u *ir.Unit) error` hook to check each compressed packet field's step count. Return nil when the count matches the declared triple and an error when it differs. The trusted adapter calls that hook with a packet field in `u.Structs` and `u.Files`; its fields and items describe the same declaration. No additional exported Go function is required.
+- The Odin runtime also accepts layout `compressed_value` with the same decimal min, max and resolution. On encode, input.bits is eight hexadecimal digits giving the binary32 value; return ok with value.integer as a decimal step string. On decode, input.integer is a decimal step string; return ok with value.bits as eight lowercase hexadecimal digits giving the reconstructed binary32 value. Use `non_finite_float` for a non-finite input or reconstruction and `compressed_above_steps` for an out-of-range finite input or step. Round each arithmetic operation to binary32, including narrowing each parameter before deriving delta, steps and normalized position. Other layouts retain their existing transport.
+- Valid parameter triples can yield nonintegral ratios. Round the clamped ratio upward before calculating bit width. The driver may vary the parameter triple and supply exact endpoints, interior binary32 values and values outside the interval.
 
 PUBLIC TEXT. Describe the technical change only; never name people, hosts, or internal tools. Open no PR; never rebase or force-push.
 

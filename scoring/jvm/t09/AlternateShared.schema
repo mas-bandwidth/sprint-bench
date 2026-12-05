@@ -1,0 +1,17 @@
+// A second Album unit for the table pointer-lists trial: the same package,
+// root and field names as tables/lists/Shared.schema, with the pointer field
+// declared before the list (so the walk meets cover first) and Photo's
+// fields reordered at different integer widths.
+package listdemo
+
+fixed table Photo
+{
+    height uint16
+    width  int32
+}
+
+table Album
+{
+    cover  *Photo
+    photos []*Photo
+}

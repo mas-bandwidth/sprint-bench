@@ -2,10 +2,12 @@
 language: kotlin
 feature: table by-value pointers
 slot: t06-table-by-value-pointers
+revision: 2
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-e6282f71-4343-408a-893d-12c1f8fd385c
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: ad21b5c584619302a92fb4c6c30d3b1d7f4e422eb46803662fcf698c89f54d9b
 ---
 tier: pro
 BASE: 6fdf1beabd6d540e61db226adebfa034dd6805fd
@@ -23,6 +25,7 @@ Read docs/PACKET-WIRE-ALGORITHM.md and docs/FIXED-FORM-ALGORITHM.md. This card f
 
 THE TASK
 Emit pointer-index resolution with null, by-value field storage and shared pointed-to identity. Check the alias relation and canonical indices in the graph fixture.
+The generator is also run against an independently compiled graphdemo unit with the same declaration names whose Scene and ListNode declare their fields in another order (Scene's alias before head, so the pre-order walk changes), with different integer kinds, ranges and defaults and narrower text bounds. Derive field order, kinds, bounds, elided values and the walk from the checked declaration. Both declarations use the same package, root, field names and trial entry point. The request carries the values to encode or the bytes to decode. It carries no schema description.
 Shared inputs: testdata/wire/tables/graph_shared.bin testdata/wire/tables/graph_empty.bin testdata/wire/pointer-target-type/MANIFEST.tsv.
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Use a wrong-target-type case and its accepted twin from the supplied manifest.

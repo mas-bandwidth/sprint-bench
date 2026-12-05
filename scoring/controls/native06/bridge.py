@@ -19,16 +19,22 @@ if proc.returncode:
     sys.exit(128 - proc.returncode if proc.returncode < 0 else proc.returncode)
 if not proc.stdout: sys.exit(0)
 line=proc.stdout.decode('ascii').splitlines()
-if len(line)!=1: raise ValueError('native framing')
-tag,sep,value=line[0].partition(' ')
-if tag=='refuse' and sep:
-    answer={'ok':False,'reason':value}
-elif tag=='ok' and sep:
-    count,value=value.split(" ",1)
-    bits=int(count)
-    data=bytes.fromhex(value)
-    result={'bytes':value,'bits':bits}
-    if req['op']=='decode' and p['layout']=='string': result['text']=data.decode()
-    answer={'ok':True,'value':result}
-else: raise ValueError('native verdict')
-print(json.dumps(answer,separators=(',',':')))
+if len(line) != 1 and os.environ.get("P06_ZIG_SPLIT") != "1":
+    raise ValueError("native framing")
+
+def record(line):
+    tag,sep,value=line.partition(' ')
+    if tag=='refuse' and sep:
+        answer={'ok':False,'reason':value}
+    elif tag=='ok' and sep:
+        count,value=value.split(" ",1)
+        bits=int(count)
+        data=bytes.fromhex(value)
+        result={'bytes':value,'bits':bits}
+        if req['op']=='decode' and p['layout']=='string': result['text']=data.decode()
+        answer={'ok':True,'value':result}
+    else: raise ValueError('native verdict')
+    return answer
+
+for reply in line:
+    print(json.dumps(record(reply),separators=(',',':')))

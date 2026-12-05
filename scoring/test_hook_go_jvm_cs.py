@@ -50,21 +50,23 @@ class Contract(unittest.TestCase):
 
     def test_the_appended_row_asks_for_the_observation_and_expects_success(self):
         for lang, slot, _ in cards():
-            row = hook.ledger_row(lang, slot, "canary-x")
+            rows = hook.hook_rows(lang, slot)
+            self.assertEqual(len(rows), 1)
+            row = rows[0]
+            self.assertEqual(set(row), {"request", "expected"})
             self.assertEqual(row["request"], {"v": 1, "slot": slot, "op": "registered-slot", "params": {}, "input": {}})
             self.assertEqual(row["expected"], {"ok": True, "value": {"registered": True, "returned_success": True}})
-            self.assertEqual((row["slot"], row["canary"], row["score_ready"]), (slot, "canary-x", True))
-            self.assertEqual(hook.expected(lang, slot), row["expected"])
             # the row is a valid ledger row next to the slot's own suite (p03's codec coverage
             # rule reads only the ledger's own rows, so it is checked on the other slots)
             if slot == "p03-ranged-int":
                 continue
             with tempfile.TemporaryDirectory() as tmp:
                 ledger = Path(tmp) / "ledger.jsonl"
-                ledger.write_bytes((ROOT / "cases" / (slot + ".jsonl")).read_bytes() + json.dumps(row).encode() + b"\n")
+                as_ledger = dict(row, slot=slot, score_ready=True)
+                ledger.write_bytes((ROOT / "cases" / (slot + ".jsonl")).read_bytes() + json.dumps(as_ledger).encode() + b"\n")
                 self.assertEqual(json.loads(compare_cases.cases(slot, ledger)[-1][0]), row["request"])
         with self.assertRaises(ValueError):
-            hook.ledger_row("rust2", "p05-int128-fixed", "c")
+            hook.hook_rows("rust2", "p05-int128-fixed")
 
     def test_other_languages_are_unchanged(self):
         for lang in ("c2", "cpp2", "rust2", "js2", "lua2", "moo2", "goose2", "lobster2"):

@@ -1,7 +1,7 @@
 {
- "panel": "sprint-bench-panel-4",
- "digest": "b8683e69cb5712761d2ad3fa64433df01ba17644d1c08c301892f77b79c3aaaa",
- "version": "4",
+ "panel": "sprint-bench-panel-csharp2-p02-r3-development",
+ "digest": "945a13c125df9d29d426fe9daf5c4a172ca26830ef55b45282660ceba2352452",
+ "version": "csharp2-p02-r3-development",
  "scoring_sha256": "899dcd5714ff0c60365976825b11c86b035ae78f62f183ed16e4e9d13e70aecc",
  "cards": [
   {
@@ -215,10 +215,10 @@
    "card": "csharp2/integer-bits",
    "slot": "p02-int-bits",
    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-   "revision": 2,
+   "revision": 3,
    "brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
    "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": "8cafff8c519a9cf69f859dd3800521d6186598e9de40e49d59cc79957552535f"
+   "pinned_cases_sha256": "1ea70fd5dcd30da371c331c18ef1e74a98a2ebc9134e27ec6c39bcbb4825098a"
   },
   {
    "card": "csharp2/packet-arrays",
@@ -1572,7 +1572,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-3",
-  "digest": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
+  "panel": "sprint-bench-panel-4",
+  "digest": "b8683e69cb5712761d2ad3fa64433df01ba17644d1c08c301892f77b79c3aaaa"
  }
 }

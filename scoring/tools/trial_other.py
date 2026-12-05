@@ -100,6 +100,19 @@ _LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\");
                     "exit \"$status\"; }; lobster2_reply")
 _BRIDGED_OVERRIDES["lobster2"] = {s: (_RECIPES["lobster2"][2], _LOBSTER2_RUNNER, "driver.lobster") for s in BRIDGED}
 
+# go2 p07: the standalone file is built with the token driver as `driver`; the
+# rendered shared runtime and slot template are built apart (their p07 names may
+# repeat the standalone file's) with driver_p07_template.go as
+# `driver_template`, which answers the requests whose token line ends in
+# "template".
+_BRIDGED_OVERRIDES["go2"] = {"p07-packet-arrays": (_RECIPES["go2"][2] + """/bin/mkdir template
+/usr/bin/sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > template/foundation.go
+/usr/bin/sed 's/{{.Package}}/main/g' "$runtime/$slot.go.tmpl" > template/slot_template.go
+/bin/mv trial_template.go template/driver.go
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver_template ./template
+""", 'trial_go2_p07() { if [ "$#" -eq 6 ]; then exec ./driver_template "$@"; fi; exec ./driver "$@"; }; trial_go2_p07',
+    "driver.go")}
+
 # These assets are public protocol adapters and compiler inputs, selected here
 # by name. Candidate files are opened only by the argv executed by the runner.
 def recipe(lang, slot, root):
@@ -131,8 +144,6 @@ def recipe(lang, slot, root):
         if lang == "lua2" and slot == "t01-table-scalars":
             driver = root / lang / "driver_t01.lua"
             compiler += '\npython3 -I assemble_t01.py "$runtime"'
-        if lang == "go2" and slot == "p07-packet-arrays":
-            driver = root / lang / "driver_p07.go"  # the token driver, plus the packet-end token check
         if lang == "moo2" and slot in TOKEN_SLOTS:
             driver = root / lang / "driver_tokens.moo"
             # At BASE the foundation and slots share one lexical Moo2 table.
@@ -146,6 +157,8 @@ def recipe(lang, slot, root):
     assets = [(filename, driver)]
     if lang == "lua2" and slot == "t01-table-scalars":
         assets.append(("assemble_t01.py", root / lang / "assemble_t01.py"))
+    if lang == "go2" and slot == "p07-packet-arrays":
+        assets.append(("trial_template.go", root / "go2/driver_p07_template.go"))
     if lang == "go2" and slot == "p02-int-bits":
         assets.append(("trial_template.go", root / "go2/driver_p02_template.go"))
         compiler = """sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > foundation.go

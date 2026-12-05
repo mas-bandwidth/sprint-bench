@@ -4,8 +4,8 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
-cases_sha256: 031176f44f1f26e3f66b51ead617b0a81e0e452fe4d3ff0476d493d014cba545
+revision: 7
+cases_sha256: cee4f9e6d0fb6f2d8fa5f3c2b63696f7db0fe1af3e5dd4625f73403f9d9e2b09
 canary: sprint-cards-45298d1a-6e24-4e3b-9b05-02195f9b600e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -46,7 +46,10 @@ Bits pack LSB-first. A whole packet ends per §3 (`END`): its length is exactly 
 
 ## THE TASK
 
-1. Template: in `internal/codegen/go2/runtime/slot_p07-packet-arrays.go.tmpl`, add `p07`-prefixed helpers over `*BitWriter` / `*BitReader` that write and read a fixed array and a counted array. Writes that fail the domain (wrong fixed length, a count outside [Min, Max], an element past `uint16`) return `*InvalidValue` before writing. Reads whose count code is above the span return `*Refused` before reading any element, and a short packet returns `*Refused` without decoding further. `PutValue` masks and `PutBits` panics outside [1,32], so the helpers check widths and domains themselves and never call either with a width of 0 or above 64.
+1. Template: in `internal/codegen/go2/runtime/slot_p07-packet-arrays.go.tmpl`, add `p07`-prefixed helpers over `*BitWriter` / `*BitReader` that write and read a fixed array and a counted array, with exactly these signatures:
+   - `func p07WriteFixedU16(w *BitWriter, n int, values []uint64) error` and `func p07ReadFixedU16(r *BitReader, n int) ([]uint64, error)` for `[n]uint16`;
+   - `func p07WriteCountedU16(w *BitWriter, min, max int, values []uint64) error` and `func p07ReadCountedU16(r *BitReader, min, max int) ([]uint64, error)` for `[min..max]uint16` (including `min == max`).
+   Writes that fail the domain (wrong fixed length, a count outside [Min, Max], an element past `uint16`) return `*InvalidValue` before writing. Reads whose count code is above the span return `&Refused{Reason: "value_out_of_range"}` after consuming only the count bits. Under §3 this ranged-offset refusal is terminal. The caller observes that `BitsRead()` advanced by exactly the count width from its position on entry. A subsequent `GetBits(1)` fails even with unread payload. A short packet returns `&Refused{Reason: "past_end"}` without decoding further. Each successful helper consumes or writes exactly its array field at the caller’s current bit position. The same packet may contain fields before and after the array. Only the caller finishes the complete packet, on both write and read. `PutValue` masks and `PutBits` panics outside [1,32], so the helpers check widths and domains themselves and never call either with a width of 0 or above 64.
 2. Standalone: create `internal/codegen/go2/runtime/slot_p07-packet-arrays.go` with `func run` below. It cannot import the template or the shared runtime, so it carries its own bit cursor. Repeat the same rules. Every package-level name other than `run` starts with `p07`.
 3. Tests: replace both stubs in `internal/codegen/go2/slot_p07-packet-arrays_test.go`. Use `go2run(t, pkg, generated, testSrc)` from `foundation_test.go` (`module go2test`, `go 1.26`, rendered `runtime.go`, every rendered slot template, 60-second `go test -count=1 ./...`). Pass `nil` for `generated` and drive the template helpers from `testSrc` (`package <pkg>`). Also copy the standalone file plus a `package main` `_test.go` into a module in `t.TempDir()` (`go.mod`: `module trial`, `go 1.26`) and run `go test -count=1 ./...` there (`exec.CommandContext`, timeout, inherited environment, `cmd.Dir` set). Keep `t.Parallel()`. No network. Both tests fail at base and pass only through this slot's codec. Assert every element, the bit count and the bytes in both directions.
 
@@ -75,10 +78,17 @@ Every refusal is named by the trial surface's own tokens: `value_out_of_range` (
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE).
 
-- The referee copies only `internal/codegen/go2/runtime/slot_p07-packet-arrays.go` next to its own `driver.go` (`package main`; it declares `main` and helpers whose names start with `trial`), writes `go.mod` (`module trial`, `go 1.26`), and builds with `CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go slot_p07-packet-arrays.go`. The file is `package main`, with no `func main`, no build constraint and standard-library imports only. A missing `run` fails the build. It defines `func run(tokens []string) string`.
+- The referee copies `internal/codegen/go2/runtime/slot_p07-packet-arrays.go` next to its own `driver.go` (`package main`; it declares `main` and helpers whose names start with `trial`), writes `go.mod` (`module trial`, `go 1.26`), and builds with `CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go slot_p07-packet-arrays.go`. The file is `package main`, with no `func main`, no build constraint and standard-library imports only. A missing `run` fails the build. It defines `func run(tokens []string) string`.
 - The tokens arrive as the program arguments and as the same space-separated line plus one newline on stdin. `run` returns the reply text without a newline. An empty byte string is the token `-`. Numbers are canonical decimal (no leading zero, no `+`). Hex is lowercase, two digits per byte.
 - Requests are five tokens: `encode|decode fixed|counted MIN MAX PAYLOAD`. For a fixed array MIN and MAX both equal its length. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list). BITS is the logical bit position just after the last element.
 - Return exactly those strings and do not panic. A panic, a missing function, a newline inside the reply, or any other shape fails the case.
+
+## RENDERED TEMPLATE CALL SURFACE
+
+The referee also calls the template helpers of THE TASK step 1, built apart from the standalone file (the two may repeat `p07` names). It renders `internal/codegen/go2/runtime.go.tmpl` and `internal/codegen/go2/runtime/slot_p07-packet-arrays.go.tmpl` with the package name `main`, exactly as `go2run` substitutes it, and builds them with its own `driver.go` (helpers named `trial...`) in one package, with CGO disabled and module downloads off. A missing helper or a signature other than the four above fails the build, and so every case. It sends the same five-token requests with a sixth token `template`:
+
+- `encode`: one fresh `*BitWriter`, one call of `p07WriteFixedU16(w, N, values)` or `p07WriteCountedU16(w, MIN, MAX, values)`; on `nil` it checks `BitsWritten()` and the bytes of `Finish()`. On `*InvalidValue`, the writer must retain its original bit count and data. The referee checks this both on an empty writer and on one with a partial-byte prefix.
+- `decode`: `NewBitReader` over the packet, one call of `p07ReadFixedU16(r, N)` or `p07ReadCountedU16(r, MIN, MAX)`; on `nil` it checks every element and `BitsRead()`, then `Finish()`. An error must be a `*Refused` whose `Reason` is the token the rules assign (`value_out_of_range` or `past_end`). For a spare counted-array code the referee checks the bit count and probes the terminal reader with a one-bit read. It checks the same refusal at the start of a packet and after a partial-byte field.
 
 ## PUBLIC TEXT
 
@@ -86,4 +96,4 @@ Describe the technical change only; never name people, hosts or internal tools. 
 
 ## REPORT
 
-Give the red line at base, the full `DONE-WHEN` output and exit code at head, and `git diff --stat`. The files changed are exactly those in PATHS.
+Give the red line at base, the full `DONE-WHEN` output and exit code at head, and `git diff --stat`. Confine changes to PATHS. The compiler carry stub can stay unchanged.

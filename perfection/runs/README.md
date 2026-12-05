@@ -61,9 +61,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 08:30Z)
+## Results (2026-12-05 08:36Z)
 
-Spend: $23.82 at registry prices of the $45 ceiling for all arms together (5051 calls; proxy refusals at the cap: 0).
+Spend: $24.01 at registry prices of the $45 ceiling for all arms together (5088 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -71,14 +71,14 @@ re-run and counted under "re-run holds"; a re-score replaces the verdict of the 
 reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
 by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
 time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
-### agent-dsflash, spend $11.44
+### agent-dsflash, spend $11.49
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
 | c2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cpp2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | csharp2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| gdscript | 1 | 2 | 2 | 0 | 0 | 0 | 7 | 0 |
+| gdscript | 1 | 2 | 3 | 0 | 0 | 0 | 6 | 0 |
 | go2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | goose2 | 1 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
 | goose2 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -92,10 +92,10 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | python2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rust2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 1 |
 | scala | 1 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
-| **all** | 1 | **125** | **3** | **0** | **0** | **1** | **12** | **1** |
+| **all** | 1 | **125** | **4** | **0** | **0** | **1** | **11** | **1** |
 | **all** | 2 | **1** | **0** | **0** | **0** | **0** | **0** | **0** |
 
-### agent-dsv4pro, spend $2.37
+### agent-dsv4pro, spend $2.51
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|

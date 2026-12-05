@@ -74,6 +74,22 @@ def drv_field(t: string, name: string) -> int, bool:
         return 0, false
     return drv_int(substring(t, length(prefix), length(t) - length(prefix)))
 
+def drv_reason(st: int) -> string:
+    if st == 1:
+        return "wire_damaged"
+    if st == 2:
+        return "kind_mismatch"
+    if st == 3:
+        return "out_of_range"
+    if st == 4:
+        return "invalid_value"
+    if st == 5:
+        return "newer_form"
+    if st == 6:
+        return "message_form_as_file"
+    drv_fail()
+    return ""
+
 def drv_main():
     let args = command_line_arguments()
     if args[0] == "encode" and length(args) == 6 and args[1] == "Pilot":
@@ -82,19 +98,29 @@ def drv_main():
         let g, gok = drv_field(args[4], "gamma")
         let d, dok = drv_field(args[5], "delta")
         if not aok or not bok or not gok or not dok:
-            print "refuse wire_damaged"
-            return
+            drv_fail()
         let st, bytes, bits = t01_encode(a, b, g, d)
         if st == 0:
             print "ok " + bits + " " + drv_hex(bytes)
         else:
-            print "refuse wire_damaged"
+            print "refuse " + drv_reason(st)
+    elif args[0] == "decode-result" and length(args) == 3 and args[1] == "Pilot":
+        let st, values, nbits = t01_decode(drv_unhex(args[2]))
+        if st == 0:
+            var line = "ok " + nbits
+            var i = 0
+            while i < length(values):
+                line = line + " " + values[i]
+                i = i + 1
+            print line
+        else:
+            print "refuse " + drv_reason(st)
     elif args[0] == "decode" and length(args) == 3 and args[1] == "Pilot":
         let st, values, _bits = t01_decode(drv_unhex(args[2]))
         if st == 0:
             print "ok alpha=" + values[0] + " beta=" + values[1] + " gamma=" + values[2] + " delta=" + values[3]
         else:
-            print "refuse wire_damaged"
+            print "refuse " + drv_reason(st)
     else:
         drv_fail()
 

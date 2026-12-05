@@ -132,11 +132,14 @@ def table_tokens(slot, req):
     if slot == "t01-table-scalars" and params.get("lua_load") == "module":
         native = dict(req, params={k: v for k, v in params.items() if k != "lua_load"})
         return ["@module", *table_tokens(slot, native)]
+    native_vector = slot == "t01-table-scalars" and params.get("lobster_native_result") is True
+    if native_vector:
+        params = {key: value for key, value in params.items() if key != "lobster_native_result"}
     if params != {"unit": unit, "root": root}:
         raise ValueError("table root")
     op, data = req["op"], req["input"]
     if op == "decode" and set(data) == {"bytes"} and OCTETS.fullmatch(data["bytes"]):
-        return [op, root, hexarg(data["bytes"])]
+        return ["decode-result" if native_vector else op, root, hexarg(data["bytes"])]
     if op == "encode" and set(data) == {name for name, _ in fields}:
         return [op, root, *(name+"="+flat_token(kind, data[name]) for name, kind in fields)]
     raise ValueError("bad flat table input")
@@ -369,6 +372,13 @@ def answer(slot, req, line):
         raise ValueError("verdict")
     op, p = req["op"], req["params"]
     rest = parts[1:]
+    if slot == "t01-table-scalars" and p.get("lobster_native_result") is True:
+        if op == "decode" and rest and all(SIGNED.fullmatch(token) for token in rest):
+            # Preserve the full vector, including an empty, short or surplus result.
+            return {"ok": True, "value": {"bits": int(rest[0]), "values": rest[1:]}}
+        if op == "encode" and len(rest) == 2 and SIGNED.fullmatch(rest[0]):
+            return {"ok": True, "value": {"bits": int(rest[0]), "bytes": unhex(rest[1])}}
+        raise ValueError("malformed Lobster scalar result")
     if slot in FLAT_TABLES:
         return table_answer(slot, op, rest)
     if slot == "p05-int128-fixed":

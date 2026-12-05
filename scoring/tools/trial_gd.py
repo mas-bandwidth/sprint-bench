@@ -65,12 +65,14 @@ import json, os, re
 from pathlib import Path
 
 request = json.loads(Path(os.environ["SPRINT_BENCH_REQUEST"]).read_bytes())
-if request["op"] == "roundtrip":
+if request["op"] in ("roundtrip", "read-again"):
     layout, size = request["params"]["layout"], request["params"]["max"]
     if layout not in ("string", "bytes") or not isinstance(size, str) or not re.fullmatch(r"[1-9][0-9]{0,8}", size):
         raise ValueError("invalid field")
-    if not re.fullmatch(r"(?:[0-9a-f]{2})*", request["input"]["bytes"]):
-        raise ValueError("invalid packet")
+    fields = ("bytes", "next_bytes") if request["op"] == "read-again" else ("bytes",)
+    for field in fields:
+        if not re.fullmatch(r"(?:[0-9a-f]{2})*", request["input"][field]):
+            raise ValueError("invalid packet")
     Path("unit").mkdir()
     Path("unit/Trial.schema").write_text(f"package trial\n\ntype Holder {{\n value {layout}({size})\n}}\n")
 """
@@ -89,11 +91,20 @@ func _run() -> void:
 \tvar request = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("SPRINT_BENCH_REQUEST")))
 \tvar holder = Trial.NewHolder()
 \tvar reader := BitReader.new(str(request["input"]["bytes"]).hex_decode())
-\tvar writer := BitWriter.new()
-\tif not Trial.ReadHolder(reader, holder) or not Trial.WriteHolder(writer, holder):
+\tif not Trial.ReadHolder(reader, holder):
 \t\tprint(JSON.stringify({"ok": false, "reason": "refused"}))
 \t\treturn
-\tprint(JSON.stringify({"ok": true, "value": {"bytes": writer.finish().hex_encode(), "bits": writer.bit_index}}))
+\tvar value := {}
+\tif request["op"] == "read-again":
+\t\tvar next_reader := BitReader.new(str(request["input"]["next_bytes"]).hex_decode())
+\t\tvalue["accepted"] = Trial.ReadHolder(next_reader, holder)
+\tvar writer := BitWriter.new()
+\tif not Trial.WriteHolder(writer, holder):
+\t\tprint(JSON.stringify({"ok": false, "reason": "refused"}))
+\t\treturn
+\tvalue["bits"] = writer.bit_index
+\tvalue["bytes"] = writer.finish().hex_encode()
+\tprint(JSON.stringify({"ok": true, "value": value}))
 """
 
 

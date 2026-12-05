@@ -60,3 +60,7 @@ it are red at the referee on new rows: a one-octet length prefix (case-0012 onwa
 one byte, the alignment bit beside a length past N, a cut prefix); a Carrier that reads `string` as
 `bytes` while the runtime surface stays right (case-0059, case-0060: the `roundtrip` rows); and the
 two content refusals swapped (`mutants-new-rows.json`).
+
+## Revision 3
+
+The earlier generated-carrier cases always started with a new holder and stopped when a read refused. They could accept a reader that cleared a populated member on refusal. The revised adapter initializes a holder with a valid packet, calls the generated reader a second time, then serializes that same holder. The parent checks the reported read result, bytes and bit count. This exercises both field kinds and allows the implementation to choose its storage. The updated brief pins the private ledger required for this revision. Earlier grades apply to revision 2 only.

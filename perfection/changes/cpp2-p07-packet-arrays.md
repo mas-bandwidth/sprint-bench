@@ -75,3 +75,7 @@ BASE is fail, the reference is pass on 68 cases, and `mutants-by-hand.json` reco
 swapped-refusal mutants of the reference, each fail with a named case and each green under the
 old token driver: `trailing_data` and `nonzero_padding` swapped, `past_end` and `trailing_data`
 swapped, `past_end` and `nonzero_padding` swapped, and `past_end` returned for all three.
+
+## Revision 4
+
+The candidate now runs with the shared token driver. The parent compares the returned native refusal against the declared observation. All formerly generic refusals on this card require their exact native token. Each of the 68 existing requests retains its input and order. This replaces revision 3 and voids its results.

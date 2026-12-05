@@ -117,8 +117,6 @@ def recipe(lang, slot, root):
             else:
                 compiler = f"""cp "$runtime/../cpp2_runtime.hpp" .
 /usr/bin/c++ -B/usr/bin/ -std=c++20 -O1 -Wall -Werror -I"$runtime" -DSLOT_HEADER='"cpp2_runtime.hpp"' -DSLOT_RUN=cpp2rt::{tag}_run driver.cpp -o driver"""
-                if slot == "p07-packet-arrays":
-                    driver = root / "cpp2/driver_p07.cpp"  # the token driver, plus the packet-end token check
         if lang in {"python2", "lua2", "go2"} and slot in TOKEN_SLOTS:
             driver = root / lang / f"driver_tokens.{suffix}"
         if lang == "moo2" and slot in TOKEN_SLOTS:

@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## C++ packet arrays revision 4
+
+Every refusal on this card is compared by its native reason, using the common token driver. All revision 3 results are void. The card change record documents the affected grading path.
+
 ## Panel 3 — 2026-12-04
 
 `sprint-bench-panel-3` replaces `sprint-bench-panel-2`

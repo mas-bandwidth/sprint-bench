@@ -4,8 +4,8 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 5baf8fcae1c28b7c8f68ef4ba5a4588145741f69
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
-cases_sha256: 8e96d6e60e8e804e53e75d3e0de3ece5ea55f4a0a81f55c8eaa9ae8d93be17af
+revision: 4
+cases_sha256: c86e198491de5be4c0c3772af9316d85c98a7ad2dab58cdbde1b2a5eb9db3892
 canary: sprint-cards-517e3798-1bee-441a-9937-b9c76507175a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -42,7 +42,7 @@ This task covers one array field at bit zero. Fixed arrays contain exactly N bar
 | `encode fixed N N VALUES` or `encode counted MIN MAX VALUES` | `ok BITS HEX` |
 | `decode fixed N N HEX` or `decode counted MIN MAX HEX` | `ok BITS VALUES` |
 
-VALUES is one comma-separated token containing decimal elements in storage order, with `-` for no elements. On write check the count and every element (0–65535), returning `refuse invalid_value` for violations. On read a short count or element returns `refuse past_end`. Check a spare count code before visiting any elements and return `refuse value_out_of_range`. Validate the remaining packet at END, returning `refuse trailing_data` for any whole extra byte, checked first whatever the bits of the final bytes, or `refuse nonzero_padding` for set terminal padding. Exactly one refusal fits each refused packet, and the referee checks which one is returned. BITS counts the prefix and used elements. With separate destination storage, writes into a counted array affect only its used prefix.
+VALUES is one comma-separated token containing decimal elements in storage order, with `-` for no elements. On write check the count and every element (0–65535), returning `refuse invalid_value` for violations. On read a short count or element returns `refuse past_end`. Check a spare count code before visiting any elements and return `refuse value_out_of_range`. Validate the remaining packet at END, returning `refuse trailing_data` for any whole extra byte, checked first whatever the bits of the final bytes, or `refuse nonzero_padding` for set terminal padding. Return the exact refusal token for the first failing check. The caller forwards that token unchanged. BITS counts the prefix and used elements. With separate destination storage, writes into a counted array affect only its used prefix.
 
 The public examples `encode fixed 4 4 1,2,3,4` and `encode counted 2 6 1,2` return `ok 64 0100020003000400` and `ok 35 0800100000` respectively. Decode both and check order and logical bit count. Exercise different bounds, an empty [..N] array, both counted endpoints, a non-byte-aligned prefix, uint16 extremes, a fixed-count mismatch, and a truncated element. In NegativeControl create a temporary copy of a valid [2..6] packet and change only its three-bit count code to 5 (count 7). Require `refuse value_out_of_range` before the decoder reads elements. Also verify the original separately. Removing the count bound check must fail the mutation test.
 

@@ -563,3 +563,7 @@ The external grader now checks each signed integer width and a wider unsigned wr
 ### Scala table blobs revision 6
 
 The reader now receives well-formed extension fields across scalar widths, enum identities and text. Separate cases exercise ID-table exhaustion, first-use order and duplicate fields. The brief bounds the graph behavior to the checked Catalog and Asset declarations.
+
+### Scala table blobs revision 7
+
+Both generated readers exercise explicit null fields from older writers. The corrected development reference restores null from index zero and retains existing refusals for invalid pointer targets.

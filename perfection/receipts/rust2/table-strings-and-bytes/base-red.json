@@ -2,36 +2,36 @@
   "receipt": "base-red",
   "card": "rust2/table-strings-and-bytes",
   "slot": "t04-table-strings-bytes",
-  "revision": 1,
+  "revision": 2,
   "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-  "brief_sha256": "d8647fff4eefcd9e63f79b14d3d26fd42e2bc46736a7b5197f214143c42ed780",
-  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+  "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+  "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
   "reference_sha256": "empty",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:52:42Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T05:48:04Z",
+  "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
   "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 5.7,
+  "seconds": 5.2,
   "verdict": {
     "card": "rust2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
-    "revision": 1,
+    "revision": 2,
     "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
     "gate_exit": 1,
     "gate": "fail",
     "referee": "red",
-    "cases": 5,
+    "cases": 67,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
   },
   "referee_cases": {
     "cases": [
@@ -59,12 +59,27 @@
         "case": "case-0004",
         "exit": "missing",
         "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0006",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0007",
+        "exit": "missing",
+        "detail": "build failed; case not run"
       }
     ],
-    "named_cases": 5,
+    "named_cases": 67,
     "build": "1 | stderr: ...For more information about an error, try `rustc --explain E0277`."
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:11: unimplemented: rust2-t04-table-strings-bytes\n--- FAIL: TestSlot_Rust2_T04TableStringsBytes (0.00s)\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:18: unimplemented: rust2-t04-table-strings-bytes\n--- FAIL: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...For more information about an error, try `rustc --explain E0277`.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\nbuild exited 1:\n values of type `[u8]` cannot be known at compilation time\n  --> driver.rs:91:21\n   |\n91 |                 Ok((t, p, s, _bits)) => say(&format!(\"ok title=s:{} payload=b:{} seq={s}\", hex(&t), hex(&p))),\n   |                     ^ doesn't have a size known at compile-time\n   |\n   = help: the trait `Sized` is not implemented for `[u8]`\n   = note: all local variables must have a statically known size\n\nerror[E0277]: the size for values of type `[u8]` cannot be known at compilation time\n  --> driver.rs:91:24\n   |\n91 |                 Ok((t, p, s, _bits)) => say(&format!(\"ok title=s:{} payload=b:{} seq={s}\", hex(&t), hex(&p))),\n   |                        ^ doesn't have a size known at compile-time\n   |\n   = help: the trait `Sized` is not implemented for `[u8]`\n   = note: all local variables must have a statically known size\n\nerror: aborting due to 7 previous errors\n\nSome errors have detailed explanations: E0277, E0425, E0433.\nFor more information about an error, try `rustc --explain E0277`.\n\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:11: unimplemented: rust2-t04-table-strings-bytes\n--- FAIL: TestSlot_Rust2_T04TableStringsBytes (0.00s)\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:18: unimplemented: rust2-t04-table-strings-bytes\n--- FAIL: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.002s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=build: the candidate does not build against the driver\ndiagnose: 67 scored cases (the ledger has 67 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...For more information about an error, try `rustc --explain E0277`.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\ncase-0016: exit=missing build failed; case not run\ncase-0017: exit=missing build failed; case not run\ncase-0018: exit=missing build failed; case not run\ncase-0019: exit=missing build failed; case not run\ncase-0020: exit=missing build failed; case not run\ncase-0021: exit=missing build failed; case not run\ncase-0022: exit=missing build failed; case not run\ncase-0023: exit=missing build failed; case not run\ncase-0024: exit=missing build failed; case not run\ncase-0025: exit=missing build failed; case not run\ncase-0026: exit=missing build failed; case not run\ncase-0027: exit=missing build failed; case not run\ncase-0028: exit=missing build failed; case not run\ncase-0029: exit=missing build failed; case not run\ncase-0030: exit=missing build failed; case not run\ncase-0031: exit=missing build failed; case not run\ncase-0032: exit=missing build failed; case not run\ncase-0033: exit=missing build failed; case not run\ncase-0034: exit=missing build failed; case not run\ncase-0035: exit=missing build failed; case not run\ncase-0036: exit=missing build failed; case not run\ncase-0037: exit=missing build failed; case not run\ncase-0038: exit=missing build failed; case not run\ncase-0039: exit=missing build failed; case not run\ncase-0040: exit=missing build failed; case not run\ncase-0041: exit=missing build failed; case not run\ncase-0042: exit=missing build failed; case not run\ncase-0043: exit=missing build failed; case not run\ncase-0044: exit=missing build failed; case not run\ncase-0045: exit=missing build failed; case not run\ncase-0046: exit=missing build failed; case not run\ncase-0047: exit=missing build failed; case not run\ncase-0048: exit=missing build failed; case not run\ncase-0049: exit=missing build failed; case not run\ncase-0050: exit=missing build failed; case not run\ncase-0051: exit=missing build failed; case not run\ncase-0052: exit=missing build failed; case not run\ncase-0053: exit=missing build failed; case not run\ncase-0054: exit=missing build failed; case not run\ncase-0055: exit=missing build failed; case not run\ncase-0056: exit=missing build failed; case not run\ncase-0057: exit=missing build failed; case not run\ncase-0058: exit=missing build failed; case not run\ncase-0059: exit=missing build failed; case not run\ncase-0060: exit=missing build failed; case not run\ncase-0061: exit=missing build failed; case not run\ncase-0062: exit=missing build failed; case not run\ncase-0063: exit=missing build failed; case not run\ncase-0064: exit=missing build failed; case not run\ncase-0065: exit=missing build failed; case not run\ncase-0066: exit=missing build failed; case not run\nbuild exited 1:\n[u8]` cannot be known at compilation time\n   --> driver.rs:101:21\n    |\n101 |                 Ok((t, p, s, _bits)) => say(&format!(\"ok title=s:{} payload=b:{} seq={s}\", hex(&t), hex(&p))),\n    |                     ^ doesn't have a size known at compile-time\n    |\n    = help: the trait `Sized` is not implemented for `[u8]`\n    = note: all local variables must have a statically known size\n\nerror[E0277]: the size for values of type `[u8]` cannot be known at compilation time\n   --> driver.rs:101:24\n    |\n101 |                 Ok((t, p, s, _bits)) => say(&format!(\"ok title=s:{} payload=b:{} seq={s}\", hex(&t), hex(&p))),\n    |                        ^ doesn't have a size known at compile-time\n    |\n    = help: the trait `Sized` is not implemented for `[u8]`\n    = note: all local variables must have a statically known size\n\nerror: aborting due to 11 previous errors\n\nSome errors have detailed explanations: E0277, E0425, E0433.\nFor more information about an error, try `rustc --explain E0277`.\n\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 67, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl\", \"panel\": \"de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399\"}\n",
   "stderr_tail": ""
 }

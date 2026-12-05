@@ -1,0 +1,63 @@
+{
+ "card": "python2/constants-enums-and-flags",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 1,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
+ "served_brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
+ "private_referee_revision": "139ce7e27ae87a6c6026a95584496590a888060f",
+ "private_cases_sha256": "1e0e8e33edd8b96e9a438f2f86d642df50c3d8da3583abbc9ba6d7216674315d",
+ "private_cases_count": 16,
+ "review_standard": "adversarial-v2",
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R4",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R5",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R6",
+   "check": "other",
+   "severity": "minor"
+  },
+  {
+   "id": "R7",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  },
+  {
+   "id": "R8",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

@@ -1,0 +1,58 @@
+{
+ "receipt": "mutants-by-hand",
+ "card": "go2/packet-arrays",
+ "revision": 2,
+ "command": "./run.sh --diagnose go2/packet-arrays <solution>",
+ "checkout": "ce973201bbfce5a0ddda067d3d83f47f59c0d8ab",
+ "note": "Mutants of the reference made by hand to show the added rows and the driver's token check. case-0021 and later are rows added in revision 2.",
+ "mutants": [
+  {
+   "mutation": "the revision-1 reference unchanged: an empty packet is printed as an empty token instead of `-`",
+   "verdict": {
+    "card": "go2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 61,
+    "verdict": "fail",
+    "cause": "referee: case-0057: exit=1 case exited nonzero",
+    "panel": "d2218f7575987e528abd71ff482f3feae4535a51066e9c7452150212bba3c222"
+   }
+  },
+  {
+   "mutation": "count width fixed at 3 bits (the width of the public counted vectors) in the standalone file",
+   "verdict": {
+    "card": "go2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 61,
+    "verdict": "fail",
+    "cause": "referee: case-0040: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 66, \"bytes\": \"2f0058008400fcff03\"}} got {\"ok\": true, \"value\": {\"bytes\": \"5b00b0000801f8ff07\", \"bits\": 67}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"5b00b0000801f8ff07\",\"bi",
+    "panel": "d2218f7575987e528abd71ff482f3feae4535a51066e9c7452150212bba3c222"
+   }
+  },
+  {
+   "mutation": "a packet with a whole byte left over reported as past_end instead of trailing_data",
+   "verdict": {
+    "card": "go2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 61,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Go2_P07PacketArrays",
+    "panel": "d2218f7575987e528abd71ff482f3feae4535a51066e9c7452150212bba3c222"
+   }
+  }
+ ]
+}

@@ -75,6 +75,10 @@ def command(argv, cwd, env, request=None, protected=(), identity_files=None):
     args = [str(binary), '--unshare-all', '--die-with-parent', '--new-session',
             '--cap-drop', 'ALL', '--clearenv', '--proc', '/proc', '--dev', '/dev',
             '--tmpfs', '/tmp', '--dir', '/tmp/home']
+    if env.get('DOTNET_ROOT'):
+        # Concurrent first-use dotnet builds share the initial CLI home. Establish the
+        # mutex directory before either process can race creating its parents.
+        args.extend(['--dir', '/tmp/home/.dotnet/corefx/Runtime/SharedMemory/.dotnet/shm/session1'])
     roots = []
 
     def bind(source, target):

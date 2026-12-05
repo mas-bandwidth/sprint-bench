@@ -113,7 +113,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | lobster2/strings-and-bytes | 87 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
 | lobster2/table-scalars | 46 | 1 | open | open | pass | fix | fix | none | none | 3 |  |  |
 | lobster2/table-strings-and-bytes | 28 | 1 | open | open | pass | fix | none | none | none | 2 |  |  |
-| lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
+| lua2/128-bit-integers-and-fixed-point [batch 1: admit] | 86 | 1 | pass | pass | pass | pass | pass | fix | none | 1 |  |  |
 | lua2/constants-enums-and-flags |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | lua2/floats-and-compressed-floats | 78 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | lua2/integer-bits |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
@@ -144,7 +144,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | odin/table-fixed-and-counted-arrays | 32 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |
 | odin/table-scalars |  | 1 | open | open | open | none | pass | none | none |  |  |  |
 | python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | pass | pass | pass | pass | pass | fix | none | 1 |  |  |
-| python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
+| python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | pass | pass | pass | pass | pass | fix | none | 1 |  |  |
 | python2/floats-and-compressed-floats |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | python2/integer-bits | 79 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | python2/packet-arrays |  | 1 | open | open | pass | none | pass | none | none |  |  |  |

@@ -67,6 +67,12 @@
      "evidence": "perfection/runs/agent-dsflash.tsv:90"
     }
    ],
+   "fails": [
+    {
+     "kind": "unnamed",
+     "evidence": "perfection/runs/stock-dsflash.tsv:186"
+    }
+   ],
    "wrong_answers": [],
    "suspect": false
   },

@@ -14,6 +14,14 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## JavaScript floats and compressed floats, revision 4
+
+Revision 3 gave conflicting instructions about dequantization and left part of the
+assembled module unchecked. Revision 4 specifies the finiteness check and calls both
+two-field probe exports through the assembled runtime. It also tests binary32
+rounding there. The 84 revision-3 ledger rows were already public and remain
+byte-identical. Earlier grades applied to their original revisions.
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

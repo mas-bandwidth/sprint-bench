@@ -7,7 +7,7 @@ LANGUAGES = frozenset({"goose2", "js2", "lobster2"})
 JS_EXPORTS = {
     "p01": ["p01Run"], "p02": ["p02Encode", "p02Decode"], "p03": ["encode", "decode"],
     "p04": ["p04EncodeFloat32", "p04DecodeFloat32", "p04EncodeFloat64", "p04DecodeFloat64",
-            "p04EncodeCompressed", "p04DecodeCompressed"],
+            "p04EncodeCompressed", "p04DecodeCompressed", "p04EncodeCompressedProbe", "p04DecodeCompressedProbe"],
     "p05": ["p05Run"], "p06": ["p06Encode", "p06Decode"], "p07": ["p07Run"],
     "p08": ["p08Run"], "t01": ["t01Run"], "t04": ["t04Run"],
 }
@@ -17,6 +17,17 @@ import * as runtime from "./assembled-runtime.mjs";
 const names = process.argv.slice(2);
 const missing = names.filter(name => typeof runtime[name] !== "function");
 process.stdout.write(JSON.stringify({ok: true, value: {missing}}) + "\\n");
+"""
+
+# Preserve the entire native return tuple, including a refusal, as an observation.
+# The parent compares it. This probe receives only the requested inputs.
+JS_COMPRESSED_READ = r"""
+import { readFileSync } from "node:fs";
+import { p04DecodeCompressed } from "./assembled-runtime.mjs";
+const {params, input} = JSON.parse(readFileSync(0, "utf8"));
+const reply = p04DecodeCompressed(Number(params.min), Number(params.max),
+                                  Number(params.resolution), Uint8Array.from(Buffer.from(input.bytes, "hex")));
+process.stdout.write(JSON.stringify({ok: true, value: {reply}}) + "\n");
 """
 
 # Both helpers are also public functions in the assembled Goose module.
@@ -88,6 +99,16 @@ def _pairs(tag, lang):
             pairs.extend(packet({"layout": f"float{8 * size}"}, {"bits": bits}, bytes(size), 8 * size, {"bits": bits}))
         limits = {"min": "0", "max": "3", "resolution": "1"}
         pairs.extend(packet(dict(limits, layout="compressed_float"), {"integer": "2"}, bytes([2]), 2))
+        if lang == "js2":
+            # The second step starts at bit 10. Use a different pair from the card's golden.
+            boundary, offset = 789, 4873
+            wire = (boundary | (offset << 10)).to_bytes(3, "little")
+            pairs.extend(packet({"layout": "compressed_probe"},
+                                {"boundary": str(boundary), "offset": str(offset)}, wire, 24))
+            # Binary32 rounding gives three steps (two wire bits). A binary64 quotient
+            # of the rounded operands followed immediately by ceil gives four.
+            fold = {"layout": "compressed_float", "min": "0", "max": "0.3", "resolution": "0.1"}
+            pairs.extend(packet(fold, {"integer": "3"}, bytes([3]), 2))
         if lang == "goose2":
             params = dict(limits, layout="compressed_value")
             pairs += [("encode", params, {"bits": "40000000"}, {"integer": "2"}),
@@ -166,6 +187,8 @@ request.update(op=operation, params=params)
 os.chdir(".trial-other")
 if lang == "js2":
     driver = ["node", "driver.mjs", str(Path("assembled-runtime.mjs").resolve())]
+    if operation == "observe-compressed-decode":
+        driver = ["node", "scripting-compressed.mjs"]
     if operation == "inspect-exports":
         driver = ["node", "scripting-exports.mjs", *request["input"]["names"]]
 else:
@@ -177,7 +200,7 @@ else:
     driver = [executable, "run", "driver_assembled.goose"]
     if operation == "observe-steps":
         driver = [executable, "run", "scripting-steps.goose"]
-if operation not in ("inspect-exports", "observe-steps") and tag != "p03":
+if operation not in ("inspect-exports", "observe-steps", "observe-compressed-decode") and tag != "p03":
     if lang == "goose2":
         driver.append("--")
     driver = [sys.executable, "-I", "line_bridge.py", request["slot"], *driver]
@@ -213,6 +236,21 @@ def native_recipe(lang, slot):
                                      "params": {"operation": "observe-steps"}, "input": {}},
                          "expected": {"ok": True, "value": {"steps": 3, "bits": 2}}})
     else:
+        if tag == "p04":
+            # The two neighboring indices from the public conformance record
+            # distinguish the rounded product plus rounded sum from a fused calculation.
+            assets.append(("scripting-compressed.mjs", JS_COMPRESSED_READ))
+            limits = {"layout": "compressed_float", "operation": "observe-compressed-decode",
+                      "min": "30423614405477505635920876929024",
+                      "max": "340282346638528859811704183484516925440",
+                      "resolution": "20282409603651670423947251286016"}
+            for wire, reply in (
+                ("fdffff", ["ok", 16777213, 24]),
+                ("feffff", ["non_finite_float"]),
+            ):
+                rows.append({"request": {"v": 1, "slot": slot, "op": "assembled-runtime",
+                                         "params": limits, "input": {"bytes": wire}},
+                             "expected": {"ok": True, "value": {"reply": reply}}})
         assets.append(("scripting-exports.mjs", JS_EXPORT_CHECK))
         rows.append({"request": {"v": 1, "slot": slot, "op": "assembled-runtime",
                                  "params": {"operation": "inspect-exports"}, "input": {"names": JS_EXPORTS[tag]}},

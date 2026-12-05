@@ -14,6 +14,8 @@ ever sees tokens. An empty byte string is the token "-". Hex is lowercase.
   p04-floats-compressed
     decode float32|float64 HEX   -> "ok IEEEBITSHEX" (8 or 16 hex digits) | "refuse REASON"
     encode float32|float64 IEEEBITSHEX -> "ok BITS HEX"                  | "refuse REASON"
+    decode compressed_probe HEX -> "ok BITS BOUNDARY OFFSET" | "refuse REASON"
+    encode compressed_probe BOUNDARY OFFSET -> "ok BITS HEX" | "refuse REASON"
     decode compressed_float MIN MAX RESOLUTION HEX     -> "ok BITS STEP" | "refuse REASON"
     encode compressed_float MIN MAX RESOLUTION STEP    -> "ok BITS HEX"  | "refuse REASON"
       (MIN MAX RESOLUTION are decimal strings as in the request; STEP is a
@@ -323,6 +325,8 @@ def tokens(slot, req):
         if lay == "compressed_value":
             return [op, lay, p["min"], p["max"], p["resolution"],
                     inp["integer"] if op == "decode" else inp["bits"]]
+        if lay == "compressed_probe":
+            return [op, lay, hexarg(inp["bytes"])] if op == "decode" else [op, lay, inp["boundary"], inp["offset"]]
         if lay == "compressed_float":
             return [op, lay, p["min"], p["max"], p["resolution"],
                     hexarg(inp["bytes"]) if op == "decode" else inp["integer"]]
@@ -364,6 +368,10 @@ def answer(slot, req, line):
             return {"ok": True, "value": {"bits": bits(parts[1]), "fields": dict(zip(
                 (f["name"] for f in fields), parts[2:]))}}
     if len(parts) == 2 and parts[0] == "refuse" and REASON.match(parts[1]):
+        if slot == "p04-floats-compressed" and req["params"].get("native_reason") is True:
+            if parts[1] not in {"past_end", "trailing_data", "nonzero_padding", "value_out_of_range", "non_finite_float"}:
+                raise ValueError("unknown p04 native refusal")
+            return {"ok": False, "reason": parts[1]}
         return {"ok": False, "reason": SPEC_TO_LEDGER[slot].get(parts[1], parts[1])}
     if not parts or parts[0] != "ok":
         raise ValueError("verdict")
@@ -398,6 +406,10 @@ def answer(slot, req, line):
             if len(rest) != 1 or not re.fullmatch("[0-9a-f]{%d}" % width, rest[0]):
                 raise ValueError("ieee bits")
             return {"ok": True, "value": {"bits": rest[0]}}
+        if p["layout"] == "compressed_probe":
+            if len(rest) != 3 or not all(DEC.fullmatch(v) for v in rest[1:]):
+                raise ValueError("probe steps")
+            return {"ok": True, "value": {"boundary": rest[1], "offset": rest[2], "bits": bits(rest[0])}}
         if len(rest) != 2 or not DEC.match(rest[1]):
             raise ValueError("step")
         return {"ok": True, "value": {"integer": rest[1], "bits": bits(rest[0])}}

@@ -32,6 +32,19 @@ class RuntimeRecipes(unittest.TestCase):
         self.assertIn("scripting-exports.mjs", dict(assets))
         self.assertIn("SPRINT_BENCH_REQUEST", launch[3])
 
+    def test_js_float_probe_runs_in_both_directions_through_assembled_runtime(self):
+        rows, _, _, _ = ext.native_recipe("js2", "p04-floats-compressed")
+        probe = [row for row in rows if row["request"]["params"].get("layout") == "compressed_probe"]
+        self.assertEqual([r["request"]["params"]["operation"] for r in probe], ["encode", "decode"])
+        encoded = probe[0]["expected"]["value"]
+        raw = int.from_bytes(bytes.fromhex(encoded["bytes"]), "little")
+        self.assertEqual(probe[1]["expected"]["value"],
+                         {"bits": 24, "boundary": str(raw & 1023), "offset": str(raw >> 10)})
+        names = rows[-1]["request"]["input"]["names"]
+        self.assertEqual(len(set(names)), 8)
+        self.assertIn("p04DecodeCompressedProbe", names)
+        self.assertIn("p04EncodeCompressedProbe", names)
+
     def test_goose_applies_qualified_driver_and_checks_numeric_helpers(self):
         rows, build, assets, _ = ext.native_recipe("goose2", "p04-floats-compressed")
         self.assertIn("goose2.goose", build)

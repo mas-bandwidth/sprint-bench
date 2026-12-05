@@ -1,4 +1,4 @@
-## lobster2/table-strings-and-bytes (lobster2@t04-table-strings-bytes): revision 2
+## lobster2/table-strings-and-bytes (lobster2@t04-table-strings-bytes): revision 3
 
 **Root cause.** The brief asks for a writer that elides default fields and refuses out-of-domain
 arguments, and for a reader that refuses a list of named damage (form byte, id count, duplicate
@@ -9,6 +9,14 @@ missing byte). A writer that never elides a field, never refuses an argument, or
 checks none of the framing, kinds or bounds, passed. The brief also stated the value domain only
 for the reader, leaving the writer's refusal of a `seq` outside its range to inference, and it gave
 a refused write, a value outside its range and a damaged frame one shared name.
+
+**Revision 2 to 3.** Revision 2 still gave every refusal one status and the name `wire_damaged`:
+a write of an out-of-domain argument came back as frame damage, a read of an out-of-range `seq` or
+an over-long title was indistinguishable from damage, and its negative control let a reader refuse
+a structurally valid unknown field. Revision 3 names the refusals apart, makes the unknown field a
+skip, carries ill-formed text to the writer, checks the decode bit count, and has the driver end a
+malformed token line with a nonzero exit instead of answering a refusal itself. Everything below
+describes revision 3.
 
 **The fix.**
 - Brief: the refusals are named apart, as the spec names them. A write of an argument outside the
@@ -47,7 +55,7 @@ a refused write, a value outside its range and a damaged frame one shared name.
 - Rows the brief does not decide are left out on purpose: an
   id the body never uses, fields out of declaration order, a default value stored explicitly.
 
-**What it voids.** Every result for lobster2/table-strings-and-bytes on revision 1.
+**What it voids.** Every result for lobster2/table-strings-and-bytes on revisions 1 and 2.
 
 **Proof.** `perfection/receipts/lobster2/table-strings-and-bytes/`: the unmodified BASE is red, a
 reference (corrected for the named statuses) is green at gate and referee on all 66 rows, and mutants of the reference are red at

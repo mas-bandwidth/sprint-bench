@@ -9,7 +9,8 @@
 # never a provider key. There is NO time limit anywhere in this script: an attempt runs until the model stops.
 #
 # Exits: 0 attempt made; 96 the wall test did not pass; 95 the attempt's model calls did not complete (no completed
-# call, or its last call did not answer 200: an infrastructure hold, e.g. the spend cap's 402); else opencode's own exit.
+# call, or its last call did not answer 200: an infrastructure hold, e.g. the spend cap's 402); 94 opencode reported an
+# error event (e.g. the proxy unreachable mid-attempt) or did not end on a finished step; else opencode's own exit.
 set -u
 P100="$HOME/perfect-100"; PORT=47641
 arm=${P100_ARM:?}; model=${P100_MODEL:?}
@@ -56,7 +57,7 @@ wall "$OC/opencode" run --model "deepseek/$model" --format json "$(cat "$LOGS/$t
 rc=$?
 t1=$(date +%s)
 calls=$(curl -s -m 20 "http://127.0.0.1:$PORT/p100/calls/$(printf '%s' "$label" | sed 's|/|%2F|g')")
-printf '{"tag":"%s","rc":%s,"seconds":%s,"calls":%s}\n' "$tag" "$rc" "$((t1 - t0))" "${calls:-null}" >> "$LOGS/cards.jsonl"
+printf '{"tag":"%s","rc":%s,"start":%s,"end":%s,"seconds":%s,"calls":%s}\n' "$tag" "$rc" "$t0" "$t1" "$((t1 - t0))" "${calls:-null}" >> "$LOGS/cards.jsonl"
 rm -rf "$J"
 [ "$rc" -ne 0 ] && { echo "opencode exited $rc" >&2; exit "$rc"; }
 completed=$(printf '%s' "$calls" | python3 -c 'import json,sys
@@ -64,4 +65,8 @@ try:
     d = json.load(sys.stdin); print("ok" if d["completed"] > 0 and d["last_status"] == 200 else "incomplete %s %s" % (d["completed"], d["last_status"]))
 except Exception: print("unknown")')
 [ "$completed" = ok ] || { echo "model calls did not complete ($completed): infrastructure hold" >&2; exit 95; }
+if grep -q '"type":"error"' "$LOGS/$tag.events.jsonl"; then
+  echo "opencode reported an error event: $(grep '"type":"error"' "$LOGS/$tag.events.jsonl" | tail -1 | cut -c1-300)" >&2; exit 94
+fi
+tail -n 1 "$LOGS/$tag.events.jsonl" | grep -q '"type":"step_finish"' || { echo "opencode did not end on a finished step" >&2; exit 94; }
 exit 0

@@ -234,6 +234,20 @@ def p08_tokens(req):
     item = req["input"]
     if layout not in ("ArmsDisagree", "HoldsUneven"):
         raise ValueError("p08 layout")
+    if req["params"].get("goose_append") is True:
+        if op == "decode":
+            data = item["bytes"]
+            if not re.fullmatch(r"(?:[0-9a-f]{2})*", data):
+                raise ValueError("p08 decode buffer")
+            return ["decode-buffer", layout, hexarg(data)]
+        args = item.get("arguments")
+        arity = 5 if layout == "ArmsDisagree" else 4
+        if op != "encode" or not isinstance(args, list) or len(args) != arity:
+            raise ValueError("p08 encode arguments")
+        if any(not isinstance(value, str) or not re.fullmatch(r"0|[1-9][0-9]*", value)
+               or int(value) >= 2**64 for value in args):
+            raise ValueError("p08 unsigned argument")
+        return ["encode-buffer", layout, *args]
     if op == "decode":
         return [op, layout, hexarg(item["bytes"])]
     if op != "encode":
@@ -333,6 +347,19 @@ def tokens(slot, req):
 
 
 def answer(slot, req, line):
+    if slot == "p08-packet-structs-unions" and req["params"].get("goose_append") is True:
+        words = line.split(" ")
+        signed = r"0|-?[1-9][0-9]*"
+        if len(words) < 3 or words[0] != "observed" or not re.fullmatch(signed, words[1]):
+            raise ValueError("p08 buffer response")
+        if any(not re.fullmatch(r"0|[1-9][0-9]*", v) for v in words[3:]):
+            raise ValueError("p08 buffer contents")
+        result = {"status": words[1], "output": words[3:]}
+        if words[1] == "0" and re.fullmatch(signed, words[2]):
+            result["bits"] = int(words[2])
+        elif words[1] == "0" or words[2] != "-":
+            raise ValueError("p08 status and bit count")
+        return {"ok": True, "value": result}
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
     parts = line.split(" ")

@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-3",
- "digest": "580fdd13529febab11b9fc45fcb51bb3b67781fbdb73c85ef825c3148872ed76",
- "version": "3",
- "scoring_sha256": "64643e713d6518261265973569a9b7a46d02e57bbb78600424d226579550cb12",
+ "panel": "sprint-bench-panel-4",
+ "digest": "9e674e23b6e31bcaa9152d2ccc9f991087cdadcb18fa9fc0ce318a9f3ec8f59a",
+ "version": "4",
+ "scoring_sha256": "5ac9db94689890274f491af3b1f28acae28ebbf3edf83846c3a3dc70ebf44ff9",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -512,10 +512,10 @@
    "card": "goose2/packet-structs-and-unions",
    "slot": "p08-packet-structs-unions",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "1fc088fd32ebd719007cde654cc628de68115f3230c8a0f74a664b6db7a896ac",
+   "revision": 3,
+   "brief_sha256": "b16bfddd2c9eb45b373d9fe9dded0201ed1d41341a44ac919f6e4588956a3d9f",
    "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "676307547cc2d90ca94633e5435cf23f64e29806549045c565a398d7265bdfba"
   },
   {
    "card": "goose2/ranged-integers",
@@ -1833,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-4",
-  "digest": "cb99ac6f078b19e9020776507b2109f32866730f76030fc868ec73e7e42b328a"
+  "panel": "sprint-bench-panel-3",
+  "digest": "580fdd13529febab11b9fc45fcb51bb3b67781fbdb73c85ef825c3148872ed76"
  }
 }

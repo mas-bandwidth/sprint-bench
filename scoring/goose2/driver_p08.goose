@@ -91,6 +91,63 @@ fn ok_values(bits: i64, values: u64[:]) {
     say(out[..]);
 }
 
+// Return the actual values written to caller-owned storage. The parent checks their contents.
+fn observed(status: i64, bits: i64, values: u64[:]) {
+    var line: u8[>..] = [];
+    line.append("observed ");
+    format(line, status);
+    line.push(' ');
+    if status == 0 { format(line, bits); } else { line.push('-'); }
+    for v in values {
+        line.push(' ');
+        format(line, v);
+    }
+    say(line[..]);
+}
+
+fn observe_call(toks: u8[:][:]) {
+    let encode = toks[0] == "encode-buffer";
+    let arms = toks[1] == "ArmsDisagree";
+    if !arms && toks[1] != "HoldsUneven" { die(); }
+    if !encode {
+        if toks.len != 3 { die(); }
+        var raw: u8[>..] = [];
+        unhex(toks[2], raw);
+        var fields: u64[>..] = [701, 9901];
+        if arms {
+            let status, nbits = p08_decode_arms(raw[..], fields);
+            observed(status, nbits, fields[..]);
+        } else {
+            let status, nbits = p08_decode_holds(raw[..], fields);
+            observed(status, nbits, fields[..]);
+        }
+        return;
+    }
+    var args: u64[>..] = [];
+    for i in (toks.len - 2) {
+        var v: u64 = 0;
+        if !parse_u64(toks[i + 2], v) { die(); }
+        args.push(v);
+    }
+    var bytes: u8[>..] = [174, 57];
+    var status: i64 = 0;
+    var nbits: i64 = 0;
+    if arms {
+        if args.len != 5 { die(); }
+        let s, n = p08_encode_arms(args[0], args[1], args[2], args[3], args[4], bytes);
+        status = s;
+        nbits = n;
+    } else {
+        if args.len != 4 { die(); }
+        let s, n = p08_encode_holds(args[0], args[1], args[2], args[3], bytes);
+        status = s;
+        nbits = n;
+    }
+    var values: u64[>..] = [];
+    for b in bytes { values.push(b as u64); }
+    observed(status, nbits, values[..]);
+}
+
 fn main() {
     var line: u8[>..] = [];
     if !read_line(line) { die(); }
@@ -98,6 +155,7 @@ fn main() {
     var toks: u8[:][>..] = [];
     split(line[..], ' ', toks);
     if toks.len < 2 { die(); }
+    if toks[0] == "encode-buffer" || toks[0] == "decode-buffer" { observe_call(toks[..]); return; }
     if toks[0] == "encode" && toks[1] == "ArmsDisagree" && toks.len == 7 {
         var nums: u64[>..] = [];
         var bad = false;

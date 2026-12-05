@@ -284,3 +284,10 @@ No brief or ledger change came out of this.
 ### C++ integer bits, revision 2
 
 The referee can now pass explicit output capacity, inspect the native status and compare the returned bit count on encode and decode. The supplemental C++ ledger is private. Results on revision 1 describe its original, narrower six observations.
+## Lua scalar table r2
+
+The referee checks standalone and assembled exports, every field-elision pattern, and malformed directory entries. Grades of lua2/table-scalars r1 belong to the previous revision.
+
+## Lua scalar table r3
+
+The brief now specifies integer widening within Pilot's four fields and named form-byte refusals before trailer validation. Re-prove r2 results against the expanded revision.

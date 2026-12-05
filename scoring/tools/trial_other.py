@@ -119,6 +119,9 @@ def recipe(lang, slot, root):
 /usr/bin/c++ -B/usr/bin/ -std=c++20 -O1 -Wall -Werror -I"$runtime" -DSLOT_HEADER='"cpp2_runtime.hpp"' -DSLOT_RUN=cpp2rt::{tag}_run driver.cpp -o driver"""
         if lang in {"python2", "lua2", "go2"} and slot in TOKEN_SLOTS:
             driver = root / lang / f"driver_tokens.{suffix}"
+        if lang == "lua2" and slot == "t01-table-scalars":
+            driver = root / lang / "driver_t01.lua"
+            compiler += '\npython3 -I assemble_t01.py "$runtime"'
         if lang == "moo2" and slot in TOKEN_SLOTS:
             driver = root / lang / "driver_tokens.moo"
             # At BASE the foundation and slots share one lexical Moo2 table.
@@ -130,6 +133,8 @@ def recipe(lang, slot, root):
         if not driver.exists():
             raise ValueError(f"unsupported trial pair: {lang}/{slot}")
     assets = [(filename, driver)]
+    if lang == "lua2" and slot == "t01-table-scalars":
+        assets.append(("assemble_t01.py", root / lang / "assemble_t01.py"))
     if lang == "goose2" and slot in {"t01-table-scalars", "t04-table-strings-bytes"}:
         assets.append(("table_transport.goose", root / "goose2/table_transport.goose"))
     if lang == "c2" and slot in TOKEN_SLOTS:

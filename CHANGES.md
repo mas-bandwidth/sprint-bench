@@ -556,3 +556,6 @@ The referee runs independently generated artifacts for two declarations. The rev
 ### Scala table blobs revision 4
 
 The brief and native controls cover unsigned widening of the Asset format tag and distinguish an incompatible signed representation. The prior revision remains a separate result.
+### Scala table blobs revision 5
+
+The external grader now checks each signed integer width and a wider unsigned writer. An older implementation accepting signed narrower inputs passed revision 4.

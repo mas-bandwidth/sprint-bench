@@ -36,3 +36,49 @@ is green at gate and referee on all 50 rows, and mutants of the reference are re
 with a named case among the new rows. Every expected value was derived twice or more: by an
 independent computation from the pinned spec, by a trusted control implementation of the slot,
 and by the reference through the scorer.
+
+## lobster2/table-scalars (lobster2@t01-table-scalars): revision 3
+
+**Root cause.** Revision 2 named one refusal, `wire_damaged`, for every damaged frame and every
+out-of-domain write, so the brief and the referee could not tell a write refusal from a read
+refusal: `docs/SPEC-TABLES.md` refuses an argument outside its field's range on write
+`invalid_value` (§22.2) and a landed value outside the reader's range `out_of_range` (§4), and
+names a kind that is not a lawful widening `kind_mismatch` (§4) and a form byte other than `1`
+`newer_form`, or `message_form_as_file` for form `2` (§3). A solution that swapped any two of them
+passed. The brief also let a reader refuse an entry whose id names no declared field, which §4
+reads as an unknown field and skips; its negative control accepted that refusal. Its trial
+contract cited a file the solver cannot see.
+
+**The fix.**
+- Brief: the reader's rules are listed one by one, each with its own refusal name: the first
+  byte (`message_form_as_file` for `2`, `newer_form` for any other byte but `1`, an empty packet
+  `wire_damaged`), the lawful widening and `kind_mismatch` for any other kind in `2..9`,
+  `out_of_range` for a landed value outside `min..max`, an unknown field skipped at its kind's
+  width and held to every damage rule, and the damage list (`wire_damaged`, now also naming a
+  kind byte outside `2..9` and a value that runs past the body). The writer refuses an argument
+  outside its range `invalid_value`. The trial contract gives each refusal its own status code
+  (`1` `wire_damaged`, `2` `kind_mismatch`, `3` `out_of_range`, `4` `invalid_value`, `5`
+  `newer_form`, `6` `message_form_as_file`) and the reply `refuse <name>`. The gate test asserts
+  each refusal by name and reads one extra unknown entry; the negative control now requires the
+  mutated id to be skipped (the field back at its default), not refused. The trial contract's
+  token line is described without naming a file outside the solver's tree.
+- Driver (`scoring/lobster2/driver_t01.lobster`): prints the refusal named by the status code;
+  an unknown status code or a request token it cannot parse is a failed case, never a refusal
+  on the candidate's behalf.
+- Ledger (`scoring/cases/lobster2/t01-table-scalars.jsonl`, 69 scored rows): every refusal row
+  expects its own name; added two write refusals, four unknown-field reads that land (after,
+  alone, between two declared fields, an int64 outside every declared range), three unknown-field
+  refusals (kind 37, a value past the body, its id twice), form bytes `2` and `3` alone and `0`
+  over a valid body, three more read range refusals and four more kind mismatches (above the
+  declared kind, and the other family both ways). The count-below-the-ids row now refuses
+  `wire_damaged` whatever order a reader checks in.
+
+**What it voids.** Every result for lobster2/table-scalars on revisions 1 and 2.
+
+**Proof.** `perfection/receipts/lobster2/table-scalars/`: the unmodified BASE is red; a reference
+corrected to this revision is green at gate and referee on all 69 rows; the revision-2 reference
+is red (it answers every refusal `wire_damaged` and refuses unknown fields); mutants that swap
+`invalid_value` and `out_of_range`, refuse an unknown field, collapse `kind_mismatch` or collapse
+the two form refusals are each red with a named case among the new or changed rows. Every
+expected value was derived twice: by an independent computation from the pinned spec and by the
+schema command built from the BASE tree (`pack`/`unpack`, every row, refusal names included).

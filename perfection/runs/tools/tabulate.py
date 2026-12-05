@@ -1,20 +1,40 @@
 #!/usr/bin/env python3
-"""Turn a bench host's sweep results into per-attempt TSV rows (run on the bench, stdout is TSV without a header).
+"""Turn a bench's sweep results into per-attempt TSV rows (run on the bench; stdout is TSV without a header).
 
-  tabulate.py <arm> <host> <model> <harness> <results.jsonl>...
+  tabulate.py <arm> <host-label> <model> <harness> <results.jsonl>... [--rescore <rescore.jsonl>]
 
-Each jsonl is a bench.py --out <name>.json.jsonl, in the order the runs were made; every entry is one attempt. The
-attempt number counts the card's earlier attempts in this arm whose verdict was a pass or a fail (a re-run after a
-hold or a timeout is not a second attempt; a re-run after a fail is). kept_tree_sha256 is a digest over the card's
-PATHS files in ~/perfect-100/keep/<arm>/<language>_<slot>: sha256 of the lines "<sha256 of the file>  <path>\\n",
-paths in sorted order, "MISSING" for a file the tree lacks; empty when no tree was kept (no submission). Only the
-latest attempt of a card has a kept tree (bench.py overwrites it), so earlier attempts get "superseded".
+Each results file is a bench.py --out <name>.json.jsonl, given in the order the runs were made; every entry is one
+attempt. --rescore names a file of re-scores (one JSON line each, with arm, card, the scorer's verdict line and the
+scoring_sha256 of the scorer that made it): a re-score is the same attempt scored again, never a new attempt.
+
+Columns (COLUMNS): attempt_id is "<run>:<line>"; kind is first, re-run after hold|timeout|void (the earlier entry made
+no scored verdict, so it is the same attempt number), second attempt (after a pass or fail: attempt + 1, recorded beside
+the first) or re-score; re_run_of is the attempt_id the row follows up. reached_scorer is yes when a submission was
+scored (gate and referee ran), so a fail with reached_scorer=no is a harness format failure (the stock harness's
+"reply is not JSON"), apart from fails that reached the gate. A fail that a known scorer defect caused is recorded as
+verdict void-by-scorer-defect (VOID_RULES), never as a fail. kept_tree_sha256 is a digest over the card's PATHS
+files in ~/perfect-100/keep/<arm>/<language>_<slot>: sha256 of the lines "<sha256 of the file>  <path>\\n", paths
+sorted, "MISSING" for a file the tree lacks; empty when nothing was kept; "superseded" for an attempt whose tree a
+later attempt of the card overwrote (bench.py keeps only the latest).
 """
-import hashlib, json, os, re, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
-COLUMNS = ["card", "revision", "brief_sha256", "attempt", "run", "model", "harness", "host", "verdict", "cause",
-           "gate", "referee", "seconds", "kept_tree_sha256"]
+COLUMNS = ["card", "revision", "brief_sha256", "cases_sha256", "scoring_sha256", "attempt_id", "attempt", "kind",
+           "re_run_of", "model", "harness", "host", "verdict", "cause", "reached_scorer", "gate", "referee", "seconds",
+           "kept_tree_sha256"]
+
+
+def f4_dotnet_hang(arm, r):
+    """Scorer finding F4: in the candidate wall dotnet hangs without /etc/passwd; the card's gate kills the build
+    after its own limit and reports both tests as FAIL. Every csharp2 gate red of that shape is the scorer's."""
+    out = r.get("gate_output", "") or ""
+    return (r["card"].startswith("csharp2/") and r.get("verdict") == "fail" and "dotnet" in out
+            and "signal: killed" in out)
+
+
+VOID_RULES = [("F4", "dotnet hangs in the scorer's wall without /etc/passwd (perfection/receipts/SCORER-FINDINGS.md F4)",
+               f4_dotnet_hang)]
 
 
 def paths_of(card_md: Path) -> list:
@@ -35,48 +55,83 @@ def clean(text) -> str:
     return re.sub(r"[\t\r\n]+", " ", str(text if text is not None else ""))[:300]
 
 
-def rows(arm, host, model, harness, files, root: Path, keep: Path):
-    panel = {c["card"]: c for c in json.load(open(root / "panel.json"))["cards"]}
-    entries = []
+def rows(arm, host, model, harness, files, root: Path, keep: Path, rescore_file=None):
+    panel_doc = json.load(open(root / "panel.json"))
+    panel = {c["card"]: c for c in panel_doc["cards"]}
+    entries = []  # (run, line number, entry, is_rescore)
     for f in files:
-        for line in open(f, encoding="utf-8"):
+        if not Path(f).is_file():
+            continue  # a run listed in the order file that has no result yet
+        run = Path(f).name.removesuffix(".json.jsonl")
+        for n, line in enumerate(open(f, encoding="utf-8"), 1):
             if line.strip():
-                entries.append((Path(f).name.removesuffix(".json.jsonl"), json.loads(line)))
-    last = {}
-    for i, (_, r) in enumerate(entries):
-        last[r["card"]] = i
-    counted = {}
+                entries.append((run, n, json.loads(line), False))
+    if rescore_file and Path(rescore_file).is_file():
+        for n, line in enumerate(open(rescore_file, encoding="utf-8"), 1):
+            if line.strip():
+                r = json.loads(line)
+                if r.get("arm") == arm:
+                    entries.append(("rescore", n, r, True))
+    last_tree = {}
+    for i, (_, _, r, resc) in enumerate(entries):
+        if not resc and str(r.get("submission", "")).startswith("made"):
+            last_tree[r["card"]] = i
+    prev = {}  # card -> (attempt_id, attempt number, verdict)
     out = []
-    for i, (run, r) in enumerate(entries):
+    for i, (run, n, r, resc) in enumerate(entries):
         card = r["card"]
-        if r["verdict"] in ("pass", "fail"):
-            counted[card] = counted.get(card, 0) + 1
-            attempt = str(counted[card])
+        p = panel.get(card, {})
+        verdict, cause = r.get("verdict", "hold"), clean(r.get("cause"))
+        for name, why, rule in VOID_RULES:
+            if rule(arm, r):
+                verdict, cause = "void-by-scorer-defect", clean(f"scorer finding {name}: {why}; the scorer said: {cause}")
+        aid = f"{run}:{n}"
+        before = prev.get(card)
+        if resc:
+            kind, rerun_of, attempt = "re-score", before[0] if before else "", before[1] if before else 1
+            reached = "yes"
         else:
-            attempt = str(counted.get(card, 0) + 1)
+            if before is None:
+                kind, rerun_of, attempt = "first", "", 1
+            elif before[2] in ("pass", "fail"):
+                kind, rerun_of, attempt = "second attempt" if before[1] == 1 else "further attempt", before[0], before[1] + 1
+            else:
+                kind = "re-run after " + ("void" if before[2].startswith("void") else before[2])
+                rerun_of, attempt = before[0], before[1]
+            reached = "yes" if str(r.get("submission", "")).startswith("made") else "no"
         lang = card.split("/")[0]
         tree = keep / f"{lang}_{r['slot']}"
-        if not r.get("submission", "").startswith("made"):
+        if resc:
+            kept = tree_digest(tree, paths_of(root / "cards" / f"{card}.md")) if tree.is_dir() else "absent"
+        elif reached == "no":
             kept = ""
-        elif last[card] != i:
+        elif last_tree.get(card) != i:
             kept = "superseded"
         elif tree.is_dir():
             kept = tree_digest(tree, paths_of(root / "cards" / f"{card}.md"))
         else:
             kept = "absent"
-        p = panel.get(card, {})
-        out.append([card, str(r.get("revision", "")), p.get("brief_sha256", ""), attempt, run, model, harness, host,
-                    r["verdict"], clean(r.get("cause")), clean(r.get("gate")), clean(r.get("referee")),
-                    str(r.get("seconds", "")), kept])
+        scoring = r.get("scoring_sha256") if resc else panel_doc.get("scoring_sha256", "")
+        out.append([card, str(r.get("revision", "")), p.get("brief_sha256", ""), p.get("cases_sha256", ""),
+                    scoring or "", aid, str(attempt), kind, rerun_of, model, harness, host, verdict, cause, reached,
+                    clean(r.get("gate")), clean(r.get("referee")), str(r.get("seconds", "")), kept])
+        if resc:
+            prev[card] = (before[0] if before else aid, attempt, verdict)
+        else:
+            prev[card] = (aid, attempt, verdict)
     return out
 
 
 def main(argv):
-    if len(argv) < 6:
+    args = argv[1:]
+    rescore = None
+    if "--rescore" in args:
+        k = args.index("--rescore"); rescore = args[k + 1]; del args[k:k + 2]
+    if len(args) < 5:
         print(__doc__, file=sys.stderr); return 2
-    arm, host, model, harness, *files = argv[1:]
+    arm, host, model, harness, *files = args
     home = Path.home() / "perfect-100"
-    for row in rows(arm, host, model, harness, files, home / "sprint-bench", home / "keep" / arm):
+    for row in rows(arm, host, model, harness, files, home / "sprint-bench", home / "keep" / arm, rescore):
         print("\t".join(row))
     return 0
 

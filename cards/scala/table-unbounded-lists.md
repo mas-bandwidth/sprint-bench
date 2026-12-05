@@ -2,10 +2,12 @@
 language: scala
 feature: table unbounded lists
 slot: t08-table-unbounded-lists
+revision: 2
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-29c70987-a4ca-4990-b68b-223ec18dd52c
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 74f0f6387477ac7c3c95a6bc8b77dd8fcc806c38eab2ecd27cc47f30c56276f9
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -23,6 +25,7 @@ Read docs/PACKET-WIRE-ALGORITHM.md and docs/FIXED-FORM-ALGORITHM.md. This card f
 
 THE TASK
 Generate scalar-list count and extent traversal. Recover empty and nonempty values and canonically rewrite the native list body.
+The generator is also run against an independently compiled widelistdemo unit whose Wide declares its fields in another order and whose lists hold other element kinds (int16, uint64 and uint32). Derive field order, element kinds and each element's §16 spelling from the checked declaration. Both declarations use the same package, root, field names and trial entry point. The request carries the values to encode or the bytes to decode. It carries no schema description.
 Shared inputs: testdata/wire/tables/list_scalars.bin testdata/wire/tables/list_empty.bin testdata/wire/tables/fuzz-vectors/list_count_cross_length.bin.
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Reject a list whose count exceeds the enclosing length before allocating its elements.

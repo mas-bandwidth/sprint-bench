@@ -1,0 +1,60 @@
+// A second Scene unit for the table by-value-pointers trial: the same package,
+// root and declaration names as the public graphdemo Scene prefix, with Scene's
+// and ListNode's fields reordered (alias is now walked before head), different
+// integer kinds, ranges and defaults, and narrower text bounds.
+package graphdemo
+
+const MaxLayers = 4
+
+// value-only: no pointer anywhere in its by-value closure, so it derives
+// FIXED-SIZE and gets a plain struct plus Measure/Save/Load — nothing else
+fixed table Meta
+{
+    build int32 = 1 | min = 0, max = 1000
+    tag   string(8)
+}
+
+// value-only too, but POINTED AT: it gains the allocation and resolution
+// entries a pointer target needs, and still no builder of its own
+fixed table Settings
+{
+    quality int32 = 2  | min = 0, max = 4
+    label   string(16)
+}
+
+// recursion through a pointer edge — the freedom the by-value cycle rule
+// could never allow
+table ListNode
+{
+    next  *ListNode
+    name  string(10)
+    value int16 = 5 | min = -300, max = 300
+}
+
+table TreeNode
+{
+    label string(12)
+    left  *TreeNode
+    right *TreeNode
+}
+
+// a VARIABLE table that Scene nests BY VALUE: the mode propagates up through
+// by-value nesting, and every walk descends into it
+table Layer
+{
+    depth int32 = 0 | min = 0, max = 64
+    head  *ListNode
+}
+
+table Scene
+{
+    alias    *ListNode
+    tree     *TreeNode
+    version  uint8 = 4          | min = 2, max = 60
+    head     *ListNode
+    name     string(16)
+    settings *Settings
+    ground   Layer
+    layers   [..MaxLayers]Layer
+    meta     Meta
+}

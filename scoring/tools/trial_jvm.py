@@ -56,6 +56,22 @@ _PACKET_UNITS["p06-strings-bytes"] = "package trial\n" + "".join(
 
 SLOTS = frozenset(_PACKET_UNITS) | frozenset(_TABLE_UNITS) | {"p03-ranged-int"}
 
+# A second, independently compiled declaration per card: the same package,
+# root and field names as the published unit, with a different layout (field
+# order, kinds, widths, bounds, defaults). The generator runs on it in its own
+# clean directory into its own artifact. Requests name the alternate unit;
+# the artifact receives the published unit's name, so both declarations use
+# the one documented transport and only the compiled declaration differs.
+# (language, slot): (alternate unit, published unit, referee schema, file name)
+_SECOND_UNITS = {
+    ("scala", "t01-table-scalars"): ("t01alternate", "t01pilot", "jvm/t01/ReorderedPilot.schema", "Pilot.schema"),
+    ("kotlin", "t01-table-scalars"): ("t01alternate", "t01pilot", "jvm/t01/ReorderedPilot.schema", "Pilot.schema"),
+    ("kotlin", "t04-table-strings-bytes"): ("t04alternate", "t04pilot", "jvm/t04/AlternateNote.schema", "Note.schema"),
+    ("kotlin", "t06-table-by-value-pointers"): ("graphalternate", "graphdemo", "jvm/t06/AlternateGraph.schema", "Graph.schema"),
+    ("scala", "t08-table-unbounded-lists"): ("widelistalternate", "widelistdemo", "jvm/t08/AlternateWides.schema", "Wides.schema"),
+    ("scala", "t09-table-pointer-lists"): ("listalternate", "listdemo", "jvm/t09/AlternateShared.schema", "Shared.schema"),
+}
+
 
 # Serialized into the plan. It runs entirely in the candidate tree.
 _PROGRAM = r'''
@@ -68,7 +84,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-phase, lang, slot, selected, unit_text = sys.argv[1:]
+phase, lang, slot, selected, unit_text, alias = sys.argv[1:]
 units = json.loads(selected)
 repo = Path.cwd()
 assets = repo / ".trial-jvm"
@@ -219,10 +235,10 @@ def main():
             compile_unit(assets / "generator", folder, src, jar, scala_cp, bridge)
             return launch(jar, raw)
     index = list(units).index(params.get("unit", ""))
-    if lang == "scala" and slot == "t01-table-scalars":
+    if alias:
         # The alternate declaration selects the compiled artifact. The adapter
         # receives the same documented transport as for the original declaration.
-        params["unit"] = "t01pilot"
+        params["unit"] = list(units)[0]
         raw = json.dumps(request, separators=(",", ":")).encode() + b"\n"
     return launch(assets / (str(index) + ".jar"), raw)
 
@@ -236,9 +252,13 @@ def recipe(lang, slot, root):
     if lang not in ("kotlin", "scala") or slot not in SLOTS:
         raise ValueError(f"unsupported JVM trial: {lang}/{slot}")
     units = _TABLE_UNITS.get(slot, {"": ()})
-    if lang == "scala" and slot == "t01-table-scalars":
-        schema = (Path(root) / "jvm/t01/ReorderedPilot.schema").read_text(encoding="utf-8")
-        units = {**units, "t01alternate": {"Pilot.schema": schema}}
+    alias = ""
+    if (lang, slot) in _SECOND_UNITS:
+        alias, published, path, filename = _SECOND_UNITS[(lang, slot)]
+        if list(units) != [published]:
+            raise ValueError("the second declaration follows exactly one published unit")
+        schema = (Path(root) / path).read_text(encoding="utf-8")
+        units = {**units, alias: {filename: schema}}
     if slot == "p06-strings-bytes":
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")
@@ -248,5 +268,5 @@ def recipe(lang, slot, root):
         # enum and cross-file features outside this slot.
         unit_text = (Path(root) / "jvm/t06/Graph.schema").read_text(encoding="utf-8")
     base = ["/usr/bin/python3", "-I", "-c", _PROGRAM]
-    return ([*base, "build", lang, slot, json.dumps(units), unit_text],
-            [*base, "launch", lang, slot, json.dumps(units), ""])
+    return ([*base, "build", lang, slot, json.dumps(units), unit_text, alias],
+            [*base, "launch", lang, slot, json.dumps(units), "", alias])

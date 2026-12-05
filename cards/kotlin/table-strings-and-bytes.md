@@ -2,12 +2,12 @@
 language: kotlin
 feature: table strings and bytes
 slot: t04-table-strings-bytes
+revision: 4
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
 canary: sprint-cards-6fe5ed1b-7383-4288-a3ab-c95d5c56fc53
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 0fb9dbc76b5c96aaf281ead24d519a59cb49cc1b88b97f771e31ddc1ac291dc6
+cases_sha256: b914061dc2dbbc7a8b09f5fbc0ae023ef380aeca7a4082498766ddfe362c7702
 ---
 tier: pro
 BASE: 6fdf1beabd6d540e61db226adebfa034dd6805fd
@@ -25,6 +25,7 @@ Use the Form-1 variable table rules in docs/SPEC-TABLES.md §§2–5, §16.2 and
 
 THE TASK
 Emit bounded inline text and opaque-byte payloads including their lengths. Preserve a valid escaped-text value and byte-exact opaque data.
+The generator is also run against an independently compiled Note declaration with reordered fields, narrower text and byte bounds, and a different integer kind, range and default. Derive field order, kinds, bounds and elided values from the checked declaration. Both declarations use the same package, root, field names and trial entry point. The request carries the values to encode or the bytes to decode. It carries no schema description.
 
 In the public native test, construct an independent Form-1 Note frame from the documented field kinds, field-name IDs and trailer. Choose valid nonempty text containing a quotation mark, a backslash and a multibyte character, and a payload containing arbitrary octets. Assert the decoded Note fields, canonical re-encoding, and default-field elision. Compute the test bytes independently of the submitted encoder. The previous-form ProfileConfig file and the skipped-field message fixtures in this checkout exercise different transports.
 

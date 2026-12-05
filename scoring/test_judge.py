@@ -417,6 +417,39 @@ class CompleteSuiteTest(JudgeProcessTest):
         self.assertIn("REFEREE_HOLD=missing-tool: case-0003", text)
 
 
+class MissingRuntimeBesideTimeoutTest(JudgeProcessTest):
+    """A runtime that is not installed holds the run even when another case ran out of time,
+    in either order: missing-tool outranks timeout."""
+
+    def run_with(self, missing, late):
+        import score
+        signature = toolchains.INFRA_SIGNATURES[0]
+        real_write = score.write_result
+
+        def write(res_dir, exit_str, trunc, out_bytes, err):
+            if res_dir.name == f"case-{missing:04d}":
+                exit_str, out_bytes, err = "1\n", b"", signature.encode()
+            if res_dir.name == f"case-{late:04d}":
+                exit_str, trunc, out_bytes = "timeout\n", True, b""
+            real_write(res_dir, exit_str, trunc, out_bytes, err)
+        score.write_result = write
+        try:
+            return self.score(None)
+        finally:
+            score.write_result = real_write
+
+    def test_both_orders_hold_as_missing_tool(self):
+        for missing, late in ((2, 6), (6, 2)):
+            code, text = self.run_with(missing, late)
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD=missing-tool: case-{missing:04d}", text)
+            self.assertNotIn("REFEREE_VERDICT=timeout", text)
+
+    def test_a_timeout_with_no_missing_tool_is_still_a_timeout(self):
+        code, text = self.run_with(99, 4)
+        self.assertEqual((code, run_card.judge_referee(text, code)[0]), (3, "timeout"), text)
+
+
 class BridgedRecordContractTest(RecordContractTest):
     """The same contract where the trusted line bridge sits between the scorer and the driver."""
 

@@ -43,16 +43,15 @@
    }
   },
   "judge_isolation": {
-   "status": "open",
-   "source": "stella-w24",
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
    "evidence": {
-    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/reference-58e481f03e3f5743.json",
-    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/wrong-650cfa1f6084af79.json"
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/reference-975dceed21cf35d5.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/wrong-975dceed21cf35d5.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/missing-975dceed21cf35d5.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/duplicate-975dceed21cf35d5.json"
    },
-   "missing": [
-    "control-missing-silent",
-    "control-duplicate-reply-twice"
-   ],
    "cross_check": {
     "status": "open",
     "source": "prove.py",

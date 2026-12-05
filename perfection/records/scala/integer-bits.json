@@ -42,16 +42,15 @@
    }
   },
   "judge_isolation": {
-   "status": "open",
-   "source": "stella-w24",
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
    "evidence": {
-    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/reference-210a07e121f10484.json",
-    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/wrong-afc0c8c61047c3c3.json"
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/reference-b78d6ab445089717.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/wrong-b78d6ab445089717.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/missing-b78d6ab445089717.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/duplicate-b78d6ab445089717.json"
    },
-   "missing": [
-    "control-missing-silent",
-    "control-duplicate-reply-twice"
-   ],
    "cross_check": {
     "status": "pass",
     "source": "prove.py",

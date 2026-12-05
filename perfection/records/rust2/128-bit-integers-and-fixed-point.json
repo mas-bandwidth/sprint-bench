@@ -29,26 +29,14 @@
    "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
   },
   "judge_isolation": {
-   "status": "open",
-   "source": "prove.py",
-   "evidence": {},
-   "missing": [
-    "control-good",
-    "control-wrong",
-    "control-missing-silent",
-    "control-duplicate-reply-twice"
-   ],
-   "other": {
-    "status": "open",
-    "source": "stella-w24",
-    "evidence": {
-     "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/reference-d62203cebbe4351a.json",
-     "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/wrong-f68037be26e52b5f.json"
-    },
-    "missing": [
-     "control-missing-silent",
-     "control-duplicate-reply-twice"
-    ]
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/reference-80c13627616be73c.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/wrong-80c13627616be73c.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/missing-80c13627616be73c.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/duplicate-80c13627616be73c.json"
    }
   },
   "completable": {

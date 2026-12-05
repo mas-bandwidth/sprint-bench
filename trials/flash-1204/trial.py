@@ -616,6 +616,7 @@ SDK=$(dirname "$(dirname "$(readlink -f "$(command -v go)")")")
 case "$SDK" in */go1.*) SDK=$(dirname "$SDK");; esac
 case "$SDK" in */sdk) ;; *) echo "sdk root is not an sdk directory: $SDK" > "$J/out/wall.txt"; SDK=;; esac
 OC=$(readlink -f "$REALHOME/.local/bin")
+NS=$(readlink -f "$(command -v nova-sandbox)")
 E=""
 for k in JAVA_HOME JUNIT_CONSOLE GODOT GOOSE GOOSE_STDLIB LOBSTER GOROOT; do eval "v=\${$k:-}"; [ -n "$v" ] && E="$E --env $k"; done
 [ -z "${JAVA_HOME:-}" ] && [ -d "$SDK/jdk-21.0.12.1_1" ] && export JAVA_HOME="$SDK/jdk-21.0.12.1_1" && E="$E --env JAVA_HOME"
@@ -623,14 +624,14 @@ export HOME="$J/home" TMPDIR="$J/tmp" XDG_DATA_HOME="$J/data" XDG_CONFIG_HOME="$
 export OPENCODE_CONFIG_CONTENT="$(cat "$J/config.json")"; rm -f "$J/config.json"
 export GOPROXY=off GOTOOLCHAIN=local GIT_TERMINAL_PROMPT=0 DOTNET_CLI_TELEMETRY_OPTOUT=1 CARGO_NET_OFFLINE=true COURSIER_MODE=offline
 export PATH="$SDK/bin:/usr/local/bin:/usr/bin:/bin"
-wall() { nova-sandbox --read "$SDK" --read "$OC" --write "$J" --net-deny --net-allow 127.0.0.1:__PORT__ \
+wall() { "$NS" --read "$SDK" --read "$OC" --write "$J" --net-deny --net-allow 127.0.0.1:__PORT__ \
   --env TMPDIR --env XDG_DATA_HOME --env XDG_CONFIG_HOME --env XDG_CACHE_HOME --env XDG_STATE_HOME --env OPENCODE_CONFIG_CONTENT \
   --env GOPROXY --env GOTOOLCHAIN --env GIT_TERMINAL_PROMPT --env DOTNET_CLI_TELEMETRY_OPTOUT --env CARGO_NET_OFFLINE --env COURSIER_MODE $E -- "$@"; }
 # the wall is tested before anything runs in it: the grading directories and the login's home must not be readable
 if [ -n "$SDK" ]; then
-  wall /bin/sh -c 'for d in "$1/bc-trial" "$1/bc-trial/jobs" "$1/.ssh" /var/tmp/bc-score; do ls "$d" >/dev/null 2>&1 && echo "readable: $d"; done; ls "$2" >/dev/null 2>&1 || echo "own directory unreadable"; exit 0' sh "$REALHOME" "$J" > "$J/out/wall.txt" 2>/dev/null
+  wall /bin/sh -c 'for d in "$1/bc-trial" "$1/bc-trial/jobs" "$1/.ssh" /var/tmp/bc-score; do ls "$d" >/dev/null 2>&1 && echo "readable: $d"; done; ls "$2" >/dev/null 2>&1 || echo "own directory unreadable"; echo wall-tested; exit 0' sh "$REALHOME" "$J" > "$J/out/wall.txt" 2>/dev/null
   if [ "$MODE" = run ]; then wall /bin/sh -c 'command -v curl >/dev/null && [ "$(curl -s -m 8 -o /dev/null -w %{http_code} http://127.0.0.1:__PORT__/bc/spend)" != 200 ] && echo "proxy unreadable from the wall"; exit 0' >> "$J/out/wall.txt" 2>/dev/null; fi
-  grep -q -e readable -e unreadable "$J/out/wall.txt" || echo ok > "$J/out/wall.txt"
+  if grep -q -e readable -e unreadable "$J/out/wall.txt" || ! grep -qx wall-tested "$J/out/wall.txt"; then echo "wall test did not pass" >> "$J/out/wall.txt"; else echo ok > "$J/out/wall.txt"; fi
 fi
 t0=$(date +%s)
 if [ "$(cat "$J/out/wall.txt")" != ok ]; then rc=96
@@ -845,6 +846,13 @@ def cmd_run(cards):
         if not proved(c):
             print("skipped, not re-proved:", c["id"], flush=True)
             continue
+        try:
+            env_ok = json.loads((RES / "envcheck" / f"{slug(c['id'])}.json").read_text()).get("ok")
+        except (OSError, ValueError):
+            env_ok = False
+        if not env_ok:
+            print("skipped, its gate does not run green in the agent's wall:", c["id"], flush=True)
+            continue
         by_host.setdefault(c["host"], []).append(c)
     pools = []
     for host, cs in by_host.items():
@@ -900,7 +908,8 @@ def envcheck_one(c):
         out.update(ok=False, why=f"{type(exc).__name__}: {exc}"[:300])
     (RES / "envcheck").mkdir(exist_ok=True)
     (RES / "envcheck" / f"{slug(c['id'])}.json").write_text(json.dumps(out))
-    print("env ok" if out.get("ok") else "ENV NOT OK", c["id"], out.get("exit"), (out.get("why") or out.get("tail", ""))[-200:].replace("\n", " / ") if not out.get("ok") else "", flush=True)
+    if not out.get("ok"):
+        print("ENV NOT OK", c["id"], out.get("exit"), out.get("wall"), (out.get("why") or out.get("tail", ""))[-260:].replace("\n", " / "), flush=True)
     return out
 
 

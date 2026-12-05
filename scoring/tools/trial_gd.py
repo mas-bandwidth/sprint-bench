@@ -56,6 +56,47 @@ Path("unit/Trial.schema").write_text(
 '''
 
 
+# p06 "roundtrip": the Carrier, observed apart from the runtime surface. The unit
+# holds one type with the one field the request names; the generated ReadHolder
+# reads the packet and the generated WriteHolder writes the value back. Nothing
+# here touches the member, so its GDScript type is the slot's own choice.
+_P06_UNIT = r"""
+import json, os, re
+from pathlib import Path
+
+request = json.loads(Path(os.environ["SPRINT_BENCH_REQUEST"]).read_bytes())
+if request["op"] == "roundtrip":
+    layout, size = request["params"]["layout"], request["params"]["max"]
+    if layout not in ("string", "bytes") or not isinstance(size, str) or not re.fullmatch(r"[1-9][0-9]{0,8}", size):
+        raise ValueError("invalid field")
+    if not re.fullmatch(r"(?:[0-9a-f]{2})*", request["input"]["bytes"]):
+        raise ValueError("invalid packet")
+    Path("unit").mkdir()
+    Path("unit/Trial.schema").write_text(f"package trial\n\ntype Holder {{\n value {layout}({size})\n}}\n")
+"""
+
+_P06_ROUNDTRIP = """extends SceneTree
+
+const Trial = preload("res://Trial.gd")
+const BitReader = preload("res://schema_bit_reader.gd")
+const BitWriter = preload("res://schema_bit_writer.gd")
+
+func _init() -> void:
+\t_run()
+\tquit(0)
+
+func _run() -> void:
+\tvar request = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("SPRINT_BENCH_REQUEST")))
+\tvar holder = Trial.NewHolder()
+\tvar reader := BitReader.new(str(request["input"]["bytes"]).hex_decode())
+\tvar writer := BitWriter.new()
+\tif not Trial.ReadHolder(reader, holder) or not Trial.WriteHolder(writer, holder):
+\t\tprint(JSON.stringify({"ok": false, "reason": "refused"}))
+\t\treturn
+\tprint(JSON.stringify({"ok": true, "value": {"bytes": writer.finish().hex_encode(), "bits": writer.bit_index}}))
+"""
+
+
 def recipe(slot, root):
     if slot not in SLOTS:
         raise ValueError(f"unqualified GDScript trial slot: {slot}")
@@ -64,6 +105,23 @@ def recipe(slot, root):
         build = _BUILD + '/bin/cp internal/codegen/gdscript/runtime/*.gd .trial-gd/\n'
         # Install the bridge last, even if the candidate runtime has a main.gd.
         build += 'printf \'%s\' "$1" > .trial-gd/main.gd\n'
+        if slot == "p06-strings-bytes":
+            build += """printf '%s' "$2" > .trial-gd/unit.py
+printf '%s' "$3" > .trial-gd/roundtrip.gd
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -tags schema_leg_gdscript -o .trial-gd/generator ./cmd/schema
+"""
+            launch = """set -eu
+cd .trial-gd
+/usr/bin/python3 -I unit.py
+if [ -d unit ]; then
+    ./generator generate --lang gdscript --out emitted unit >&2
+    /bin/cp roundtrip.gd emitted/main.gd
+    /bin/cp project.godot emitted/
+    cd emitted
+fi
+""" + _GODOT
+            return (["/bin/sh", "-c", build, "gd-build", main, _P06_UNIT, _P06_ROUNDTRIP],
+                    ["/bin/sh", "-c", launch])
         return (["/bin/sh", "-c", build, "gd-build", main],
                 ["/bin/sh", "-c", "set -eu\ncd .trial-gd\n" + _GODOT])
 

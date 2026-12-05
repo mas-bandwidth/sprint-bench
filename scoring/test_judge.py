@@ -990,7 +990,9 @@ class PanelTest(unittest.TestCase):
     def test_every_card_is_listed_once(self):
         cards = [c["card"] for c in panel.load()["cards"]]
         self.assertEqual(len(cards), len(set(cards)))
-        self.assertEqual(len(cards), len(list((panel.ROOT / "cards").glob("*/*.md"))))
+        root = panel.ROOT / "cards"
+        files = {p.relative_to(root).with_suffix("").as_posix() for p in root.rglob("*.md")}
+        self.assertEqual(set(cards), files)
 
     # --- review finding 4: the stored rows are checked, not only the stored digest
 

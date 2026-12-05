@@ -35,7 +35,8 @@ def stage(lang, slot, staged):
     (staged / "run-referee.sh").chmod(0o700)
     shutil.copyfile(ROOT / "tools/compare_cases.py", staged / "tools/compare_cases.py")
     # the one case list: the ledger's cases, then the scorer's own hook cases (tools/hook_cases.py)
-    for name in ("hook_cases",) + hook_cases.FAMILIES:
+    # hook_scripting_ext supplies the JS, Goose and Lobster schedule rows.
+    for name in ("hook_cases", "hook_scripting_ext") + hook_cases.FAMILIES:
         if (ROOT / "tools" / f"{name}.py").is_file():
             shutil.copyfile(ROOT / "tools" / f"{name}.py", staged / "tools" / f"{name}.py")
     shutil.copyfile(ledger, staged / "ledger.jsonl")

@@ -49,3 +49,24 @@ match the tree, or the record is stale and counts for nothing.
 - `perfection/runs/` — per-attempt tables of the solve runs made for items 1 and 3.
 - `perfection/check.py` — `build` derives every record from the evidence; `check` fails when a record and
   its evidence disagree. **approved** = three reviews on the exact revision + item 1; **perfected** = all five.
+
+## Gate for publishing receipt changes
+
+On the trusted, pinned scoring checkout with its matching panel and private case ledgers, generate the approval manifest from the selected writer outputs and their private raw archives. Keep it outside the proposed release. Select the cards and receipt names from the release plan. For multiple cards, combine the manifests only after every invocation succeeds. An example for one selection follows.
+
+```sh
+python3 -B perfection/prove.py --card c2/ranged-integers \
+  --out "$writer_outputs" --private-out "$private_archive" \
+  --check-public base-red reference-green > "$private_manifest"
+```
+
+Prepare the proposed publication locally. From the trusted gate checkout run the following before uploading any object, using the full commit ID of the agreed publication basis and the full object ID of the local candidate.
+
+```sh
+python3 -B perfection/check_release_tree.py --repo "$release_repo" \
+  --basis "$basis_commit" --candidate "$candidate_oid" --manifest "$private_manifest"
+```
+
+The command reads local Git objects, checks every change under `perfection/receipts/` and prints the approved basis, candidate and tree IDs on success. Each selected path must have changed and must be a regular `100644` blob with the approved SHA-256. Unchanged historical receipts can stay in place. Deletions, other receipt-subtree edits and missing selections fail the gate. For a commit, its sole parent must be the basis. A standalone tree approval covers only that tree. Check the final publication commit and its parent before updating a ref.
+
+Publish the exact approved commit onto the still-current basis. A GitHub Contents or Git Data API caller that reconstructs files, uploads a blob before this check, or advances a ref to a different commit bypasses this local gate. Such callers must check their prepared objects locally before the first upload, restrict uploads to those objects, and bind the final ref update to the approved commit and basis. Files outside the receipt subtree and commit messages require their usual release review.

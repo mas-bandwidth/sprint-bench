@@ -47,7 +47,8 @@ function call(fn, ...a) {
 if (op === "decode") {
   const bytes = fromHex(data);
   const length = bytes.length; // taken before the call
-  const got = call(mod.p02Decode, widths, bytes);
+  // The decoder may consume its width list. Keep the requested layout for validation.
+  const got = call(mod.p02Decode, widths.slice(), bytes);
   if (Array.isArray(got) && got.length === 1 && ["past_end", "nonzero_padding", "trailing_data"].includes(got[0])) {
     // The contract gives each refused packet exactly one token, decided by its
     // length alone: short is past_end, long is trailing_data, and an exact

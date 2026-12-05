@@ -10,3 +10,4 @@ cpp2/strings-and-bytes	johnny	pass	yes	no	no	no	yes
 cpp2/table-scalars	johnny	pass	yes	no	no	no	yes		2	30b3c4e68582c5c91e4f447025378cc884403365749479018e68b54f1ade72be
 cpp2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			
 cpp2/integer-bits	johnny	fix	yes	no	no	yes	yes	A: value_out_of_range is cited from compressed_float.txt and string.txt, which define it for those types only; bits.txt states bits has no range rule.	3	653324d3e43190a15777621e9d6cb3b34d1f274ecbb33a41a763bf55bbf0e70d
+cpp2/128-bit-integers-and-fixed-point	johnny	fix	yes	no	no	no	no	C: cases_sha256 e9db45ed96586b05180c59905ef638734819a805ee31e3670a89d3bc8de37d66 is not shared scoring/cases/p05-int128-fixed.jsonl 3ebc7a2a4cc722fe34b5b3bee1795fa9af66e23862005b629204526f75f7e1a4	3	d30a67d269d35fbd7dd5ce178fc0d054396502c0c70effab90b3889aaac85c9c

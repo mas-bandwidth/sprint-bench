@@ -7,3 +7,5 @@ The [earlier verdict](https://github.com/mas-bandwidth/sprint-bench/blob/09ad40b
 The independent submission frozen on the r3 brief also passed its public gate and all 31 private cases. Its grade receipt SHA-256 is `392aa8713dce616f723272fe320dc542643cf485f94af83b303094c2f70858ed`. That result remains a recorded solve. The correction applies to the directions a new solver receives.
 
 The active ledger has one Scala r3 row for body `a71a1f11b17ecf3225d8a75ace2e3c34785fe4fcc747fc56d70fef6f367a18ca` and reviewed ledger `10673c1929fbf3cc98c827d7246a5beb3c5215779d6a37255c46800e12acff04`. A later card revision receives its own review.
+
+**Revision 4 received its own PASS** at public source `edf7488b876671c68a26270f8bc2acc835fcdc00`. The reviewer verified the corrected original-pointer requirement against the pinned Go API and ran the public panel checker. Its seven public and 31 trusted cases are byte-identical to those checked in the earlier codec review. The reviewer saw the trusted case data and did not run a new model solve. The r4 review SHA-256 is `33d38523dd6866c7d34ec72132580767d93fc97d82d893cb58f2c05f67f17786`.

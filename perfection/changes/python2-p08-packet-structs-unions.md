@@ -51,3 +51,7 @@ implementation run through this repository's scorer. Receipts are in
 `perfection/receipts/python2/packet-structs-and-unions/`: BASE is red, the reference is green on
 all 50 cases, and mutants of the reference are red at the referee on the new rows (a writer that
 masks instead of refusing fails at the first refused write, `case-0024`).
+
+## Revision 3
+
+The token adapter forwards the reserved tag with a zero arm placeholder. The candidate encoder supplies the refusal. The card declares the digest of the scoring ledger, and the prior public example ledger remains available.

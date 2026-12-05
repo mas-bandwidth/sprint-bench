@@ -4,8 +4,8 @@ feature: packet structs and unions
 slot: p08-packet-structs-unions
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
-cases_sha256: e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420
+revision: 3
+cases_sha256: d8f38ceda1d25d48937a924ed694e3bd0c212090126eeb9b13aa269ee5cc93ce
 canary: sprint-cards-c3722a74-8d05-4419-b09e-dc0b93acbdfe
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -71,7 +71,7 @@ Each `decode` of those packets returns the same fields (`ok BITS LEAD FLAG A B T
 - a short field: dropping the last byte of the 55-bit wide packet refuses as `past_end`;
 - a trailing whole byte refuses as `trailing_data`, and that verdict takes precedence over nonzero final-byte padding;
 - nonzero terminal padding refuses as `nonzero_padding`;
-- an out-of-domain writer argument refuses as `invalid_value`: a LEAD of 32, an A of 2048 on the taken side, a TAG of 3 on encode, an arm past its width, or a TAIL past its width.
+- an out-of-domain writer argument refuses as `invalid_value`: a LEAD of 32, an A of 2048 on the taken side, a TAG of 3 on encode (the caller supplies ARM = 0 because that tag has no arm), an arm past its width, or a TAIL past its width.
 
 `TestSlot_Python2_P08PacketStructsUnionsNegativeControl`: take the valid wide packet `550a8d4c5fce5d` in memory, drop its last byte, and require the read to refuse as `past_end`, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 

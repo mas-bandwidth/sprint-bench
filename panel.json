@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-3",
- "digest": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
- "version": "3",
- "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+ "panel": "sprint-bench-panel-3-python2-p08-r3",
+ "digest": "6a088e8ef8e89df7095552a357848f63429c932e1ba5acb522cd963abd42cfe0",
+ "version": "3-python2-p08-r3",
+ "scoring_sha256": "2e55bd96dd31adb39f9e45256c8c96624172025a772c04bde393c7827f38226a",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -1112,9 +1112,9 @@
    "card": "python2/packet-structs-and-unions",
    "slot": "p08-packet-structs-unions",
    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-   "revision": 1,
-   "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
-   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b"
+   "revision": 3,
+   "brief_sha256": "c5548f9b862e0db6a7437230791a59736c18fd8675bad82eae1bb620f3e3c7f7",
+   "cases_sha256": "e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420"
   },
   {
    "card": "python2/ranged-integers",
@@ -1398,7 +1398,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-2",
-  "digest": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
+  "panel": "sprint-bench-panel-3",
+  "digest": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
  }
 }

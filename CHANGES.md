@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Scala table-scalars r3
+
+The brief specifies the trial's field-range refusal on write and read. Both schema variants exercise values at the inclusive bounds and just beyond them. A damaged scalar now has one structural fault. Revision 2 receipts stay attached to that earlier brief and ledger.
+
 ## Panel 3 — 2026-12-04
 
 `sprint-bench-panel-3` replaces `sprint-bench-panel-2`

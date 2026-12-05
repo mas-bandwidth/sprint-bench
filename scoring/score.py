@@ -60,15 +60,18 @@ def write_result(res_dir, exit_str, trunc, out, err):
     (res_dir / "stderr").write_bytes(err)
 
 
-def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
+def diagnose(results: Path, plan_dir: Path, lang: str, slot: str, ledger: Path) -> None:
     """Per-case detail for a red verdict: which cases failed, and how."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ledger)
+    import hook_cases
+    case_list = hook_cases.case_list(lang, slot, ledger)
+    rows = [(case.payload, case.expected) for case in case_list]
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
     total = sum(1 for line in ledger.read_text().splitlines() if line.strip())
-    print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
-          "the rest are smoke controls the judge skips)")
+    hooks = sum(1 for case in case_list if case.source == "hook")
+    print(f"diagnose: {len(rows)} scored cases ({len(rows) - hooks} from the ledger, which has {total} rows, "
+          f"the rest smoke controls the judge skips; {hooks} hook cases from the scorer)")
     build = results / "build"
     build_exit = (build / "exit").read_text().strip() if (build / "exit").is_file() else "missing"
     if build_exit != "0":
@@ -127,14 +130,19 @@ def bridged(manifest: dict) -> bool:
     return any("line_bridge.py" in str(arg) for arg in manifest["launch"]["argv"])
 
 
-def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
+def referee_suite(results: Path, manifest: dict, lang: str, slot: str, ledger: Path):
     """The parent's own reading of every case: (verdict, cause). compare_cases.suite, plus one
     thing only the parent knows: a case that exited nonzero with an infrastructure signature on
     its stderr (a runtime or pinned dependency that is not installed) did not fail on its own."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ledger)
-    ids = [case["id"] for case in manifest["cases"]]
+    import hook_cases
+    case_list = hook_cases.case_list(lang, slot, ledger)
+    ids = [case.id for case in case_list]
+    if ids != [case["id"] for case in manifest["cases"]] or \
+            manifest.get("case_list_sha256") != hook_cases.case_list_sha256(case_list):
+        return "hold", "case list: the parent's case list is not the planned one", []
+    rows = [(case.payload, case.expected) for case in case_list]
     verdict, cause, outcomes = compare_cases.suite(rows, results, bridged(manifest), ids)
     if verdict != "green":
         # a missing tool is named as such whatever else happened: it outranks a timeout
@@ -310,7 +318,7 @@ def grade() -> int:
         if b_exit != "0\n":
             own, own_cause = "red", "build: build-error (the candidate does not build against the driver)"
         else:
-            own, own_cause, outcomes = referee_suite(results, manifest, slot, final_ledger)
+            own, own_cause, outcomes = referee_suite(results, manifest, lang, slot, final_ledger)
         if own != "green":
             sys.stderr.write(diagnostics(results, outcomes, via_bridge=bridged(manifest)))
         # Two readers must agree before anything but a hold is said: the staged judge (its exit
@@ -346,7 +354,7 @@ def grade() -> int:
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=" + own_cause)
             if want_diagnose:
-                diagnose(results, plan_dir, slot, final_ledger)
+                diagnose(results, plan_dir, lang, slot, final_ledger)
             return 2
         if own == "timeout":
             print("REFEREE_VERDICT=timeout")
@@ -356,7 +364,7 @@ def grade() -> int:
             print("REFEREE_VERDICT=red")
             print("REFEREE_RED=" + own_cause)  # the case id and the kind of failure, never a value
             if want_diagnose:
-                diagnose(results, plan_dir, slot, final_ledger)
+                diagnose(results, plan_dir, lang, slot, final_ledger)
             if b_exit != "0\n":
                 # the compiler's own words, kept with the verdict
                 sys.stderr.write(f"REFEREE_DIAGNOSTIC build exit={b_exit.strip()} build-error\n"

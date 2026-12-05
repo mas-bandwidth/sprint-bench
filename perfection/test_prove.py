@@ -406,7 +406,8 @@ class ReceiptIdentityTest(unittest.TestCase):
     Change any one of them, and only that, and the old receipt is refused; change it back and it is taken."""
 
     CARD = {"card": "x/y", "language": "x", "feature": "y", "base": "b" * 40, "revision": 2, "brief_sha256": "1" * 64,
-            "cases_sha256": "2" * 64, "pinned_cases_sha256": "2" * 64, "scoring_sha256": "3" * 64}
+            "cases_sha256": "2" * 64, "pinned_cases_sha256": "2" * 64, "case_list_sha256": "4" * 64,
+            "scoring_sha256": "3" * 64}
 
     def test_reuse_needs_every_field(self):
         import prove
@@ -419,7 +420,8 @@ class ReceiptIdentityTest(unittest.TestCase):
             path.write_text(json.dumps(stored))
             self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64))
             for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64), ("cases_sha256", "9" * 64),
-                                 ("pinned_cases_sha256", ""), ("scoring_sha256", "9" * 64)):
+                                 ("pinned_cases_sha256", ""), ("case_list_sha256", "9" * 64),
+                                 ("scoring_sha256", "9" * 64)):
                 self.assertIsNone(prover.existing(dict(self.CARD, **{field: other}), "reference-green", "r" * 64), field)
                 # reversed witness: a receipt made under the other value is refused for this card
                 path.write_text(json.dumps(dict(stored, **{field: other})))

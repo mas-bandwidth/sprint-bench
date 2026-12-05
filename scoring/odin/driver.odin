@@ -33,6 +33,11 @@ hexval :: proc(c: u8) -> u8 {
 	return 0
 }
 
+// The refusal a cursor procedure returned, by its own name: a swapped refusal is not the expected one.
+refused :: proc(ref: rt.Refusal) {
+	fmt.println("{\"ok\":false,\"reason\":\"range\"}" if ref == .Range else "{\"ok\":false,\"reason\":\"wire\"}")
+}
+
 // A request names one field (min, max) as a whole packet, or, with lead_min and
 // lead_max, a packet of two fields: the lead field, then the field. The second
 // form drives read_ranged and write_ranged at the cursor; cap sizes encode's out.
@@ -67,7 +72,8 @@ main :: proc() {
 				fmt.println("{\"ok\":false,\"reason\":\"read after a refused read was accepted\"}")
 				return
 			}
-			if ref1 != .None || ref2 != .None { fmt.println("{\"ok\":false,\"reason\":\"wire\"}"); return }
+			if ref1 != .None { refused(ref1); return }
+			if ref2 != .None { refused(ref2); return }
 			bits := r.bits_read
 			if rt.stream_end(&r) != .None { fmt.println("{\"ok\":false,\"reason\":\"wire\"}"); return }
 			fmt.printf("{{\"ok\":true,\"value\":{{\"lead\":\"%d\",\"integer\":\"%d\",\"bits\":%d}}}}\n", lead, v, bits)
@@ -94,7 +100,7 @@ main :: proc() {
 					fmt.println("{\"ok\":false,\"reason\":\"a refused write wrote bits\"}")
 					return
 				}
-				fmt.println("{\"ok\":false,\"reason\":\"range\"}")
+				refused(ref)
 				return
 			}
 			rt.flush_writer(&w)

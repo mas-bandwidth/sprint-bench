@@ -45,9 +45,17 @@ function call(fn, ...a) {
 }
 
 if (op === "decode") {
-  const got = call(mod.p02Decode, widths, fromHex(data));
+  const bytes = fromHex(data);
+  const length = bytes.length; // taken before the call
+  const got = call(mod.p02Decode, widths, bytes);
   if (Array.isArray(got) && got.length === 1 && ["past_end", "nonzero_padding", "trailing_data"].includes(got[0])) {
-    say("refuse " + got[0]);
+    // The contract gives each refused packet exactly one token, decided by its
+    // length alone: short is past_end, long is trailing_data, and an exact
+    // length can only be refused as nonzero_padding. The line bridge folds the
+    // three into one ledger reason, so the token is checked here.
+    const need = Math.ceil(widths.reduce((a, b) => a + b, 0) / 8);
+    const want = length < need ? "past_end" : length > need ? "trailing_data" : "nonzero_padding";
+    say(got[0] === want ? "refuse " + got[0] : "refuse wrong_refusal_token");
   } else if (Array.isArray(got) && got.length === 3 && got[0] === "ok" && Array.isArray(got[1]) &&
              got[1].length === widths.length && got[2] === widths.reduce((a, b) => a + b, 0)) {
     const vals = got[1].map((v, i) => {

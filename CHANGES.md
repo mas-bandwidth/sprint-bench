@@ -546,3 +546,7 @@ Go integer bits revision 3 corrects the explanation of a negative signed value a
 ## Rust packet arrays revision 4
 
 The revision-3 brief is retained. All scored packet-array observations and the required private ledger digest are replaced. The revision-2 and revision-3 results are ineligible as evidence for revision 4. The package resolves the card only when the pinned private ledger is installed.
+
+## Rust packet arrays revision 5
+
+The citation-corrected brief and all 75 rotated observations are retained. Four new private observations check refusal precedence when terminal padding and a surplus byte are both present. Revision-4 results identify only their earlier case set. The package resolves the card only when the pinned private ledger is installed.

@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-4",
- "digest": "af7d73324ce29782847804fda0208d15f9708f5fd1e592c0f6ca5a7c9b397c08",
+ "digest": "22d73f3f58efbf8cbea16e06baba3402eb991cdac58a07f8c87badfd5e684300",
  "version": "4",
  "scoring_sha256": "f8dd70751370ea2a6695423da7b7efc35c12aed7a42a6a38d2e026f58758a36a",
  "cards": [
@@ -1331,10 +1331,10 @@
    "card": "rust2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 4,
+   "revision": 5,
    "brief_sha256": "a01a351959cfc4457ada04411ad835008dbc13843546709a4ff32ed551e2b1b8",
    "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
-   "pinned_cases_sha256": "cbef12638f9df39011051384de1bac7e4bbd64be0455c6976de8af551deb23e2"
+   "pinned_cases_sha256": "88c84b2eb8c6b6d0f272a9891dc8dd30609ca43fb1dfc7cae0e1dc92165d2c5e"
   },
   {
    "card": "rust2/packet-structs-and-unions",

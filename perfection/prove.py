@@ -3,6 +3,7 @@
 
   python3 perfection/prove.py --card c2/ranged-integers --tree <kept tree> [--out perfection/receipts]
   python3 perfection/prove.py --card c2/ranged-integers            # base-red only
+  python3 perfection/prove.py --card c2/ranged-integers --check-public base-red reference-green
   python3 perfection/prove.py --base --langs c2,go2                # base-red for every card of those languages
   python3 perfection/prove.py --watch runs.jsonl keepdir [--watch ...] --langs ... --jobs 6
 
@@ -10,11 +11,10 @@ Every receipt is the verdict of this repository's own scorer entry point,
 `./run.sh --diagnose <card> <solution dir>`, unmodified: prove.py writes a
 solution directory and reads the last line of the scorer's stdout. It never
 imports the scorer's judging code or edits scoring/ (it reads the
-case list digest through scoring/tools/hook_cases.py). A receipt holds the scorer's final JSON
-verdict line, the tail of its output, the card revision and digests
-(brief_sha256, cases_sha256 from panel.json; scoring_sha256 and the panel
-digest), the host, the UTC time, and the SHA-256 of every submitted file. The
-reference and mutant files themselves are never written into the receipts.
+case list digest through scoring/tools/hook_cases.py). Raw scorer diagnostics and mutation details are archived by digest outside the checkout.
+The public receipt records the card and scorer pins, reference and archive digests,
+validated result categories, and scheduled case IDs. Reruns verify the archive digest
+before replaying mutations.
 
 Receipts, under <out>/<language>/<feature>/:
   base-red                         an empty solution dir: must be fail (gate fail, referee red)
@@ -67,6 +67,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "scoring" / "tools"))
 from case_ledger import ledger_path
+import receipt_io
 from controls import mutants, transforms  # noqa: E402
 
 TAIL = 6000
@@ -227,7 +228,9 @@ def red_kind(v: dict | None, lines: dict) -> str:
 
 class Prover:
     def __init__(self, root: Path, out: Path, scorer=run_scorer, clock=utc, host=None, full=False, log=print,
-                 family_only=False):
+                 family_only=False, private_out=None):
+        private_out = private_out or Path.home() / ".local/state/sprint-bench/private-receipts"
+        self.private_out = receipt_io.archive_directory(private_out, root, out)
         self.family_only = family_only
         self.root, self.out, self.scorer, self.clock = root, out, scorer, clock
         self.host = host or socket.gethostname()
@@ -260,17 +263,41 @@ class Prover:
         if not p.is_file():
             return None
         try:
-            r = json.loads(p.read_text(encoding="utf-8"))
-        except ValueError:
+            public = json.loads(p.read_bytes())
+            if not isinstance(public, dict):
+                return None
+            archive = public.get("raw_sha256")
+            if not receipt_io.text_matches(receipt_io.SHA256, archive):
+                return None
+            data = (self.private_out / (archive + ".json")).read_bytes()
+            if receipt_io.digest(data) != archive:
+                return None
+            raw = json.loads(data)
+            if not all(raw.get(k) == v for k, v in self.key(card, ref_digest).items()):
+                return None
+            projected = receipt_io.project(card, name, raw, archive, COLUMNS + FAMILY_COLUMNS)
+            if json.dumps(projected, sort_keys=True) != json.dumps(public, sort_keys=True):
+                return None
+            return raw
+        except (OSError, AttributeError, KeyError, TypeError, ValueError):
             return None
-        return r if all(r.get(k) == v for k, v in self.key(card, ref_digest).items()) else None
+
+    def check_public(self, card: dict, name: str) -> bool:
+        """Require an exact projection of the archived original on this card and scorer."""
+        if name not in COLUMNS + FAMILY_COLUMNS:
+            return False
+        try:
+            public = json.loads(self.path(card, name).read_bytes())
+        except (OSError, ValueError):
+            return False
+        return isinstance(public, dict) and self.existing(card, name, public.get("reference_sha256")) is not None
 
     def write(self, card: dict, name: str, receipt: dict) -> dict:
-        p = self.path(card, name)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(receipt, indent=2, sort_keys=False) + "\n", encoding="utf-8")
-        os.replace(tmp, p)
+        data = receipt_io.encode(receipt)
+        archive = receipt_io.digest(data)
+        receipt_io.atomic_json(self.private_out / (archive + ".json"), data)
+        public = receipt_io.project(card, name, receipt, archive, COLUMNS + FAMILY_COLUMNS)
+        receipt_io.atomic_json(self.path(card, name), receipt_io.encode(public))
         return receipt
 
     def score(self, card: dict, files: dict[str, bytes]) -> dict:
@@ -319,7 +346,7 @@ class Prover:
         ok = v.get("gate") == "fail" and ((v.get("verdict") == "fail" and v.get("referee") == "red") or silent_stub)
         extra = {"expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
                  "meets_bar": ok, "base_kind": "silent-stub" if silent_stub else ("red" if ok else "other")}
-        self.log(f"{card['card']} base-red: {v.get('verdict')} gate={v.get('gate')} referee={v.get('referee')}")
+        self.log(f"{card['card']} base-red evaluated")
         return self.write(card, name, self.receipt(card, name, "empty", {}, scored, "empty solution dir", extra))
 
     def prove(self, card: dict, tree: Path, source: str) -> dict:
@@ -337,10 +364,12 @@ class Prover:
             r = self.write(card, name, self.receipt(card, name, digest, ref, scored, source, {
                 "expect": "verdict pass", "meets_bar": v.get("verdict") == "pass",
                 "paths_missing_from_tree": missing}))
-            self.log(f"{card['card']} reference-green: {v.get('verdict')} ({v.get('cause', '')[:120]})")
+            self.log(f"{card['card']} reference-green evaluated")
         summary["reference-green"] = r["verdict"]
         if (r["verdict"] or {}).get("verdict") != "pass":
             summary["note"] = "the kept tree is not green under this scorer; no mutant or controls run"
+            summary["base-red"] = receipt_io.statuses(summary["base-red"])
+            summary["reference-green"] = receipt_io.statuses(summary["reference-green"])
             return summary
         self.alias(card, "control-good", r, "reference-green")
         mutant, mutant_files = self.mutant(card, ref, digest, source)
@@ -360,7 +389,8 @@ class Prover:
             summary["control-duplicate-gate-forged-mutant"] = self.gate_control(
                 card, mutant_files, digest, source, "control-duplicate-gate-forged-mutant", "gate-forged",
                 on="the mutant-red submission (" + mutant.get("mutation", {}).get("diff", "") + ")")
-        return summary
+        return {name: receipt_io.statuses(value) if isinstance(value, dict) else value
+                for name, value in summary.items()}
 
     def first_in_language(self, card: dict) -> bool:
         """True when no other card of this language has the family controls yet (claimed under a lock)."""
@@ -406,8 +436,7 @@ class Prover:
                    "named": (scored["referee_cases"]["cases"] or [{}])[0].get("case"),
                    "cause": (v.get("cause") or "")[:240], "seconds": scored["seconds"]}
             attempts.append(row)
-            self.log(f"{card['card']} mutant {len(attempts)}: {m.op} {rel.rsplit('/', 1)[-1]}:{m.line} -> "
-                     f"{v.get('verdict')} referee={v.get('referee')} {scored['red_kind']}")
+            self.log(f"{card['card']} mutant attempt {len(attempts)} evaluated")
             if scored["red_kind"] == "named-mismatch":
                 chosen = (rel, m, files, scored)
                 break
@@ -454,7 +483,7 @@ class Prover:
         r = self.receipt(card, name, digest, files, scored, source, {
             "control": action, "transform": transforms.describe(card["language"], action, card["slot"]),
             "edited_file": target, **judge_control(name, scored)})
-        self.log(f"{card['card']} {name}: {r['observed']}")
+        self.log(f"{card['card']} {name} evaluated")
         self.write(card, name, r)
         return r["verdict"]
 
@@ -489,7 +518,7 @@ class Prover:
         scored = self.score(card, files)
         r = self.receipt(card, name, digest, files, scored, source, {
             "control": kind, "applied_to": on, "edited_file": target, **judge_control(name, scored)})
-        self.log(f"{card['card']} {name}: {r['observed']}")
+        self.log(f"{card['card']} {name} evaluated")
         self.write(card, name, r)
         return r["verdict"]
 
@@ -614,8 +643,8 @@ def watch(prover: Prover, pairs: list[tuple[Path, Path]], langs: set[str] | None
                     continue
                 try:
                     c = load_card(prover.root, card)
-                except (OSError, StopIteration, AttributeError, ValueError) as exc:
-                    prover.log(f"{card}: cannot load ({exc!r})")
+                except (OSError, StopIteration, AttributeError, ValueError):
+                    prover.log("A watched card could not be loaded")
                     continue
                 key = (card, files_digest(read_reference(c, tree)))
                 if key in tried:
@@ -626,9 +655,9 @@ def watch(prover: Prover, pairs: list[tuple[Path, Path]], langs: set[str] | None
                 if f.done():
                     try:
                         results[card] = f.result()
-                    except Exception as exc:  # keep watching; record why this card stopped
-                        results[card] = {"card": card, "error": repr(exc)}
-                        prover.log(f"{card}: error {exc!r}")
+                    except Exception:  # one failed proof does not stop the other cards
+                        results[card] = {"card": card, "error": "proof failed"}
+                        prover.log("A watched proof failed")
                     if ((results[card].get("reference-green") or {}).get("verdict")) == "pass":
                         green.add(card)
                     del futures[card]
@@ -663,8 +692,12 @@ def cell(r: dict | None) -> str:
         return "none found"
     v = r.get("verdict")
     if not v:
-        return "n/a" if "no mechanical" in (r.get("result") or "") else (r.get("result") or "?")[:20]
-    word = v.get("verdict", "?")
+        return "n/a"
+    try:
+        status = receipt_io.statuses(v)
+    except ValueError:
+        return "invalid"
+    word = status["verdict"]
     if r.get("receipt") == "base-red" and not r.get("meets_bar"):
         word += f" (gate {v.get('gate')}, referee {v.get('referee')})"
     if r.get("receipt") == "mutant-red" or r.get("receipt") == "control-wrong":
@@ -675,9 +708,9 @@ def cell(r: dict | None) -> str:
         word += {"named-mismatch": " named", "named-malformed": " named", "case-exit": " named-exit"}.get(
             r.get("red_kind", ""), "")
         if word.startswith("hold"):
-            cause = (v.get("cause") or "")
+            cause = v.get("cause") if isinstance(v.get("cause"), str) else ""
             for key in ("missing-output", "duplicate-result", "terminal results", "gate incomplete"):
-                if key in cause:
+                if r.get("reason_kind") == key or key in cause:
                     word += " " + key
                     break
     if r.get("matches_bar") is False:
@@ -792,6 +825,10 @@ def main(argv=None) -> int:
     ap.add_argument("--tree", type=Path)
     ap.add_argument("--source", default="")
     ap.add_argument("--out", type=Path, default=HERE / "receipts")
+    ap.add_argument("--check-public", nargs="+", choices=COLUMNS + FAMILY_COLUMNS,
+                    help="verify named public receipts against their private archives; requires --card")
+    ap.add_argument("--private-out", type=Path,
+                    help="raw diagnostics and replay state outside the checkout (default ~/.local/state/sprint-bench/private-receipts)")
     ap.add_argument("--watch", nargs=2, action="append", metavar=("RUNS_JSONL", "KEEP_DIR"))
     ap.add_argument("--watch-dir", nargs=2, metavar=("RUNS_DIR", "KEEP_ROOT"),
                     help="watch every <arm>[-rerunN|-N].json.jsonl in RUNS_DIR, trees in KEEP_ROOT/<arm>")
@@ -805,8 +842,18 @@ def main(argv=None) -> int:
     ap.add_argument("--summary", action="store_true", help="write <out>/SUMMARY.md from the receipts")
     a = ap.parse_args(argv)
     langs = set(filter(None, a.langs.split(","))) or None
-    prover = Prover(ROOT, a.out, full=a.full, family_only=a.family_only,
+    prover = Prover(ROOT, a.out, full=a.full, family_only=a.family_only, private_out=a.private_out,
                     log=lambda s: print(f"{utc()} {s}", flush=True))
+    if a.check_public:
+        if not a.card:
+            ap.error("--check-public requires --card")
+        card = load_card(ROOT, a.card)
+        for name in a.check_public:
+            if not prover.check_public(card, name):
+                print(f"{card['card']} {name}: rejected")
+                return 1
+        print(f"{card['card']}: {len(a.check_public)} public receipts verified")
+        return 0
     if a.summary:
         (a.out / "SUMMARY.md").write_text(summary(a.out), encoding="utf-8")
         return 0
@@ -827,7 +874,9 @@ def main(argv=None) -> int:
     if not a.tree:
         prover.base_red(card)
         return 0
-    print(json.dumps(prover.prove(card, a.tree, a.source or str(a.tree)), default=str, indent=1))
+    result = prover.prove(card, a.tree, a.source or str(a.tree))
+    print(json.dumps({name: receipt_io.statuses(value) for name, value in result.items()
+                      if name in COLUMNS + FAMILY_COLUMNS and isinstance(value, dict)}, indent=1))
     return 0
 
 

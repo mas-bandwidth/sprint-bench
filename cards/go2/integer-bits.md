@@ -3,11 +3,11 @@ language: go2
 feature: integer bits
 slot: p02-int-bits
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
-revision: 3
+revision: 4
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-24ea4b40-2b5a-4de7-8b83-b425884b255b
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 1e095edf8590a01159c5263b9a4e1248a152659601eadb41028f1a2a4f050e1e
+cases_sha256: 5bf7d54159a9c8d48cd37dd7a2d8cfccb9a0ae3f667190d8036d68b0762bb0a5
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
@@ -69,6 +69,8 @@ NegativeControl: copy `probebits.bin` into `t.TempDir()`, drop its last byte, re
 - `reason` is `""` on success, otherwise exactly one of these tokens, which the driver prints as the refusal (any other string fails the case): `past_end` (a read past the packet end; `third_party/serialize.py/conformance/bits.txt:154`), `trailing_data` (a whole byte left after the object; `third_party/serialize.py/conformance/end.txt:39`) and `nonzero_padding` (a nonzero unused bit in the final byte, `third_party/serialize.py/conformance/end.txt:66`, or nonzero align padding, `third_party/serialize.py/conformance/align.txt:86`); `value_out_of_range` for a value, length or step off its declared range, used in BOTH directions here (the corpus's read-side spelling, `third_party/serialize.py/conformance/string.txt:121`; this card's contract also uses it on write). These are the conformance corpus's tokens, and they are what the referee scores. docs/PACKET-WIRE-ALGORITHM.md §3 END says only `REFUSE`, and docs/SPEC.md §5.1 says only "refused" for these rows; SPEC §5.1 row 10's recommended `out_of_range` (read) and `invalid_value` (write), which it names for compressed and ranged floats, are not what the referee accepts.
 - `p02Decode` reads the fields LSB-first from `in` as one packet, in stream order: a read past the end is `"past_end"`; after the last field, a whole byte left over is `"trailing_data"` and a nonzero unused bit in the final byte is `"nonzero_padding"`. On success it returns one value per width and `bits` = the sum of the widths. (A width outside [1,64] must also refuse with one of these tokens; the referee sends none.)
 - `p02Encode` refuses with `"value_out_of_range"` when `len(values) != len(widths)`, a width is outside [1,64], or a value does not fit its width (`value >= 2^N` for N < 64). Otherwise it packs the values LSB-first, low 32 bits first in a field wider than 32, zero-pads the final byte, and returns `out` of `(bits + 7) / 8` bytes with `bits` = the sum of the widths.
+
+The decimal trial input may exceed uint64. For a value of 2^64 the standalone driver returns value_out_of_range before it calls p02Encode. The Go functions accept uint64 and check every representable input against its declared field width. Values one past widths 33 through 63 reach the Go functions. A whole trailing byte refuses regardless of its contents.
 
 ## Rendered template call surface
 

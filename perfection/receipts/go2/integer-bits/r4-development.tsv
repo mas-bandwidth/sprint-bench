@@ -1,0 +1,6 @@
+control	gate	referee	kind	mismatch_ids	log_sha256
+reference	pass	green			27d84c715cc79b9db83c561fb75a832f96ce2fdc1060a8b9f2a5297d08377208
+empty	fail	red	build-error		6f5125f344193d47fd715bf7ec6f32ec64f13ef4842b8a43985248601537f742
+wide-native	fail	red	mismatch	case-0053,case-0054,case-0055	b899ed3a15139ade1c27fb0cf4252936e0281a631d38d5fb51e72c8f26ac7b1f
+wide-rendered	fail	red	mismatch	case-0060,case-0061,case-0062	1dddcafdfba219fbbbce0ffb2549d0df73918b11e7d61c158b1f82f18d793ed5
+tail-ff	fail	red	mismatch	case-0067,case-0068	4ea18f8f05e3b6a455e9f5667095d372234e9c18747b4c68e9a4b058cfbce859

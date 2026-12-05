@@ -10,8 +10,8 @@ scoring_sha256 of the scorer that made it): a re-score is the same attempt score
 Columns (COLUMNS): attempt_id is "<host label>/<run>:<line>"; kind is first, re-run after hold|timeout|void (the earlier entry made
 no scored verdict, so it is the same attempt number), second attempt (after a pass or fail: attempt + 1, recorded beside
 the first) or re-score; re_run_of is the attempt_id the row follows up. reached_scorer is yes when a submission was
-scored (gate and referee ran), so a fail with reached_scorer=no is a harness format failure (the stock harness's
-"reply is not JSON"), apart from fails that reached the gate. A fail that a known scorer defect caused is recorded as
+scored (gate and referee ran); an attempt with reached_scorer=no graded no code, so it is a HOLD with cause
+"harness-reply: ..." (e.g. the stock harness's "reply is not JSON"), never a fail. A fail that a known scorer defect caused is recorded as
 verdict void-by-scorer-defect (VOID_RULES), never as a fail; a "fail" whose referee case was killed at the scorer's own
 case time limit is recorded as a timeout (referee_case_timeout). kept_tree_sha256 is a digest over the card's PATHS
 files in ~/perfect-100/keep/<arm>/<language>_<slot>: sha256 of the lines "<sha256 of the file>  <path>\\n", paths
@@ -111,6 +111,9 @@ def rows(arm, host, model, harness, files, root: Path, keep: Path, rescore_file=
                 kind = "re-run after " + ("void" if before[2].startswith("void") else before[2])
                 rerun_of, attempt = before[0], before[1]
             reached = "yes" if str(r.get("submission", "")).startswith("made") else "no"
+            if verdict == "fail" and reached == "no":
+                # no code was graded, so nothing finished red: a harness or format incident, a hold, never a fail
+                verdict, cause = "hold", clean(f"harness-reply: {cause}")
         lang = card.split("/")[0]
         tree = keep / f"{lang}_{r['slot']}"
         if resc:

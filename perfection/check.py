@@ -114,17 +114,32 @@ def deployed_controls(ev: dict, card: str, briefs: set) -> dict:
     return best or {name: None for name in want}
 
 
+def fail_kind(cause: str) -> str:
+    """Name the kind of a finished red attempt from its recorded cause."""
+    c = cause.lower()
+    if "mismatch" in c:
+        return "mismatch"
+    if "malformed" in c:
+        return "malformed-reply"
+    if "build" in c or "compile" in c:
+        return "build-error"
+    if "exit" in c:
+        return "case-exit"
+    return "unnamed"
+
+
 def external_proof(ev: dict, card: str, briefs: set) -> dict:
     """What the external receipts prove for this card on this exact revision and scorer.
 
-    A receipt counts only when it names this tree's scorer digest, panel digest, BASE, revision,
-    ledger and (public or served) brief. base: not green. reference: pass. wrong: fail with the
+    A receipt counts only when it names this tree's scorer digest, BASE, revision, ledger and
+    (public or served) brief: the card's own row, not the whole panel digest, so a fix to another
+    card's brief or ledger does not void this card's receipts (coordinator, 2026-12-05). base: not green. reference: pass. wrong: fail with the
     witnessed kind `mismatch` and a named case. missing / duplicate: hold with that cause and a
     named case. reference, wrong, missing and duplicate must name ONE reference digest.
     """
     row = ev["rows"][card]
     mine = [r for r in ev.get("external", {}).get(card, [])
-            if r.get("scoring_sha256") == ev["scoring"] and r.get("panel") == ev["panel"]
+            if r.get("scoring_sha256") == ev["scoring"]
             and r.get("base") == row["base"] and r.get("revision") == row["revision"]
             and r.get("ledger_sha256") in (row["cases_sha256"], row["pinned_cases_sha256"])
             and r.get("brief_sha256") in briefs and r.get("route") == "public-stock-development"]
@@ -240,9 +255,14 @@ def derive(ev: dict, card: str) -> dict:
         if part and part.get("reference_model") and not any(x["evidence"] == part["_pointer"] for x in solves):
             solves.append({"model": part["reference_model"], "harness": part.get("reference_source") or "",
                            "evidence": part["_pointer"]})
-    wrong = [r["_pointer"] for r in mine if r.get("verdict") == "fail" and "mismatch" in (r.get("cause") or "")]
-    completable = {"status": "pass" if solves else "open", "solves": solves[:6], "wrong_answers": wrong,
-                   "suspect": len(wrong) >= 2}
+    # Counting (Glenn, 2026-12-05): a fail is an attempt that finished on its own and was red, always with its
+    # named kind: mismatch, build-error, case-exit or malformed-reply (all four are fails in model results).
+    # Holds (incl. harness-reply: no code graded) and timeouts are never fails. A wrong OUTPUT (mismatch, malformed-reply) twice marks the card
+    # suspect. Only a witnessed mismatch is a card-proof witness (the mutant-red item above), never the others.
+    fails = [{"kind": fail_kind(r.get("cause") or ""), "evidence": r["_pointer"]} for r in mine if r.get("verdict") == "fail" and r.get("reached_scorer", "yes") != "no"]
+    wrong = [f["evidence"] for f in fails if f["kind"] in ("mismatch", "malformed-reply")]
+    completable = {"status": "pass" if solves else "open", "solves": solves[:6], "fails": fails[:12],
+                   "wrong_answers": wrong, "suspect": len(wrong) >= 2}
 
     reviewers = {}
     for who in REVIEWERS:

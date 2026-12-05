@@ -15,8 +15,8 @@ per hour at that width — the number this benchmark exists to measure.
 The stock harness (bench-harness v1) is deliberately small so results
 are comparable: one greedy (temperature 0) completion per card, no
 retries, no tools, which must answer with one JSON object mapping each
-PATHS file to its complete new contents. Anything else scores as a
-failed attempt. To use a real agent harness instead, pass
+PATHS file to its complete new contents. Anything else grades no code:
+a hold with cause harness-reply, never a fail. To use a real agent harness instead, pass
 --harness-command 'cmd': it is run once per card inside the candidate
 tree with the card brief on stdin, and whatever files it leaves are
 scored. Comparability rule: report the harness (name and version, or
@@ -179,10 +179,11 @@ def run_one(args, card_path: Path) -> dict:
                 outcome["seconds"] = round(time.time() - started, 1)
                 return outcome
             except ReplyError as exc:
-                # the stock harness's one rule, witnessed: the model answered, and not with a file map
-                outcome["verdict"] = "fail"
+                # no code was graded: the stock harness's reply never reached the scorer. A hold
+                # with cause harness-reply, never a fail (a fail is code that finished red).
+                outcome["verdict"] = "hold"
                 outcome["submission"] = "none: the model's reply is not a file map"
-                outcome["cause"] = f"stock harness: {exc}"
+                outcome["cause"] = f"harness-reply: {exc}"
                 outcome["seconds"] = round(time.time() - started, 1)
                 return outcome
             outcome["submission"] = "made"
@@ -196,7 +197,7 @@ def run_one(args, card_path: Path) -> dict:
                 shutil.rmtree(keep, ignore_errors=True)
                 run_card.copy_submission(candidate, keep)
             for key in ("gate_exit", "gate", "gate_cause", "referee", "referee_case", "referee_cause", "referee_red_kind", "referee_diagnostic",
-                        "verdict", "cause"):
+                        "verdict", "cause", "fail_kind"):
                 outcome[key] = scored.get(key, "")
             outcome["gate_output"] = tail(scored["gate_output"])
             outcome["referee_output"] = tail(scored["referee_output"])
@@ -208,6 +209,28 @@ def run_one(args, card_path: Path) -> dict:
             outcome["submission"] = "none: the runner failed before a submission existed"
     outcome["seconds"] = round(time.time() - started, 1)
     return outcome
+
+
+def summary_counts(results):
+    """pass / fail / hold / timeout apart; the fails by named kind; and how many fails are
+    mismatches (the only red that is a card-proof witness). Holds and timeouts are never fails."""
+    counts = {v: sum(1 for r in results if r.get("verdict") == v) for v in ("pass", "fail", "hold", "timeout")}
+    kinds: dict[str, int] = {}
+    for r in results:
+        if r.get("verdict") == "fail":
+            kind = r.get("fail_kind")
+            if kind is None:
+                kind = run_card.fail_kind(r)
+            kinds[kind or "unnamed"] = kinds.get(kind or "unnamed", 0) + 1
+    witnesses = sum(1 for r in results if r.get("verdict") == "fail" and run_card.proof_witness(r))
+    return counts, dict(sorted(kinds.items())), witnesses
+
+
+def summary_line(counts, kinds, witnesses):
+    named = ", ".join(f"{k} {n}" for k, n in kinds.items()) or "none"
+    return (f"failed {counts['fail']} (code that finished red, by kind: {named}; "
+            f"{witnesses} witnessed mismatch), held {counts['hold']} (not graded or not finished; "
+            f"never a fail), timed out {counts['timeout']} (never a fail)")
 
 
 def main() -> int:
@@ -288,15 +311,15 @@ def main() -> int:
         ok, total = by_lang[lang]
         print(f"| {lang} | {ok} | {total} |")
     hours = wall / 3600
-    counts = {v: sum(1 for r in results if r["verdict"] == v) for v in ("pass", "fail", "hold", "timeout")}
+    counts, kinds, witnesses = summary_counts(results)
     print(f"\npassed {passed}/{len(results)} cards in {wall:.0f}s at width {args.width}: "
           f"{passed / hours:.2f} passing cards per hour")
-    print(f"failed {counts['fail']} (a witnessed, named failure each), held {counts['hold']} "
-          f"(infrastructure; not scored), timed out {counts['timeout']} (not failures)")
+    print(summary_line(counts, kinds, witnesses))
     report = {"model": args.model, "api": args.api, "width": args.width, "harness": harness,
               "panel": panel,
               "wall_seconds": round(wall, 1), "passed": passed, "cards": len(results),
               "failed": counts["fail"], "held": counts["hold"], "timed_out": counts["timeout"],
+              "fail_kinds": kinds, "mismatch_witnesses": witnesses,
               "passing_cards_per_hour": round(passed / hours, 3) if hours else 0,
               "results": results}
     Path(args.out).write_text(json.dumps(report, indent=1) + "\n")

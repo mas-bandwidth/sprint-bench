@@ -61,6 +61,12 @@
   "completable": {
    "status": "open",
    "solves": [],
+   "fails": [
+    {
+     "kind": "unnamed",
+     "evidence": "perfection/runs/stock-dsflash.tsv:250"
+    }
+   ],
    "wrong_answers": [],
    "suspect": false
   },

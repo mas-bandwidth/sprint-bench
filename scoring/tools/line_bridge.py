@@ -30,11 +30,20 @@ past_end, nonzero_padding, trailing_data (wire damage), value_out_of_range or
 invalid_value (a value or length off its declared range), non_finite_float,
 embedded_nul, invalid_utf8. The bridge names them in the referee's ledger
 vocabulary (SPEC_TO_LEDGER); the older ledger names are accepted unchanged.
-A non-zero exit or a malformed line is a failed case; a driver that was killed by
-a signal or could not start (126, 127) did not fail on its own: 93 and 92. A driver that exits 0 with
-no record at all, or with two or more complete records, has given no single
-answer: the bridge ends 90 (missing-output) or 91 (duplicate-result) and the
-scorer holds the case instead of failing it.
+The bridge carries the driver's own ending to the scorer (tools/compare_cases.py
+BRIDGE_EXIT), and names the driver's true exit status on its own last stderr line,
+written after the driver has gone:
+  0   one completed, well-formed reply (the JSON record is on stdout);
+  90  the driver exited 0 with no record at all (missing-output: a hold);
+  91  the driver exited 0 with two or more complete records (duplicate-result: a hold);
+  92  the driver could not be started: its executable is missing or not executable, or
+      its launcher exited 126 or 127 (missing-tool: a hold);
+  93  the driver was killed by a signal (a hold; the signal is named);
+  94  the driver exited N (nonzero) with no record (missing-output, N kept: a hold);
+  95  the driver exited N (nonzero) after a reply (a completed failure: red, "exited N");
+  96  the driver exited 0 with one malformed reply (a completed failure: red,
+      "invalid response", the driver's status 0 kept);
+  97  the bridge itself could not translate the trusted request (an infrastructure hold).
 """
 import base64
 import json
@@ -97,7 +106,9 @@ def flat_token(kind, value):
     if kind == "int64" and type(value) is str and SIGNED.fullmatch(value):
         return value
     if kind == "text" and type(value) is str:
-        return "s:" + value.encode("utf-8").hex()
+        # a lone low surrogate U+DC80..U+DCFF stands for the one byte 0x80..0xFF, so a request
+        # can carry text that is not well-formed UTF-8 to the candidate
+        return "s:" + value.encode("utf-8", "surrogateescape").hex()
     if kind == "bytes" and type(value) is str:
         raw = base64.b64decode(value, validate=True)
         if base64.b64encode(raw).decode("ascii") == value:
@@ -398,46 +409,57 @@ def answer(slot, req, line):
     return {"ok": True, "value": value}
 
 
+def ending(status, line):
+    """End the bridge with its status, its own line last on stderr after the driver has gone."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    sys.stderr.write(f"\nline_bridge: {line}\n")
+    sys.stderr.flush()
+    return status
+
+
 def main(argv):
     if len(argv) < 3:
         return 2
     slot, runner = argv[1], argv[2:]
-    req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
-    toks = tokens(slot, req)
-    proc = subprocess.run(runner + toks, input=(" ".join(toks) + "\n").encode("ascii"),
-                          stdout=subprocess.PIPE)
+    try:
+        req = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+        toks = tokens(slot, req)
+    except Exception as exc:  # the trusted request, not the submission: never a red
+        return ending(97, f"bridge error: cannot translate the request ({type(exc).__name__})")
+    try:
+        proc = subprocess.run(runner + toks, input=(" ".join(toks) + "\n").encode("ascii"),
+                              stdout=subprocess.PIPE)
+    except OSError as exc:  # no such executable, or not executable: nothing was run
+        return ending(92, f"driver could not be started ({type(exc).__name__})")
     # The driver's own ending, kept apart from a wrong answer (tools/compare_cases.py
-    # BRIDGE_EXIT): 92 when its launcher could not start a tool (126, 127), 93 when it
-    # was killed by a signal (named on stderr, after the driver has gone).
+    # BRIDGE_EXIT); its true status is named on the bridge's last stderr line.
     code = proc.returncode
     if code in (126, 127):
-        return 92
+        return ending(92, f"driver could not be started (exit {code})")
     if code < 0 or 128 < code <= 192:
-        sys.stderr.flush()
-        sys.stderr.write(f"\nline_bridge: driver ended on signal {-code if code < 0 else code - 128}\n")
-        return 93
+        return ending(93, f"driver ended on signal {-code if code < 0 else code - 128}")
     if code != 0:
         if not proc.stdout.strip():
             # its own nonzero exit and no record at all: missing output, the status kept
-            sys.stderr.flush()
-            sys.stderr.write(f"\nline_bridge: driver exited {code} with no record\n")
-            return 94
-        return 1
+            return ending(94, f"driver exited {code} with no record")
+        # its own nonzero exit beside a reply: a completed failure, the status kept
+        return ending(95, f"driver exited {code} after a reply")
     # A driver that exited 0 without one completed record gave no answer to compare:
     # 90 for no record at all, 91 for two or more complete ones. The scorer holds
     # both (tools/compare_cases.py BRIDGE_EXIT); neither is a wrong answer.
     lines = [line for line in proc.stdout.split(b"\n") if line.strip()]
     if not lines:
-        return 90
+        return ending(90, "driver exited 0 with no record")
     if len(lines) > 1 and all(re.match(rb"(ok|refuse)( |\r?$)", line) for line in lines):
-        return 91
-    out = proc.stdout.decode("ascii")
-    if not out.endswith("\n") or out.count("\n") != 1:
-        return 1
+        return ending(91, "driver exited 0 with more than one record")
     try:
+        out = proc.stdout.decode("ascii")
+        if not out.endswith("\n") or out.count("\n") != 1:
+            raise ValueError("framing")
         record = answer(slot, req, out[:-1].rstrip("\r"))
-    except (ValueError, UnicodeDecodeError):
-        return 1
+    except Exception:  # anything the reply makes the reader trip on is a malformed reply
+        return ending(96, "driver exited 0 with a malformed reply")
     sys.stdout.write(json.dumps(record, separators=(",", ":")) + "\n")
     return 0
 

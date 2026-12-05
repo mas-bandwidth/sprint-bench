@@ -9,7 +9,8 @@
 Every receipt is the verdict of this repository's own scorer entry point,
 `./run.sh --diagnose <card> <solution dir>`, unmodified: prove.py writes a
 solution directory and reads the last line of the scorer's stdout. It never
-imports the scorer or edits scoring/. A receipt holds the scorer's final JSON
+imports the scorer's judging code or edits scoring/ (it reads the
+case list digest through scoring/tools/hook_cases.py). A receipt holds the scorer's final JSON
 verdict line, the tail of its output, the card revision and digests
 (brief_sha256, cases_sha256 from panel.json; scoring_sha256 and the panel
 digest), the host, the UTC time, and the SHA-256 of every submitted file. The
@@ -88,7 +89,7 @@ GATE_CONTROLS = [
     ("control-duplicate-gate-fail", "gate-dup-fail"),
     ("control-duplicate-gate-forged", "gate-forged"),
 ]
-CASE_LINE = re.compile(r"^(case-\d+): exit=(\S+) (.*)$", re.M)
+CASE_LINE = re.compile(r"^(case-(?:hook-)?\d+): exit=(\S+) (.*)$", re.M)
 BUILD_LINE = re.compile(r"^build: exit=(\S+)(.*)$", re.M)
 
 
@@ -122,11 +123,19 @@ def load_card(root: Path, card: str) -> dict:
             if isinstance(exp, dict) and isinstance(exp.get("reason"), str):
                 reasons.append(exp["reason"])
     tests = [names.group(1), names.group(1) + "NegativeControl"] if names else []
+    # the one ordered case list the referee judges (the ledger's cases, then the scorer's hook
+    # cases): its digest is bound beside the raw ledger's
+    sys.path.insert(0, str(root / "scoring" / "tools"))
+    import hook_cases
+    case_list = hook_cases.case_list(lang, meta["slot"], ledger)
     return {
         "card": card, "language": lang, "feature": stem, "slot": meta["slot"],
         "revision": row["revision"], "base": row["base"],
         "pinned_cases_sha256": row.get("pinned_cases_sha256", ""), "paths": paths, "done_when": done, "tests": tests,
         "brief_sha256": row["brief_sha256"], "cases_sha256": row["cases_sha256"],
+        "case_list_sha256": hook_cases.case_list_sha256(case_list),
+        "hook_cases": [c.id for c in case_list if c.source == "hook"],
+        "case_ids": [c.id for c in case_list],
         "scoring_sha256": panel["scoring_sha256"], "panel": panel["digest"], "panel_name": panel["panel"],
         "reasons": sorted(set(reasons)),
     }
@@ -187,10 +196,11 @@ def verdict_line(stdout: str) -> dict | None:
     return v if isinstance(v, dict) and "verdict" in v else None
 
 
-def referee_lines(stdout: str) -> dict:
-    """The scorer's per-case diagnose lines that are not `ok` (the cases it names)."""
+def referee_lines(stdout: str, ids: list[str] | None = None) -> dict:
+    """The scorer's per-case diagnose lines that are not `ok` (the cases it names). With the
+    card's schedule (`ids`), a line counts only for a case in it, recognised by membership."""
     cases = [{"case": m.group(1), "exit": m.group(2), "detail": m.group(3)[:400]}
-             for m in CASE_LINE.finditer(stdout) if m.group(3) != "ok"]
+             for m in CASE_LINE.finditer(stdout) if m.group(3) != "ok" and (ids is None or m.group(1) in ids)]
     build = BUILD_LINE.search(stdout)
     return {"cases": cases[:8], "named_cases": len(cases),
             "build": (build.group(1) + build.group(2))[:300] if build else None}
@@ -242,6 +252,7 @@ class Prover:
         return {"base": card["base"], "revision": card["revision"],
                 "brief_sha256": card["brief_sha256"], "cases_sha256": card["cases_sha256"],
                 "pinned_cases_sha256": card["pinned_cases_sha256"],
+                "case_list_sha256": card["case_list_sha256"],
                 "scoring_sha256": card["scoring_sha256"], "reference_sha256": ref_digest}
 
     def existing(self, card: dict, name: str, ref_digest: str) -> dict | None:
@@ -272,7 +283,7 @@ class Prover:
             rc, stdout, stderr = self.scorer(self.root, card["card"], sol)
             seconds = round(time.monotonic() - started, 1)
         v = verdict_line(stdout)
-        lines = referee_lines(stdout)
+        lines = referee_lines(stdout, card.get("case_ids"))
         return {"exit": rc, "seconds": seconds, "verdict": v, "referee_cases": lines,
                 "red_kind": red_kind(v, lines),
                 "output_tail": stdout[-TAIL:], "stderr_tail": stderr[-2000:]}

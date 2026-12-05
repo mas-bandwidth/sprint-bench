@@ -89,8 +89,13 @@ goose check driver.goose
 
 # lobster2: lobster hands a program its own arguments only after "--", and it prints
 # compile warnings on stdout, so the runner drops those lines from the one-line reply.
-_LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\") || exit 1; "
-                    "printf '%s\\n' \"$out\" | grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: '; }; lobster2_reply")
+# The runner ends with lobster's own exit status, never the filter's: a driver whose every
+# line was a warning printed no record (the bridge's missing-output), not a failure, and a
+# nonzero exit, a missing tool (127) or a signal reach the bridge as they happened.
+_LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\"); status=$?; "
+                    "if [ -n \"$out\" ]; then printf '%s\\n' \"$out\" | "
+                    "grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: ' || :; fi; "
+                    "exit \"$status\"; }; lobster2_reply")
 _BRIDGED_OVERRIDES["lobster2"] = {s: (_RECIPES["lobster2"][2], _LOBSTER2_RUNNER, "driver.lobster") for s in BRIDGED}
 
 # These assets are public protocol adapters and compiler inputs, selected here
@@ -124,6 +129,8 @@ def recipe(lang, slot, root):
         if lang == "lua2" and slot == "t01-table-scalars":
             driver = root / lang / "driver_t01.lua"
             compiler += '\npython3 -I assemble_t01.py "$runtime"'
+        if lang == "go2" and slot == "p07-packet-arrays":
+            driver = root / lang / "driver_p07.go"  # the token driver, plus the packet-end token check
         if lang == "moo2" and slot in TOKEN_SLOTS:
             driver = root / lang / "driver_tokens.moo"
             # At BASE the foundation and slots share one lexical Moo2 table.

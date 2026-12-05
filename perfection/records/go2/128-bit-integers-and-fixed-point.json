@@ -58,6 +58,7 @@
      "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/056-go2-p05-int128-fixed/reference-da5782e5ff4b459a.json"
     }
    ],
+   "fails": [],
    "wrong_answers": [],
    "suspect": false
   },

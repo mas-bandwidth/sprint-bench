@@ -12,7 +12,8 @@ no scored verdict, so it is the same attempt number), second attempt (after a pa
 the first) or re-score; re_run_of is the attempt_id the row follows up. reached_scorer is yes when a submission was
 scored (gate and referee ran), so a fail with reached_scorer=no is a harness format failure (the stock harness's
 "reply is not JSON"), apart from fails that reached the gate. A fail that a known scorer defect caused is recorded as
-verdict void-by-scorer-defect (VOID_RULES), never as a fail. kept_tree_sha256 is a digest over the card's PATHS
+verdict void-by-scorer-defect (VOID_RULES), never as a fail; a "fail" whose referee case was killed at the scorer's own
+case time limit is recorded as a timeout (referee_case_timeout). kept_tree_sha256 is a digest over the card's PATHS
 files in ~/perfect-100/keep/<arm>/<language>_<slot>: sha256 of the lines "<sha256 of the file>  <path>\\n", paths
 sorted, "MISSING" for a file the tree lacks; empty when nothing was kept; "superseded" for an attempt whose tree a
 later attempt of the card overwrote (bench.py keeps only the latest).
@@ -35,6 +36,12 @@ def f4_dotnet_hang(arm, r):
 
 VOID_RULES = [("F4", "dotnet hangs in the scorer's wall without /etc/passwd (perfection/receipts/SCORER-FINDINGS.md F4)",
                f4_dotnet_hang)]
+
+
+def referee_case_timeout(r):
+    """The referee killed a case at its own time limit and the scorer called it red. A case that did not finish on
+    its own is a timeout, never a fail (the sweep's locked rule), whatever the scorer printed."""
+    return r.get("verdict") == "fail" and "exit=timeout" in str(r.get("cause") or "")
 
 
 def paths_of(card_md: Path) -> list:
@@ -85,6 +92,8 @@ def rows(arm, host, model, harness, files, root: Path, keep: Path, rescore_file=
         for name, why, rule in VOID_RULES:
             if rule(arm, r):
                 verdict, cause = "void-by-scorer-defect", clean(f"scorer finding {name}: {why}; the scorer said: {cause}")
+        if verdict == "fail" and referee_case_timeout(r):
+            verdict, cause = "timeout", clean(f"a referee case hit the scorer's own time limit (not finished, so not a fail); the scorer said: {cause}")
         aid = f"{run}:{n}"
         before = prev.get(card)
         if resc:

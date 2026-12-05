@@ -37,7 +37,7 @@
    "check": "unambiguous",
    "severity": "minor",
    "claim": "The goose-check instruction describes the binary lookup as '`GOOSE`, else `goose` on PATH, else `$GOOSE`', which is circular; the helper at BASE falls back to two fixed SDK paths, and the helper itself (gooseBinary, callable from package goose2_test) is not named in the brief's helper list.",
-   "evidence": "card THE TASK first bullet; BASE internal/codegen/goose2/foundation_test.go gooseBinary: os.Getenv(\"GOOSE\"), exec.LookPath(\"goose\"), then '/home/nova/sdk/goose-v2026.2/goose', '/opt/nova/sdk/goose-v2026.2/goose'.",
+   "evidence": "card THE TASK first bullet; BASE internal/codegen/goose2/foundation_test.go gooseBinary: os.Getenv(\"GOOSE\"), exec.LookPath(\"goose\"), then '<home>/sdk/goose-v2026.2/goose', '/opt/nova/sdk/goose-v2026.2/goose'.",
    "suggested_fix": "Say 'run `goose check` with `gooseBinary(t)` (foundation_test.go), the binary goose2run uses'."
   },
   {

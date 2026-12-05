@@ -29,7 +29,7 @@
    "check": "other",
    "severity": "minor",
    "claim": "The goose-check instruction names the binary lookup as 'GOOSE, else goose on PATH, else $GOOSE', which repeats the first choice. The helper's real third choice is two fixed SDK paths.",
-   "evidence": "card THE TASK bullet 1: '(`GOOSE`, else `goose` on PATH, else `$GOOSE`)'; BASE internal/codegen/goose2/foundation_test.go gooseBinary(): GOOSE env, exec.LookPath(\"goose\"), then /home/nova/sdk/goose-v2026.2/goose and /opt/nova/sdk/goose-v2026.2/goose.",
+   "evidence": "card THE TASK bullet 1: '(`GOOSE`, else `goose` on PATH, else `$GOOSE`)'; BASE internal/codegen/goose2/foundation_test.go gooseBinary(): GOOSE env, exec.LookPath(\"goose\"), then <home>/sdk/goose-v2026.2/goose and /opt/nova/sdk/goose-v2026.2/goose.",
    "suggested_fix": "Say: 'with the binary `gooseBinary(t)` (foundation_test.go) returns'."
   },
   {

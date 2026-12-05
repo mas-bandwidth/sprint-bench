@@ -62,7 +62,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -77,10 +77,10 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass-pending-rereview",
+     "verdict": "fix",
      "bound_brief_sha256": "75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0",
-     "source": "perfection/reviews/rowan/c2__constants-enums-and-flags.json [first-pass review, superseded standard]",
-     "blockers": ""
+     "source": "perfection/reviews/rowan/c2__constants-enums-and-flags@served-v2.json [adversarial-v2]",
+     "blockers": "R1 (tests_what_it_claims); R2 (unambiguous)"
     },
     "emma": {
      "verdict": "none",
@@ -91,17 +91,18 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims); R2 (unambiguous)"
+    }
+   ],
+   "evidence": []
   }
  },
- "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
- ],
+ "flags": [],
  "approved": false,
  "perfected": false
 }

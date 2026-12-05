@@ -11,7 +11,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | c2/128-bit-integers-and-fixed-point [batch 1: admit] | 75 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
-| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
+| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | pass | pass | pass | pass | fix | none | 1 |  |  |
 | c2/floats-and-compressed-floats | 55 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/integer-bits | 39 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/packet-arrays | 29 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |

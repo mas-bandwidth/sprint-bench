@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "90cf8862621bc084da67af2a28a2fcd38c126546fb1e22af0fc5482407c3691b",
+ "digest": "ba91d24a6a12a1f659865350a77c0e4fc64d398a12bc8b7c932bbab185962d0a",
  "version": "3",
  "scoring_sha256": "5f8ec67b0fcf30ee476ae78597578710df6d02afae2921ef586633aa0f57a4b8",
  "cards": [
@@ -477,7 +477,7 @@
    "slot": "p01-const-enum-flags",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
    "revision": 3,
-   "brief_sha256": "1284e44cbf2114c7460604e1deda0eb77aa94fa2c2149c2c65ebdec179f8f5dc",
+   "brief_sha256": "21bd9c52214da90328a80dcd947e11da561037303b6a1379c0d07bd20d37d764",
    "cases_sha256": "ecc8f9f9d9dd5d203fdd788f5e6f2abcb2c6ef450857ecc7d6843f13d4af3bac",
    "pinned_cases_sha256": "ecc8f9f9d9dd5d203fdd788f5e6f2abcb2c6ef450857ecc7d6843f13d4af3bac"
   },

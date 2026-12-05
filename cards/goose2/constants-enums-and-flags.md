@@ -47,7 +47,18 @@ The declaration is a single 13-bit packet, fields in declaration order, LSB-firs
 
 A whole packet ends per §3 (`END`): its length is exactly `ceil(13 / 8)` = 2 bytes, and the final byte's unused high bits (bits 13..15) must be zero. Never hardcode a fixture's bytes or bit counts in the runtime or the test.
 
-Refusals: this card's tokens are `wire` for a malformed packet (wrong constant, set reserved bit, spare enum ordinal, wrong packet length, nonzero terminal padding) and `invalid_value` for an out-of-domain writer argument. The slot functions return an `i64` status; each code is exactly one token (the driver prints `refuse <token>`):
+Refusals: this card's tokens are `wire` for a malformed packet and `invalid_value` for an out-of-domain writer argument. Each read-side fault has its own name at BASE; this surface reports every one of them as the one token `wire`:
+
+| read-side fault | example | name at BASE | token |
+|---|---|---|---|
+| a whole byte after the packet, even a zero byte | `050000` | `trailing_data` (`third_party/serialize.py/conformance/end.txt:11`; record at line 94) | `wire` |
+| a set bit among bits 13..15 | `0520` | `nonzero_padding` (`third_party/serialize.py/conformance/end.txt:13`; record at line 66) | `wire` |
+| fewer than 2 bytes | `05`, `-` | `past_end` (`third_party/serialize.py/conformance/bits.txt:154`; `docs/PACKET-WIRE-ALGORITHM.md:80`) | `wire` |
+| a wrong constant | `0400` | `REFUSE` (`docs/PACKET-WIRE-ALGORITHM.md:398`; the corpus at BASE has no const record) | `wire` |
+| a set reserved bit | `0d00` | `REFUSE` (`docs/PACKET-WIRE-ALGORITHM.md:399`; no corpus record) | `wire` |
+| an enum ordinal past 4 | `a500` | `value_out_of_range` for a ranged value past its span (`third_party/serialize.py/conformance/int.txt:89`; `docs/PACKET-WIRE-ALGORITHM.md:421` and `:450`) | `wire` |
+
+The write-side token `invalid_value` is `docs/SPEC.md:2645` (§5.1 row 10, the recommended write-side name); an enum ordinal and a flags bit off the declaration are §5.1 rows 5 and 9 (`docs/SPEC.md:2640` and `:2644`). The slot functions return an `i64` status; each code is exactly one token (the driver prints `refuse <token>`):
 
 | code | token | when |
 |---|---|---|

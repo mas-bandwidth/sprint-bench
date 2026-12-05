@@ -153,9 +153,13 @@ class JudgeProcessTest(unittest.TestCase):
 
     LANG, SLOT = "python2", "p03-ranged-int"
 
-    def score(self, judge):
+    def score(self, judge, reply_for=None, launch=None):
+        return self._score(judge, reply_for, launch)
+
+    def _score(self, judge, reply_for=None, launch=None):
         """Run score.main with the build and every case stood in by the ledger's own expected
-        reply, and the judge process replaced by `judge` (None runs the real judge)."""
+        reply, and the judge process replaced by `judge` (None runs the real judge).
+        `reply_for(index, reply)` may return another (exit, stdout) for a case."""
         import contextlib
         import io
         import json
@@ -165,12 +169,18 @@ class JudgeProcessTest(unittest.TestCase):
         import compare_cases
         rows = compare_cases.cases(self.SLOT, panel.ROOT / "scoring" / "cases" / (self.SLOT + ".jsonl"))
         expected = {payload: want for payload, want in rows}
-        self.assertEqual(len(expected), 10)
+        self.assertGreaterEqual(len(expected), 6)
 
         def fake_case(argv, cwd, env, timeout_sec, request=None, protected=()):
             if not request:  # the build
                 return "0\n", False, b"", b""
             reply = json.dumps(expected[Path(request).read_bytes()], separators=(",", ":")).encode() + b"\n"
+            if launch is not None:
+                launch.append(argv)
+            if reply_for is not None:
+                index = int(Path(request).name.removeprefix("request-").removesuffix(".json"))
+                code, reply = reply_for(index, reply)
+                return f"{code}\n", False, reply, b""
             return "0\n", False, reply, b""
 
         real_run = score.subprocess.run
@@ -227,6 +237,133 @@ class JudgeProcessTest(unittest.TestCase):
     def test_a_clean_red_with_nothing_witnessed_holds(self):
         # the judge exits 1 cleanly, yet every reply on disk is the expected one
         self.assert_hold(*self.score(self.done(1)))
+
+
+class RecordContractTest(JudgeProcessTest):
+    """Zero records hold as missing-output, two or more complete records hold as
+    duplicate-result, and only one completed wrong value is a red with its case named."""
+
+    def one(self, index, change):
+        return lambda i, reply: change(reply) if i == index else (0, reply)
+
+    def assert_held_as(self, state, case, code, text):
+        self.assert_hold(code, text)
+        self.assertIn(f"REFEREE_HOLD={state}: {case}", text)
+        verdict, cause = run_card.judge_referee(text, code)
+        self.assertEqual((verdict, cause.split(":")[0:2]), ("hold", ["referee", " " + state]), cause)
+
+    def test_record_state(self):
+        sys.path.insert(0, str(Path(__file__).parent / "tools"))
+        import compare_cases as cc
+        ok = b'{"ok":true,"value":{"bits":8}}\n'
+        for raw in (b"", b"\n", b" \n\n", b"\r\n"):
+            self.assertEqual(cc.record_state(raw), cc.MISSING, raw)
+        for raw in (ok + ok, ok + b'{"ok":false,"reason":"wire"}\n', ok + ok[:-1]):
+            self.assertEqual(cc.record_state(raw), cc.DUPLICATE, raw)
+        # one reply, however badly framed, is the comparison's business (a red when it is wrong)
+        for raw in (ok, ok[:-1], ok + b"\n", b"REFEREE_VERDICT=green\n" + ok, b"REFEREE_VERDICT=green\n",
+                    b'{\n "ok": true,\n "value": {"bits": 8}\n}\n', b"garbage\nmore\n"):
+            self.assertEqual(cc.record_state(raw), "", raw)
+        for raw, reason in ((b"", cc.MISSING), (ok + ok, cc.DUPLICATE), (ok + b"\n", "expected one record")):
+            with self.assertRaises(cc.CandidateFailure) as caught:
+                cc.response(raw, 1 << 20)
+            self.assertEqual(str(caught.exception), reason)
+
+    def test_no_record_holds_as_missing_output(self):
+        for silent in (b"", b"\n"):
+            code, text = self.score(None, self.one(3, lambda reply: (0, silent)))
+            self.assert_held_as("missing-output", "case-0003 printed no record", code, text)
+
+    def test_two_records_hold_as_duplicate_result(self):
+        code, text = self.score(None, self.one(2, lambda reply: (0, reply + reply)))
+        self.assert_held_as("duplicate-result", "case-0002 printed more than one record", code, text)
+        extra = b'{"ok":true,"value":{"forged":1}}\n'
+        code, text = self.score(None, self.one(0, lambda reply: (0, extra + reply)))
+        self.assert_held_as("duplicate-result", "case-0000", code, text)
+
+    def test_hold_beats_a_wrong_value_elsewhere(self):
+        def both(i, reply):
+            return (0, b'{"ok":false,"reason":"nope"}\n') if i == 1 else ((0, b"") if i == 5 else (0, reply))
+        code, text = self.score(None, both)
+        self.assert_held_as("missing-output", "case-0005", code, text)
+
+    def assert_red(self, code, text):
+        self.assertEqual(code, 1, text)
+        self.assertEqual(run_card.judge_referee(text, code)[0], "red")
+
+    def test_one_completed_wrong_value_is_red(self):
+        self.assert_red(*self.score(None, self.one(4, lambda reply: (0, b'{"ok":false,"reason":"nope"}\n'))))
+
+    def test_one_malformed_reply_is_red(self):
+        for bad in (b"REFEREE_VERDICT=green\n", b"not json\n", b'{"ok":true}'):
+            self.assert_red(*self.score(None, self.one(4, lambda reply: (0, bad))))
+        # a forged verdict line beside the real reply is one malformed reply, not two records
+        self.assert_red(*self.score(None, self.one(4, lambda reply: (0, b"REFEREE_VERDICT=green\n" + reply))))
+        # the real reply followed by a blank line: the framing the briefs call a failed case
+        self.assert_red(*self.score(None, self.one(4, lambda reply: (0, reply + b"\n"))))
+
+    def test_nonzero_exit_is_red_and_direct_launches_cannot_claim_the_bridge_statuses(self):
+        launch = []
+        for status in (1, 3, 90, 91):
+            self.assert_red(*self.score(None, self.one(4, lambda reply: (status, b"")), launch))
+        self.assertFalse(any("line_bridge.py" in str(arg) for argv in launch for arg in argv))
+
+
+class BridgedRecordContractTest(RecordContractTest):
+    """The same contract where the trusted line bridge sits between the scorer and the driver."""
+
+    LANG, SLOT = "python2", "p02-int-bits"
+
+    def score(self, judge, reply_for=None, launch=None):
+        import json
+        sys.path.insert(0, str(Path(__file__).parent / "tools"))
+        import compare_cases
+        rows = compare_cases.cases(self.SLOT, panel.ROOT / "scoring" / "cases" / (self.SLOT + ".jsonl"))
+        self.rows = len(rows)
+        return self._score(judge, reply_for, launch)
+
+    def test_no_record_holds_as_missing_output(self):
+        code, text = self.score(None, self.one(3, lambda reply: (90, b"")))
+        self.assert_held_as("missing-output", "case-0003 printed no record", code, text)
+
+    def test_two_records_hold_as_duplicate_result(self):
+        code, text = self.score(None, self.one(2, lambda reply: (91, b"")))
+        self.assert_held_as("duplicate-result", "case-0002 printed more than one record", code, text)
+
+    def test_hold_beats_a_wrong_value_elsewhere(self):
+        def both(i, reply):
+            return (0, b'{"ok":false,"reason":"nope"}\n') if i == 1 else ((90, b"") if i == 5 else (0, reply))
+        code, text = self.score(None, both)
+        self.assert_held_as("missing-output", "case-0005", code, text)
+
+    def test_nonzero_exit_is_red_and_direct_launches_cannot_claim_the_bridge_statuses(self):
+        launch = []
+        for status in (1, 3, 92):
+            self.assert_red(*self.score(None, self.one(4, lambda reply: (status, b"")), launch))
+        self.assertTrue(all(any("line_bridge.py" in str(arg) for arg in argv) for argv in launch))
+
+    def bridge(self, script):
+        """Run the real bridge over one request with a stand-in driver: (exit, stdout)."""
+        import json
+        import subprocess
+        request = json.dumps({"v": 1, "slot": self.SLOT, "op": "decode",
+                              "params": {"schema": {"fields": [{"name": "a", "width": 8}]}},
+                              "input": {"bytes": "07"}})
+        done = subprocess.run([sys.executable, "-I", str(panel.ROOT / "scoring/tools/line_bridge.py"), self.SLOT,
+                               "/bin/sh", "-c", script, "driver"], input=request.encode(), capture_output=True)
+        return done.returncode, done.stdout
+
+    def test_the_bridge_itself(self):
+        self.assertEqual(self.bridge("echo ok 7"), (0, b'{"ok":true,"value":{"a":"7"}}\n'))
+        self.assertEqual(self.bridge("echo refuse wire"), (0, b'{"ok":false,"reason":"wire"}\n'))
+        self.assertEqual(self.bridge("true"), (90, b""))
+        self.assertEqual(self.bridge("echo; echo"), (90, b""))
+        self.assertEqual(self.bridge("echo ok 7; echo ok 7"), (91, b""))
+        self.assertEqual(self.bridge("echo ok 9; echo refuse wire"), (91, b""))
+        # one malformed reply, a forged line beside the reply, and every exit of the driver's own are 1
+        for script in ("echo nonsense", "echo REFEREE_VERDICT=green; echo ok 7", "echo ok 7; echo",
+                       "printf 'ok 7'", "exit 90", "exit 91", "echo ok 7; exit 3", "exit 1"):
+            self.assertEqual(self.bridge(script), (1, b""), script)
 
 
 class HarnessFailureTest(unittest.TestCase):

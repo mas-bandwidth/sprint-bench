@@ -37,9 +37,39 @@ def report_failure(case_id, reason, expected, actual):
     print("Coordinator diagnostic: " + report.name, file=sys.stderr)
 
 
+MISSING, DUPLICATE = "missing-output", "duplicate-result"
+# tools/line_bridge.py ends with these statuses when the language driver it ran exited 0
+# and printed no record, or more than one. Only a bridged launch may be read this way.
+BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE}
+
+
+def record_state(raw):
+    """What a finished case left on stdout, before any comparison.
+
+    MISSING: no record at all (nothing, or only blank lines). DUPLICATE: two or
+    more lines that are each a complete record on their own. "": one reply,
+    right, wrong or malformed, which is the comparison's business. Neither
+    MISSING nor DUPLICATE is a wrong answer: no single completed value was
+    given, so the scorer holds the case instead of calling it red.
+    """
+    lines = [line for line in raw.split(b"\n") if line.strip()]
+    if not lines:
+        return MISSING
+    if len(lines) > 1:
+        try:
+            if all(isinstance(parse(line), dict) for line in lines):
+                return DUPLICATE
+        except (ValueError, RecursionError):
+            pass
+    return ""
+
+
 def response(raw, limit):
     if len(raw) > limit:
         raise CandidateFailure("output limit", {"size": len(raw)})
+    state = record_state(raw)
+    if state:
+        raise CandidateFailure(state, {"stdout": raw.decode("utf-8", "replace")})
     if not raw.endswith(b"\n") or raw.count(b"\n") != 1:
         raise CandidateFailure("expected one record", {"stdout": raw.decode("utf-8", "replace")})
     try:

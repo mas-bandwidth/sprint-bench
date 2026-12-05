@@ -11,9 +11,12 @@ per-case launches, judge) and prints one REFEREE_VERDICT line: green, red,
 hold or timeout. Exit status 0 is green, 1 is red, 2 is a hold (an
 infrastructure error: a missing tool or pinned dependency, a launcher that
 could not start; REFEREE_HOLD names it) and 3 is a timeout. Red needs a
-witnessed failure: a case whose reply differs from the ledger or is not one
-line, a case that exits nonzero, or a candidate that does not compile
-against the driver. A timeout is its own category and never a red.
+witnessed failure: a case that gave one completed reply which differs from
+the ledger or is malformed, a case that exits nonzero, or a candidate that
+does not compile against the driver. A case that exits 0 with no record at
+all (missing-output), or with more than one complete record
+(duplicate-result), gave no single answer to compare: that is a hold with
+the case named, never a red. A timeout is its own category and never a red.
 
 The build and cases run in separate Linux namespaces. The trusted scorer
 retains the expectations, result files and final verdict on the host.
@@ -81,6 +84,11 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
             if tail:
                 stderr_tail = f" | stdout: ...{tail}"
         if exit_code != "0":
+            state = compare_cases.BRIDGE_EXIT.get(int(exit_code), "") if bridged(manifest) and exit_code.isdigit() else ""
+            if state and build_exit == "0":
+                print(f"{cid}: exit={exit_code} {state}: the driver exited 0 with "
+                      + ("no record" if state == compare_cases.MISSING else "more than one record") + stderr_tail)
+                continue
             reason = "build failed; case not run" if build_exit != "0" else "case exited nonzero"
             print(f"{cid}: exit={exit_code} {reason}{stderr_tail}")
             continue
@@ -94,8 +102,45 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
                 print(f"{cid}: exit=0 mismatch: expected {json.dumps(expected)[:300]} "
                       f"got {json.dumps(actual)[:300]}{stderr_tail}")
         except compare_cases.CandidateFailure as exc:
+            if str(exc) in (compare_cases.MISSING, compare_cases.DUPLICATE):
+                print(f"{cid}: exit=0 {exc}: stdout holds "
+                      + ("no record" if str(exc) == compare_cases.MISSING else "more than one record")
+                      + f", got {raw[-120:]!r}{stderr_tail}")
+                continue
             print(f"{cid}: exit=0 {exc}: stdout must be exactly one line ending in one newline, "
                   f"got {raw[-120:]!r}{stderr_tail}")
+
+
+def bridged(manifest: dict) -> bool:
+    """True when the plan launches each case through the trusted tools/line_bridge.py."""
+    return any("line_bridge.py" in str(arg) for arg in manifest["launch"]["argv"])
+
+
+def record_holds(results: Path, manifest: dict) -> list[tuple[str, str]]:
+    """Finished cases that gave no single completed record: [(case id, state)].
+
+    A direct case is read from its stdout when it exited 0. A bridged case is
+    read from the bridge's own exit status (90 or 91): the bridge is trusted
+    code and maps every exit of the language driver itself to 0 or 1, so a
+    candidate cannot choose these statuses. In a direct launch 90 and 91 are
+    ordinary nonzero exits.
+    """
+    sys.path.insert(0, str(ROOT / "tools"))
+    import compare_cases
+    via_bridge = bridged(manifest)
+    held = []
+    for case in manifest["cases"]:
+        result = results / case["id"]
+        if not (result / "exit").is_file():
+            continue
+        code = (result / "exit").read_text().strip()
+        if code == "0" and (result / "truncated").read_text().strip() == "false":
+            state = compare_cases.record_state((result / "stdout").read_bytes())
+        else:
+            state = compare_cases.BRIDGE_EXIT.get(int(code), "") if via_bridge and code.isdigit() else ""
+        if state:
+            held.append((case["id"], state))
+    return held
 
 
 def witnessed_mismatch(results: Path, plan_dir: Path, slot: str) -> bool:
@@ -265,6 +310,19 @@ def grade() -> int:
             else:
                 why = f"the judge exited {r.returncode}, which is not a verdict"
             print("REFEREE_HOLD=" + why)
+            return 2
+        # A finished case with no record, or with more than one, gave no single completed
+        # value to compare. That is a hold with the case named, and hold beats red: only a
+        # completed wrong value (or a nonzero exit, or a build failure) is a red.
+        held = record_holds(results, manifest)
+        if held:
+            print("REFEREE_VERDICT=hold")
+            state = held[0][1]  # cases are in ledger order: name the first one
+            ids = [cid for cid, what in held if what == state]
+            print(f"REFEREE_HOLD={state}: {ids[0]}" + (f" and {len(ids) - 1} more" if len(ids) > 1 else "")
+                  + (" printed no record" if state == "missing-output" else " printed more than one record"))
+            if want_diagnose:
+                diagnose(results, plan_dir, slot)
             return 2
         witnessed = (b_exit != "0\n" or any(e not in ("0", "timeout") for e in case_exits)
                      or witnessed_mismatch(results, plan_dir, slot))

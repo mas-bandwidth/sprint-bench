@@ -102,6 +102,9 @@
    ]
   }
  },
+ "flags": [
+  "johnny's pass is relayed, not yet in that reviewer's own record"
+ ],
  "approved": false,
  "perfected": false
 }

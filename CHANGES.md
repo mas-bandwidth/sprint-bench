@@ -70,6 +70,11 @@ Fix, the same contract in both places:
   `cases_sha256:` in its front matter. The referee holds (`missing case ledger`, `case ledger
   digest mismatch`, `case ledger not pinned`) unless the ledger it would use is exactly that
   one, so a revised card is never graded on the old shared suite by fallback.
+- **Identity.** A card's panel row carries `pinned_cases_sha256`, the digest its front matter
+  declares ("" when none), so changing only the declared pin changes the row and the panel
+  digest. A proof receipt (`perfection/prove.py`) is bound to BASE, revision, brief, ledger,
+  pinned digest, scorer digest and reference digest: a receipt made under another value of any
+  of them is neither reused nor counted.
 - The dotnet wall fix (finding F4): an invented passwd and group entry inside the wall; the
   workload and missing-runtime messages are infrastructure signatures.
 

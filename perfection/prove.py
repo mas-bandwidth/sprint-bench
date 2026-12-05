@@ -124,7 +124,8 @@ def load_card(root: Path, card: str) -> dict:
     tests = [names.group(1), names.group(1) + "NegativeControl"] if names else []
     return {
         "card": card, "language": lang, "feature": stem, "slot": meta["slot"],
-        "revision": row["revision"], "base": row["base"], "paths": paths, "done_when": done, "tests": tests,
+        "revision": row["revision"], "base": row["base"],
+        "pinned_cases_sha256": row.get("pinned_cases_sha256", ""), "paths": paths, "done_when": done, "tests": tests,
         "brief_sha256": row["brief_sha256"], "cases_sha256": row["cases_sha256"],
         "scoring_sha256": panel["scoring_sha256"], "panel": panel["digest"], "panel_name": panel["panel"],
         "reasons": sorted(set(reasons)),
@@ -235,7 +236,12 @@ class Prover:
 
     @staticmethod
     def key(card: dict, ref_digest: str) -> dict:
-        return {"brief_sha256": card["brief_sha256"], "cases_sha256": card["cases_sha256"],
+        # A receipt is one card revision on one scorer from one reference: change the BASE, the
+        # revision, the brief, the ledger, the pinned ledger digest or the scorer and it is another
+        # receipt. Nothing made under a different value of any of these is ever reused.
+        return {"base": card["base"], "revision": card["revision"],
+                "brief_sha256": card["brief_sha256"], "cases_sha256": card["cases_sha256"],
+                "pinned_cases_sha256": card["pinned_cases_sha256"],
                 "scoring_sha256": card["scoring_sha256"], "reference_sha256": ref_digest}
 
     def existing(self, card: dict, name: str, ref_digest: str) -> dict | None:
@@ -662,6 +668,16 @@ def meets(name: str, r: dict | None) -> bool:
     return bool(r.get("matches_bar"))
 
 
+IDENTITY = ("base", "revision", "brief_sha256", "cases_sha256", "pinned_cases_sha256")
+
+
+def fresh(receipt: dict, scoring: str, row: dict) -> bool:
+    """True when a receipt was made for exactly this card revision on exactly this scorer:
+    the same BASE, revision, brief, ledger, pinned ledger digest and scorer digest."""
+    return receipt.get("scoring_sha256") == scoring and all(
+        k in receipt and receipt[k] == row[k] for k in IDENTITY)
+
+
 def same_reference(got: dict) -> bool:
     """The six reference-dependent bar receipts must come from ONE reference.
 
@@ -699,8 +715,7 @@ def summary(out: Path, root: Path = ROOT) -> str:
         for name in COLUMNS + FAMILY_COLUMNS:
             f = d / (name + ".json")
             r = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
-            if r is not None and (r.get("scoring_sha256") != scoring or r.get("cases_sha256") != rows[card]["cases_sha256"]
-                                  or r.get("brief_sha256") != rows[card]["brief_sha256"]):
+            if r is not None and not fresh(r, scoring, rows[card]):
                 r = dict(r, stale=True)
             got[name] = r
         table.append(f"| {card} | " + " | ".join(cell(got[c]) for c in COLUMNS) + " |")

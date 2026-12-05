@@ -400,5 +400,49 @@ class SameReferenceTest(unittest.TestCase):
         got["base-red"]["submitted"] = {}
         self.assertFalse(prove.same_reference(got))
 
+
+class ReceiptIdentityTest(unittest.TestCase):
+    """A receipt belongs to one BASE, revision, brief, ledger, pinned digest, scorer and reference.
+    Change any one of them, and only that, and the old receipt is refused; change it back and it is taken."""
+
+    CARD = {"card": "x/y", "language": "x", "feature": "y", "base": "b" * 40, "revision": 2, "brief_sha256": "1" * 64,
+            "cases_sha256": "2" * 64, "pinned_cases_sha256": "2" * 64, "scoring_sha256": "3" * 64}
+
+    def test_reuse_needs_every_field(self):
+        import prove
+        with tempfile.TemporaryDirectory() as td:
+            prover = prove.Prover.__new__(prove.Prover)
+            prover.out = Path(td)
+            stored = {"receipt": "reference-green", **prove.Prover.key(self.CARD, "r" * 64), "verdict": {"verdict": "pass"}}
+            path = prover.path(self.CARD, "reference-green")
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(stored))
+            self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64))
+            for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64), ("cases_sha256", "9" * 64),
+                                 ("pinned_cases_sha256", ""), ("scoring_sha256", "9" * 64)):
+                self.assertIsNone(prover.existing(dict(self.CARD, **{field: other}), "reference-green", "r" * 64), field)
+                # reversed witness: a receipt made under the other value is refused for this card
+                path.write_text(json.dumps(dict(stored, **{field: other})))
+                self.assertIsNone(prover.existing(self.CARD, "reference-green", "r" * 64), field)
+                path.write_text(json.dumps(stored))
+                self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64), field)
+            self.assertIsNone(prover.existing(self.CARD, "reference-green", "s" * 64))
+            # a receipt from before these fields were recorded has no base or pin: refused
+            old = {k: v for k, v in stored.items() if k not in ("base", "revision", "pinned_cases_sha256")}
+            path.write_text(json.dumps(old))
+            self.assertIsNone(prover.existing(self.CARD, "reference-green", "r" * 64))
+
+    def test_summary_freshness_needs_every_field(self):
+        import prove
+        row = {k: self.CARD[k] for k in prove.IDENTITY}
+        receipt = dict(row, scoring_sha256="3" * 64)
+        self.assertTrue(prove.fresh(receipt, "3" * 64, row))
+        self.assertFalse(prove.fresh(receipt, "4" * 64, row))
+        for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64),
+                             ("cases_sha256", "9" * 64), ("pinned_cases_sha256", "")):
+            self.assertFalse(prove.fresh(dict(receipt, **{field: other}), "3" * 64, row), field)
+            self.assertFalse(prove.fresh(receipt, "3" * 64, dict(row, **{field: other})), field)
+            self.assertFalse(prove.fresh({k: v for k, v in receipt.items() if k != field}, "3" * 64, row), field)
+
 if __name__ == "__main__":
     unittest.main()

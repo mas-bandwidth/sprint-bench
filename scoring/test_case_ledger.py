@@ -123,3 +123,51 @@ class LedgerPinTest(unittest.TestCase):
         self.assertEqual(code, 2, out.getvalue())
         self.assertIn("REFEREE_HOLD=missing case ledger", out.getvalue())
         self.assertEqual(run_card.judge_referee(out.getvalue(), code)[0], "hold")
+
+
+class PinnedDigestIdentityTest(unittest.TestCase):
+    """The ledger digest a card declares is part of its identity: change only that line and
+    the card's panel row and the panel digest change; put it back and they return."""
+
+    def digest_with(self, declared):
+        card = panel.ROOT / "cards" / "python2" / "ranged-integers.md"
+        original = card.read_bytes()
+        front, body = original[4:].split(b"\n---\n", 1)
+        lines = [l for l in front.split(b"\n") if not l.startswith(b"cases_sha256: ")]
+        if declared is not None:
+            lines.append(b"cases_sha256: " + declared.encode())
+        changed = b"---\n" + b"\n".join(lines) + b"\n---\n" + body
+        real = Path.read_bytes
+
+        def read(path):
+            return changed if path == card else real(path)
+        with patch.object(Path, "read_bytes", read):
+            built = panel.build("3")
+        row = next(r for r in built["cards"] if r["card"] == "python2/ranged-integers")
+        others = [r for r in built["cards"] if r["card"] != "python2/ranged-integers"]
+        return built["digest"], row, others
+
+    def test_only_the_declared_digest_changes_the_identity(self):
+        none_digest, none_row, none_others = self.digest_with(None)
+        a_digest, a_row, a_others = self.digest_with("a" * 64)
+        b_digest, b_row, b_others = self.digest_with("b" * 64)
+        self.assertEqual(len({none_digest, a_digest, b_digest}), 3)
+        self.assertEqual((none_row["pinned_cases_sha256"], a_row["pinned_cases_sha256"], b_row["pinned_cases_sha256"]),
+                         ("", "a" * 64, "b" * 64))
+        for field in ("brief_sha256", "cases_sha256", "base", "revision"):  # nothing else moved
+            self.assertEqual(none_row[field], a_row[field])
+        self.assertEqual(none_others, a_others)
+        self.assertEqual(a_others, b_others)
+        # reversed witness: the same declaration gives the same identity again
+        self.assertEqual(self.digest_with("a" * 64)[0], a_digest)
+        self.assertEqual(self.digest_with(None)[0], none_digest)
+
+    def test_a_stored_panel_with_another_pin_is_stale(self):
+        import json
+        stored = panel.load()
+        row = next(r for r in stored["cards"] if r["card"] == "python2/ranged-integers")
+        row["pinned_cases_sha256"] = "a" * 64
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "panel.json"
+            path.write_text(json.dumps(stored))
+            self.assertIn("pinned_cases_sha256", panel.verify(path))

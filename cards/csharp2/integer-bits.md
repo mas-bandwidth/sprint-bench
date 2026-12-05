@@ -4,6 +4,7 @@ feature: integer bits
 slot: p02-int-bits
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-51660d10-17fd-4c68-8d08-881ebe64d113
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -90,6 +91,8 @@ A whole-packet read of a packet that should be `L` bytes returns `1` when it has
 The referee calls, on `Schema.P02IntBits` (compiled under .NET SDK 10.0.403):
 - `public static int Decode(int[] widths, byte[] source, ulong[] values, int[] bits)` — `widths` lists the field widths in declaration order and `values` has the same length. On success set `values[i]` to field `i` (the raw unsigned bits), set `bits[0]` to the sum of the widths, and return `0`. Return `5` (`invalid_value`) if any width is outside `[1, 64]`; otherwise return `1` (`past_end`) if `source.Length < (sum + 7) / 8`, `3` (`trailing_data`) if `source.Length > (sum + 7) / 8`, and `2` (`nonzero_padding`) if the final byte's unused high bits are not zero.
 - `public static int Encode(int[] widths, ulong[] values, byte[] destination, int[] written, int[] bits)` — `destination` has at least `(sum + 7) / 8 + 8` bytes. On success write the packet LSB-first with zero high padding bits into `destination[0..written[0]-1]`, set `written[0] = (sum + 7) / 8` and `bits[0]` to the sum of the widths, and return `0`. Return `5` (`invalid_value`) if any width is outside `[1, 64]` or any `values[i]` does not fit `widths[i]` bits.
+
+Field widths may vary between calls. The referee observes the exact integer status and, on success, the returned bit count and decoded values or encoded length and bytes.
 
 Never throw and never clamp.
 

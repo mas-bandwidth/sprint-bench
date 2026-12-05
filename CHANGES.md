@@ -230,3 +230,7 @@ No brief or ledger change came out of this.
 | scala/integer-bits | deepseek-v4-pro | amd1-dsv4pro-900s | Every case exits 1: the solution's hand-written JSON reader has no array case and the request's `params` holds one. The brief promises "one UTF-8 JSON request line" and shows `"params":...`; a reader of JSON must read JSON. Two other models pass from the same brief. The red stands. A later revision could show the `params` shape. |
 | gdscript/strings-and-bytes | deepseek-v4-pro | amd1-dsv4pro-900s | 16 of 19 cases wrong, starting with the decode of `hello`; the brief states the request and reply shapes these cases use, and two other models pass from it. No brief or gate fault was found. The red stands. |
 | lua2/ranged-integers | — | — | Proven in the ledger, two recorded passes, no gap on record for the current text. Unchanged. |
+
+### C# integer bits, revision 2
+
+The native referee now observes exact packet-end status codes, decoded bit counts and encoded lengths across independent field layouts. Revision 1 outcomes measure the earlier, coarser checks and do not qualify the revision 2 card.

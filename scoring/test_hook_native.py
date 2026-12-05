@@ -58,21 +58,27 @@ class Contracts(unittest.TestCase):
         self.assertIn('emitRangedInt(&ir.Unit{Package: "probe"}) == nil', odin)
         self.assertIn("emitRangedInt(nil) != nil", odin)
 
-    def test_expected_and_ledger_row(self):
+    def test_expected_and_hook_rows(self):
         self.assertEqual(hook_native.expected("c2", "p01-const-enum-flags"),
                          {"ok": True, "value": {"registered": True, "returned_success": True}})
         self.assertEqual(hook_native.expected("rust2", "p05-int128-fixed")["value"],
                          {"registered": True, "returned_success": True, "nil_files": True})
-        row = hook_native.ledger_row("cpp2", "p02-int-bits", "canary")
-        self.assertEqual(row["request"], {"v": 1, "slot": "p02-int-bits", "op": hook_native.OP, "params": {}, "input": {}})
-        with tempfile.TemporaryDirectory() as tmp:
-            # the comparator accepts the row beside the slot's own cases
-            ledger = Path(tmp) / "ledger.jsonl"
-            shared = (ROOT / "cases/p02-int-bits.jsonl").read_text()
-            ledger.write_text(shared + json.dumps(row) + "\n")
-            import compare_cases
-            rows = compare_cases.cases("p02-int-bits", ledger)
-            self.assertEqual(rows[-1][1], row["expected"])
+        self.assertEqual(hook_native.hook_rows("cpp2", "p02-int-bits"), [{
+            "request": {"v": 1, "slot": "p02-int-bits", "op": hook_native.OP, "params": {}, "input": {}},
+            "expected": {"ok": True, "value": {"registered": True, "returned_success": True}}}])
+
+    def test_case_list_appends_the_hook_case_once(self):
+        import hook_cases
+        ledger = ROOT / "cases/p01-const-enum-flags.jsonl"
+        before = ledger.read_bytes()
+        cases = hook_cases.case_list("c2", "p01-const-enum-flags", ledger)
+        self.assertEqual([c.id for c in cases if c.source == "hook"], ["case-hook-0"])
+        self.assertEqual(cases[-1].expected, hook_native.expected("c2", "p01-const-enum-flags"))
+        self.assertEqual(json.loads(cases[-1].payload)["op"], hook_native.OP)
+        self.assertEqual(ledger.read_bytes(), before)
+        for lang in ("js2", "zig"):
+            self.assertFalse([c for c in hook_cases.case_list(lang, "p01-const-enum-flags", ledger)
+                              if c.source == "hook"] and hook_cases._family(lang, "p01-const-enum-flags") is hook_native)
 
 
 class Recipes(unittest.TestCase):

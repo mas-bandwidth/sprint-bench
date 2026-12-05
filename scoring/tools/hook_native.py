@@ -15,9 +15,11 @@ BASE package, and reports typed metadata about the result:
 The build phase runs the card's normal build, then compiles an observer: a
 probe file added to the package with `go build -overlay` (it replaces any
 candidate file of the same name) and a main program that prints one reply,
-{"ok": true, "value": {...}}. A ledger request with op OP for the card's slot
-is routed to the observer; every other request runs the card's normal launch.
-The trusted parent compares the reply with the ledger like any other case, so
+{"ok": true, "value": {...}}. The scorer appends one hook case for the card
+(hook_rows, through tools/hook_cases.py; never a ledger row), whose request,
+op OP for the card's slot, the normal launch routes to the observer; every
+other request runs the card's normal launch. The trusted parent compares the
+reply like any other case, so
 the untouched BASE hook (which returns its named unimplemented error) is one
 completed reply with returned_success false: a named mismatch on that case,
 while every other reply is unchanged. A hook that panics is recovered and
@@ -72,11 +74,10 @@ def expected(lang: str, slot: str) -> dict:
     return {"ok": True, "value": dict.fromkeys(keys(lang, slot), True)}
 
 
-def ledger_row(lang: str, slot: str, canary: str) -> dict:
-    """The ledger row that asks for this card's hook observation."""
+def hook_rows(lang: str, slot: str) -> list[dict]:
+    """The scorer's hook case for this card (tools/hook_cases.py appends it after the ledger)."""
     request = {"v": 1, "slot": slot, "op": OP, "params": {}, "input": {}}
-    return {"canary": canary, "slot": slot, "request": request,
-            "expected": expected(lang, slot), "score_ready": True}
+    return [{"request": request, "expected": expected(lang, slot)}]
 
 
 def _package_observer(lang: str, slot: str) -> str:

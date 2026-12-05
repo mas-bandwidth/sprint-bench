@@ -224,6 +224,10 @@ def recipe(lang, slot, root):
     if lang not in ("kotlin", "scala") or slot not in SLOTS:
         raise ValueError(f"unsupported JVM trial: {lang}/{slot}")
     units = _TABLE_UNITS.get(slot, {"": ()})
+    if lang == "kotlin" and slot == "t07-table-fixed-counted-arrays":
+        # The Kotlin card's scope is scalar fixed and counted arrays. Build
+        # the Basket unit alone: the stream unit needs unions and pointers.
+        units = {"t07pilot": units["t07pilot"]}
     if slot == "p06-strings-bytes":
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")

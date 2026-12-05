@@ -1,0 +1,21 @@
+package gallery
+
+// A second pointer-list unit for the Kotlin card, built beside listdemo: the
+// pointer field is declared BEFORE the lists, a table holds two lists of
+// pointers, a node points onward (the walk descends into it before the next
+// slot), and scalars carry declared defaults and a declared range.
+
+table Frame
+{
+    span   int16 = 3 | min = -50, max = 50
+    weight uint8
+    next   *Frame
+}
+
+table Board
+{
+    lead   *Frame
+    frames []*Frame
+    spares []*Frame
+    tag    uint16 = 7
+}

@@ -259,6 +259,11 @@ def recipe(lang, slot, root):
             raise ValueError("the second declaration follows exactly one published unit")
         schema = (Path(root) / path).read_text(encoding="utf-8")
         units = {**units, alias: {filename: schema}}
+    if lang == "kotlin" and slot == "t09-table-pointer-lists":
+        # The Kotlin card's generator is also run on a second unit the
+        # referee supplies, so the emitted codec must come from the IR.
+        gallery = Path(root) / "jvm/t09/Gallery.schema"
+        units = {**units, "gallery": {gallery.name: gallery.read_text(encoding="utf-8")}}
     if slot == "p06-strings-bytes":
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")

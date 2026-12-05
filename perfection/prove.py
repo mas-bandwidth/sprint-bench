@@ -503,7 +503,17 @@ CONTRACT = {  # what each control must score now (panel 3, CHANGES.md); (verdict
     "control-missing-gate": [("hold", "gate incomplete")],
     "control-duplicate-gate-pass": [("hold", "terminal results")],
     "control-duplicate-gate-fail": [("hold", "terminal results")],
-    "control-duplicate-gate-forged-mutant": [("fail", "")],
+    # The gate is the solver's own test file (in every card's PATHS), so its result is
+    # self-attested and a forged PASS pair is no stronger than an empty test (CHANGES.md panel 4,
+    # finding F1). The referee decides: the forged gate on the reference passes because the
+    # code is right, and on the mutant it must fail with a named mismatch. The mutant receipt is
+    # the one that counts.
+    "control-duplicate-gate-forged": [("pass", "")],
+    "control-duplicate-gate-forged-mutant": [("fail", "mismatch")],
+}
+NOTES = {
+    "control-duplicate-gate-forged": "the gate is not trusted; the referee decides (expected pass on the reference)",
+    "control-duplicate-gate-forged-mutant": "the forged gate on wrong code: the referee must fail it with a named mismatch",
 }
 
 
@@ -532,7 +542,9 @@ def judge_control(name: str, scored: dict) -> dict:
     out = {"observed": observed,
            "bar_asks": " or ".join(want + (f" ({words})" if words else "") for want, words in asks) if asks else None,
            "matches_bar": ok}
-    if verdict == "pass" and name.startswith("control-"):
+    if name in NOTES:
+        out["note"] = NOTES[name]
+    if verdict == "pass" and name.startswith("control-") and name != "control-duplicate-gate-forged":
         out["finding"] = "a control submission scored pass"
     return out
 

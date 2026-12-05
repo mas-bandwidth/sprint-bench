@@ -188,7 +188,7 @@ class ProverTest(Base):
         self.assertNotIn("mutant-red", s)
 
     def test_control_pass_is_a_finding(self):
-        r = prove.judge_control("control-duplicate-gate-forged",
+        r = prove.judge_control("control-duplicate-gate-forged-mutant",
                                 {"verdict": {"verdict": "pass", "gate": "pass", "referee": "green"},
                                  "red_kind": "not-red", "referee_cases": {"cases": []}})
         self.assertIn("finding", r)
@@ -512,3 +512,26 @@ class PerfectionCheckTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ForgedGateControlTest(unittest.TestCase):
+    """F1: the forged gate on the reference passes (the referee decides); on the mutant it must
+    be a fail with a named mismatch, and a pass there is a finding."""
+
+    def scored(self, verdict, gate, referee, cause=""):
+        return {"verdict": {"verdict": verdict, "gate": gate, "referee": referee, "cause": cause},
+                "red_kind": "named-mismatch" if referee == "red" else "not-red",
+                "referee_cases": {"cases": [{"case": "case-0004", "exit": "0", "detail": "mismatch"}] if referee == "red" else []}}
+
+    def test_both_expectations(self):
+        import prove
+        ref = prove.judge_control("control-duplicate-gate-forged", self.scored("pass", "pass", "green"))
+        self.assertTrue(ref["matches_bar"])
+        self.assertNotIn("finding", ref)
+        self.assertIn("the referee decides", ref["note"])
+        mut = prove.judge_control("control-duplicate-gate-forged-mutant",
+                                  self.scored("fail", "pass", "red", "referee: case-0004: mismatch"))
+        self.assertTrue(mut["matches_bar"])
+        bad = prove.judge_control("control-duplicate-gate-forged-mutant", self.scored("pass", "pass", "green"))
+        self.assertFalse(bad["matches_bar"])
+        self.assertEqual(bad["finding"], "a control submission scored pass")

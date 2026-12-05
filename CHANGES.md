@@ -84,16 +84,21 @@ own exit status, never the filter's: only warnings is no record (`missing-output
 beside lobster's nonzero exit N is red `exited N`, and 127 or a signal reach the bridge as they
 happened. Tests: `scoring/test_bridges.py` `Lobster2RunnerTest` (including the real bridge).
 
-### Scorer: the gate's forged pass (finding F1), documented
+### Scorer: the gate's forged pass (finding F1), decided by the referee
 
-The gate runs the submission's own Go test binary in the submission's process, so its
-`--- PASS` lines and exit status can be forged: both `--- PASS` lines, then `syscall.Exit(0)`
+The gate runs the card's tests from the submission's own test file (every card's `PATHS`
+includes it) in the submission's process, so its result is self-attested: an empty test passes
+it honestly, and its `--- PASS` lines and exit status can also be forged: both `--- PASS` lines, then `syscall.Exit(0)`
 (which `go test`'s `-test.paniconexit0` does not see). No check inside that process can tell a
 forged pass from a real one. This is not closed, and cannot be inside the gate; it is harmless
 to the verdict because the gate never decides a pass alone: `pass` needs the referee green, and
 the referee observes each case from outside the submission. A forged gate pass beside a referee
-red is a `fail`, beside a hold a `hold`, beside a timeout a `timeout`. Documented in
-`docs/README.md`; tests: `scoring/test_judge.py` `ForgedGateTest`.
+red is a `fail`, beside a hold a `hold`, beside a timeout a `timeout`. The proof
+controls now state both expectations (`perfection/prove.py`): `control-duplicate-gate-forged`
+on the reference is expected to pass ("the gate is not trusted; the referee decides"), and
+`control-duplicate-gate-forged-mutant` must be a fail with a named mismatch; the mutant receipt is
+the one that counts, and a pass there is a finding. Documented in `docs/README.md`; tests:
+`scoring/test_judge.py` `ForgedGateTest`, `perfection/test_prove.py` `ForgedGateControlTest`.
 
 ### Scorer: the counting rule
 

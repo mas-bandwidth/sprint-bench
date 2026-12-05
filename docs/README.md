@@ -187,8 +187,9 @@ An attempt in which no code was graded (the stock harness's reply was not
 a file map, so nothing reached the scorer) is a `hold` with cause
 `harness-reply`, never a fail.
 
-**What the gate can and cannot witness.** The gate runs the submission's
-own Go test binary, in the submission's process. Its `--- PASS` lines and
+**What the gate can and cannot witness.** The gate runs the card's tests
+from the submission's own test file (every card's `PATHS` includes it), in
+the submission's process: its result is self-attested. Its `--- PASS` lines and
 its exit status come from that process, so a submission can forge a clean
 gate pass: print both `--- PASS` lines and end with `syscall.Exit(0)`
 (which, unlike `os.Exit`, `go test`'s `-test.paniconexit0` guard does not
@@ -199,7 +200,9 @@ referee green as well, and the referee observes each case from outside the
 submission (a separate process per case, the expectations and the verdict
 kept by the trusted scorer). A forged gate pass beside a referee red is a
 `fail`, beside a referee hold a `hold`, beside a referee timeout a
-`timeout` (`scoring/test_judge.py` `ForgedGateTest`).
+`timeout` (`scoring/test_judge.py` `ForgedGateTest`). The proof controls say so: a forged gate
+on the reference is expected to pass (the gate is not trusted; the referee decides), and the
+same forged gate on a mutant must fail with a named mismatch; that receipt is the one that counts.
 
 `./run.sh` exits 0 only on `pass`; scripts should read the JSON line
 either way. `cases` is the number of rows in the slot's ledger (the referee

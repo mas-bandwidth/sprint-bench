@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "064649011aaf769811d8b5ae01ca395894f3079b052eed9652dbb0ba716a8c36",
+ "digest": "c159fcafc3c45c528db3a824b10f7b37b3a209914449dcfa173c07038508e960",
  "version": "3",
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "cards": [
@@ -35,10 +35,10 @@
    "card": "c2/integer-bits",
    "slot": "p02-int-bits",
    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "323a10c0fdfe3b692e921d052af9e7ac9b1c6a06efc5e26493c929453dea20ac",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "c2/packet-arrays",
@@ -127,7 +127,7 @@
    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
    "revision": 2,
    "brief_sha256": "653324d3e43190a15777621e9d6cb3b34d1f274ecbb33a41a763bf55bbf0e70d",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
    "pinned_cases_sha256": "8c38fb9182f798b4953819ffaff81760c18ca3bee69f8822a3c45bd503fdb9a9"
   },
   {
@@ -217,7 +217,7 @@
    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
    "revision": 2,
    "brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
    "pinned_cases_sha256": "8cafff8c519a9cf69f859dd3800521d6186598e9de40e49d59cc79957552535f"
   },
   {
@@ -287,10 +287,10 @@
    "card": "gdscript/integer-bits",
    "slot": "p02-int-bits",
    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "gdscript/ranged-integers",
@@ -406,7 +406,7 @@
    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
    "revision": 3,
    "brief_sha256": "54361bacb185fa10f97a46621903d589ef0397f7df1dcfdf6c9be9a5dfb81c1c",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
    "pinned_cases_sha256": "1e095edf8590a01159c5263b9a4e1248a152659601eadb41028f1a2a4f050e1e"
   },
   {
@@ -494,10 +494,10 @@
    "card": "goose2/integer-bits",
    "slot": "p02-int-bits",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "e83b71e8ce92acebb889e0ee0d0116958f458ed8718e1276d4ac115e6b7028c5",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "goose2/packet-arrays",
@@ -584,10 +584,10 @@
    "card": "java2/integer-bits",
    "slot": "p02-int-bits",
    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "8151c4901a1f7a7cdf1cefeb0fb28c263aa3d71c77a4308501b33dab31a9b4c6",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "java2/packet-arrays",
@@ -676,7 +676,7 @@
    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
    "revision": 1,
    "brief_sha256": "909bb54229b54cfa3f610a40a4b52fe542818ab8fde9cecd87d59759a1547fd6",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
    "pinned_cases_sha256": ""
   },
   {
@@ -755,10 +755,10 @@
    "card": "kotlin/integer-bits",
    "slot": "p02-int-bits",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "d5850208fdb49203176ad4e33e6612c71057c5a0ee26d2c6ffa0d6280a37e51d",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "kotlin/ranged-integers",
@@ -872,10 +872,10 @@
    "card": "lobster2/integer-bits",
    "slot": "p02-int-bits",
    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "lobster2/packet-arrays",
@@ -962,10 +962,10 @@
    "card": "lua2/integer-bits",
    "slot": "p02-int-bits",
    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "ea0159abbd3f006714e95a187ccf7ecefa7d70d112905fdd8ab49320fbae2b4b",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "lua2/packet-arrays",
@@ -1052,10 +1052,10 @@
    "card": "moo2/integer-bits",
    "slot": "p02-int-bits",
    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "f5f08e066b1126358d5e70bb486708d2f17697df6c1f07fb2dd27a8cda2ebd4b",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "moo2/packet-arrays",
@@ -1142,10 +1142,10 @@
    "card": "odin/integer-bits",
    "slot": "p02-int-bits",
    "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "61f2e9fd52f838670eb60a116db7018816c3890fe338b21bbdf1dcc16062cedc",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "odin/ranged-integers",
@@ -1232,10 +1232,10 @@
    "card": "python2/integer-bits",
    "slot": "p02-int-bits",
    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "f6b2e8a0886e0e7c5b77b6f4f09adb1f4d63ff5298d9b46b0311ae79ecf5114b",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "python2/packet-arrays",
@@ -1322,10 +1322,10 @@
    "card": "rust2/integer-bits",
    "slot": "p02-int-bits",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "612bb7ab5cd7aed42d32b96cfe3cacc084cf510a5a7fbc038714eefbd1f605f0",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "rust2/packet-arrays",
@@ -1412,10 +1412,10 @@
    "card": "scala/integer-bits",
    "slot": "p02-int-bits",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "scala/ranged-integers",
@@ -1520,10 +1520,10 @@
    "card": "zig/integer-bits",
    "slot": "p02-int-bits",
    "base": "e5cd8c88a2265139e890ded32ccb7a58a1e231d3",
-   "revision": 1,
+   "revision": 2,
    "brief_sha256": "0c25b905783128c8c401f1ae8a3dd22c21aa8b52fad40c007e80d3baeb2d0a83",
-   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
-   "pinned_cases_sha256": ""
+   "cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d",
+   "pinned_cases_sha256": "4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d"
   },
   {
    "card": "zig/ranged-integers",

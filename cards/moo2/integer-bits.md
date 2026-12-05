@@ -4,6 +4,8 @@ feature: integer bits
 slot: p02-int-bits
 base: 6f89f09c1bfacbdd0e71fcdf88a919d328b779a3
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: 4720f652fe89d8e92f398fced3082d5bd6d849303d3eea94e6483bbba4888b3d
 canary: sprint-cards-b631f736-2276-4c6f-9574-96da9ef5a6ca
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---

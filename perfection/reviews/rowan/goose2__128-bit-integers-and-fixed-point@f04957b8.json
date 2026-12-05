@@ -1,0 +1,82 @@
+{
+ "card": "goose2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "f04957b8009ec61bce510b425477f70ee7c797be",
+ "revision": 2,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "304ccbe94a8ec6c74fee96bdc775bb125dc7bc1489eb517fca7d51c77c89816f",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief tells the test to run every corpus record and compare 'exactly that value', and says numeric tokens are canonical base-10, but two accepted corpus records spell their value in hex. A test that parses values as decimal fails on them until the solver notices; the vector format document the corpus cites (STANDARD.md) is not in BASE.",
+   "evidence": "BASE third_party/serialize.py/conformance/int128.txt record int128-72-bit-span-three-groups: 'expect value = -0x0123456789ABCDEF'; uint128.txt record uint128-distinct-halves: 'expect value = 0x0123456789ABCDEFFEDCBA9876543210'. No STANDARD.md in ls-tree of BASE.",
+   "suggested_fix": "Add one sentence to THE TASK: 'Two records give expect value in 0x hex (optionally signed); parse both spellings and compare as integers.'"
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The goose-check instruction names the binary lookup as 'GOOSE, else goose on PATH, else $GOOSE', which repeats the first choice. The helper's real third choice is two fixed SDK paths.",
+   "evidence": "card THE TASK bullet 1: '(`GOOSE`, else `goose` on PATH, else `$GOOSE`)'; BASE internal/codegen/goose2/foundation_test.go gooseBinary(): GOOSE env, exec.LookPath(\"goose\"), then /home/nova/sdk/goose-v2026.2/goose and /opt/nova/sdk/goose-v2026.2/goose.",
+   "suggested_fix": "Say: 'with the binary `gooseBinary(t)` (foundation_test.go) returns'."
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The NegativeControl sentence is hard to parse (a parenthesis that mixes the worked example with a general rule). It is still satisfiable: the Q8.8 worked example has offset 24768 of span 51200, so first byte +1 reads as -831, a different value.",
+   "evidence": "card THE TASK: 'add one to its offset (the first byte, for the Q8.8 worked example giving offset one past a value the reader accepts \u2014 use a record whose offset is below the span)'.",
+   "suggested_fix": "Reword: 'take the Q8.8 worked example packet (c0 60), add one to its first byte in memory, and require the read to give a value other than -832 (or refuse), while the unmodified packet reads -832.'"
+  },
+  {
+   "id": "R4",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Refusal coverage in the ledger is uneven by layout: trailing_data is scored only on uint128, past_end only on uint128 and ufixed, nonzero_padding and value_out_of_range only on int128 and fixed. Every token and every layout is scored at least once, so a real implementation is needed; a per-layout slip in an end check could pass.",
+   "evidence": "scoring/cases/p05-int128-fixed.jsonl rows 2,30 (past_end), 5 (trailing_data), 14,18 (nonzero_padding), 1,11 (value_out_of_range); invalid_value rows 6,7,10,17,21,26 cover all four layouts.",
+   "suggested_fix": "Optional: add a trailing_data row for int128 or fixed, and a value_out_of_range row for ufixed."
+  }
+ ],
+ "unverified": [
+  "The task named scoring/cases/goose2/p05-int128-fixed.jsonl as the card's own ledger; that file does not exist at f04957b8 (git show fails; ls-tree lists only scoring/cases/p05-int128-fixed.jsonl for this slot), and the card's front matter has no cases_sha256, so scoring/tools/case_ledger.py selects the shared ledger. This review used the shared ledger (31 rows).",
+  "Not run: the scorer, the goose compiler, or any Goose code. That a file with no namespace line compiles both when appended to `namespace goose2;` and alone under `import .p05;`, and that the driver's unqualified calls resolve, is taken from goose_spec.md \u00a711.1 text and the brief, not from a run.",
+  "That goose v2026.2 behaves as docs/lang/goose describes for the signatures in the contract (multi-return `-> i64, i64`, `u8[>..]&`).",
+  "All 31 ledger rows and all 72 corpus records (int128 25, uint128 13, fixed 34) were recomputed with an independent Python oracle written from the brief alone under whole-packet rules; every one matched. This is my own oracle, not the referee."
+ ],
+ "inputs_read": [
+  "REVIEW-BRIEF.md",
+  "sprint-bench@f04957b8:cards/goose2/128-bit-integers-and-fixed-point.md",
+  "sprint-bench@f04957b8:scoring/cases/p05-int128-fixed.jsonl",
+  "sprint-bench@f04957b8:scoring/goose2/driver_p05.goose",
+  "sprint-bench@f04957b8:scoring/trial-driver.py",
+  "sprint-bench@f04957b8:scoring/tools/line_bridge.py",
+  "sprint-bench@f04957b8:scoring/tools/case_ledger.py",
+  "sprint-bench@f04957b8:scoring/tools/trial_other.py (goose2 recipe)",
+  "BASE:internal/codegen/goose2/slot_p05-int128-fixed.go",
+  "BASE:internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose",
+  "BASE:internal/codegen/goose2/slot_p05-int128-fixed_test.go",
+  "BASE:compiler/carries_goose2_p05-int128-fixed.go",
+  "BASE:internal/codegen/goose2/foundation_test.go",
+  "BASE:internal/codegen/goose2/runtime.go",
+  "BASE:third_party/serialize.py/conformance/int128.txt",
+  "BASE:third_party/serialize.py/conformance/uint128.txt",
+  "BASE:third_party/serialize.py/conformance/fixed.txt",
+  "BASE:third_party/serialize.py/conformance/end.txt (head)",
+  "BASE:docs/SPEC.md \u00a74.3 (128-bit and fixed rows)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md \u00a71.4, \u00a72.1, \u00a72.4, \u00a73, \u00a73.2, \u00a73.3",
+  "BASE:docs/lang/goose/packages.md (head), goose_spec.md (grep: import, namespace)",
+  "BASE: git grep for p05_ / uint128 codecs under internal/codegen/goose2 and docs/lang/goose"
+ ]
+}

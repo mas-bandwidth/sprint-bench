@@ -223,7 +223,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | java2/constants-enums-and-flags | stale | stale | stale | stale |
 | js2/128-bit-integers-and-fixed-point | stale | stale | stale | stale |
 | js2/integer-bits | stale | stale | stale | stale |
-| kotlin/table-pointer-lists |  |  |  | fail named |
+| kotlin/table-pointer-lists | hold terminal results | pass | fail named | fail named |
 | lobster2/constants-enums-and-flags | stale | stale | stale | stale |
 | lua2/128-bit-integers-and-fixed-point |  |  |  | stale |
 | lua2/integer-bits | stale | stale | stale | stale |

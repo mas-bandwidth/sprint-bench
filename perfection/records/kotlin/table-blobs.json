@@ -82,7 +82,7 @@
     "rowan": {
      "verdict": "fix",
      "bound_brief_sha256": "b19d06daff0cd19e4658a05da34743e86242ed14e29997b9a246eac65bc295bc",
-     "source": "perfection/reviews/rowan/kotlin__table-blobs@served.json",
+     "source": "perfection/reviews/rowan/kotlin__table-blobs@served.json [first-pass review, superseded standard]",
      "blockers": "R1 (unambiguous)"
     },
     "emma": {

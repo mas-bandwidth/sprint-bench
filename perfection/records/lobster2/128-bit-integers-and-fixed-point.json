@@ -86,9 +86,9 @@
      "blockers": "B: 128-bit-integers-and-fixed-point.md cites tools/line_bridge.py, which is absent at BASE."
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "fb9ea2127729e5da3ec850d35b8156c91293bb628f99c33a178d4c4410dcb02c",
-     "source": "perfection/reviews/rowan/lobster2__128-bit-integers-and-fixed-point@served.json",
+     "source": "perfection/reviews/rowan/lobster2__128-bit-integers-and-fixed-point@served.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {

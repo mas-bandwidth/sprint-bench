@@ -65,7 +65,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "pass",
+   "status": "open",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -80,9 +80,9 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "60d23e1103d259ad0de45fbcecf82d52e203d4a228245b797da70f0e76782275",
-     "source": "perfection/reviews/rowan/scala__table-pointer-lists@served.json",
+     "source": "perfection/reviews/rowan/scala__table-pointer-lists@served.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {

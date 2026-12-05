@@ -64,7 +64,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "pass",
+   "status": "open",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -79,9 +79,9 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "75ab3274343b2d559d20cda9190f7e9ab4ea40bc64bc010b56207b77e56fd3f0",
-     "source": "perfection/reviews/rowan/c2__constants-enums-and-flags.json",
+     "source": "perfection/reviews/rowan/c2__constants-enums-and-flags.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {
@@ -102,8 +102,9 @@
   }
  },
  "flags": [
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted",
   "johnny's pass is relayed, not yet in that reviewer's own record"
  ],
- "approved": true,
+ "approved": false,
  "perfected": false
 }

@@ -1,0 +1,74 @@
+{
+ "card": "cpp2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "f04957b8009ec61bce510b425477f70ee7c797be",
+ "revision": 2,
+ "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+ "brief_sha256": "08cfb9a11fc712cb19d34ab96c8478d61ace2c0a3867c3a31d32bc9a1cc093da",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "other",
+   "severity": "minor",
+   "claim": "panel.json at the reviewed commit still pins this card at revision 1 with the old brief digest, while the card file is revision 2 with a different brief; the panel check would not match the tree for this card.",
+   "evidence": "panel.json:98-103 at f04957b8: \"card\": \"cpp2/128-bit-integers-and-fixed-point\" ... \"revision\": 1, \"brief_sha256\": \"71029f2d...\"; card front matter: \"revision: 2\", brief sha256 08cfb9a1...",
+   "suggested_fix": "Regenerate panel.json so the row carries revision 2 and brief_sha256 08cfb9a11fc712cb19d34ab96c8478d61ace2c0a3867c3a31d32bc9a1cc093da."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The corpus-replay paragraph asks the gate to 'Include an unsigned fixed declaration', but fixed.txt has no ufixed records (every record is 'operation fixed' with no signedness parameter), so the solver must author that vector; the brief's own example covers it, so nothing is underivable.",
+   "evidence": "BASE third_party/serialize.py/conformance/fixed.txt: 34 'operation fixed' records, params integer_bits/fraction_bits/min/max only; brief: 'Include an unsigned fixed declaration ... decode ufixed 8 8 2 2 - gives ok 0 512'.",
+   "suggested_fix": "Say that the unsigned fixed vector is not in the corpus and is derived by the solver (or that a non-negative corpus declaration may be replayed under ufixed)."
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "A few stated behaviours are unscored: an int128 write below MIN, a signed fixed write above raw max, and the 'END after the field' ordering (no row combines an out-of-span offset with trailing data or nonzero padding). Every layout, both directions and all five refusal tokens are scored, so this is a coverage gap, not a hole a partial solution passes through easily.",
+   "evidence": "Ledger rows: invalid_value rows are raw-unsigned-negative, raw-129-bit-write, signed-above-max, signed-raw-below-scaled-min, unsigned-scaled-max-plus-one, zero-bit-other-write; each decode refusal row has exactly one fault (checked with an independent model over all 31 rows).",
+   "suggested_fix": "Add one int128 below-MIN write row and one decode row with an out-of-span offset followed by an extra byte (expected value_out_of_range) at the next ledger revision."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (reading review); that scoring/c2/driver_tokens.c compiles cleanly as C++20 under -Wall -Werror with -DSLOT_HEADER='\"cpp2_runtime.hpp\"' -DSLOT_RUN=cpp2rt::p05_run was checked by reading only.",
+  "The task named scoring/cases/cpp2/p05-int128-fixed.jsonl as the card's own ledger; that path does not exist at f04957b8 (git show fails), and scoring/tools/case_ledger.py then falls back to the shared scoring/cases/p05-int128-fixed.jsonl, which is what was reviewed.",
+  "All 31 ledger rows were recomputed from the brief's rules with an independent Python model and matched; the model is mine, not the referee's."
+ ],
+ "inputs_read": [
+  "cards/cpp2/128-bit-integers-and-fixed-point.md@f04957b8",
+  "scoring/cases/p05-int128-fixed.jsonl@f04957b8",
+  "scoring/trial-driver.py@f04957b8",
+  "scoring/tools/trial_other.py@f04957b8",
+  "scoring/tools/line_bridge.py@f04957b8",
+  "scoring/tools/case_ledger.py@f04957b8",
+  "scoring/tools/compare_cases.py@f04957b8 (outline)",
+  "scoring/c2/driver_tokens.c@f04957b8",
+  "scoring/panel.py@f04957b8 (digest method)",
+  "panel.json@f04957b8 (this card's row)",
+  "docs/README.md@f04957b8",
+  "BASE:internal/codegen/cpp2/slot_p05-int128-fixed.go",
+  "BASE:internal/codegen/cpp2/runtime/slot_p05-int128-fixed.hpp",
+  "BASE:internal/codegen/cpp2/slot_p05-int128-fixed_test.go",
+  "BASE:compiler/carries_cpp2_p05-int128-fixed.go",
+  "BASE:internal/codegen/cpp2/cpp2_runtime.hpp",
+  "BASE:internal/codegen/cpp2/foundation_test.go",
+  "BASE:internal/codegen/cpp2/slots.go",
+  "BASE:docs/SPEC.md (section 4.3 rows, headings)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md (headings)",
+  "BASE:third_party/serialize.py/conformance/fixed.txt",
+  "BASE:third_party/serialize.py/conformance/int128.txt",
+  "BASE:third_party/serialize.py/conformance/uint128.txt"
+ ]
+}

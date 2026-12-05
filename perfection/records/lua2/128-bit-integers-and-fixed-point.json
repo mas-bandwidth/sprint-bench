@@ -64,7 +64,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "pass",
+   "status": "open",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -79,9 +79,9 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "f186a6fa434459f105bab61d96de2b70ca870b83d5f4665a7b2ad0f5307311ed",
-     "source": "perfection/reviews/rowan/lua2__128-bit-integers-and-fixed-point.json",
+     "source": "perfection/reviews/rowan/lua2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {
@@ -101,7 +101,9 @@
    ]
   }
  },
- "flags": [],
- "approved": true,
+ "flags": [
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
+ ],
+ "approved": false,
  "perfected": false
 }

@@ -88,7 +88,7 @@
     "rowan": {
      "verdict": "fix",
      "bound_brief_sha256": "f6cba4e4663104423f53d045b69d72adbdbe24417769b843a6aaa5fba1bafb1a",
-     "source": "perfection/reviews/rowan/moo2__table-scalars@b97728f1.json",
+     "source": "perfection/reviews/rowan/moo2__table-scalars@b97728f1.json [first-pass review, superseded standard]",
      "blockers": "R1 (tests_what_it_claims)"
     },
     "emma": {

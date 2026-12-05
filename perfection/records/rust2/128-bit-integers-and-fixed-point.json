@@ -64,7 +64,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "pass",
+   "status": "open",
    "reviewers": {
     "stella": {
      "verdict": "pass",
@@ -79,9 +79,9 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
-     "source": "perfection/reviews/rowan/rust2__128-bit-integers-and-fixed-point.json",
+     "source": "perfection/reviews/rowan/rust2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {
@@ -105,7 +105,7 @@
   }
  },
  "flags": [
-  "approved on its reviews and proof, pending an open defect: the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, th"
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
  ],
  "approved": false,
  "perfected": false

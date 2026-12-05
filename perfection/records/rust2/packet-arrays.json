@@ -86,9 +86,9 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "pass",
+     "verdict": "pass-pending-rereview",
      "bound_brief_sha256": "b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a",
-     "source": "perfection/reviews/rowan/rust2__packet-arrays@c39f022d.json",
+     "source": "perfection/reviews/rowan/rust2__packet-arrays@c39f022d.json [first-pass review, superseded standard]",
      "blockers": ""
     },
     "emma": {

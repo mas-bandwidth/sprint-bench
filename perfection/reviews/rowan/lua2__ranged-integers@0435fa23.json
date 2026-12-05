@@ -1,0 +1,55 @@
+{
+ "card": "lua2/ranged-integers",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "0435fa230bdbecb01ec95d3c3e34247cd413d279",
+ "revision": 2,
+ "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+ "brief_sha256": "9deabec7d75e354567ea0558a525a17b666b15bad12508261cdec66578921966",
+ "cases_file": "scoring/cases/lua2/p03-ranged-int.jsonl",
+ "cases_sha256": "e6649a08327db9b5e84e0078bda434f4f11165232eaed350d129138640667cbe",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "No ledger row tells a decoder that checks `hi < lo` from one that does not. Every inverted-range decode row is also refused for another reason (wrong length or reader exhaustion, since the wrapped unsigned span needs 64 bits), and on encode the check is logically implied by value < lo or value > hi.",
+   "evidence": "scoring/cases/lua2/p03-ranged-int.jsonl row 39 (decode min 5 max 3 bytes \"\": 0 bytes != 8 anyway), row 56 (decode ranges 0:5,9:2 bytes 05: BitReader exhausted anyway), rows 40 and 58 (encode: value outside anyway)",
+   "suggested_fix": "Add a decode row whose bytes would be accepted without the check, e.g. {min 5, max 3, bytes 0000000000000000} -> wire, and the packet form {ranges 9:2, bytes 0000000000000000} -> wire."
+  }
+ ],
+ "unverified": [
+  "Nothing was run: the scorer needs Linux. All 59 ledger rows and the bench_ints golden table (ten values, 110 bits, 14 bytes) were recomputed with an independent Python model of the brief's rules and all agree; the Lua driver and the base BitWriter/BitReader were read, not run.",
+  "That the gate and referee hosts provide lua 5.4.8 on PATH as `lua` (foundation_test.go lua2run fails, never skips, without it).",
+  "The ledger rows carry canary sprint-cards-8d2d9680-... while the card front matter carries sprint-cards-2cd88957-...; compare_cases.py does not read the canary, so scoring is unaffected, but whether the two are meant to differ was not checked."
+ ],
+ "inputs_read": [
+  "cards/lua2/ranged-integers.md@0435fa23",
+  "scoring/cases/lua2/p03-ranged-int.jsonl@0435fa23",
+  "scoring/lua2/driver.lua@0435fa23",
+  "scoring/tools/trial_other.py@0435fa23",
+  "scoring/tools/compare_cases.py@0435fa23",
+  "scoring/tools/case_ledger.py@0435fa23 (ledger_path)",
+  "scoring/trial-driver.py@0435fa23",
+  "docs/README.md@0435fa23 (lua2 lines)",
+  "BASE:internal/codegen/lua2/slot_p03-ranged-int.go",
+  "BASE:internal/codegen/lua2/runtime/slot_p03-ranged-int.lua",
+  "BASE:internal/codegen/lua2/slot_p03-ranged-int_test.go",
+  "BASE:compiler/carries_lua2_p03-ranged-int.go",
+  "BASE:compiler/carries.go (one-sided-range)",
+  "BASE:internal/codegen/lua2/runtime.go",
+  "BASE:internal/codegen/lua2/lua2.go (Generate, classifyScalar)",
+  "BASE:internal/codegen/lua2/foundation_test.go",
+  "BASE:ir/ir.go (Unit.Package)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md \u00a71.4, \u00a72.1, \u00a72.4, \u00a73.2, \u00a76",
+  "BASE:docs/PORT-LUA2.md",
+  "BASE:testdata/wire/bench_ints.bin, bench_ints.bits"
+ ]
+}

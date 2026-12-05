@@ -82,7 +82,7 @@
     "rowan": {
      "verdict": "fix",
      "bound_brief_sha256": "8833d48abe1be917aee91fc9089c9791972553e2d7ec73d9cb95f456e142aea5",
-     "source": "perfection/reviews/rowan/scala__table-blobs@served.json",
+     "source": "perfection/reviews/rowan/scala__table-blobs@served.json [first-pass review, superseded standard]",
      "blockers": "R1 (unambiguous)"
     },
     "emma": {

@@ -1,7 +1,7 @@
 // t04-table-strings-bytes line-bridge driver (tools/line_bridge.py tokens as argv after "--").
 // It only parses tokens and formats results; every verdict comes from the slot runtime
 // (a malformed token line ends the case with a nonzero exit, never with a refusal).
-// Status names: encode 1 invalid_value; decode 1 wire_damaged, 2 out_of_range, 3 length_over_bound.
+// Status names: encode 1 invalid_value; decode 1 wire_damaged, 2 out_of_range, 3 length_over_bound, 4 message_form_as_file, 5 newer_form, 6 kind_mismatch.
 import "slot_t04-table-strings-bytes.lobster"
 
 def drv_fail():
@@ -95,16 +95,19 @@ def drv_main():
             drv_fail()
         let st, title, payload, seq, bits = t04_decode(raw)
         if st == 0:
-            // the reply line has no bit count: the contract's value is checked here
-            if bits != 8 * length(raw):
-                drv_fail()
-            print "ok title=s:" + drv_hex(title) + " payload=b:" + drv_hex(payload) + " seq=" + seq
+            print "ok title=s:" + drv_hex(title) + " payload=b:" + drv_hex(payload) + " seq=" + seq + " " + bits
         elif st == 1:
             print "refuse wire_damaged"
         elif st == 2:
             print "refuse out_of_range"
         elif st == 3:
             print "refuse length_over_bound"
+        elif st == 4:
+            print "refuse message_form_as_file"
+        elif st == 5:
+            print "refuse newer_form"
+        elif st == 6:
+            print "refuse kind_mismatch"
         else:
             drv_fail()
     else:

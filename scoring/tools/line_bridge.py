@@ -119,7 +119,10 @@ def flat_value(kind, token):
 
 def table_tokens(slot, req):
     unit, root, fields = FLAT_TABLES[slot]
-    if req["params"] != {"unit": unit, "root": root}:
+    params = dict(req["params"])
+    if slot == "t04-table-strings-bytes" and params.get("lobster_return_bits") is True:
+        del params["lobster_return_bits"]
+    if params != {"unit": unit, "root": root}:
         raise ValueError("table root")
     op, data = req["op"], req["input"]
     if op == "decode" and set(data) == {"bytes"} and OCTETS.fullmatch(data["bytes"]):
@@ -311,6 +314,14 @@ def answer(slot, req, line):
         raise ValueError("verdict")
     op, p = req["op"], req["params"]
     rest = parts[1:]
+    if slot == "t04-table-strings-bytes" and p.get("lobster_return_bits") is True:
+        if op == "encode" and len(rest) == 2 and SIGNED.fullmatch(rest[0]):
+            return {"ok": True, "value": {"bytes": unhex(rest[1]), "bits": int(rest[0])}}
+        if op == "decode" and len(rest) == 4 and SIGNED.fullmatch(rest[-1]):
+            record = table_answer(slot, op, rest[:-1])
+            record["value"]["bits"] = int(rest[-1])
+            return record
+        raise ValueError("Lobster T04 reply")
     if slot in FLAT_TABLES:
         return table_answer(slot, op, rest)
     if slot == "p05-int128-fixed":

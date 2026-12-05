@@ -258,3 +258,7 @@ No brief or ledger change came out of this.
 | scala/integer-bits | deepseek-v4-pro | amd1-dsv4pro-900s | Every case exits 1: the solution's hand-written JSON reader has no array case and the request's `params` holds one. The brief promises "one UTF-8 JSON request line" and shows `"params":...`; a reader of JSON must read JSON. Two other models pass from the same brief. The red stands. A later revision could show the `params` shape. |
 | gdscript/strings-and-bytes | deepseek-v4-pro | amd1-dsv4pro-900s | 16 of 19 cases wrong, starting with the decode of `hello`; the brief states the request and reply shapes these cases use, and two other models pass from it. No brief or gate fault was found. The red stands. |
 | lua2/ranged-integers | — | — | Proven in the ledger, two recorded passes, no gap on record for the current text. Unchanged. |
+
+## Lobster2 table strings and bytes, revision 4
+
+Revision 4 distinguishes damaged framing, incompatible kinds and unsupported file forms. The grader compares the returned bit count on both encode and decode. Results on revision 3 are void across models. The card pins its revised private ledger.

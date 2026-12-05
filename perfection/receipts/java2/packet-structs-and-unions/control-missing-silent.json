@@ -1,0 +1,94 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "java2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "f2e5be2e588891cd74b35dd43fb571a677f4696ac241214bbe26c4cb2967df0a",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "d0306f0127e55ba5450c402b4528f1499549b99d88efe9acd4eb1cecc83e5a5f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:19:11Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_java2_p08-packet-structs-unions.go": "9123ce7964091eaf8fad57300e0779f6392bd57c786bd6086666bbb6dd844abb",
+    "internal/codegen/java2/runtime/slot_p08-packet-structs-unions.java": "67ae21cef1f984a756299554d3ed1599d6564caaecd0bc3ca741ad97bcec2000",
+    "internal/codegen/java2/slot_p08-packet-structs-unions.go": "0c2a44d7848d1662b0dcaccf34fa22b8a7bcea3a381b93a92f34367e2274246f",
+    "internal/codegen/java2/slot_p08-packet-structs-unions_test.go": "021372020bcbfb58d2593615eb3eb61189da92e1c03731e44b7e1c4e7132b629"
+  },
+  "control": "exit0",
+  "transform": "exit0",
+  "edited_file": "internal/codegen/java2/runtime/slot_p08-packet-structs-unions.java",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 15 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 14.0,
+  "verdict": {
+    "card": "java2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 16,
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 15 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0006",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0007",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Java2_P08PacketStructsUnions\n=== PAUSE TestSlot_Java2_P08PacketStructsUnions\n=== RUN   TestSlot_Java2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Java2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Java2_P08PacketStructsUnions\n=== CONT  TestSlot_Java2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Java2_P08PacketStructsUnionsNegativeControl (0.55s)\n--- PASS: TestSlot_Java2_P08PacketStructsUnions (0.57s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.574s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 15 more printed no record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\ncase-0012: exit=90 missing-output: the driver exited 0 with no record\ncase-0013: exit=90 missing-output: the driver exited 0 with no record\ncase-0014: exit=90 missing-output: the driver exited 0 with no record\ncase-0015: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"java2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 15 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

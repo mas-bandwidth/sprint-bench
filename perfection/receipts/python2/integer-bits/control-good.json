@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "python2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "f6b2e8a0886e0e7c5b77b6f4f09adb1f4d63ff5298d9b46b0311ae79ecf5114b",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "a7568e0a7e6b8b4993239f0aaddba41d6090c58aa3c0ac60622f86d6bfc9c475",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:43:16Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_python2_p02-int-bits.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_p02-int-bits.py": "f9cb49f4062fc82c5d67d11b5ec0af688638286631cc9081b79b69ed5ca29c06",
+    "internal/codegen/python2/slot_p02-int-bits.go": "f94bf49ebcf09ee1d5842045b1a919e9bde39a171a68af459aa16fbd9956ddac",
+    "internal/codegen/python2/slot_p02-int-bits_test.go": "650bc9dcfa50eaf57dd52ea65ddbea1640bf82bc30f06f252425aaa6490677de"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 7.9,
+  "verdict": {
+    "card": "python2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 6,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Python2_P02IntBits\n=== PAUSE TestSlot_Python2_P02IntBits\n=== RUN   TestSlot_Python2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Python2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Python2_P02IntBits\n=== CONT  TestSlot_Python2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Python2_P02IntBits (0.01s)\n--- PASS: TestSlot_Python2_P02IntBitsNegativeControl (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.015s\nREFEREE_VERDICT=green\n{\"card\": \"python2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

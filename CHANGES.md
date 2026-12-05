@@ -14,6 +14,81 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Panel 3 — 2026-12-04
+
+`sprint-bench-panel-3` replaces `sprint-bench-panel-2`
+(digest `7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b`). The new digest is
+in `panel.json`. No card, brief or ledger changed: every card keeps its revision.
+
+### Scorer: a case with no record, or with more than one, is a hold and not a red
+
+Root cause. The referee read "stdout is not exactly one line" as a wrong answer. A case that
+exited 0 having printed nothing, and a case that printed two complete replies, were both red
+with the case named, in two places: the parent's reader (`tools/compare_cases.py`, used by
+`score.py` and the judge) for the slots whose driver prints JSON, and the trusted line bridge
+(`tools/line_bridge.py`, which ended 1) for the bridged packet and table slots. Neither is a
+completed wrong value: no single answer was given, so nothing was compared.
+
+Fix, the same contract in both places:
+
+- **No record** (stdout empty or only blank lines, exit 0): `hold`, `REFEREE_HOLD=missing-output:
+  case-NNNN printed no record`.
+- **More than one complete record** (two or more lines that are each a whole reply, exit 0):
+  `hold`, `REFEREE_HOLD=duplicate-result: case-NNNN printed more than one record`.
+- **One completed reply that is wrong or malformed** stays `red` with the case named: a wrong
+  value, a reply that is not valid JSON or not a valid token line, a reply with a forged line or
+  a blank line beside it, a reply with no final newline. A nonzero exit and a build failure stay
+  red as before.
+- Hold beats red: a submission with one wrong case and one silent case is held.
+- Behind the bridge the driver's own exit status never reaches the scorer (the bridge maps it to
+  0 or 1); the bridge ends 90 or 91 only for the two states above, and `score.py` reads those
+  two statuses only from a bridged launch. In a direct launch 90 and 91 are ordinary nonzero
+  exits, so a submission cannot choose a hold by its exit status.
+- `run_card.py` names these holds `referee: missing-output: …` / `referee: duplicate-result: …`
+  (they are the submission's own output, not infrastructure); `--diagnose` prints the case.
+
+### Scorer: fail means finished on its own and wrong; everything else holds, with its cause
+
+- **Killed by a signal** (a build or a case; a negative status or the 128+N a shell reports):
+  `hold`, `signal N: case-NNNN did not finish on its own` (`build signal N` for the build).
+- **A tool or runtime that could not be started** (125, 126, 127, or an infrastructure signature
+  such as a missing .NET runtime on a case's stderr): `hold`, `missing-tool …`, in the build and
+  in every case.
+- Behind the line bridge the same two states reach the scorer as the bridge's statuses 92
+  (the driver's launcher exited 126 or 127) and 93 (the driver was killed; the bridge names the
+  signal on its own last stderr line). They are read only from a bridged launch.
+- **Red needs a complete suite**: every case finished on its own and at least one is wrong. A
+  wrong case beside a killed case or a missing tool is a hold; beside a case that ran out of time
+  it is a timeout. Hold beats timeout beats red.
+- The staged judge now says green (0, with the nonce), red (1) or incomplete (5), and the parent
+  reads the results itself with the same rules: red or green is said only when both agree.
+- **Every red names its case** without `--diagnose`: `REFEREE_RED=case-NNNN: <kind>` (mismatch,
+  exited N, expected one record, invalid response, output limit; never a value). `run.sh` and
+  `bench.py` results carry it as `referee_case`.
+- **Per-language case ledgers** (`scoring/cases/<language>/<slot>.jsonl`, used in place of the
+  slot-wide ledger when present) and **the ledger pin**: a card whose suite was revised declares
+  `cases_sha256:` in its front matter. The referee holds (`missing case ledger`, `case ledger
+  digest mismatch`, `case ledger not pinned`) unless the ledger it would use is exactly that
+  one, so a revised card is never graded on the old shared suite by fallback.
+- **Identity.** A card's panel row carries `pinned_cases_sha256`, the digest its front matter
+  declares ("" when none), so changing only the declared pin changes the row and the panel
+  digest. A proof receipt (`perfection/prove.py`) is bound to BASE, revision, brief, ledger,
+  pinned digest, scorer digest and reference digest: a receipt made under another value of any
+  of them is neither reused nor counted.
+- The dotnet wall fix (finding F4): an invented passwd and group entry inside the wall; the
+  workload and missing-runtime messages are infrastructure signatures.
+
+Tests: `scoring/test_judge.py` `CompleteSuiteTest` (killed, 127, timeout beside a mismatch in
+both orders, a complete mismatch, a killed build, a missing runtime in a case),
+`scoring/test_case_ledger.py` `LedgerPinTest`, `RecordContractTest` (direct) and `BridgedRecordContractTest`
+(bridged, with the real bridge run over stand-in drivers).
+
+Void: none by this change alone. A red recorded under panel 2 whose only failing cases printed
+no record or more than one would be a hold under panel 3. None is known in the results
+examined; the one recorded result of this shape, deepseek-flash on zig/fixed-form-core r1
+(refusals ending in two newlines), is one reply followed by a blank line, which is a malformed
+reply and red under both panels, and that revision is void already.
+
 ## Panel 2 — 2026-12-04
 
 `sprint-bench-panel-2` replaces `sprint-bench-panel-1`

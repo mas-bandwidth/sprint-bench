@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "lua2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "e2e9e951e0b156c38d1d1a97eaf0e303340680ffd652dcf2fabb41cd7c56a648",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "02f907ddcfcca81070b6e0b575035c25f63a8562ff7e7f44d5e85a80130fcc11",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:35:46Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_lua2_p01-const-enum-flags.go": "775d621c5112395de34ac9e797f85d2e02e12c175586b54611a359460b556a6a",
+    "internal/codegen/lua2/runtime/slot_p01-const-enum-flags.lua": "d16c4a18d2f2955015e501b4200cf454987b60278c625438d6d3c292939699e9",
+    "internal/codegen/lua2/slot_p01-const-enum-flags.go": "961be9235ee51f491a5a1e22ccf1c2f95459d3443cbbee5a7186a1363cd644fa",
+    "internal/codegen/lua2/slot_p01-const-enum-flags_test.go": "5fec4d4c26ed210ee19af6ea23ad8948e4cf7f30effef574b26843b7b20f8848"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/lua2/slot_p01-const-enum-flags_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Lua2_P01ConstEnumFlagsNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.6,
+  "verdict": {
+    "card": "lua2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 16,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Lua2_P01ConstEnumFlagsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lua2_P01ConstEnumFlags\n=== PAUSE TestSlot_Lua2_P01ConstEnumFlags\n=== CONT  TestSlot_Lua2_P01ConstEnumFlags\n--- PASS: TestSlot_Lua2_P01ConstEnumFlags (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.007s\nREFEREE_VERDICT=green\n{\"card\": \"lua2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Lua2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

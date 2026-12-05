@@ -1,0 +1,93 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "c2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "26cc6058f0533bf0a73ac5915b8c268780fdf90e6c98337d93058c5ebd9a42ab",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "89fcf1e9cc56f9d8fc30dd4274a0734d3ea072c31e51f8f58d3e77afe07b5ad5",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:54:46Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "command": "./run.sh --diagnose c2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_c2_p08-packet-structs-unions.go": "b0fb6d1d6636c68ec7e0ef926031eb3becc564a6960fbbc7be5a7f8a7ff497cf",
+    "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h": "9d71f2867b6ce0608a9405f37349e35cb78de79de9409835193c784dd866bbbe",
+    "internal/codegen/c2/slot_p08-packet-structs-unions.go": "27014dff85a5f56f206fee40585d56a1006a70ce9ea58c70f7a0a15dc255d704",
+    "internal/codegen/c2/slot_p08-packet-structs-unions_test.go": "d22bdc98cc290deabf024dc76fdefb14f1b46aa028f799394f1e0db264c70288"
+  },
+  "control": "extra",
+  "edited_file": "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.1,
+  "verdict": {
+    "card": "c2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_C2_P08PacketStructsUnions\n=== PAUSE TestSlot_C2_P08PacketStructsUnions\n=== RUN   TestSlot_C2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_C2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_C2_P08PacketStructsUnions\n=== CONT  TestSlot_C2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_C2_P08PacketStructsUnionsNegativeControl (0.12s)\n--- PASS: TestSlot_C2_P08PacketStructsUnions (0.14s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.143s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"c2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

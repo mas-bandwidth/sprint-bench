@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "java2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "309838735161870bfa818c8ebe0bf1a970d03eeefc820e68c919fef0a6a97c4a",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "34881dc88f2d0d11258146fbda09b50c447abe0bf711b8ed1db40fe08695277e",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:17:45Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_java2_p07-packet-arrays.go": "cdefda9236824b661d11fab726cdae5f7550d2269fd53eee35fb335659346769",
+    "internal/codegen/java2/runtime/slot_p07-packet-arrays.java": "0e2831756a375163222b6f5c50d20e0efcee23b69ae3ff15eb4626be2573caca",
+    "internal/codegen/java2/slot_p07-packet-arrays.go": "db7a1b2d8368ec0907601a4ec98355338c124d3d628333af2b00aa015b07ae4d",
+    "internal/codegen/java2/slot_p07-packet-arrays_test.go": "e5a9d17dd516e1c7b1074dbed4330aec9b864fdf826bf8573f3c7e75b5a0aa6f"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 16.1,
+  "verdict": {
+    "card": "java2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 21,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Java2_P07PacketArrays\n=== PAUSE TestSlot_Java2_P07PacketArrays\n=== RUN   TestSlot_Java2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Java2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Java2_P07PacketArrays\n=== CONT  TestSlot_Java2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Java2_P07PacketArraysNegativeControl (0.58s)\n--- PASS: TestSlot_Java2_P07PacketArrays (1.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t1.040s\nREFEREE_VERDICT=green\n{\"card\": \"java2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

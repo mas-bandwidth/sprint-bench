@@ -1,0 +1,85 @@
+{
+  "receipt": "base-red",
+  "card": "lua2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "f186a6fa434459f105bab61d96de2b70ca870b83d5f4665a7b2ad0f5307311ed",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "empty",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:37:30Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 18.1,
+  "verdict": {
+    "card": "lua2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P05Int128Fixed, TestSlot_Lua2_P05Int128FixedNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?"
+      }
+    ],
+    "named_cases": 31,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": ": TestSlot_Lua2_P05Int128FixedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0001: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0002: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0003: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0004: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0005: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0006: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0007: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0008: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0009: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0010: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0011: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0012: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0013: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0014: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0015: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0016: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0017: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0018: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0019: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0020: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0021: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0022: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0023: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0024: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0025: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0026: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0027: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0028: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0029: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\ncase-0030: exit=1 case exited nonzero | stderr: ...lua: driver.lua:8: assertion failed! stack traceback: \t[C]: in function 'assert' \tdriver.lua:8: in main chunk \t[C]: in ?\n{\"card\": \"lua2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P05Int128Fixed, TestSlot_Lua2_P05Int128FixedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

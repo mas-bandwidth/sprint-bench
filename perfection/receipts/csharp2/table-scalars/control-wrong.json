@@ -1,0 +1,109 @@
+{
+  "receipt": "control-wrong",
+  "card": "csharp2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 2,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "959621a724188ffe1d8f356dfb1b115c7df7eeccbe67f128727419cf9e3680d2",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "e818c5e2a9713885f338959f7990ae918a681fcd7ad6eda7ab326fd0f75d507b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T04:00:04Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "command": "./run.sh --diagnose csharp2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_csharp2_t01-table-scalars.go": "28bae4ae1c1eb74a1c6c4fb855c7c92cf61bfab0297211c37ceea28049bf666f",
+    "internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs": "b74c72cae20538bbcbbdb1c81eeecefa1c707ee840e60791dab5fdd81739ce57",
+    "internal/codegen/csharp2/slot_t01-table-scalars.go": "46f401bb570ef2300167641dcef35734b25f391319142642c94c7733beac2758",
+    "internal/codegen/csharp2/slot_t01-table-scalars_test.go": "a14f097039b2a1831b51fab1235bb3e86f87053df5853e7d87b11dd4a38dd3cb"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs",
+    "op": "flip-equality",
+    "line": 38,
+    "diff": "line 38: if (tokens == null || tokens.Length < 2) -> if (tokens != null || tokens.Length < 2)",
+    "edit": {
+      "op": "flip-equality",
+      "line": 38,
+      "before": "if (tokens == null || tokens.Length < 2)",
+      "after": "if (tokens != null || tokens.Length < 2)",
+      "start": 27,
+      "old": "==",
+      "new": "!="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs",
+      "op": "flip-comparison",
+      "diff": "line 38: if (tokens == null || tokens.Length < 2) -> if (tokens == null || tokens.Length <= 2)",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 11.9
+    },
+    {
+      "file": "internal/codegen/csharp2/runtime/slot_t01-table-scalars.cs",
+      "op": "flip-equality",
+      "diff": "line 38: if (tokens == null || tokens.Length < 2) -> if (tokens != null || tokens.Length < 2)",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_T01TableScalars, TestSlot_Csharp2_T01TableScalarsNegativeControl",
+      "seconds": 12.1
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 12.1,
+  "verdict": {
+    "card": "csharp2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 2,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_T01TableScalars, TestSlot_Csharp2_T01TableScalarsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Csharp2_T01TableScalars\n=== PAUSE TestSlot_Csharp2_T01TableScalars\n=== RUN   TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Csharp2_T01TableScalars\n=== CONT  TestSlot_Csharp2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:182: /tmp/TestSlot_Csharp2_T01TableScalarsNegativeControl1213349731/001/bin/Debug/net10.0/app [] failed: exit status 1\n        output:\n        FAIL negative-control-original got [refuse wire_damaged] want [ok alpha=1000 beta=-100000 gamma=10000000000 delta=60000]\n        FAIL negative-control-mutation original [refuse wire_damaged] modified [refuse wire_damaged]\n        2 check(s) failed\n--- FAIL: TestSlot_Csharp2_T01TableScalarsNegativeControl (2.40s)\n=== NAME  TestSlot_Csharp2_T01TableScalars\n    slot_t01-table-scalars_test.go:143: /tmp/TestSlot_Csharp2_T01TableScalars513285395/001/bin/Debug/net10.0/app [] failed: exit status 1\n        output:\n        FAIL default-encode got [refuse wire_damaged] want [ok 80 01000000000000000000]\n        FAIL default-decode got [refuse wire_damaged] want [ok alpha=-7 beta=12345 gamma=0 delta=400]\n        FAIL full-encode got [refuse wire_damaged] want [ok 528 010103e80302046079feff030500e40b5402000000040760ea002b20ed85bb25c68aa72046959b6127766aa96b1fbd769122c1a013ec756607520400000000000000]\n        FAIL full-decode got [refuse wire_damaged] want [ok alpha=1000 beta=-100000 gamma=10000000000 delta=60000]\n        PASS truncated\n        PASS wrong-form\n        PASS missing-count\n        PASS trailing-count\n        PASS duplicate-id\n        PASS alpha-over-range\n        PASS unknown-kind\n        PASS wrong-family\n        FAIL widened-alpha got [refuse wire_damaged] want [ok alpha=5 beta=12345 gamma=0 delta=400]\n        PASS encode-alpha-over-range\n        PASS encode-missing-token\n        PASS encode-misspelled-token\n        FAIL negative-control-original got [refuse wire_damaged] want [ok alpha=1000 beta=-100000 gamma=10000000000 delta=60000]\n        FAIL negative-control-mutation original [refuse wire_damaged] modified [refuse wire_damaged]\n        7 check(s) failed\n--- FAIL: TestSlot_Csharp2_T01TableScalars (2.42s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.419s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0002: exit=0 ok\n{\"card\": \"csharp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_T01TableScalars, TestSlot_Csharp2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

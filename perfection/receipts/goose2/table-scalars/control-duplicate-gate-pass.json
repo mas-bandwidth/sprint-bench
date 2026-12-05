@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "goose2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a7fb9ec009e1fa52bf4363b11da97c5c4945b944bc663c6b63e3f7efce54a253",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9dec1f6c8db860e12b60b3302590d602f82cf56c9371e31223734d214a46de4b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:20:28Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_goose2_t01-table-scalars.go": "6f510adc2dbe8577ade3977286bd65298dde9d8005e76924e1881676f9c76f1a",
+    "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose": "b9a1ffbc32f4655ea37c12334a416690f45817a2e2434d0f947119c035ae96bd",
+    "internal/codegen/goose2/slot_t01-table-scalars.go": "5c9c88864d3df559628b4c42c54b4adc8b016c641c1d7fc8d83056ca3cd1f12a",
+    "internal/codegen/goose2/slot_t01-table-scalars_test.go": "009ef98663f10140850426c369977ad3290af37ccdab6e7aedc56e3e6d0e6b43"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/goose2/slot_t01-table-scalars_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Goose2_T01TableScalars has 2 terminal results",
+  "bar_asks": "hold (terminal results)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 7.7,
+  "verdict": {
+    "card": "goose2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 3,
+    "verdict": "hold",
+    "cause": "TestSlot_Goose2_T01TableScalars has 2 terminal results",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_T01TableScalars\n--- PASS: TestSlot_Goose2_T01TableScalars (0.00s)\n=== PAUSE TestSlot_Goose2_T01TableScalars\n=== RUN   TestSlot_Goose2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Goose2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Goose2_T01TableScalars\n=== CONT  TestSlot_Goose2_T01TableScalarsNegativeControl\n=== RUN   TestSlot_Goose2_T01TableScalars/native\n=== PAUSE TestSlot_Goose2_T01TableScalars/native\n=== RUN   TestSlot_Goose2_T01TableScalars/appended\n=== PAUSE TestSlot_Goose2_T01TableScalars/appended\n=== CONT  TestSlot_Goose2_T01TableScalars/native\n=== CONT  TestSlot_Goose2_T01TableScalars/appended\n--- PASS: TestSlot_Goose2_T01TableScalarsNegativeControl (0.03s)\n--- PASS: TestSlot_Goose2_T01TableScalars (0.00s)\n    --- PASS: TestSlot_Goose2_T01TableScalars/native (0.03s)\n    --- PASS: TestSlot_Goose2_T01TableScalars/appended (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.043s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"TestSlot_Goose2_T01TableScalars has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

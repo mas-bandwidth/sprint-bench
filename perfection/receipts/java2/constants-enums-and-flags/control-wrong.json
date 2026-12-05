@@ -1,0 +1,92 @@
+{
+  "receipt": "control-wrong",
+  "card": "java2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "a3b4fc47894ce4471ce58f6d7c2566a3bf610a7f33cfabb9aa789ec2e09f8d4e",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b2ae90dd858f63207e3a0af1d2dc3023056310f0575f366baf659c18b11ef7e5",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:15:10Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_java2_p01-const-enum-flags.go": "30881be6c6c3a1448b01fa986e117dc4f057a07e0c17d2a6ed2f260d3821f332",
+    "internal/codegen/java2/runtime/slot_p01-const-enum-flags.java": "f7130c599617eb36e95372619f6950d955bc96ce23a69a56fa7eb87821899f2a",
+    "internal/codegen/java2/slot_p01-const-enum-flags.go": "4c113a32121d04921b145f1e3272d526b209e25f3045426b27e4f5f2f9d497d2",
+    "internal/codegen/java2/slot_p01-const-enum-flags_test.go": "c63bf2b9fdba3c6ced67b86398394ec0ee9bf630c03aa7ba2ab84aa5b7ced5ff"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/java2/runtime/slot_p01-const-enum-flags.java",
+    "op": "flip-comparison",
+    "line": 48,
+    "diff": "line 48: if (state < 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) { -> if (state <= 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 48,
+      "before": "if (state < 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) {",
+      "after": "if (state <= 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) {",
+      "start": 18,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0004",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/java2/runtime/slot_p01-const-enum-flags.java",
+      "op": "flip-comparison",
+      "diff": "line 48: if (state < 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) { -> if (state <= 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0004",
+      "cause": "gate test failure: --- FAIL: TestSlot_Java2_P01ConstEnumFlags",
+      "seconds": 13.7
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 13.7,
+  "verdict": {
+    "card": "java2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Java2_P01ConstEnumFlags",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "\"ok 13 0 22\" \"refuse invalid_value\" \"ok 13 0 23\" \"refuse invalid_value\" \"ok 13 0 24\" \"refuse invalid_value\" \"ok 13 0 25\" \"refuse invalid_value\" \"ok 13 0 26\" \"refuse invalid_value\" \"ok 13 0 27\" \"refuse invalid_value\" \"ok 13 0 28\" \"refuse invalid_value\" \"ok 13 0 29\" \"refuse invalid_value\" \"ok 13 0 30\" \"refuse invalid_value\" \"ok 13 0 31\" \"ok 13 2500\" \"ok 13 1 0\" \"ok 13 2501\" \"ok 13 1 1\" \"ok 13 2502\" \"ok 13 1 2\" \"ok 13 2503\" \"ok 13 1 3\" \"ok 13 2504\" \"ok 13 1 4\" \"ok 13 2505\" \"ok 13 1 5\" \"ok 13 2506\" \"ok 13 1 6\" \"ok 13 2507\" \"ok 13 1 7\" \"ok 13 2508\" \"ok 13 1 8\" \"ok 13 2509\" \"ok 13 1 9\" \"ok 13 250a\" \"ok 13 1 10\" \"ok 13 250b\" \"ok 13 1 11\" \"ok 13 250c\" \"ok 13 1 12\" \"ok 13 250d\" \"ok 13 1 13\" \"ok 13 250e\" \"ok 13 1 14\" \"ok 13 250f\" \"ok 13 1 15\" \"ok 13 2510\" \"ok 13 1 16\" \"ok 13 2511\" \"ok 13 1 17\" \"ok 13 2512\" \"ok 13 1 18\" \"ok 13 2513\" \"ok 13 1 19\" \"ok 13 2514\" \"ok 13 1 20\" \"ok 13 2515\" \"ok 13 1 21\" \"ok 13 2516\" \"ok 13 1 22\" \"ok 13 2517\" \"ok 13 1 23\" \"ok 13 2518\" \"ok 13 1 24\" \"ok 13 2519\" \"ok 13 1 25\" \"ok 13 251a\" \"ok 13 1 26\" \"ok 13 251b\" \"ok 13 1 27\" \"ok 13 251c\" \"ok 13 1 28\" \"ok 13 251d\" \"ok 13 1 29\" \"ok 13 251e\" \"ok 13 1 30\" \"ok 13 251f\" \"ok 13 1 31\" \"ok 13 4500\" \"ok 13 2 0\" \"ok 13 4501\" \"ok 13 2 1\" \"ok 13 4502\" \"ok 13 2 2\" \"ok 13 4503\" \"ok 13 2 3\" \"ok 13 4504\" \"ok 13 2 4\" \"ok 13 4505\" \"ok 13 2 5\" \"ok 13 4506\" \"ok 13 2 6\" \"ok 13 4507\" \"ok 13 2 7\" \"ok 13 4508\" \"ok 13 2 8\" \"ok 13 4509\" \"ok 13 2 9\" \"ok 13 450a\" \"ok 13 2 10\" \"ok 13 450b\" \"ok 13 2 11\" \"ok 13 450c\" \"ok 13 2 12\" \"ok 13 450d\" \"ok 13 2 13\" \"ok 13 450e\" \"ok 13 2 14\" \"ok 13 450f\" \"ok 13 2 15\" \"ok 13 4510\" \"ok 13 2 16\" \"ok 13 4511\" \"ok 13 2 17\" \"ok 13 4512\" \"ok 13 2 18\" \"ok 13 4513\" \"ok 13 2 19\" \"ok 13 4514\" \"ok 13 2 20\" \"ok 13 4515\" \"ok 13 2 21\" \"ok 13 4516\" \"ok 13 2 22\" \"ok 13 4517\" \"ok 13 2 23\" \"ok 13 4518\" \"ok 13 2 24\" \"ok 13 4519\" \"ok 13 2 25\" \"ok 13 451a\" \"ok 13 2 26\" \"ok 13 451b\" \"ok 13 2 27\" \"ok 13 451c\" \"ok 13 2 28\" \"ok 13 451d\" \"ok 13 2 29\" \"ok 13 451e\" \"ok 13 2 30\" \"ok 13 451f\" \"ok 13 2 31\" \"ok 13 6500\" \"ok 13 3 0\" \"ok 13 6501\" \"ok 13 3 1\" \"ok 13 6502\" \"ok 13 3 2\" \"ok 13 6503\" \"ok 13 3 3\" \"ok 13 6504\" \"ok 13 3 4\" \"ok 13 6505\" \"ok 13 3 5\" \"ok 13 6506\" \"ok 13 3 6\" \"ok 13 6507\" \"ok 13 3 7\" \"ok 13 6508\" \"ok 13 3 8\" \"ok 13 6509\" \"ok 13 3 9\" \"ok 13 650a\" \"ok 13 3 10\" \"ok 13 650b\" \"ok 13 3 11\" \"ok 13 650c\" \"ok 13 3 12\" \"ok 13 650d\" \"ok 13 3 13\" \"ok 13 650e\" \"ok 13 3 14\" \"ok 13 650f\" \"ok 13 3 15\" \"ok 13 6510\" \"ok 13 3 16\" \"ok 13 6511\" \"ok 13 3 17\" \"ok 13 6512\" \"ok 13 3 18\" \"ok 13 6513\" \"ok 13 3 19\" \"ok 13 6514\" \"ok 13 3 20\" \"ok 13 6515\" \"ok 13 3 21\" \"ok 13 6516\" \"ok 13 3 22\" \"ok 13 6517\" \"ok 13 3 23\" \"ok 13 6518\" \"ok 13 3 24\" \"ok 13 6519\" \"ok 13 3 25\" \"ok 13 651a\" \"ok 13 3 26\" \"ok 13 651b\" \"ok 13 3 27\" \"ok 13 651c\" \"ok 13 3 28\" \"ok 13 651d\" \"ok 13 3 29\" \"ok 13 651e\" \"ok 13 3 30\" \"ok 13 651f\" \"ok 13 3 31\" \"ok 13 8500\" \"ok 13 4 0\" \"ok 13 8501\" \"ok 13 4 1\" \"ok 13 8502\" \"ok 13 4 2\" \"ok 13 8503\" \"ok 13 4 3\" \"ok 13 8504\" \"ok 13 4 4\" \"ok 13 8505\" \"ok 13 4 5\" \"ok 13 8506\" \"ok 13 4 6\" \"ok 13 8507\" \"ok 13 4 7\" \"ok 13 8508\" \"ok 13 4 8\" \"ok 13 8509\" \"ok 13 4 9\" \"ok 13 850a\" \"ok 13 4 10\" \"ok 13 850b\" \"ok 13 4 11\" \"ok 13 850c\" \"ok 13 4 12\" \"ok 13 850d\" \"ok 13 4 13\" \"ok 13 850e\" \"ok 13 4 14\" \"ok 13 850f\" \"ok 13 4 15\" \"ok 13 8510\" \"ok 13 4 16\" \"ok 13 8511\" \"ok 13 4 17\" \"ok 13 8512\" \"ok 13 4 18\" \"ok 13 8513\" \"ok 13 4 19\" \"ok 13 8514\" \"ok 13 4 20\" \"ok 13 8515\" \"ok 13 4 21\" \"ok 13 8516\" \"ok 13 4 22\" \"ok 13 8517\" \"ok 13 4 23\" \"ok 13 8518\" \"ok 13 4 24\" \"ok 13 8519\" \"ok 13 4 25\" \"ok 13 851a\" \"ok 13 4 26\" \"ok 13 851b\" \"ok 13 4 27\" \"ok 13 851c\" \"ok 13 4 28\" \"ok 13 851d\" \"ok 13 4 29\" \"ok 13 851e\" \"ok 13 4 30\" \"ok 13 851f\" \"ok 13 4 31\" \"refuse wire\" \"refuse wire\" \"refuse wire\" \"refuse wire\" \"refuse wire\" \"refuse wire\" \"refuse invalid_value\" \"refuse invalid_value\" \"refuse invalid_value\" \"refuse invalid_value\"])\n--- FAIL: TestSlot_Java2_P01ConstEnumFlags (0.56s)\n--- PASS: TestSlot_Java2_P01ConstEnumFlagsNegativeControl (0.57s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.572s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"java2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_P01ConstEnumFlags\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "lobster2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9c5fe3a4cec69a3c457494264acc8228543ae0c4e6b6b1475db849c375f2bd47",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:30:15Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_lobster2_p02-int-bits.go": "0003944aa5fa7d3e05a26eb10499dd7edda373979615519475bb360838d02848",
+    "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster": "7dcae7eba06b0de66efd7e5cf97f3a8680554a9b6ba8bdce9d543ec6f2709652",
+    "internal/codegen/lobster2/slot_p02-int-bits.go": "4f584911443a3c36d96fce17105bff198e4dc7e327b32d086d75785023ea36cc",
+    "internal/codegen/lobster2/slot_p02-int-bits_test.go": "c4a9cca90c8a41e275b6104ce5224dcecb060d0413de21072236a1a48cf998d8"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 9.0,
+  "verdict": {
+    "card": "lobster2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 6,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P02IntBits\n--- PASS: TestSlot_Lobster2_P02IntBits (0.01s)\n=== RUN   TestSlot_Lobster2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Lobster2_P02IntBitsNegativeControl (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.018s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

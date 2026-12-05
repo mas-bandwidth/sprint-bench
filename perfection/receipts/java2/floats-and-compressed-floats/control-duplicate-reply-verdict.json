@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "java2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "0930ce920adb5694b32da84adba390d08c32ea1c7a278bc5bcd84bb864a31bde",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "d1696b34054347e0c2ce16d5d270eb8ab55294b8c3e6993be41390b960003a1e",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:19:34Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_java2_p04-floats-compressed.go": "32b154abb559f8fe65215a85a131c34d8a5ac2ea8b578ffa2716932ed1b083fb",
+    "internal/codegen/java2/runtime/slot_p04-floats-compressed.java": "871ff9413aaec5bc34b02145534f8d1e65b11828af49e01a45f8893af771c9e7",
+    "internal/codegen/java2/slot_p04-floats-compressed.go": "6a2c530d49c3d7137a73d8b2fbc2d290d3e45656c8ee358e289a8cfd504a84c9",
+    "internal/codegen/java2/slot_p04-floats-compressed_test.go": "98852a59ccd8b92eb7e0e6485c4b97c486be03f0a050390d8968227456ad7688"
+  },
+  "control": "verdict",
+  "transform": "verdict",
+  "edited_file": "internal/codegen/java2/runtime/slot_p04-floats-compressed.java",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 13.1,
+  "verdict": {
+    "card": "java2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 20,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 14,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Java2_P04FloatsCompressed\n=== PAUSE TestSlot_Java2_P04FloatsCompressed\n=== RUN   TestSlot_Java2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Java2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Java2_P04FloatsCompressed\n=== CONT  TestSlot_Java2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Java2_P04FloatsCompressedNegativeControl (0.51s)\n--- PASS: TestSlot_Java2_P04FloatsCompressed (0.68s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.682s\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\n{\"card\": \"java2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

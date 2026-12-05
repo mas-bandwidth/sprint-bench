@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "lua2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "f186a6fa434459f105bab61d96de2b70ca870b83d5f4665a7b2ad0f5307311ed",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "02d614f0f08bf8de1056ee1e3ea27ca46fc645953df2a103463420e37a4dc98b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:39:43Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_lua2_p05-int128-fixed.go": "1df8cb0bd9a95c0a8e72f257f356986e4462e835067c9bae8dd156f4055e3fc7",
+    "internal/codegen/lua2/runtime/slot_p05-int128-fixed.lua": "96bb74b0a10640e76af1e19b0df6a6fd9d52207f44bae883eb79d625a8df95b3",
+    "internal/codegen/lua2/slot_p05-int128-fixed.go": "4f5bf7bad05a04631db8e44fb4fcffaeac8ffd60c1fcc8e2bfa838c5e5bac835",
+    "internal/codegen/lua2/slot_p05-int128-fixed_test.go": "17ba89cfd4e2f9c26bb85c315852d241c7ceadf88531411d15b472162b04fd5d"
+  },
+  "control": "verdict",
+  "transform": "verdict",
+  "edited_file": "internal/codegen/lua2/runtime/slot_p05-int128-fixed.lua",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 19.6,
+  "verdict": {
+    "card": "lua2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 31,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Lua2_P05Int128Fixed\n=== PAUSE TestSlot_Lua2_P05Int128Fixed\n=== RUN   TestSlot_Lua2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Lua2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Lua2_P05Int128Fixed\n=== CONT  TestSlot_Lua2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Lua2_P05Int128FixedNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P05Int128Fixed (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.015s\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\n{\"card\": \"lua2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,140 @@
+{
+  "receipt": "control-wrong",
+  "card": "lobster2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "d1074093b3b3dbafdf1706634f8188c800a906d4b29162f821c1dd414c55cfc3",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "ea442349e6a9f2968e93f6a58f9ec2051c422fccb4f063fac8481b5e21017b25",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:30:18Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_lobster2_p01-const-enum-flags.go": "6329b430cced74ac2e4519d76b20b6a52b4e40c1d6c6d684d663ad234e43f18d",
+    "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster": "d0d76c4597695fb7a74b37d34b3b8db8fe6e56ee45b338db4fefdef0087245b9",
+    "internal/codegen/lobster2/slot_p01-const-enum-flags.go": "146c8c1be70005f7929a5638b368e69c01d65477373592dbb23e13a247d8869f",
+    "internal/codegen/lobster2/slot_p01-const-enum-flags_test.go": "4508420919c5c063fa76c331c423e4107f25b9e633f59923ec503e5ec977ea12"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster",
+    "op": "flip-equality",
+    "line": 84,
+    "diff": "line 84: if remaining == 0: -> if remaining != 0:",
+    "edit": {
+      "op": "flip-equality",
+      "line": 84,
+      "before": "if remaining == 0:",
+      "after": "if remaining != 0:",
+      "start": 21,
+      "old": "==",
+      "new": "!="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0011",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"state\": \"2\", \"mask\": \"25\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"state\":\"2\",\"mask\":\"25\"}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster",
+      "op": "flip-comparison",
+      "diff": "line 19: if newb >= 64: -> if newb > 64:",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 12.9
+    },
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster",
+      "op": "flip-equality",
+      "diff": "line 36: if scratch_bits != 0: -> if scratch_bits == 0:",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P01ConstEnumFlags",
+      "seconds": 12.5
+    },
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster",
+      "op": "off-by-one-constant",
+      "diff": "line 10: scratch = 0 -> scratch = 1",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 12.9
+    },
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster",
+      "op": "flip-comparison",
+      "diff": "line 29: if n <= 32: -> if n < 32:",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 12.8
+    },
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_p01-const-enum-flags.lobster",
+      "op": "flip-equality",
+      "diff": "line 84: if remaining == 0: -> if remaining != 0:",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0011",
+      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P01ConstEnumFlags",
+      "seconds": 13.2
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 13.2,
+  "verdict": {
+    "card": "lobster2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P01ConstEnumFlags",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"state\": \"2\", \"mask\": \"25\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"state\":\"2\",\"mask\":\"25\"}}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P01ConstEnumFlags\n=== PAUSE TestSlot_Lobster2_P01ConstEnumFlags\n=== RUN   TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Lobster2_P01ConstEnumFlags\n=== CONT  TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Lobster2_P01ConstEnumFlagsNegativeControl (0.01s)\n=== NAME  TestSlot_Lobster2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:22: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        encode-min: status=0 bits=13 hex=0500\n        decode-min: status=0 state=0 mask=0\n        decode-0500: status=0 state=0 mask=0\n        encode-max: status=0 bits=13 hex=851f\n        decode-max: status=0 state=4 mask=31\n        roundtrip: status=0 bits=13 state=2 mask=17\n        refuse-const: status=1 hex=0400\n        refuse-reserved: status=1 hex=0d00\n        refuse-enum: status=1 hex=a500\n        refuse-short: status=1 hex=05\n        refuse-long: status=1 hex=050000\n        refuse-padding: status=0 hex=0520\n        VM error (main.lobster:63): assertion failed: s_padding == 1[main.lobster:63]\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_P01ConstEnumFlags (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.019s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits\": 13, \"state\": \"2\", \"mask\": \"25\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":13,\"state\":\"2\",\"mask\":\"25\"}}\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"lobster2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P01ConstEnumFlags\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

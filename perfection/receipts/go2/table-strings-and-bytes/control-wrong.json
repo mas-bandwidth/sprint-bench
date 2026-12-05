@@ -1,0 +1,98 @@
+{
+  "receipt": "control-wrong",
+  "card": "go2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "328a8baf28458de61f31cf607110e3519c857a8f8c35ebbbd5ad4b9853066347",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b829a349cd9de540439e9d7e355a0c6d107a0e2adf304fc5127a52b0e3fd7082",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:11:48Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_go2_t04-table-strings-bytes.go": "650a9eed5c8b5cf238fe7c6fbb92e35ebfb9b0364cb704bdacdc9e5e61816663",
+    "internal/codegen/go2/runtime/slot_t04-table-strings-bytes.go": "cd62c6a947c9d189eb5f7eb8cf6973b50a11cef366b77327f705657521e8ba77",
+    "internal/codegen/go2/runtime/slot_t04-table-strings-bytes.go.tmpl": "0552906b7ab699648b3e1bd43dcda467d17d94b0f603f044050357b2e17017df",
+    "internal/codegen/go2/slot_t04-table-strings-bytes.go": "71b6f53d7ab6d417dacf856e503cffb175c13689d9a8ada5b275775c4927ee9e",
+    "internal/codegen/go2/slot_t04-table-strings-bytes_test.go": "ea88de50cc85f015582503a46808c2ad401ea2fc8e360e36d7909497d9b12433"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/go2/runtime/slot_t04-table-strings-bytes.go",
+    "op": "flip-comparison",
+    "line": 19,
+    "diff": "line 19: for i := 0; i < len(name); i++ { -> for i := 0; i <= len(name); i++ {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 19,
+      "before": "for i := 0; i < len(name); i++ {",
+      "after": "for i := 0; i <= len(name); i++ {",
+      "start": 15,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/go2/runtime/slot_t04-table-strings-bytes.go",
+      "op": "flip-comparison",
+      "diff": "line 19: for i := 0; i < len(name); i++ { -> for i := 0; i <= len(name); i++ {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_T04TableStringsBytes",
+      "seconds": 19.2
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 19.2,
+  "verdict": {
+    "card": "go2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Go2_T04TableStringsBytes",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Go2_T04TableStringsBytes\n=== PAUSE TestSlot_Go2_T04TableStringsBytes\n=== RUN   TestSlot_Go2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Go2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Go2_T04TableStringsBytes\n=== CONT  TestSlot_Go2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Go2_T04TableStringsBytesNegativeControl (0.31s)\n=== NAME  TestSlot_Go2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:287: trial go test failed: exit status 1\n        --- FAIL: TestTrialRun (0.00s)\n            trial_test.go:34: full encode = \"refuse wire_damaged\"\n        FAIL\n        FAIL\ttrial\t0.002s\n        FAIL\n--- FAIL: TestSlot_Go2_T04TableStringsBytes (0.61s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.615s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\n{\"card\": \"go2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_T04TableStringsBytes\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

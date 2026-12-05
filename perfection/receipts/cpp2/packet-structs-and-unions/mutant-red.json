@@ -1,0 +1,123 @@
+{
+  "receipt": "mutant-red",
+  "card": "cpp2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "df15bd61018d2b945cd5793d81eeb51b7e7b1da733fa97fde61d640a95930a00",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "722106cce42f4400c1a9f51ed3877684947e0df3498a531fe73f4a11968ed2c7",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:03:15Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose cpp2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_cpp2_p08-packet-structs-unions.go": "d2cfc9cd53dd8638188ab213e137b666264bb1bbd404c75ca11a8c73b7ad9b39",
+    "internal/codegen/cpp2/runtime/slot_p08-packet-structs-unions.hpp": "c57120d2fcd7edf43280f390097070a4367edfa0e327cd243a2a354b41df6514",
+    "internal/codegen/cpp2/slot_p08-packet-structs-unions.go": "02f8ea0ab4ea24f2177bb1e3a49354e42bdc1f57fd53d45ba4a056669aa277bd",
+    "internal/codegen/cpp2/slot_p08-packet-structs-unions_test.go": "f82b3a4a17f8cf30818404e53b905f79a6385cec96e596cbc2798ddfa856d157"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/cpp2/runtime/slot_p08-packet-structs-unions.hpp",
+    "op": "flip-equality",
+    "line": 66,
+    "diff": "line 66: if (scratch_bits != 0) { -> if (scratch_bits == 0) {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 66,
+      "before": "if (scratch_bits != 0) {",
+      "after": "if (scratch_bits == 0) {",
+      "start": 25,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"00000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":55,\"bytes\":\"00000000000000\"}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p08-packet-structs-unions.hpp",
+      "op": "flip-comparison",
+      "diff": "line 23: for (int i = 0; i < 8; i++) p[i] = (uint8_t)(v >> (8 * i)); -> for (int i = 0; i <= 8; i++) p[i] = (uint8_t)(v >> (8 * i));",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 15.6
+    },
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p08-packet-structs-unions.hpp",
+      "op": "flip-equality",
+      "diff": "line 66: if (scratch_bits != 0) { -> if (scratch_bits == 0) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P08PacketStructsUnions",
+      "seconds": 16.1
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 16.1,
+  "verdict": {
+    "card": "cpp2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P08PacketStructsUnions",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"00000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":55,\"bytes\":\"00000000000000\"}}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"2bf711\", \"bits\": 21}} got {\"ok\": true, \"value\": {\"bits\": 21, \"bytes\": \"000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":21,\"bytes\":\"000000\"}}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9b3f03\", \"bits\": 18}} got {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":18,\"bytes\":\"000000\"}}"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"e9b8e5\", \"bits\": 24}} got {\"ok\": true, \"value\": {\"bits\": 24, \"bytes\": \"000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":24,\"bytes\":\"000000\"}}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"0000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"0000\"}}"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P08PacketStructsUnions\n=== PAUSE TestSlot_Cpp2_P08PacketStructsUnions\n=== RUN   TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Cpp2_P08PacketStructsUnions\n=== CONT  TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl\n=== NAME  TestSlot_Cpp2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:165: test binary failed: exit status 1\n        reply mismatch for ArmsDisagree: got 'ok 16 0000' len=10 want 'ok 16 55c7' len=10\n        reply mismatch for ArmsDisagree: got 'ok 24 000000' len=12 want 'ok 24 b534c7' len=12\n        reply mismatch for HoldsUneven: got 'ok 18 000000' len=12 want 'ok 18 15ee02' len=12\n        reply mismatch for HoldsUneven: got 'ok 21 000000' len=12 want 'ok 21 b57217' len=12\n        reply mismatch for HoldsUneven: got 'ok 55 00000000000000' len=20 want 'ok 55 550a8d4c5fce5d' len=20\n        5 failure(s)\n--- FAIL: TestSlot_Cpp2_P08PacketStructsUnions (0.75s)\n--- PASS: TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl (0.75s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.754s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": true, \"value\": {\"bits\": 55, \"bytes\": \"00000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":55,\"bytes\":\"00000000000000\"}}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"2bf711\", \"bits\": 21}} got {\"ok\": true, \"value\": {\"bits\": 21, \"bytes\": \"000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":21,\"bytes\":\"000000\"}}\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9b3f03\", \"bits\": 18}} got {\"ok\": true, \"value\": {\"bits\": 18, \"bytes\": \"000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":18,\"bytes\":\"000000\"}}\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"e9b8e5\", \"bits\": 24}} got {\"ok\": true, \"value\": {\"bits\": 24, \"bytes\": \"000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":24,\"bytes\":\"000000\"}}\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"0000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"0000\"}}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"cpp2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P08PacketStructsUnions\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

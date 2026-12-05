@@ -1,0 +1,95 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "go2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "718bdcdd231e8e8d49eb96886fb3e5da33b2535023757ca09c0cf7c4ded0b67b",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:05:49Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_go2_p01-const-enum-flags.go": "93842fa8d72e44d23019eec69210f4c56d842ed21b9bfd92eca0b4637df40224",
+    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go": "509b128d524d6b0705d1602ebee171b75e509df2a86b44dc51e6fe85a5030824",
+    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go.tmpl": "d62c92582c842ac993d0f4ba5b20465c064e5aa38cf7309cab7831619f58c1a3",
+    "internal/codegen/go2/slot_p01-const-enum-flags.go": "1ee220dd42769ddad6f782a92be10d48b1cb1a3d9ac91b2f0d1109f12cc41c0e",
+    "internal/codegen/go2/slot_p01-const-enum-flags_test.go": "69d25475468e1c8fda22638d5e90d62ca1e3802a6259f2a32f886699906d57e4"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 16.2,
+  "verdict": {
+    "card": "go2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== RUN   TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.40s)\n--- PASS: TestSlot_Go2_P01ConstEnumFlagsNegativeControl (0.41s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.412s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

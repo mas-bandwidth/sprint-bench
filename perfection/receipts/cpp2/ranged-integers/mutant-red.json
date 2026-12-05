@@ -1,0 +1,138 @@
+{
+  "receipt": "mutant-red",
+  "card": "cpp2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "814442019fe328b6e07b4e084a7fd085bef54ce93c933c6b33f2abb95506d7d0",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "fea63929a2fefcd4bfe2abee4a9cf9d6a1585999fa45498469965b22476048ea",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:01:38Z",
+  "checkout": "9ffbd4a01d1665117b5a57d3dbaa1df2b344c273",
+  "command": "./run.sh --diagnose cpp2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_cpp2_p03-ranged-int.go": "52bcdbc830c6905ac126da6b611822afe513af6b593844313399553a4e34162b",
+    "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp": "69d469da8e7350d247f473da4099b6108dd18d292a30a879b0c46676a1f48bd2",
+    "internal/codegen/cpp2/slot_p03-ranged-int.go": "76068b7916023b638a6d7ddd38210aa5c2cc32fd1f5f4f7de7d46b5b659d755c",
+    "internal/codegen/cpp2/slot_p03-ranged-int_test.go": "91c26ab4b579327328afafb93dc00b8434387d19e86d165e34ad7e70b7723261"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp",
+    "op": "flip-equality",
+    "line": 17,
+    "diff": "line 17: while (span != 0) { -> while (span == 0) {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 17,
+      "before": "while (span != 0) {",
+      "after": "while (span == 0) {",
+      "start": 16,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp",
+      "op": "flip-comparison",
+      "diff": "line 39: for (int i = 0; i < n; ++i) { -> for (int i = 0; i <= n; ++i) {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 11.5
+    },
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp",
+      "op": "flip-equality",
+      "diff": "line 17: while (span != 0) { -> while (span == 0) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P03RangedInt",
+      "seconds": 73.6
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 73.6,
+  "verdict": {
+    "card": "cpp2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 14,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P03RangedInt",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"0\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"-1\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}"
+      },
+      {
+        "case": "case-0005",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}"
+      },
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}"
+      }
+    ],
+    "named_cases": 8,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P03RangedInt\n=== PAUSE TestSlot_Cpp2_P03RangedInt\n=== RUN   TestSlot_Cpp2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Cpp2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Cpp2_P03RangedInt\n=== CONT  TestSlot_Cpp2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Cpp2_P03RangedIntNegativeControl (0.70s)\n=== NAME  TestSlot_Cpp2_P03RangedInt\n    slot_p03-ranged-int_test.go:197: test binary timed out after 60s\n--- FAIL: TestSlot_Cpp2_P03RangedInt (60.77s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t60.778s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"0\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"-1\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"\",\"bits\":0}}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"cpp2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P03RangedInt\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

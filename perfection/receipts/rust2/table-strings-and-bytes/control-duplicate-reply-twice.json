@@ -1,0 +1,79 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "rust2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "d8647fff4eefcd9e63f79b14d3d26fd42e2bc46736a7b5197f214143c42ed780",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9db8793df3a5351c1e84028cea9ec633e614d988690b5445502cb9b2b14a6f7d",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:53:31Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
+    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "d04a17dffba96b6071c2ed949c65ad35f196388dc595ae21a1ddc099b0687859",
+    "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
+    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "bc589349dafc1175297c813888073bf177f516c7f6c5cd2aa3fb6399499d1c82"
+  },
+  "control": "twice",
+  "transform": "twice: the driver's own complete record written twice",
+  "edited_file": "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 4 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 7.9,
+  "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 5,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 4 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.14s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.161s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 4 more printed more than one record\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 4 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

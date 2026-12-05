@@ -1,0 +1,96 @@
+{
+  "receipt": "mutant-red",
+  "card": "csharp2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 2,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "8b9a73103903cf94a64063509312465dc0c089e6068d6dc22530dcc73f4c175e",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "bb8a79d487084ac9941553f0aeb12b254f17f07bd50036d31d8410912a595a82",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:54:17Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose csharp2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_csharp2_p05-int128-fixed.go": "92227fa2be23b5f6854ce5d80ce2fad06221cbdb4f96842d3b8e7930732a8f84",
+    "internal/codegen/csharp2/runtime/slot_p05-int128-fixed.cs": "086092af7d771737b6f971d597602c0388f0d6b7e93c757cea947a3c5dcda21e",
+    "internal/codegen/csharp2/slot_p05-int128-fixed.go": "0e338abb6d55ee82f01470ee1ec9022410a687144a06b84f64c565ca0dbae521",
+    "internal/codegen/csharp2/slot_p05-int128-fixed_test.go": "e91aeb8c5c4906ae3bc1b8b7c30aa76d8cef04736a943ae8b693aac4db67f283"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/csharp2/runtime/slot_p05-int128-fixed.cs",
+    "op": "swap-refusal-token",
+    "line": 57,
+    "diff": "line 57: throw new TrialRefusal(\"past_end\"); -> throw new TrialRefusal(\"trailing_data\");",
+    "edit": {
+      "op": "swap-refusal-token",
+      "line": 57,
+      "before": "throw new TrialRefusal(\"past_end\");",
+      "after": "throw new TrialRefusal(\"trailing_data\");",
+      "start": 44,
+      "old": "past_end",
+      "new": "trailing_data"
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0002",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/csharp2/runtime/slot_p05-int128-fixed.cs",
+      "op": "swap-refusal-token",
+      "diff": "line 57: throw new TrialRefusal(\"past_end\"); -> throw new TrialRefusal(\"trailing_data\");",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0002",
+      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P05Int128Fixed",
+      "seconds": 23.5
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 23.5,
+  "verdict": {
+    "card": "csharp2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 2,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P05Int128Fixed",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+      },
+      {
+        "case": "case-0030",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Csharp2_P05Int128Fixed\n=== PAUSE TestSlot_Csharp2_P05Int128Fixed\n=== RUN   TestSlot_Csharp2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Csharp2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Csharp2_P05Int128Fixed\n=== CONT  TestSlot_Csharp2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Csharp2_P05Int128FixedNegativeControl (2.62s)\n=== NAME  TestSlot_Csharp2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:320: case 31 tokens [decode int128 0 1267650600228229401496703205376 ffffffffffffffff]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 32 tokens [decode int128 0 1 -]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 55 tokens [decode uint128 000000000000000000000000000000]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 56 tokens [decode uint128 -]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 123 tokens [decode fixed 8 8 -100 100 c0]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 124 tokens [decode fixed 16 16 -32768 32767 -]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 132 tokens [decode int128 0 7 -]: got \"refuse trailing_data\", want \"refuse past_end\"\n    slot_p05-int128-fixed_test.go:320: case 133 tokens [decode fixed 8 8 -100 100 c0]: got \"refuse trailing_data\", want \"refuse past_end\"\n--- FAIL: TestSlot_Csharp2_P05Int128Fixed (2.68s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.681s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\n{\"card\": \"csharp2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P05Int128Fixed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,69 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "rust2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "fe07f85d12fc1aa0f02272ccb4fd11f6287e0867be93b7244a64f6d897c31ff8",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b3a409bf81d2e7e7e696ccc4ab12f3c2e975f1ec0ef592aab3e72481071dca26",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:53:04Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_rust2_t01-table-scalars.go": "578b28f6905c495fe68c36416c2a9f5e734a3f3acf5d6b66b1a3aa46d04cce00",
+    "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs": "2b8cabd244e36ccedff8bc8945a6fef82fcfe6394af49f946a95a99430b301a0",
+    "internal/codegen/rust2/slot_t01-table-scalars.go": "1890ce4ce995f5aa3a257612e5c3e787f9ba3ce1b17cb46865854eefed88c183",
+    "internal/codegen/rust2/slot_t01-table-scalars_test.go": "73fbd97389f30460130b27173469ef42438816e101df81579b3549cb8093a6ff"
+  },
+  "control": "twice",
+  "transform": "twice: the driver's own complete record written twice",
+  "edited_file": "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 2 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 7.4,
+  "verdict": {
+    "card": "rust2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 3,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 2 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_T01TableScalars\n=== PAUSE TestSlot_Rust2_T01TableScalars\n=== RUN   TestSlot_Rust2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Rust2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Rust2_T01TableScalars\n=== CONT  TestSlot_Rust2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Rust2_T01TableScalarsNegativeControl (0.14s)\n--- PASS: TestSlot_Rust2_T01TableScalars (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.158s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 2 more printed more than one record\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"rust2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 2 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

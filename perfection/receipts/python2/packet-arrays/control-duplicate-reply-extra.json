@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "python2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "1d398b88362ce981db249af1c8c8110247f230447be0bc4a39a0f3e40f60d5bb",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "062a4b0ed69caeec66849f72de1fcc6fad49143dffcff7555c3c264f3ea4f257",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:46:16Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_python2_p07-packet-arrays.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_p07-packet-arrays.py": "f78fd74bd354a21f8751eb89d945dc6b5a1a1b1ccb1a96c89fd40b5c9e7192fd",
+    "internal/codegen/python2/slot_p07-packet-arrays.go": "65891afad64825661f83815336b898d6a6db8f7e7e67430215587ed3c5bdcd0d",
+    "internal/codegen/python2/slot_p07-packet-arrays_test.go": "1e6b1c66b15e5018c46625f84e5e244e9a74aa0bf65c25ae2e99ae3e4dfc7d3b"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/python2/runtime/slot_p07-packet-arrays.py",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 13.8,
+  "verdict": {
+    "card": "python2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 21,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 21,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Python2_P07PacketArrays\n=== PAUSE TestSlot_Python2_P07PacketArrays\n=== RUN   TestSlot_Python2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Python2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Python2_P07PacketArrays\n=== CONT  TestSlot_Python2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Python2_P07PacketArraysNegativeControl (0.01s)\n--- PASS: TestSlot_Python2_P07PacketArrays (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.015s\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\n{\"card\": \"python2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

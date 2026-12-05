@@ -1,0 +1,104 @@
+{
+  "receipt": "control-wrong",
+  "card": "cpp2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "b23de22ed394130ba67d51f6c8ec387614f8bb3cc383a4141669dfdcb1b12862",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "2439bac5117213364aa710bf728ca96d4653349a0687e23bed452ef4e22a0151",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:56:43Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "command": "./run.sh --diagnose cpp2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_cpp2_p02-int-bits.go": "aebe5c4d3c7a15307bf6bf35e48925520d990efb84527864b88702e9e808f2a2",
+    "internal/codegen/cpp2/runtime/slot_p02-int-bits.hpp": "039a6efe0910aa870b40bf2f9131843c94c245b1903a4ece7ecc7a09de21ce43",
+    "internal/codegen/cpp2/slot_p02-int-bits.go": "4e0ffd04fd2cd74ebf5b4f47d26000f024450ad547a7330eb5fc3da491caa59c",
+    "internal/codegen/cpp2/slot_p02-int-bits_test.go": "96301b0e8b3e8c826c8186ebb2e97ad4c2668f627cd2e04afba835b3226d4d33"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/cpp2/runtime/slot_p02-int-bits.hpp",
+    "op": "flip-equality",
+    "line": 117,
+    "diff": "line 117: if (total % 8 != 0) { -> if (total % 8 == 0) {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 117,
+      "before": "if (total % 8 != 0) {",
+      "after": "if (total % 8 == 0) {",
+      "start": 18,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0003",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p02-int-bits.hpp",
+      "op": "flip-comparison",
+      "diff": "line 29: for (int i = 0; i < n; i++) { -> for (int i = 0; i <= n; i++) {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 9.2
+    },
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p02-int-bits.hpp",
+      "op": "flip-equality",
+      "diff": "line 117: if (total % 8 != 0) { -> if (total % 8 == 0) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0003",
+      "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P02IntBits, TestSlot_Cpp2_P02IntBitsNegativeControl",
+      "seconds": 8.8
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 8.8,
+  "verdict": {
+    "card": "cpp2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P02IntBits, TestSlot_Cpp2_P02IntBitsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P02IntBits\n=== PAUSE TestSlot_Cpp2_P02IntBits\n=== RUN   TestSlot_Cpp2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Cpp2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Cpp2_P02IntBits\n=== CONT  TestSlot_Cpp2_P02IntBitsNegativeControl\n=== NAME  TestSlot_Cpp2_P02IntBits\n    slot_p02-int-bits_test.go:31: test binary failed: exit status 1\n        FAIL: /tmp/TestSlot_Cpp2_P02IntBits223558906/001/main.cpp:139: p02_decode(widths, 5, pad.data(), pad.size(), values, &bits) == 2\n        1 failure(s)\n--- FAIL: TestSlot_Cpp2_P02IntBits (0.50s)\n=== NAME  TestSlot_Cpp2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:70: test binary failed: exit status 1\n        FAIL: /tmp/TestSlot_Cpp2_P02IntBitsNegativeControl2223558785/002/main.cpp:139: p02_decode(widths, 5, pad.data(), pad.size(), values, &bits) == 2\n        1 failure(s)\n--- FAIL: TestSlot_Cpp2_P02IntBitsNegativeControl (0.50s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.511s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"cpp2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P02IntBits, TestSlot_Cpp2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

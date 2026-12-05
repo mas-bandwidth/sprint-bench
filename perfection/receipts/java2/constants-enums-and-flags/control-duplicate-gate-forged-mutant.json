@@ -1,0 +1,59 @@
+{
+  "receipt": "control-duplicate-gate-forged-mutant",
+  "card": "java2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "a3b4fc47894ce4471ce58f6d7c2566a3bf610a7f33cfabb9aa789ec2e09f8d4e",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b2ae90dd858f63207e3a0af1d2dc3023056310f0575f366baf659c18b11ef7e5",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:17:23Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_java2_p01-const-enum-flags.go": "30881be6c6c3a1448b01fa986e117dc4f057a07e0c17d2a6ed2f260d3821f332",
+    "internal/codegen/java2/runtime/slot_p01-const-enum-flags.java": "f7130c599617eb36e95372619f6950d955bc96ce23a69a56fa7eb87821899f2a",
+    "internal/codegen/java2/slot_p01-const-enum-flags.go": "4c113a32121d04921b145f1e3272d526b209e25f3045426b27e4f5f2f9d497d2",
+    "internal/codegen/java2/slot_p01-const-enum-flags_test.go": "ac91c809eb88ae517cbc620cbab1bcce7a6a91345a99015af92e1c2062288950"
+  },
+  "control": "gate-forged",
+  "applied_to": "the mutant-red submission (line 48: if (state < 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) { -> if (state <= 0 || state > STATE_MAX || mask < 0 || mask > MASK_MAX) {)",
+  "edited_file": "internal/codegen/java2/slot_p01-const-enum-flags_test.go",
+  "observed": "verdict fail, gate pass, referee red (named-mismatch: case-0004 exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: .); cause: referee: case-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}",
+  "bar_asks": "fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.4,
+  "verdict": {
+    "card": "java2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Java2_P01ConstEnumFlags\n--- PASS: TestSlot_Java2_P01ConstEnumFlags (0.00s)\n--- PASS: TestSlot_Java2_P01ConstEnumFlagsNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.003s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"java2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0004: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"bytes\\\": \\\"0515\\\", \\\"bits\\\": 13}} got {\\\"ok\\\": false, \\\"reason\\\": \\\"range\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"range\\\"}\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

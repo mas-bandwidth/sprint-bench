@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "rust2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "c6b1718c698d030babdbccb3e26fdf7f3c3827f59f3fd9d11e8a9a7d3f7c959c",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "5e0bc2e08508fd99925e81498831f86e5c91e2bc779f25a409a310f56edc7403",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:53:11Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_rust2_p04-floats-compressed.go": "1fe9eae23c4efb8ea70f9f12143428fd098c5663a1bfe905b8dbdadb6ac225aa",
+    "internal/codegen/rust2/runtime/slot_p04-floats-compressed.rs": "1d22062464b588c83dc850830a75cdae96fbdacc6f462fb6260a63652cc04494",
+    "internal/codegen/rust2/slot_p04-floats-compressed.go": "096818dc7ed5c88f27195542a413cd15df099665b3ede5154835999985848ca0",
+    "internal/codegen/rust2/slot_p04-floats-compressed_test.go": "3b4ebf7849982f24aa78333e7b473327ad368ed40bddfbf6718a5c184d4fa49b"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/rust2/slot_p04-floats-compressed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Rust2_P04FloatsCompressedNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.1,
+  "verdict": {
+    "card": "rust2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Rust2_P04FloatsCompressedNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_P04FloatsCompressed\n=== PAUSE TestSlot_Rust2_P04FloatsCompressed\n=== CONT  TestSlot_Rust2_P04FloatsCompressed\n--- PASS: TestSlot_Rust2_P04FloatsCompressed (0.13s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.129s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Rust2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

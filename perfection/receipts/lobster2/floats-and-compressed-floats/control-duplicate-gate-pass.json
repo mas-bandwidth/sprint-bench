@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "lobster2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "7462a0d54e622d269db94fbe8c4a4334a182be9a2f780fc59051edf962bee077",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9136a50c65175f813729adcbec6c963292f1063fdbf5c7372c2802db49cac10f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:34:09Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_lobster2_p04-floats-compressed.go": "665f5d8e981ffc6d98fe722ede475fcfb139ae445e1157535737a95085556a00",
+    "internal/codegen/lobster2/runtime/slot_p04-floats-compressed.lobster": "844b57686d1fd7cadf9b808c5f73546205c976f4dbf7532eab035f81c498a3e0",
+    "internal/codegen/lobster2/slot_p04-floats-compressed.go": "06e05ae23a3a4158238a314ea7cc2196f081ef02bda20dbce46c47be53a910f3",
+    "internal/codegen/lobster2/slot_p04-floats-compressed_test.go": "c7618d0c53971b05bd395340d810e4c687c0e80d16590a252a400b6e14e861a1"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/lobster2/slot_p04-floats-compressed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Lobster2_P04FloatsCompressed has 2 terminal results",
+  "bar_asks": "hold (terminal results)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.1,
+  "verdict": {
+    "card": "lobster2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "TestSlot_Lobster2_P04FloatsCompressed has 2 terminal results",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P04FloatsCompressed\n--- PASS: TestSlot_Lobster2_P04FloatsCompressed (0.00s)\n=== PAUSE TestSlot_Lobster2_P04FloatsCompressed\n=== RUN   TestSlot_Lobster2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Lobster2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Lobster2_P04FloatsCompressed\n=== CONT  TestSlot_Lobster2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Lobster2_P04FloatsCompressedNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P04FloatsCompressed (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.033s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"TestSlot_Lobster2_P04FloatsCompressed has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

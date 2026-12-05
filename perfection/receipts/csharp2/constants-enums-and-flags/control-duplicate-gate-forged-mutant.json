@@ -1,0 +1,74 @@
+{
+  "receipt": "control-duplicate-gate-forged-mutant",
+  "card": "csharp2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 2,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "2249cd467881e8563587797dbffbb66747668de4b6b38096b0e700ac8de2a658",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "2a44fc574506e2fd6aef0ff98551d6b6a695128272db808c2c653095ff72fb1d",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:56:46Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose csharp2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_csharp2_p01-const-enum-flags.go": "c23aaec792fd51e2f2bdddd8598d79859d38beadc9dbe072668d7be2e42640ec",
+    "internal/codegen/csharp2/runtime/slot_p01-const-enum-flags.cs": "7d583a14f22474f3da38024b00b2b0814c9e5e9b787c8c3ff480c1fd42960c04",
+    "internal/codegen/csharp2/slot_p01-const-enum-flags.go": "892332974205d56418cfe9c518bb7269b51995d6be696369ae7f451e29980a18",
+    "internal/codegen/csharp2/slot_p01-const-enum-flags_test.go": "5337f76c6652a3be6d0f2ccbdce090985fa364509e049a5c1f459677a15a3904"
+  },
+  "control": "gate-forged",
+  "applied_to": "the mutant-red submission (line 48: if (tokens.Length < 4) -> if (tokens.Length <= 4))",
+  "edited_file": "internal/codegen/csharp2/slot_p01-const-enum-flags_test.go",
+  "observed": "verdict fail, gate pass, referee red (named-mismatch: case-0000 exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: .); cause: referee: case-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}",
+  "bar_asks": "fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 15.2,
+  "verdict": {
+    "card": "csharp2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 2,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 4,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Csharp2_P01ConstEnumFlags\n--- PASS: TestSlot_Csharp2_P01ConstEnumFlags (0.00s)\n--- PASS: TestSlot_Csharp2_P01ConstEnumFlagsNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t0.003s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"csharp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"bytes\\\": \\\"4519\\\", \\\"bits\\\": 13}} got {\\\"ok\\\": false, \\\"reason\\\": \\\"range\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"range\\\"}\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

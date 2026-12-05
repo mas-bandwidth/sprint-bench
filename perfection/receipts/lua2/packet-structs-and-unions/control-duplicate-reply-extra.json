@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "lua2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "ce466152427d00133ba871bc5bb539514fd1a01d3ba1165612bcd2c5170f1ed0",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "7a443917dab753b0d291b0b0dfdc2e7b6928792d8f5c4b761bb36fc784d4c90f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:36:49Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_lua2_p08-packet-structs-unions.go": "fb315fdba2057734cfc02e8a775061f6905eb44f833696d8263d3243cf0ceafa",
+    "internal/codegen/lua2/runtime/slot_p08-packet-structs-unions.lua": "a12fd80b450487e328e9b246b77d1fb6e213125f98fd3af35897c6b0789d2718",
+    "internal/codegen/lua2/slot_p08-packet-structs-unions.go": "8bf4b45c3e3969815b61083985045cf01d90813a6a1b086248733592c8063495",
+    "internal/codegen/lua2/slot_p08-packet-structs-unions_test.go": "dffa38111ecc6bba0147b411d320087a4c340efb014f52e01357893a74bc2f30"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/lua2/runtime/slot_p08-packet-structs-unions.lua",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 12.6,
+  "verdict": {
+    "card": "lua2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0004",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0006",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0007",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 16,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Lua2_P08PacketStructsUnions\n=== PAUSE TestSlot_Lua2_P08PacketStructsUnions\n=== RUN   TestSlot_Lua2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Lua2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Lua2_P08PacketStructsUnions\n=== CONT  TestSlot_Lua2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Lua2_P08PacketStructsUnionsNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P08PacketStructsUnions (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.006s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"lua2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

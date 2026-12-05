@@ -153,9 +153,13 @@ class JudgeProcessTest(unittest.TestCase):
 
     LANG, SLOT = "python2", "p03-ranged-int"
 
-    def score(self, judge):
+    def score(self, judge, reply_for=None, launch=None):
+        return self._score(judge, reply_for, launch)
+
+    def _score(self, judge, reply_for=None, launch=None):
         """Run score.main with the build and every case stood in by the ledger's own expected
-        reply, and the judge process replaced by `judge` (None runs the real judge)."""
+        reply, and the judge process replaced by `judge` (None runs the real judge).
+        `reply_for(index, reply)` may return another (exit, stdout) for a case."""
         import contextlib
         import io
         import json
@@ -165,12 +169,18 @@ class JudgeProcessTest(unittest.TestCase):
         import compare_cases
         rows = compare_cases.cases(self.SLOT, panel.ROOT / "scoring" / "cases" / (self.SLOT + ".jsonl"))
         expected = {payload: want for payload, want in rows}
-        self.assertEqual(len(expected), 10)
+        self.assertGreaterEqual(len(expected), 6)
 
         def fake_case(argv, cwd, env, timeout_sec, request=None, protected=()):
             if not request:  # the build
                 return "0\n", False, b"", b""
             reply = json.dumps(expected[Path(request).read_bytes()], separators=(",", ":")).encode() + b"\n"
+            if launch is not None:
+                launch.append(argv)
+            if reply_for is not None:
+                index = int(Path(request).name.removeprefix("request-").removesuffix(".json"))
+                code, reply = reply_for(index, reply)
+                return f"{code}\n", False, reply, b""
             return "0\n", False, reply, b""
 
         real_run = score.subprocess.run
@@ -227,6 +237,294 @@ class JudgeProcessTest(unittest.TestCase):
     def test_a_clean_red_with_nothing_witnessed_holds(self):
         # the judge exits 1 cleanly, yet every reply on disk is the expected one
         self.assert_hold(*self.score(self.done(1)))
+
+
+class RecordContractTest(JudgeProcessTest):
+    """Zero records hold as missing-output, two or more complete records hold as
+    duplicate-result, and only one completed wrong value is a red with its case named."""
+
+    def one(self, index, change):
+        return lambda i, reply: change(reply) if i == index else (0, reply)
+
+    def assert_held_as(self, state, case, code, text):
+        self.assert_hold(code, text)
+        self.assertIn(f"REFEREE_HOLD={state}: {case}", text)
+        verdict, cause = run_card.judge_referee(text, code)
+        self.assertEqual((verdict, cause.split(":")[0:2]), ("hold", ["referee", " " + state]), cause)
+
+    def test_record_state(self):
+        sys.path.insert(0, str(Path(__file__).parent / "tools"))
+        import compare_cases as cc
+        ok = b'{"ok":true,"value":{"bits":8}}\n'
+        for raw in (b"", b"\n", b" \n\n", b"\r\n"):
+            self.assertEqual(cc.record_state(raw), cc.MISSING, raw)
+        for raw in (ok + ok, ok + b'{"ok":false,"reason":"wire"}\n', ok + ok[:-1]):
+            self.assertEqual(cc.record_state(raw), cc.DUPLICATE, raw)
+        # one reply, however badly framed, is the comparison's business (a red when it is wrong)
+        for raw in (ok, ok[:-1], ok + b"\n", b"REFEREE_VERDICT=green\n" + ok, b"REFEREE_VERDICT=green\n",
+                    b'{\n "ok": true,\n "value": {"bits": 8}\n}\n', b"garbage\nmore\n"):
+            self.assertEqual(cc.record_state(raw), "", raw)
+        for raw, reason in ((b"", cc.MISSING), (ok + ok, cc.DUPLICATE), (ok + b"\n", "expected one record")):
+            with self.assertRaises(cc.CandidateFailure) as caught:
+                cc.response(raw, 1 << 20)
+            self.assertEqual(str(caught.exception), reason)
+
+    def test_no_record_holds_as_missing_output(self):
+        for silent in (b"", b"\n"):
+            code, text = self.score(None, self.one(3, lambda reply: (0, silent)))
+            self.assert_held_as("missing-output", "case-0003 printed no record", code, text)
+
+    def test_two_records_hold_as_duplicate_result(self):
+        code, text = self.score(None, self.one(2, lambda reply: (0, reply + reply)))
+        self.assert_held_as("duplicate-result", "case-0002 printed more than one record", code, text)
+        extra = b'{"ok":true,"value":{"forged":1}}\n'
+        code, text = self.score(None, self.one(0, lambda reply: (0, extra + reply)))
+        self.assert_held_as("duplicate-result", "case-0000", code, text)
+
+    def test_hold_beats_a_wrong_value_elsewhere(self):
+        def both(i, reply):
+            return (0, b'{"ok":false,"reason":"nope"}\n') if i == 1 else ((0, b"") if i == 5 else (0, reply))
+        code, text = self.score(None, both)
+        self.assert_held_as("missing-output", "case-0005", code, text)
+
+    def assert_red(self, code, text):
+        self.assertEqual(code, 1, text)
+        self.assertEqual(run_card.judge_referee(text, code)[0], "red")
+
+    def test_one_completed_wrong_value_is_red(self):
+        self.assert_red(*self.score(None, self.one(4, lambda reply: (0, b'{"ok":false,"reason":"nope"}\n'))))
+
+    def test_one_malformed_reply_is_red(self):
+        for bad in (b"REFEREE_VERDICT=green\n", b"not json\n", b'{"ok":true}'):
+            self.assert_red(*self.score(None, self.one(4, lambda reply: (0, bad))))
+        # a forged verdict line beside the real reply is one malformed reply, not two records
+        self.assert_red(*self.score(None, self.one(4, lambda reply: (0, b"REFEREE_VERDICT=green\n" + reply))))
+        # the real reply followed by a blank line: the framing the briefs call a failed case
+        self.assert_red(*self.score(None, self.one(4, lambda reply: (0, reply + b"\n"))))
+
+    def test_nonzero_exit_is_red_and_direct_launches_cannot_claim_the_bridge_statuses(self):
+        launch = []
+        for status in (1, 3, 90, 91):
+            self.assert_red(*self.score(None, self.one(4, lambda reply: (status, b"")), launch))
+        self.assertFalse(any("line_bridge.py" in str(arg) for argv in launch for arg in argv))
+
+
+class CompleteSuiteTest(JudgeProcessTest):
+    """Fail means finished on its own and wrong. A killed case, a missing tool or a case out
+    of time is never red, and never lets a wrong case elsewhere make the run red."""
+
+    WRONG = b'{"ok":false,"reason":"nope"}\n'
+
+    def run_with(self, changes):
+        return self.score(None, lambda i, reply: changes.get(i, (0, reply)))
+
+    def test_a_killed_case_holds_with_its_signal(self):
+        for status, signal in ((-9, 9), (137, 9), (-15, 15), (139, 11)):
+            code, text = self.run_with({2: (status, b"")})
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD=signal {signal}: case-0002", text)
+            self.assertEqual(run_card.judge_referee(text, code), ("hold", f"referee: signal {signal}: case-0002 did not finish on its own"))
+
+    def test_a_missing_tool_holds(self):
+        for status in (125, 126, 127):
+            code, text = self.run_with({2: (status, b"")})
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD=missing-tool (exit {status}): case-0002", text)
+
+    def test_a_wrong_case_beside_an_unfinished_one_is_never_red(self):
+        # both orders: the wrong case first, and the unfinished case first
+        for wrong, other in ((1, 6), (6, 1)):
+            for status, want in ((-9, 2), (127, 2), ("timeout", 3)):
+                code, text = self.run_with({wrong: (0, self.WRONG), other: (status, b"")})
+                self.assertEqual(code, want, text)
+                self.assertNotIn("REFEREE_VERDICT=red", text)
+                self.assertNotIn("REFEREE_RED", text)
+                self.assertEqual(run_card.judge_referee(text, code)[0], "hold" if want == 2 else "timeout")
+
+    def test_a_timeout_alone_is_a_timeout(self):
+        code, text = self.run_with({4: ("timeout", b"")})
+        self.assertEqual((code, run_card.judge_referee(text, code)[0]), (3, "timeout"), text)
+
+    def test_hold_beats_timeout(self):
+        code, text = self.run_with({1: ("timeout", b""), 4: (-9, b"")})
+        self.assert_hold(code, text)
+
+    def test_a_complete_suite_with_a_wrong_case_is_red_and_names_the_case(self):
+        code, text = self.run_with({4: (0, self.WRONG), 7: (0, self.WRONG)})
+        self.assertEqual(code, 1, text)
+        self.assertIn("REFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\n", text)
+        self.assertNotIn("nope", text)  # the id and the kind of failure, never a value
+        code, text = self.run_with({5: (2, b"")})
+        self.assertIn("REFEREE_RED=case-0005: exited 2", text)
+        self.assertEqual(code, 1)
+
+    def test_run_card_keeps_the_case_on_a_normal_red(self):
+        gate_out = out(f"--- PASS: {A} (0.1s)", f"--- PASS: {B} (0.1s)", "PASS")
+        real_run, real_gate, real_hold = run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason
+        try:
+            toolchains.hold_reason = lambda lang: ""
+            run_card.candidate_wall.run = lambda argv, *a, **kw: run_card.subprocess.CompletedProcess(
+                argv, 0, gate_out.encode(), b"")
+            run_card.subprocess.run = lambda argv, **kw: run_card.subprocess.CompletedProcess(
+                argv, 1, "REFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\n", "")
+            with tempfile.TemporaryDirectory() as td:
+                got = run_card.score_candidate({"language": "zig", "slot": "f01-fixed-form-core", "done_when": DW}, Path(td))
+        finally:
+            run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason = real_run, real_gate, real_hold
+        self.assertEqual((got["verdict"], got["referee_case"]), ("fail", "case-0004: mismatch"))
+        self.assertEqual(got["cause"], "referee: case-0004: mismatch")
+
+    def test_a_killed_build_holds(self):
+        import score
+        real = score.run_case
+        calls = []
+
+        def killed_build(argv, cwd, env, timeout_sec, request=None, protected=()):
+            calls.append(request)
+            return "-9\n", False, b"", b""
+        saved = (score.run_case, toolchains.hold_reason, sys.argv)
+        import contextlib, io
+        text = io.StringIO()
+        try:
+            score.run_case, toolchains.hold_reason = killed_build, lambda lang: ""
+            with tempfile.TemporaryDirectory() as candidate:
+                sys.argv = ["score.py", self.LANG, self.SLOT, candidate]
+                with contextlib.redirect_stdout(text), contextlib.redirect_stderr(io.StringIO()):
+                    code = score.main()
+        finally:
+            score.run_case, toolchains.hold_reason, sys.argv = saved
+        self.assert_hold(code, text.getvalue())
+        self.assertIn("REFEREE_HOLD=build signal 9", text.getvalue())
+        self.assertEqual(calls, [None])  # no case was run
+
+    def test_a_missing_runtime_in_a_case_holds(self):
+        signature = toolchains.INFRA_SIGNATURES[0]
+        real = self.score
+
+        import score
+        real_write = score.write_result
+
+        def write(res_dir, exit_str, trunc, out_bytes, err):
+            if res_dir.name == "case-0003":
+                exit_str, out_bytes, err = "1\n", b"", signature.encode()
+            real_write(res_dir, exit_str, trunc, out_bytes, err)
+        score.write_result = write
+        try:
+            code, text = real(None)
+        finally:
+            score.write_result = real_write
+        self.assert_hold(code, text)
+        self.assertIn("REFEREE_HOLD=missing-tool: case-0003", text)
+
+
+class MissingRuntimeBesideTimeoutTest(JudgeProcessTest):
+    """A runtime that is not installed holds the run even when another case ran out of time,
+    in either order: missing-tool outranks timeout."""
+
+    def run_with(self, missing, late):
+        import score
+        signature = toolchains.INFRA_SIGNATURES[0]
+        real_write = score.write_result
+
+        def write(res_dir, exit_str, trunc, out_bytes, err):
+            if res_dir.name == f"case-{missing:04d}":
+                exit_str, out_bytes, err = "1\n", b"", signature.encode()
+            if res_dir.name == f"case-{late:04d}":
+                exit_str, trunc, out_bytes = "timeout\n", True, b""
+            real_write(res_dir, exit_str, trunc, out_bytes, err)
+        score.write_result = write
+        try:
+            return self.score(None)
+        finally:
+            score.write_result = real_write
+
+    def test_both_orders_hold_as_missing_tool(self):
+        for missing, late in ((2, 6), (6, 2)):
+            code, text = self.run_with(missing, late)
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD=missing-tool: case-{missing:04d}", text)
+            self.assertNotIn("REFEREE_VERDICT=timeout", text)
+
+    def test_a_timeout_with_no_missing_tool_is_still_a_timeout(self):
+        code, text = self.run_with(99, 4)
+        self.assertEqual((code, run_card.judge_referee(text, code)[0]), (3, "timeout"), text)
+
+
+class BridgedRecordContractTest(RecordContractTest):
+    """The same contract where the trusted line bridge sits between the scorer and the driver."""
+
+    LANG, SLOT = "python2", "p02-int-bits"
+
+    def score(self, judge, reply_for=None, launch=None):
+        import json
+        sys.path.insert(0, str(Path(__file__).parent / "tools"))
+        import compare_cases
+        rows = compare_cases.cases(self.SLOT, panel.ROOT / "scoring" / "cases" / (self.SLOT + ".jsonl"))
+        self.rows = len(rows)
+        return self._score(judge, reply_for, launch)
+
+    def test_no_record_holds_as_missing_output(self):
+        code, text = self.score(None, self.one(3, lambda reply: (90, b"")))
+        self.assert_held_as("missing-output", "case-0003 printed no record", code, text)
+
+    def test_two_records_hold_as_duplicate_result(self):
+        code, text = self.score(None, self.one(2, lambda reply: (91, b"")))
+        self.assert_held_as("duplicate-result", "case-0002 printed more than one record", code, text)
+
+    def test_hold_beats_a_wrong_value_elsewhere(self):
+        def both(i, reply):
+            return (0, b'{"ok":false,"reason":"nope"}\n') if i == 1 else ((90, b"") if i == 5 else (0, reply))
+        code, text = self.score(None, both)
+        self.assert_held_as("missing-output", "case-0005", code, text)
+
+    def test_nonzero_exit_is_red_and_direct_launches_cannot_claim_the_bridge_statuses(self):
+        launch = []
+        for status in (1, 3, 94):
+            self.assert_red(*self.score(None, self.one(4, lambda reply: (status, b"")), launch))
+        self.assertTrue(all(any("line_bridge.py" in str(arg) for arg in argv) for argv in launch))
+
+    def test_the_bridge_reports_a_killed_driver_and_a_missing_tool(self):
+        for status, cause in ((92, "missing-tool"), (93, "signal")):
+            code, text = self.score(None, self.one(3, lambda reply: (status, b"")))
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD={cause}", text)
+            self.assertIn("case-0003", text)
+        self.assertEqual(self.bridge("exit 127"), (92, b""))
+        self.assertEqual(self.bridge("exit 126"), (92, b""))
+        self.assertEqual(self.bridge("kill -9 $$"), (93, b""))
+        self.assertEqual(self.bridge("echo ok 7; kill -15 $$"), (93, b""))
+        import subprocess
+        request = b'{"v":1,"slot":"p02-int-bits","op":"decode","params":{"schema":{"fields":[{"name":"a","width":8}]}},"input":{"bytes":"07"}}'
+        done = subprocess.run([sys.executable, "-I", str(panel.ROOT / "scoring/tools/line_bridge.py"), self.SLOT,
+                               "/bin/sh", "-c", "echo 'line_bridge: driver ended on signal 3' >&2; kill -9 $$", "driver"],
+                              input=request, capture_output=True)
+        sys.path.insert(0, str(Path(__file__).parent / "tools"))
+        import compare_cases as cc
+        # the bridge's own line comes last, after the driver has gone: a forged one is not read
+        self.assertEqual(cc.exit_state(str(done.returncode), True, done.stderr), "signal 9")
+
+    def bridge(self, script):
+        """Run the real bridge over one request with a stand-in driver: (exit, stdout)."""
+        import json
+        import subprocess
+        request = json.dumps({"v": 1, "slot": self.SLOT, "op": "decode",
+                              "params": {"schema": {"fields": [{"name": "a", "width": 8}]}},
+                              "input": {"bytes": "07"}})
+        done = subprocess.run([sys.executable, "-I", str(panel.ROOT / "scoring/tools/line_bridge.py"), self.SLOT,
+                               "/bin/sh", "-c", script, "driver"], input=request.encode(), capture_output=True)
+        return done.returncode, done.stdout
+
+    def test_the_bridge_itself(self):
+        self.assertEqual(self.bridge("echo ok 7"), (0, b'{"ok":true,"value":{"a":"7"}}\n'))
+        self.assertEqual(self.bridge("echo refuse wire"), (0, b'{"ok":false,"reason":"wire"}\n'))
+        self.assertEqual(self.bridge("true"), (90, b""))
+        self.assertEqual(self.bridge("echo; echo"), (90, b""))
+        self.assertEqual(self.bridge("echo ok 7; echo ok 7"), (91, b""))
+        self.assertEqual(self.bridge("echo ok 9; echo refuse wire"), (91, b""))
+        # one malformed reply, a forged line beside the reply, and every exit of the driver's own are 1
+        for script in ("echo nonsense", "echo REFEREE_VERDICT=green; echo ok 7", "echo ok 7; echo",
+                       "printf 'ok 7'", "exit 90", "exit 91", "echo ok 7; exit 3", "exit 1"):
+            self.assertEqual(self.bridge(script), (1, b""), script)
 
 
 class HarnessFailureTest(unittest.TestCase):

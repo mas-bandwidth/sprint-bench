@@ -1,0 +1,75 @@
+{
+  "receipt": "base-red",
+  "card": "rust2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "612bb7ab5cd7aed42d32b96cfe3cacc084cf510a5a7fbc038714eefbd1f605f0",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "empty",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:49:18Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/integer-bits <solution>",
+  "reference_source": "empty solution dir",
+  "submitted": {},
+  "expect": "verdict fail, gate fail, referee red",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 5.9,
+  "verdict": {
+    "card": "rust2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P02IntBits, TestSlot_Rust2_P02IntBitsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0001",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0002",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0003",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0004",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      },
+      {
+        "case": "case-0005",
+        "exit": "missing",
+        "detail": "build failed; case not run"
+      }
+    ],
+    "named_cases": 6,
+    "build": "1 | stderr: ...For more information about an error, try `rustc --explain E0277`."
+  },
+  "red_kind": "build",
+  "output_tail": "=== RUN   TestSlot_Rust2_P02IntBits\n=== PAUSE TestSlot_Rust2_P02IntBits\n=== RUN   TestSlot_Rust2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Rust2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Rust2_P02IntBits\n    slot_p02-int-bits_test.go:11: unimplemented: rust2-p02-int-bits\n--- FAIL: TestSlot_Rust2_P02IntBits (0.00s)\n=== CONT  TestSlot_Rust2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:18: unimplemented: rust2-p02-int-bits\n--- FAIL: TestSlot_Rust2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...For more information about an error, try `rustc --explain E0277`.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\nbuild exited 1:\nfusal` in `slot`\n\nerror[E0425]: cannot find function `decode` in module `slot`\n  --> driver.rs:90:25\n   |\n90 |             match slot::decode(&widths, &raw) {\n   |                         ^^^^^^ not found in `slot`\n\nerror[E0425]: cannot find function `encode` in module `slot`\n   --> driver.rs:123:25\n    |\n123 |             match slot::encode(&widths, &values) {\n    |                         ^^^^^^ not found in `slot`\n\nerror[E0277]: the size for values of type `[u8]` cannot be known at compilation time\n   --> driver.rs:124:21\n    |\n124 |                 Ok((bytes, bits)) => say(&format!(\"ok {bits} {}\", hex(&bytes))),\n    |                     ^^^^^ doesn't have a size known at compile-time\n    |\n    = help: the trait `Sized` is not implemented for `[u8]`\n    = note: all local variables must have a statically known size\n\nerror: aborting due to 6 previous errors\n\nSome errors have detailed explanations: E0277, E0425, E0433.\nFor more information about an error, try `rustc --explain E0277`.\n\n{\"card\": \"rust2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P02IntBits, TestSlot_Rust2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

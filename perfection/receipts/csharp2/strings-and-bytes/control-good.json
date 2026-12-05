@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "csharp2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "431c109d43c2d2cb9e771e84495dde293ec89a35b84baf0ef142bf391806fa45",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "4e88dc8985803b6ad7d3150d3c2e4bf093a755688b8c53c4d0f48a5eef735c3f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:57:11Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose csharp2/strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_csharp2_p06-strings-bytes.go": "8a44804073cd6a8fd5d76890b7a8231f8cb999c26fc5f644ff9c5b3f707650ef",
+    "internal/codegen/csharp2/runtime/slot_p06-strings-bytes.cs": "381897e1556fe3b84bdf5b89ceab9001d6a6bf851332685095cb4e466d1124f0",
+    "internal/codegen/csharp2/slot_p06-strings-bytes.go": "d95f9a96b311d2f332cb225c3e54a442febb74ecfc4eb73a83e3e8ffae57a3d0",
+    "internal/codegen/csharp2/slot_p06-strings-bytes_test.go": "053fd824b972c1a68e95bcc6eeb49942b5f0496833ba2d8972224dc434ffc212"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 15.3,
+  "verdict": {
+    "card": "csharp2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 19,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "accept-just-above-the-surrogate-block|0|32|4|03ee8080\n        DEC|38|string-accept-astral-code-point|0|40|f09f92a9\n        ENC|39|string-accept-astral-code-point|0|40|5|04f09f92a9\n        DEC|40|string-accept-the-largest-code-point|0|40|f48fbfbf\n        ENC|41|string-accept-the-largest-code-point|0|40|5|04f48fbfbf\n        DEC|42|string-refuse-code-point-above-10FFFF|8|0|\n        DEC|43|string-refuse-five-byte-sequence|8|0|\n        DEC|44|string-refuse-lone-continuation-byte|8|0|\n        DEC|45|string-refuse-continuation-byte-after-ascii|8|0|\n        DEC|46|string-refuse-truncated-two-byte-sequence|8|0|\n        DEC|47|string-accept-the-same-two-byte-sequence-completed|0|24|c3a9\n        ENC|48|string-accept-the-same-two-byte-sequence-completed|0|24|3|02c3a9\n        DEC|49|string-refuse-truncated-three-byte-sequence|8|0|\n        DEC|50|string-accept-the-same-three-byte-sequence-completed|0|32|e282ac\n        ENC|51|string-accept-the-same-three-byte-sequence-completed|0|32|4|03e282ac\n        DEC|52|string-refuse-byte-fe|8|0|\n        DEC|53|string-refuse-byte-ff|8|0|\n        DEC|54|string-text-chinese-weiqi|0|56|e59bb4e6a38b\n        ENC|55|string-text-chinese-weiqi|0|56|7|06e59bb4e6a38b\n        DEC|56|string-text-japanese-go-stones|0|56|e7a281e79fb3\n        ENC|57|string-text-japanese-go-stones|0|56|7|06e7a281e79fb3\n        DEC|58|string-text-japanese-black-and-white|0|64|e9bb922fe799bd\n        ENC|59|string-text-japanese-black-and-white|0|64|8|07e9bb922fe799bd\n        DEC|60|string-text-korean-baduk|0|56|ebb094eb9191\n        ENC|61|string-text-korean-baduk|0|56|7|06ebb094eb9191\n        DEC|62|string-text-arabic-right-to-left|0|120|d8a7d984d8b4d8b7d8b1d986d8ac\n        ENC|63|string-text-arabic-right-to-left|0|120|15|0ed8a7d984d8b4d8b7d8b1d986d8ac\n        DEC|64|string-text-combining-acute-not-normalized|0|32|65cc81\n        ENC|65|string-text-combining-acute-not-normalized|0|32|4|0365cc81\n        DEC|66|string-text-precomposed-e-acute|0|24|c3a9\n        ENC|67|string-text-precomposed-e-acute|0|24|3|02c3a9\n        DEC|68|string-text-emoji-four-byte|0|40|f09f9880\n        ENC|69|string-text-emoji-four-byte|0|40|5|04f09f9880\n        DEC|70|string-text-cjk-extension-b-four-byte|0|40|f0a0ae9f\n        ENC|71|string-text-cjk-extension-b-four-byte|0|40|5|04f0a0ae9f\n        DEC|72|string-text-highest-code-point|0|40|f48fbfbf\n        ENC|73|string-text-highest-code-point|0|40|5|04f48fbfbf\n        DEC|74|string-text-byte-order-mark-kept|0|48|efbbbf676f\n        ENC|75|string-text-byte-order-mark-kept|0|48|6|05efbbbf676f\n        DEC|76|string-text-noncharacter-kept|0|32|efbfbf\n        ENC|77|string-text-noncharacter-kept|0|32|4|03efbfbf\n        DEC|78|string-text-mixed-scripts|0|176|676f20e59bb2e7a28120ebb094eb919120f09f8084\n        ENC|79|string-text-mixed-scripts|0|176|22|15676f20e59bb2e7a28120ebb094eb919120f09f8084\n        DEC|80|string-refuse-nul-before-encoding|7|0|\n        DEC|81|string-refuse-padding-before-a-truncated-payload|2|0|\n        DEC|82|chat-decode|0|104|7769726520706172697479\n        ENC|83|chat-encode|0|104|13|0b007769726520706172697479\n        ENC|84|bytes-encode|0|32|4|0300ff10\n        DEC|85|bytes-decode|0|32|00ff10\n        ENC|86|bytes-nine-encode|5|0|0|\n        DEC|87|bytes-nine-decode|4|0|\n        ENC|88|bytes-empty-max-2000-encode|0|16|2|0000\n        DEC|89|bytes-empty-max-2000-decode|0|16|\n        ENC|90|bytes-raw-encode|0|40|5|0400c0afff\n        DEC|91|bytes-raw-decode|0|40|00c0afff\n        DEC|92|string-refuse-interior-nul|7|0|\n        ENC|93|string-encode-interior-nul|7|0|0|\n        DEC|94|string-refuse-overlong|8|0|\n        ENC|95|string-encode-overlong|8|0|0|\n        DEC|96|string-refuse-length-one-above|4|0|\n        ENC|97|string-encode-length-one-above|5|0|0|\n        DEC|98|chat-refuse-trailing|3|0|\n        DEC|99|chat-refuse-truncated|1|0|\n        DEC|100|chat-refuse-nonzero-padding|2|0|\n--- PASS: TestSlot_Csharp2_P06StringsBytes (2.48s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.488s\nREFEREE_VERDICT=green\n{\"card\": \"csharp2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

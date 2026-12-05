@@ -1,0 +1,104 @@
+{
+  "receipt": "control-wrong",
+  "card": "rust2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "fe07f85d12fc1aa0f02272ccb4fd11f6287e0867be93b7244a64f6d897c31ff8",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b3a409bf81d2e7e7e696ccc4ab12f3c2e975f1ec0ef592aab3e72481071dca26",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:52:35Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose rust2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_rust2_t01-table-scalars.go": "578b28f6905c495fe68c36416c2a9f5e734a3f3acf5d6b66b1a3aa46d04cce00",
+    "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs": "c35d767ec269dc0d0a8edf6e0d162eecf4efa40a15a656ab6bc1e9879e5345e3",
+    "internal/codegen/rust2/slot_t01-table-scalars.go": "1890ce4ce995f5aa3a257612e5c3e787f9ba3ce1b17cb46865854eefed88c183",
+    "internal/codegen/rust2/slot_t01-table-scalars_test.go": "73fbd97389f30460130b27173469ef42438816e101df81579b3549cb8093a6ff"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs",
+    "op": "flip-equality",
+    "line": 52,
+    "diff": "line 52: if value != 0 { -> if value == 0 {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 52,
+      "before": "if value != 0 {",
+      "after": "if value == 0 {",
+      "start": 17,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"018103bffe820516e94fb3fdffffff830731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"018103bffe820516e94fb3fdfff"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs",
+      "op": "flip-comparison",
+      "diff": "line 68: if *pos >= raw.len() { -> if *pos > raw.len() {",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 7.4
+    },
+    {
+      "file": "internal/codegen/rust2/runtime/slot_t01-table-scalars.rs",
+      "op": "flip-equality",
+      "diff": "line 52: if value != 0 { -> if value == 0 {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T01TableScalars",
+      "seconds": 6.7
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 6.7,
+  "verdict": {
+    "card": "rust2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T01TableScalars",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"018103bffe820516e94fb3fdffffff830731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"018103bffe820516e94fb3fdfff"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Rust2_T01TableScalars\n=== PAUSE TestSlot_Rust2_T01TableScalars\n=== RUN   TestSlot_Rust2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Rust2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Rust2_T01TableScalars\n=== CONT  TestSlot_Rust2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Rust2_T01TableScalarsNegativeControl (0.10s)\n=== NAME  TestSlot_Rust2_T01TableScalars\n    slot_t01-table-scalars_test.go:209: rust2 foundation binary failed: exit status 101\n        \n        running 4 tests\n        test all_defaults_packet ... ok\n        test damaged_frames_refuse ... ok\n        test out_of_domain_encode_refuses ... ok\n        test non_default_roundtrip ... FAILED\n        \n        failures:\n        \n        ---- non_default_roundtrip stdout ----\n        \n        thread 'non_default_roundtrip' (3452) panicked at /tmp/TestSlot_Rust2_T01TableScalars3737471138/001/t01_table_scalars.rs:23:5:\n        assertion `left == right` failed\n          left: [1, 129, 3, 24, 252, 130, 4, 160, 134, 1, 0, 131, 5, 0, 28, 244, 171, 253, 255, 255, 255, 132, 7, 96, 234, 0, 43, 32, 237, 133, 187, 37, 198, 138, 167, 32, 70, 149, 155, 97, 39, 118, 106, 169, 107, 31, 189, 118, 145, 34, 193, 160, 19, 236, 117, 102, 7, 82, 4, 0, 0, 0, 0, 0, 0, 0]\n         right: [1, 1, 3, 24, 252, 2, 4, 160, 134, 1, 0, 3, 5, 0, 28, 244, 171, 253, 255, 255, 255, 4, 7, 96, 234, 0, 43, 32, 237, 133, 187, 37, 198, 138, 167, 32, 70, 149, 155, 97, 39, 118, 106, 169, 107, 31, 189, 118, 145, 34, 193, 160, 19, 236, 117, 102, 7, 82, 4, 0, 0, 0, 0, 0, 0, 0]\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        \n        failures:\n            non_default_roundtrip\n        \n        test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_T01TableScalars (0.12s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.123s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"018103bffe820516e94fb3fdffffff830731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"018103bffe820516e94fb3fdffffff830731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\",\"bits\":416}}\ncase-0002: exit=0 ok\n{\"card\": \"rust2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T01TableScalars\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

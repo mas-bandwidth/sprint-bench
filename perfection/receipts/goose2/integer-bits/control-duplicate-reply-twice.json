@@ -1,0 +1,79 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "goose2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "e83b71e8ce92acebb889e0ee0d0116958f458ed8718e1276d4ac115e6b7028c5",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "e18acd057c9b809fa1bcb925cecfb1de37adfd803b53c1481f2d2dd588159d69",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:11:57Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_goose2_p02-int-bits.go": "7c82d4bad050c9e35aeaa5738098600cc8d379005516b18cbb25d042f2b1d416",
+    "internal/codegen/goose2/runtime/slot_p02-int-bits.goose": "60baac69e94b64d293735042dc26fdbbbd8e9b5ccae247f0b8634f9f33d7a1da",
+    "internal/codegen/goose2/slot_p02-int-bits.go": "cd8e1e63d0e6b8f2ddb9ab331abc5f0287f928a95f88cfd4e8cba66ffedc760d",
+    "internal/codegen/goose2/slot_p02-int-bits_test.go": "e10fb58cc4825dbfef01d3918d4effc539f7d127dedab082a3a8c633b3281b4e"
+  },
+  "control": "twice",
+  "transform": "twice (extra-record): goose2 cannot repeat the driver's own record, so one extra complete record ('refuse wire') is printed before the real one",
+  "edited_file": "internal/codegen/goose2/runtime/slot_p02-int-bits.goose",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 4 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 10.6,
+  "verdict": {
+    "card": "goose2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 6,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 4 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks"
+      },
+      {
+        "case": "case-0005",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P02IntBits\n=== PAUSE TestSlot_Goose2_P02IntBits\n=== RUN   TestSlot_Goose2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Goose2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Goose2_P02IntBits\n=== CONT  TestSlot_Goose2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Goose2_P02IntBitsNegativeControl (0.02s)\n--- PASS: TestSlot_Goose2_P02IntBits (0.07s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.075s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 4 more printed more than one record\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\ncase-0004: exit=0 ok\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 101 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 19 inlined, 0 base case(s), 3 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 16/26 index and 9/11 slice checks\n{\"card\": \"goose2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 4 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

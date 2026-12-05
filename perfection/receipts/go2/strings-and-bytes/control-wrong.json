@@ -1,0 +1,132 @@
+{
+  "receipt": "control-wrong",
+  "card": "go2/strings-and-bytes",
+  "slot": "p06-strings-bytes",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "e9b4bbe05cb6c15dfa30433638930e8b875d1a48822bd0e250c68d0ce28bdfd6",
+  "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9b7e5bdcd6e8c9bf989c064785861bc6ad7091efb765ab284de60e358dc49023",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:09:43Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p06-strings-bytes",
+  "submitted": {
+    "compiler/carries_go2_p06-strings-bytes.go": "a88735e71e4a4213082fec4fd7b35a7bf0565fd0b91e758491612d7db6aec806",
+    "internal/codegen/go2/runtime/slot_p06-strings-bytes.go": "544258212663f0b895190a316ba732a7a378c314d4a50da846ec7a511690228a",
+    "internal/codegen/go2/runtime/slot_p06-strings-bytes.go.tmpl": "b33dcdbd56caef99b1b1e15fec3f8670bbd271ba1108e679bf2a07ab993440d0",
+    "internal/codegen/go2/slot_p06-strings-bytes.go": "5931b9b634bb573c338718c4260afcf38035cfd204434b8ea745c52d70ec8489",
+    "internal/codegen/go2/slot_p06-strings-bytes_test.go": "26e280d0958ea7fd9966c3e3d567545f70607f0c5a527886a241e120584b5644"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/go2/runtime/slot_p06-strings-bytes.go",
+    "op": "flip-equality",
+    "line": 17,
+    "diff": "line 17: if c == 0 { -> if c != 0 {",
+    "edit": {
+      "op": "flip-equality",
+      "line": 17,
+      "before": "if c == 0 {",
+      "after": "if c != 0 {",
+      "start": 7,
+      "old": "==",
+      "new": "!="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/go2/runtime/slot_p06-strings-bytes.go",
+      "op": "swap-refusal-token",
+      "diff": "line 78: return nil, 0, \"invalid_utf8\" -> return nil, 0, \"length_out_of_range\"",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0011",
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_P06StringsBytes",
+      "seconds": 14.3
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_p06-strings-bytes.go",
+      "op": "flip-comparison",
+      "diff": "line 29: if *pos+n > len(in)*8 { -> if *pos+n >= len(in)*8 {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_P06StringsBytes",
+      "seconds": 14.1
+    },
+    {
+      "file": "internal/codegen/go2/runtime/slot_p06-strings-bytes.go",
+      "op": "flip-equality",
+      "diff": "line 17: if c == 0 { -> if c != 0 {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_P06StringsBytes",
+      "seconds": 14.2
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 14.2,
+  "verdict": {
+    "card": "go2/strings-and-bytes",
+    "slot": "p06-strings-bytes",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 19,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Go2_P06StringsBytes",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}"
+      },
+      {
+        "case": "case-0010",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}"
+      },
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}"
+      }
+    ],
+    "named_cases": 4,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": ": refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-accept-astral-code-point (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-accept-the-largest-code-point (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-refuse-code-point-above-10FFFF (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-refuse-five-byte-sequence (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-refuse-lone-continuation-byte (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-refuse-continuation-byte-after-ascii (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-refuse-truncated-two-byte-sequence (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-accept-the-same-two-byte-sequence-completed (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-refuse-truncated-three-byte-sequence (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-accept-the-same-three-byte-sequence-completed (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-refuse-byte-fe (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-refuse-byte-ff (0.00s)\n                oracle_test.go:114: refusal = \"embedded_nul\", want \"invalid_utf8\"\n            --- FAIL: TestTrialVectors/string-text-chinese-weiqi (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-japanese-go-stones (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-japanese-black-and-white (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-korean-baduk (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-arabic-right-to-left (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-combining-acute-not-normalized (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-precomposed-e-acute (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-emoji-four-byte (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-cjk-extension-b-four-byte (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-highest-code-point (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-byte-order-mark-kept (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-noncharacter-kept (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n            --- FAIL: TestTrialVectors/string-text-mixed-scripts (0.00s)\n                oracle_test.go:119: refused: embedded_nul\n        --- FAIL: TestTrialEdges (0.00s)\n            oracle_test.go:149: overlong decode refusal = \"embedded_nul\"\n        FAIL\n        FAIL\ttrial\t0.003s\n        FAIL\n--- FAIL: TestSlot_Go2_P06StringsBytes (0.53s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.529s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"interior_null\"} | stdout: ...{\"ok\":false,\"reason\":\"interior_null\"}\n{\"card\": \"go2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P06StringsBytes\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

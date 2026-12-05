@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "goose2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T04:03:35Z",
+  "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
+  "command": "./run.sh --diagnose goose2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_goose2_p05-int128-fixed.go": "208217be232dd9e35f920fc0a00642e54df81024f0050daee053bc7e83bf5068",
+    "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose": "3e019a405b9f7bcf5a86c22116621c430bdc3898e5ef88d97f50110575fcc076",
+    "internal/codegen/goose2/slot_p05-int128-fixed.go": "40799c6531cc0aa15dcf4d6cf603a831a69413bc94929aa38b014b7c4bd3b1f0",
+    "internal/codegen/goose2/slot_p05-int128-fixed_test.go": "0c28d86d6d6ac0ea6167176cafe399a6b7afe9439c7698169fb0816efb428d49"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/goose2/slot_p05-int128-fixed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P05Int128FixedNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 17.6,
+  "verdict": {
+    "card": "goose2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 31,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P05Int128FixedNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P05Int128Fixed\n=== PAUSE TestSlot_Goose2_P05Int128Fixed\n=== CONT  TestSlot_Goose2_P05Int128Fixed\n--- PASS: TestSlot_Goose2_P05Int128Fixed (0.08s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.089s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P05Int128FixedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

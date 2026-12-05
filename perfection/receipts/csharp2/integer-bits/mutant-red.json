@@ -1,0 +1,101 @@
+{
+  "receipt": "mutant-red",
+  "card": "csharp2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+  "brief_sha256": "aeb5d7b864bc9b8e5f1eb4754ed2811e27762bf61cd19e6174960c8faeee70b4",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "e4c6211f68b34b5ae6b62eae99cea03fd4b845d23c6e59761444afd7332aada2",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:54:09Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose csharp2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_csharp2_p02-int-bits.go": "f74b32ec9770b389eae6b5f9eb4eb397f01dad51151e8e5db628df82ab59f3f3",
+    "internal/codegen/csharp2/runtime/slot_p02-int-bits.cs": "b3f3c50a714b6d7373521de574631d55518e647347486b0af8b1dbca963d5d82",
+    "internal/codegen/csharp2/slot_p02-int-bits.go": "42d41097e1407147f25e8303e0aedcef0a99fa191c2b1f3374e53d6a4658e3f7",
+    "internal/codegen/csharp2/slot_p02-int-bits_test.go": "38f6738bdbcb665b3b264305fccd5c107c254684710c281f1a4dfc72d2c08757"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/csharp2/runtime/slot_p02-int-bits.cs",
+    "op": "flip-comparison",
+    "line": 14,
+    "diff": "line 14: if (values.Length < widths.Length) -> if (values.Length <= widths.Length)",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 14,
+      "before": "if (values.Length < widths.Length)",
+      "after": "if (values.Length <= widths.Length)",
+      "start": 30,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/csharp2/runtime/slot_p02-int-bits.cs",
+      "op": "flip-comparison",
+      "diff": "line 14: if (values.Length < widths.Length) -> if (values.Length <= widths.Length)",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P02IntBits, TestSlot_Csharp2_P02IntBitsNegativeControl",
+      "seconds": 12.8
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 12.8,
+  "verdict": {
+    "card": "csharp2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P02IntBits, TestSlot_Csharp2_P02IntBitsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Csharp2_P02IntBits\n=== PAUSE TestSlot_Csharp2_P02IntBits\n=== RUN   TestSlot_Csharp2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Csharp2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Csharp2_P02IntBits\n=== CONT  TestSlot_Csharp2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:445: dotnet [build Prog.csproj -v q] failed: exit status 1\n        output:\n        System.IO.IOException: The system cannot open the device or file specified. : 'NuGet-Migrations'. One or more system calls failed: mkdirat(82, \"/tmp/home/.dotnet/corefx/Runtime/SharedMemory/.dotnet/shm/session1\", OwnerUser_ReadWriteExecute) == -1; errno == ENOENT;\n           at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, NamedWaitHandleOptionsInternal options, Boolean& createdNew)\n           at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)\n           at NuGet.Common.Migrations.MigrationRunner.Run(String migrationsDirectory, IEnvironmentVariableReader environmentVariableReader)\n           at Microsoft.DotNet.Configurer.DotnetFirstTimeUseConfigurer.Configure()\n           at Microsoft.DotNet.Cli.Program.ConfigureDotNetForFirstTimeUse(IFirstTimeUseNoticeSentinel firstTimeUseNoticeSentinel, IAspNetCertificateSentinel aspNetCertificateSentinel, IFileSentinel toolPathSentinel, Boolean isDotnetBeingInvokedFromNativeInstaller, DotnetFirstRunConfiguration dotnetFirstRunConfiguration, IEnvironmentProvider environmentProvider, Dictionary`2 performanceMeasurements, Boolean skipFirstTimeUseCheck)\n           at Microsoft.DotNet.Cli.Program.ProcessArgs(String[] args, TimeSpan startupTime)\n           at Microsoft.DotNet.Cli.Program.Main(String[] args)\n--- FAIL: TestSlot_Csharp2_P02IntBitsNegativeControl (0.12s)\n=== NAME  TestSlot_Csharp2_P02IntBits\n    slot_p02-int-bits_test.go:361: /tmp/TestSlot_Csharp2_P02IntBits3320623967/001/bin/Debug/net10.0/app [] failed: signal: aborted\n        output:\n        Unhandled exception. System.Exception: probebits: decode code 5, want 0\n           at Program.Assert(Boolean cond, String msg) in /tmp/TestSlot_Csharp2_P02IntBits3320623967/001/Program.cs:line 6\n           at Program.RunFields(String name, Int32[] widths, Byte[] src, UInt64[] want, Int32 wantBits, Boolean roundtrip) in /tmp/TestSlot_Csharp2_P02IntBits3320623967/001/Program.cs:line 27\n           at Program.Main() in /tmp/TestSlot_Csharp2_P02IntBits3320623967/001/Program.cs:line 73\n--- FAIL: TestSlot_Csharp2_P02IntBits (2.34s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.346s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"csharp2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P02IntBits, TestSlot_Csharp2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,126 @@
+{
+  "receipt": "control-wrong",
+  "card": "goose2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a7fb9ec009e1fa52bf4363b11da97c5c4945b944bc663c6b63e3f7efce54a253",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9dec1f6c8db860e12b60b3302590d602f82cf56c9371e31223734d214a46de4b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:19:42Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_goose2_t01-table-scalars.go": "6f510adc2dbe8577ade3977286bd65298dde9d8005e76924e1881676f9c76f1a",
+    "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose": "dd56dfa0b19db9d0a6f554a5842458c6c2c2ac3779754685bd01c3ab62c9ba08",
+    "internal/codegen/goose2/slot_t01-table-scalars.go": "5c9c88864d3df559628b4c42c54b4adc8b016c641c1d7fc8d83056ca3cd1f12a",
+    "internal/codegen/goose2/slot_t01-table-scalars_test.go": "f71831d27fe838d793a095a67bb270f83be454eb6a5cbc4473e4934bf56e961f"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose",
+    "op": "flip-equality",
+    "line": 6,
+    "diff": "line 6: if a.len != b.len { return false; } -> if a.len == b.len { return false; }",
+    "edit": {
+      "op": "flip-equality",
+      "line": 6,
+      "before": "if a.len != b.len { return false; }",
+      "after": "if a.len == b.len { return false; }",
+      "start": 13,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/50 index and 15/17 slice checks"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose",
+      "op": "swap-refusal-token",
+      "diff": "line 298: if !t01_hex_decode(tokens[2], data) { return t01_refuse(reply, \"wire_damaged\"); } -> if !t01_hex_decode(tokens[2], data) { return t01_refuse(reply, \"wire_damaged_mutant\"); }",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 7.4
+    },
+    {
+      "file": "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose",
+      "op": "flip-comparison",
+      "diff": "line 8: while i < a.len { -> while i <= a.len {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "case-exit",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T01TableScalars, TestSlot_Goose2_T01TableScalarsNegativeControl",
+      "seconds": 7.8
+    },
+    {
+      "file": "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose",
+      "op": "flip-equality",
+      "diff": "line 6: if a.len != b.len { return false; } -> if a.len == b.len { return false; }",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T01TableScalars, TestSlot_Goose2_T01TableScalarsNegativeControl",
+      "seconds": 7.5
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.5,
+  "verdict": {
+    "card": "goose2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T01TableScalars, TestSlot_Goose2_T01TableScalarsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/50 index and 15/17 slice checks"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/50 index and 15/17 slice checks"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Goose2_T01TableScalars\n=== PAUSE TestSlot_Goose2_T01TableScalars\n=== RUN   TestSlot_Goose2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Goose2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Goose2_T01TableScalars\n=== CONT  TestSlot_Goose2_T01TableScalarsNegativeControl\n=== RUN   TestSlot_Goose2_T01TableScalars/native\n=== PAUSE TestSlot_Goose2_T01TableScalars/native\n=== RUN   TestSlot_Goose2_T01TableScalars/appended\n=== PAUSE TestSlot_Goose2_T01TableScalars/appended\n=== CONT  TestSlot_Goose2_T01TableScalars/native\n=== CONT  TestSlot_Goose2_T01TableScalars/appended\n=== NAME  TestSlot_Goose2_T01TableScalars/native\n    slot_t01-table-scalars_test.go:210: case 0: got \"true|22|refuse invalid_request\", want \"true|26|ok 80 01000000000000000000\"\n=== NAME  TestSlot_Goose2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:273: case 0: got \"true|22|refuse invalid_request\", want \"true|19|refuse wire_damaged\"\n--- FAIL: TestSlot_Goose2_T01TableScalarsNegativeControl (0.02s)\n=== NAME  TestSlot_Goose2_T01TableScalars/appended\n    slot_t01-table-scalars_test.go:210: case 0: got \"true|22|refuse invalid_request\", want \"true|26|ok 80 01000000000000000000\"\n--- FAIL: TestSlot_Goose2_T01TableScalars (0.00s)\n    --- FAIL: TestSlot_Goose2_T01TableScalars/native (0.02s)\n    --- FAIL: TestSlot_Goose2_T01TableScalars/appended (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.032s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/50 index and 15/17 slice checks\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/50 index and 15/17 slice checks\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"invalid_request\"} | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 18 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 25/50 index and 15/17 slice checks\n{\"card\": \"goose2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_T01TableScalars, TestSlot_Goose2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

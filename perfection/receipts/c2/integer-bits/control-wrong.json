@@ -1,0 +1,92 @@
+{
+  "receipt": "control-wrong",
+  "card": "c2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+  "brief_sha256": "323a10c0fdfe3b692e921d052af9e7ac9b1c6a06efc5e26493c929453dea20ac",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "c5477f30c0cd0cd44b17e34affac25459ae25abc55db577751736297f7b57fd7",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:51:54Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "command": "./run.sh --diagnose c2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_c2_p02-int-bits.go": "0250fe8ac5c2955bed754a24f1c43208af6aac64771d8660bff8bb287c162620",
+    "internal/codegen/c2/runtime/slot_p02-int-bits.h": "9e2d4c1b18fbe00d4382c7c0a23c6d8da07e443eb0c77ca5ecdf7c7a5c1cf973",
+    "internal/codegen/c2/slot_p02-int-bits.go": "a275438710f2876e370a1e94640d8e0ff82ce3f3842022e98fd5466e1b574815",
+    "internal/codegen/c2/slot_p02-int-bits_test.go": "1c924e066b42b0cc5e15f5df0f0dbf979a7d08672e9de8f7320c1cb252148eec"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/c2/runtime/slot_p02-int-bits.h",
+    "op": "flip-comparison",
+    "line": 44,
+    "diff": "line 44: if (r->failed || n < 1 || n > 32) { -> if (r->failed || n <= 1 || n > 32) {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 44,
+      "before": "if (r->failed || n < 1 || n > 32) {",
+      "after": "if (r->failed || n <= 1 || n > 32) {",
+      "start": 23,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/c2/runtime/slot_p02-int-bits.h",
+      "op": "flip-comparison",
+      "diff": "line 44: if (r->failed || n < 1 || n > 32) { -> if (r->failed || n <= 1 || n > 32) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_C2_P02IntBits",
+      "seconds": 8.8
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 8.8,
+  "verdict": {
+    "card": "c2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_C2_P02IntBits",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "= 0;\n            int wbits = -1;\n            rc = p02_encode(widths, 8, values, out, sizeof(out), &nout, &wbits);\n            if (rc != 0) return fail(\"bench_bits encode refused\");\n            if (wbits != bits) return fail(\"bench_bits encode bit count\");\n            if (nout != sizeof(bench_bits)) return fail(\"bench_bits encode length\");\n            if (memcmp(out, bench_bits, sizeof(bench_bits)) != 0) return fail(\"bench_bits encode bytes\");\n            return 0;\n        }\n        \n        static int check_bool_int16(void) {\n            int widths[2] = {1, 16};\n            uint64_t values[2] = {UINT64_C(1), UINT64_C(0xFFFE)};\n            unsigned char out[8];\n            size_t nout = 0;\n            int bits = -1;\n            int rc = p02_encode(widths, 2, values, out, sizeof(out), &nout, &bits);\n            if (rc != 0) return fail(\"bool/int16 encode refused\");\n            if (bits != 17) return fail(\"bool/int16 bit count\");\n            if (nout != 3) return fail(\"bool/int16 length\");\n        \n            int rwidths[2] = {1, 16};\n            uint64_t rvalues[2] = {0, 0};\n            int rbits = -1;\n            rc = p02_decode(rwidths, 2, out, nout, rvalues, &rbits);\n            if (rc != 0) return fail(\"bool/int16 decode refused\");\n            if (rbits != 17) return fail(\"bool/int16 decode bit count\");\n            if (rvalues[0] != UINT64_C(1)) return fail(\"bool value\");\n            if (rvalues[1] != UINT64_C(0xFFFE)) return fail(\"int16 -2 pattern\");\n        \n            int one[1] = {16};\n            uint64_t sign_extended[1] = {UINT64_C(0xFFFFFFFFFFFFFFFE)};\n            unsigned char bad[8];\n            size_t badn = 0;\n            int badbits = 0;\n            rc = p02_encode(one, 1, sign_extended, bad, sizeof(bad), &badn, &badbits);\n            if (rc != 5) return fail(\"sign-extended int16 must be invalid_value\");\n            return 0;\n        }\n        \n        static int check_refusals(void) {\n            int widths[5] = {9, 33, 64, 32, 64};\n            uint64_t values[5] = {0, 0, 0, 0, 0};\n            int bits = 0;\n            int rc;\n        \n            rc = p02_decode(widths, 5, probebits, sizeof(probebits) - 1, values, &bits);\n            if (rc != 1) return fail(\"truncated probebits must be past_end\");\n        \n            unsigned char extra[sizeof(probebits) + 1];\n            memcpy(extra, probebits, sizeof(probebits));\n            extra[sizeof(probebits)] = 0;\n            rc = p02_decode(widths, 5, extra, sizeof(extra), values, &bits);\n            if (rc != 3) return fail(\"trailing byte must be trailing_data\");\n        \n            unsigned char padded[sizeof(probebits)];\n            memcpy(padded, probebits, sizeof(probebits));\n            padded[sizeof(probebits) - 1] |= 0x04;\n            rc = p02_decode(widths, 5, padded, sizeof(padded), values, &bits);\n            if (rc != 2) return fail(\"nonzero padding must be nonzero_padding\");\n        \n            int w9[1] = {9};\n            uint64_t v512[1] = {UINT64_C(512)};\n            unsigned char out[8];\n            size_t nout = 0;\n            int nbits = 0;\n            rc = p02_encode(w9, 1, v512, out, sizeof(out), &nout, &nbits);\n            if (rc != 5) return fail(\"512 in bits(9) must be invalid_value\");\n        \n            int w32[1] = {32};\n            uint64_t v2_32[1] = {UINT64_C(4294967296)};\n            rc = p02_encode(w32, 1, v2_32, out, sizeof(out), &nout, &nbits);\n            if (rc != 5) return fail(\"2^32 in 32 bits must be invalid_value\");\n        \n            return 0;\n        }\n        \n        int main(void) {\n            check_probebits();\n            check_bench_bits();\n            check_bool_int16();\n            check_refusals();\n            if (failures != 0) {\n                fprintf(stderr, \"%d failure(s)\\n\", failures);\n                return 1;\n            }\n            printf(\"ok\\n\");\n            return 0;\n        }\n--- FAIL: TestSlot_C2_P02IntBits (0.10s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.105s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"c2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P02IntBits\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

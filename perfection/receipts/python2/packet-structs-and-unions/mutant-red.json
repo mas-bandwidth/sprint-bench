@@ -1,0 +1,101 @@
+{
+  "receipt": "mutant-red",
+  "card": "python2/packet-structs-and-unions",
+  "slot": "p08-packet-structs-unions",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
+  "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "abd081247edcb9e4fade480b147abc9e13f3cc72f7f2942e304909d27ed8fc60",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:47:50Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/packet-structs-and-unions <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p08-packet-structs-unions",
+  "submitted": {
+    "compiler/carries_python2_p08-packet-structs-unions.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py": "790331fcd85e8ae30a684f3a37fe3221602741f0d734c38b041c955daf556508",
+    "internal/codegen/python2/slot_p08-packet-structs-unions.go": "c6def33571d1b6a89fb4e2fe57680437834d49f0fbf2ec81ef3016964b83715c",
+    "internal/codegen/python2/slot_p08-packet-structs-unions_test.go": "b8e7c0836f044b2ae46223d2931e820b29f0474cdb4e7ffe1ff2129a606aa7a5"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py",
+    "op": "swap-refusal-token",
+    "line": 50,
+    "diff": "line 50: raise _Fail(\"past_end\") -> raise _Fail(\"trailing_data\")",
+    "edit": {
+      "op": "swap-refusal-token",
+      "line": 50,
+      "before": "raise _Fail(\"past_end\")",
+      "after": "raise _Fail(\"trailing_data\")",
+      "start": 25,
+      "old": "past_end",
+      "new": "trailing_data"
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0011",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py",
+      "op": "swap-refusal-token",
+      "diff": "line 50: raise _Fail(\"past_end\") -> raise _Fail(\"trailing_data\")",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0011",
+      "cause": "gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions, TestSlot_Python2_P08PacketStructsUnionsNegativeControl",
+      "seconds": 12.3
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 12.3,
+  "verdict": {
+    "card": "python2/packet-structs-and-unions",
+    "slot": "p08-packet-structs-unions",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 16,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions, TestSlot_Python2_P08PacketStructsUnionsNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+      },
+      {
+        "case": "case-0012",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+      },
+      {
+        "case": "case-0015",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Python2_P08PacketStructsUnions\n=== PAUSE TestSlot_Python2_P08PacketStructsUnions\n=== RUN   TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Python2_P08PacketStructsUnions\n=== CONT  TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n    slot_p08-packet-structs-unions_test.go:103: python3 main.py failed: exit status 1\n        Traceback (most recent call last):\n          File \"/tmp/TestSlot_Python2_P08PacketStructsUnionsNegativeControl756147720/001/main.py\", line 16, in <module>\n            check([\"decode\", \"HoldsUneven\", truncated.hex()], \"refuse past_end\")\n            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n          File \"/tmp/TestSlot_Python2_P08PacketStructsUnionsNegativeControl756147720/001/main.py\", line 11, in check\n            assert got == expected, (tokens, got, expected)\n                   ^^^^^^^^^^^^^^^\n        AssertionError: (['decode', 'HoldsUneven', '550a8d4c5fce'], 'refuse trailing_data', 'refuse past_end')\n--- FAIL: TestSlot_Python2_P08PacketStructsUnionsNegativeControl (0.03s)\n=== NAME  TestSlot_Python2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:86: python3 main.py failed: exit status 1\n        Traceback (most recent call last):\n          File \"/tmp/TestSlot_Python2_P08PacketStructsUnions1016233544/001/main.py\", line 36, in <module>\n            check([\"decode\", \"HoldsUneven\", wide[:-1].hex()], \"refuse past_end\")\n            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n          File \"/tmp/TestSlot_Python2_P08PacketStructsUnions1016233544/001/main.py\", line 11, in check\n            assert got == expected, (tokens, got, expected)\n                   ^^^^^^^^^^^^^^^\n        AssertionError: (['decode', 'HoldsUneven', '550a8d4c5fce'], 'refuse trailing_data', 'refuse past_end')\n--- FAIL: TestSlot_Python2_P08PacketStructsUnions (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.036s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\ncase-0012: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\n{\"card\": \"python2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions, TestSlot_Python2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

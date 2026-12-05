@@ -1,0 +1,113 @@
+{
+  "receipt": "control-wrong",
+  "card": "go2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "bc1ff43a76efc035cc48317a183b6df7f2f0a05d4f149a635086f5d21969cf9d",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "6f87ca07e2b71e8d429bdc3c956654f7127d255e5a7513d04b183f100795a930",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:07:56Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_go2_p07-packet-arrays.go": "bc168a255dc4341b5d8388f60ea7974b5d61d907aec0e5716b8258e70e3dc5ed",
+    "internal/codegen/go2/runtime/slot_p07-packet-arrays.go": "9e6a19aca8548794f98f6de93ccc0b4ca665a102e850c924910e7fcff974d830",
+    "internal/codegen/go2/runtime/slot_p07-packet-arrays.go.tmpl": "e809ef4f9c0962793936cfcc347b1821f8c21e1dc84e3651921c90c0a1d547d1",
+    "internal/codegen/go2/slot_p07-packet-arrays.go": "abca5e6831521f5a5a98734f6b3bbee4bb33b2192409a99a32dd9d7185edc0e1",
+    "internal/codegen/go2/slot_p07-packet-arrays_test.go": "998888c5a3a207f7a957f279ed115a9238afbcaada78aded915c3b461f8fb284"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/go2/runtime/slot_p07-packet-arrays.go",
+    "op": "flip-comparison",
+    "line": 20,
+    "diff": "line 20: for i := 0; i < n; i++ { -> for i := 0; i <= n; i++ {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 20,
+      "before": "for i := 0; i < n; i++ {",
+      "after": "for i := 0; i <= n; i++ {",
+      "start": 15,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 64, \"bytes\": \"2f377ccca3966159\"}} got {\"ok\": true, \"value\": {\"bytes\": \"2f37f8988d5a0acb02\", \"bits\": 68}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"2f37f8988d5a0acb02\",\"bits\":68}}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/go2/runtime/slot_p07-packet-arrays.go",
+      "op": "flip-comparison",
+      "diff": "line 20: for i := 0; i < n; i++ { -> for i := 0; i <= n; i++ {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Go2_P07PacketArrays",
+      "seconds": 17.2
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 17.2,
+  "verdict": {
+    "card": "go2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 21,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Go2_P07PacketArrays",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 64, \"bytes\": \"2f377ccca3966159\"}} got {\"ok\": true, \"value\": {\"bytes\": \"2f37f8988d5a0acb02\", \"bits\": 68}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"2f37f8988d5a0acb02\",\"bits\":68}}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 64, \"bytes\": \"81fa7d8bfa03bf73\"}} got {\"ok\": true, \"value\": {\"bytes\": \"81fafa16e90ff89d03\", \"bits\": 68}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"81fafa16e90ff89d03\",\"bits\":68}}"
+      },
+      {
+        "case": "case-0008",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 35, \"bytes\": \"68e2fd0604\"}} got {\"ok\": true, \"value\": {\"bytes\": \"d0c4eb1b10\", \"bits\": 38}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"d0c4eb1b10\",\"bits\":38}}"
+      },
+      {
+        "case": "case-0010",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 99, \"bytes\": \"3c9b3613dac173d2fc46086407\"}} got {\"ok\": true, \"value\": {\"bytes\": \"7436cd4cc80e1e274ddf0802d901\", \"bits\": 106}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"7436cd4cc80e1e274ddf0802d901\",\"bits\":106}}"
+      },
+      {
+        "case": "case-0012",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 51, \"bytes\": \"3955390fbf5302\"}} got {\"ok\": true, \"value\": {\"bytes\": \"71aae23cdc9d12\", \"bits\": 55}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"71aae23cdc9d12\",\"bits\":55}}"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Go2_P07PacketArrays\n=== PAUSE TestSlot_Go2_P07PacketArrays\n=== RUN   TestSlot_Go2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Go2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Go2_P07PacketArrays\n=== CONT  TestSlot_Go2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Go2_P07PacketArraysNegativeControl (0.43s)\n=== NAME  TestSlot_Go2_P07PacketArrays\n    slot_p07-packet-arrays_test.go:258: trial go test failed: exit status 1\n        --- FAIL: TestP07TrialSurface (0.00s)\n            trial_test.go:13: run([encode fixed 4 4 1,2,3,4]) = \"ok 68 010004000c00200000\", want \"ok 64 0100020003000400\"\n        FAIL\n        FAIL\ttrial\t0.003s\n        FAIL\n--- FAIL: TestSlot_Go2_P07PacketArrays (0.43s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.434s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 64, \"bytes\": \"2f377ccca3966159\"}} got {\"ok\": true, \"value\": {\"bytes\": \"2f37f8988d5a0acb02\", \"bits\": 68}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"2f37f8988d5a0acb02\",\"bits\":68}}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 64, \"bytes\": \"81fa7d8bfa03bf73\"}} got {\"ok\": true, \"value\": {\"bytes\": \"81fafa16e90ff89d03\", \"bits\": 68}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"81fafa16e90ff89d03\",\"bits\":68}}\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 35, \"bytes\": \"68e2fd0604\"}} got {\"ok\": true, \"value\": {\"bytes\": \"d0c4eb1b10\", \"bits\": 38}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"d0c4eb1b10\",\"bits\":38}}\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 99, \"bytes\": \"3c9b3613dac173d2fc46086407\"}} got {\"ok\": true, \"value\": {\"bytes\": \"7436cd4cc80e1e274ddf0802d901\", \"bits\": 106}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"7436cd4cc80e1e274ddf0802d901\",\"bits\":106}}\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 51, \"bytes\": \"3955390fbf5302\"}} got {\"ok\": true, \"value\": {\"bytes\": \"71aae23cdc9d12\", \"bits\": 55}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"71aae23cdc9d12\",\"bits\":55}}\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\n{\"card\": \"go2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Go2_P07PacketArrays\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

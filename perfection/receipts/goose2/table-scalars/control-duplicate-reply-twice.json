@@ -1,0 +1,69 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "goose2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "a7fb9ec009e1fa52bf4363b11da97c5c4945b944bc663c6b63e3f7efce54a253",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9dec1f6c8db860e12b60b3302590d602f82cf56c9371e31223734d214a46de4b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:20:12Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_goose2_t01-table-scalars.go": "6f510adc2dbe8577ade3977286bd65298dde9d8005e76924e1881676f9c76f1a",
+    "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose": "a8ab9dfddf506c8497a873d092045bf8071b77f9d02e8fd2fb98fead0d21e648",
+    "internal/codegen/goose2/slot_t01-table-scalars.go": "5c9c88864d3df559628b4c42c54b4adc8b016c641c1d7fc8d83056ca3cd1f12a",
+    "internal/codegen/goose2/slot_t01-table-scalars_test.go": "f71831d27fe838d793a095a67bb270f83be454eb6a5cbc4473e4934bf56e961f"
+  },
+  "control": "twice",
+  "transform": "twice (extra-record): goose2 cannot repeat the driver's own record, so one extra complete record ('refuse wire') is printed before the real one",
+  "edited_file": "internal/codegen/goose2/runtime/slot_t01-table-scalars.goose",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 2 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 7.8,
+  "verdict": {
+    "card": "goose2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 3,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 2 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks"
+      }
+    ],
+    "named_cases": 3,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_T01TableScalars\n=== PAUSE TestSlot_Goose2_T01TableScalars\n=== RUN   TestSlot_Goose2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Goose2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Goose2_T01TableScalars\n=== RUN   TestSlot_Goose2_T01TableScalars/native\n=== PAUSE TestSlot_Goose2_T01TableScalars/native\n=== RUN   TestSlot_Goose2_T01TableScalars/appended\n=== PAUSE TestSlot_Goose2_T01TableScalars/appended\n=== CONT  TestSlot_Goose2_T01TableScalars/native\n=== CONT  TestSlot_Goose2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Goose2_T01TableScalars/appended\n--- PASS: TestSlot_Goose2_T01TableScalarsNegativeControl (0.04s)\n--- PASS: TestSlot_Goose2_T01TableScalars (0.00s)\n    --- PASS: TestSlot_Goose2_T01TableScalars/native (0.04s)\n    --- PASS: TestSlot_Goose2_T01TableScalars/appended (0.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.055s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 2 more printed more than one record\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...113 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 17 inlined, 0 base case(s), 47 folded, 21 propagated, 0 tail loop(s), 0 reassociated bce: elided 26/50 index and 15/17 slice checks\n{\"card\": \"goose2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 2 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

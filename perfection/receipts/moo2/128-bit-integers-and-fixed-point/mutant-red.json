@@ -1,0 +1,96 @@
+{
+  "receipt": "mutant-red",
+  "card": "moo2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+  "brief_sha256": "9b00938f6f064e99e55a5dcedf9da10487cb63423713018c461b5ef138939e0e",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "8acfd87ad103ee4344f930d8a72952594cff5db3a5d24170b5ec846fed256651",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:40:59Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose moo2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_moo2_p05-int128-fixed.go": "a146089fe189563f6a011ad03b26c286027355aa94bbca753ea513bacea827c7",
+    "internal/codegen/moo2/runtime/slot_p05-int128-fixed.moo": "8c1512c647170b5a93a02de01dd00fd531d282040cca8d8bb0de8cf2f103d7ed",
+    "internal/codegen/moo2/slot_p05-int128-fixed.go": "1254111f920373b7e9caa6d15469f7cd4aacb4d52906ef147f029d07602d8fde",
+    "internal/codegen/moo2/slot_p05-int128-fixed_test.go": "0f691bc94b0d396dcdb8797ed90a815ea43cb7513e2acbbeb3180972dc550015"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/moo2/runtime/slot_p05-int128-fixed.moo",
+    "op": "swap-refusal-token",
+    "line": 329,
+    "diff": "line 329: Moo2.invalid(\"invalid_value\") -> Moo2.invalid(\"nonzero_padding\")",
+    "edit": {
+      "op": "swap-refusal-token",
+      "line": 329,
+      "before": "Moo2.invalid(\"invalid_value\")",
+      "after": "Moo2.invalid(\"nonzero_padding\")",
+      "start": 17,
+      "old": "invalid_value",
+      "new": "nonzero_padding"
+    }
+  },
+  "gate_caught_mutant": false,
+  "named_case": {
+    "case": "case-0006",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/moo2/runtime/slot_p05-int128-fixed.moo",
+      "op": "swap-refusal-token",
+      "diff": "line 329: Moo2.invalid(\"invalid_value\") -> Moo2.invalid(\"nonzero_padding\")",
+      "verdict": "fail",
+      "gate": "pass",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0006",
+      "cause": "referee: case-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}",
+      "seconds": 17.6
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 17.6,
+  "verdict": {
+    "card": "moo2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 31,
+    "verdict": "fail",
+    "cause": "referee: case-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0006",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
+      },
+      {
+        "case": "case-0007",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
+      }
+    ],
+    "named_cases": 2,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Moo2_P05Int128Fixed\n=== PAUSE TestSlot_Moo2_P05Int128Fixed\n=== RUN   TestSlot_Moo2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Moo2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Moo2_P05Int128Fixed\n=== CONT  TestSlot_Moo2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Moo2_P05Int128FixedNegativeControl (0.00s)\n--- PASS: TestSlot_Moo2_P05Int128Fixed (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.033s\nREFEREE_VERDICT=red\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0007: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\n{\"card\": \"moo2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"referee: case-0006: exit=0 mismatch: expected {\\\"ok\\\": false, \\\"reason\\\": \\\"invalid_value\\\"} got {\\\"ok\\\": false, \\\"reason\\\": \\\"nonzero_padding\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"nonzero_padding\\\"}\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

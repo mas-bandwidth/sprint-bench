@@ -1,0 +1,104 @@
+{
+  "receipt": "control-wrong",
+  "card": "lobster2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "22d6228f69f3ef1f789a226f9cd267814e867e3ee142ec039bb20f1789a9c5a7",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "e2ba8164e1d407c29c5a78501c5641aa620bec6ebd284fdcc9846743fc5e04d7",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:35:01Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_lobster2_t04-table-strings-bytes.go": "1ad48882ce86ccdefc431d38708ebfa332e8bcae9ef3115cf05b1f1f223360cd",
+    "internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster": "3a5e2cc01953a21db780651f466dc09016eef4c8bb6ce26719b1c91c1855f28d",
+    "internal/codegen/lobster2/slot_t04-table-strings-bytes.go": "6472cce47a596a6eeea566f8b858756ac76f85048cea6e68ca6763a5e79b1692",
+    "internal/codegen/lobster2/slot_t04-table-strings-bytes_test.go": "9636c22f67df8159de7295636ec75d9572259ac916a2c5412de9ef4908400e69"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster",
+    "op": "flip-equality",
+    "line": 20,
+    "diff": "line 20: if width == 1: -> if width != 1:",
+    "edit": {
+      "op": "flip-equality",
+      "line": 20,
+      "before": "if width == 1:",
+      "after": "if width != 1:",
+      "start": 17,
+      "old": "==",
+      "new": "!="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 504}} | stdout: ...{\"ok\":"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster",
+      "op": "flip-comparison",
+      "diff": "line 47: if failed or pos >= data.length: -> if failed or pos > data.length:",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 8.7
+    },
+    {
+      "file": "internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster",
+      "op": "flip-equality",
+      "diff": "line 20: if width == 1: -> if width != 1:",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_T04TableStringsBytes, TestSlot_Lobster2_T04TableStringsBytesNegativeControl",
+      "seconds": 8.0
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 8.0,
+  "verdict": {
+    "card": "lobster2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 5,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_T04TableStringsBytes, TestSlot_Lobster2_T04TableStringsBytesNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 504}} | stdout: ...{\"ok\":"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Lobster2_T04TableStringsBytes\n    slot_t04-table-strings-bytes_test.go:126: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        defaults encode status=0 bits=80 hex=01000000000000000000\n        defaults decode status=0 title= payload= seq=7 bits=80\n        record encode status=0 bits=744 bytes=93\n        record decode status=1 title= payloadlen=0 seq=0 bits=0\n        VM error (main.lobster:48): assertion failed: rst == 0[main.lobster:48]\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_T04TableStringsBytes (0.01s)\n=== RUN   TestSlot_Lobster2_T04TableStringsBytesNegativeControl\n    slot_t04-table-strings-bytes_test.go:167: lobster /opt/nova/sdk/lobster-v2026.8/bin/lobster failed: exit status 1\n        stdout:\n        main.lobster(28): warning: unused variable `bad_bits`\n        negative valid encode status=0 bits=432\n        negative valid decode status=1 title= payloadlen=0 seq=0 bits=0\n        VM error (main.lobster:13): assertion failed: good_st == 0[main.lobster:13]\n        \n        stderr:\n--- FAIL: TestSlot_Lobster2_T04TableStringsBytesNegativeControl (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.023s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0000000029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 528}} got {\"ok\": true, \"value\": {\"bytes\": \"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\", \"bits\": 504}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"01010c0b6122625c6320636166c3a9020e0906070001020304050603042a0029601b0c6c2931dae5e9b563d0a9b8cf3c13e25c198a3b820300000000000000\",\"bits\":504}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\n{\"card\": \"lobster2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_T04TableStringsBytes, TestSlot_Lobster2_T04TableStringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

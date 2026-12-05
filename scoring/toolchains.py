@@ -43,6 +43,14 @@ INFRA_SIGNATURES = (
     "Temporary failure in name resolution",
     "Too many open files",
     "Cannot allocate memory",
+    # dotnet: the SDK could not check its workload manifests and waits (seen in a wall
+    # with no passwd entry for the current user). Printed by dotnet about itself, never
+    # by a submission's build; a gate or build that shows it says nothing of the code.
+    "An issue was encountered verifying workloads",
+    # dotnet's app host: it cannot find the .NET runtime (DOTNET_ROOT unset or not
+    # exposed to the wall), or not the version the app was built for.
+    "You must install .NET to run this application",
+    "You must install or update .NET to run this application",
 )
 
 # The command each language's gate and referee launch, where it is one

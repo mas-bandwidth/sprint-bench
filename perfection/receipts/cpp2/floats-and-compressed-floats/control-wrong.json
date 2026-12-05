@@ -1,0 +1,129 @@
+{
+  "receipt": "control-wrong",
+  "card": "cpp2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "c4a05564632c6151d23875101a443f3c8c23575b150ae0a81c10adcdd41fbd2e",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "5e257b70a8892b453fe9ea48ccd7715365c67e39daf41a683059b4260b301c34",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:59:12Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "command": "./run.sh --diagnose cpp2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_cpp2_p04-floats-compressed.go": "42defa02842c6e604ddb0a4d55b151d2575bec095e341d49612706229f96babf",
+    "internal/codegen/cpp2/runtime/slot_p04-floats-compressed.hpp": "3948722ba1fb6e5265d1ccbdd2043a1fe7b27f533ddc14624d7b92fb208b7c69",
+    "internal/codegen/cpp2/slot_p04-floats-compressed.go": "4c5f3d005c1edc5ccaef1aa6965c4150e394b68fef440baf744ba15b8577fb99",
+    "internal/codegen/cpp2/slot_p04-floats-compressed_test.go": "08775e402aec9d38438a13bdc6f6b5afea6fe25b781811fc2e7facb4376c4a9b"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/cpp2/runtime/slot_p04-floats-compressed.hpp",
+    "op": "flip-equality",
+    "line": 28,
+    "diff": "line 28: return (bits & 0x7F800000u) != 0x7F800000u; -> return (bits & 0x7F800000u) == 0x7F800000u;",
+    "edit": {
+      "op": "flip-equality",
+      "line": 28,
+      "before": "return (bits & 0x7F800000u) != 0x7F800000u;",
+      "after": "return (bits & 0x7F800000u) == 0x7F800000u;",
+      "start": 32,
+      "old": "!=",
+      "new": "=="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0000",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p04-floats-compressed.hpp",
+      "op": "flip-comparison",
+      "diff": "line 59: if (n < 1 || n > 32) return false; -> if (n <= 1 || n > 32) return false;",
+      "verdict": "pass",
+      "gate": "pass",
+      "referee": "green",
+      "red_kind": "not-red",
+      "named": null,
+      "cause": "",
+      "seconds": 14.1
+    },
+    {
+      "file": "internal/codegen/cpp2/runtime/slot_p04-floats-compressed.hpp",
+      "op": "flip-equality",
+      "diff": "line 28: return (bits & 0x7F800000u) != 0x7F800000u; -> return (bits & 0x7F800000u) == 0x7F800000u;",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0000",
+      "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P04FloatsCompressed",
+      "seconds": 12.6
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 12.6,
+  "verdict": {
+    "card": "cpp2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 20,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P04FloatsCompressed",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000c03f\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
+      },
+      {
+        "case": "case-0008",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}"
+      },
+      {
+        "case": "case-0009",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0100807f\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0100807f\",\"bits\":32}}"
+      },
+      {
+        "case": "case-0010",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"00000001\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
+      },
+      {
+        "case": "case-0011",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01000000\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
+      }
+    ],
+    "named_cases": 6,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:164: rc == 0\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:165: ieee == (uint32_t)r.expectBits\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:166: bits == r.consumed\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:160: rc == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:318: p04_decode_float32(buf, 4, &vb, &nb) == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:320: p04_decode_float32(buf, 4, &vb, &nb) == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:321: p04_encode_float32(nan32, out, sizeof(out), &nout, &wb) == 6\n        FAIL /tmp/TestSlot_Cpp2_P04FloatsCompressed2722880065/001/main.cpp:322: p04_encode_float32(inf32, out, sizeof(out), &nout, &wb) == 6\n        47 failure(s)\n--- FAIL: TestSlot_Cpp2_P04FloatsCompressed (0.99s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.001s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000c03f\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}\ncase-0009: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0100807f\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0100807f\",\"bits\":32}}\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"00000001\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0011: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01000000\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\n{\"card\": \"cpp2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P04FloatsCompressed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

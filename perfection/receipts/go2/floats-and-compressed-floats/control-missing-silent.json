@@ -1,0 +1,95 @@
+{
+  "receipt": "control-missing-silent",
+  "card": "go2/floats-and-compressed-floats",
+  "slot": "p04-floats-compressed",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "9c789ed7e5c9eac678531a3c4f8600105e1723909cc6dc2dad5fea480dc7c854",
+  "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "9b4201fcf2e3e0cf2fd81fa1d921da86d26406bcd0b6fd0d455f4d5fd66db5f9",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:07:28Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/floats-and-compressed-floats <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p04-floats-compressed",
+  "submitted": {
+    "compiler/carries_go2_p04-floats-compressed.go": "ea8430ba825ed3f364c8befc24b6e3956188d96411017c4968d915b1aea67376",
+    "internal/codegen/go2/runtime/slot_p04-floats-compressed.go": "16d88d5dbd3bbf11d5085c760a47b67da687b178fdd3ceb872c577ce036a5f50",
+    "internal/codegen/go2/runtime/slot_p04-floats-compressed.go.tmpl": "2c14190bd44187313faed6980f3a8e906d103cfafe1563d6ecb20d70aee7ae66",
+    "internal/codegen/go2/slot_p04-floats-compressed.go": "91f389d397e077c0e9018fa397798003d3ce0939f5910b4f9da6dd75c5cf8174",
+    "internal/codegen/go2/slot_p04-floats-compressed_test.go": "1861f0608f5fbf26139f4829b5f3cc7b125a9eab6cf568fb4e74a580913eaae5"
+  },
+  "control": "exit0",
+  "transform": "exit0",
+  "edited_file": "internal/codegen/go2/runtime/slot_p04-floats-compressed.go",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 13 more printed no record",
+  "bar_asks": "hold (missing-output)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 14.5,
+  "verdict": {
+    "card": "go2/floats-and-compressed-floats",
+    "slot": "p04-floats-compressed",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 20,
+    "verdict": "hold",
+    "cause": "referee: missing-output: case-0000 and 13 more printed no record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0006",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      },
+      {
+        "case": "case-0007",
+        "exit": "90",
+        "detail": "missing-output: the driver exited 0 with no record"
+      }
+    ],
+    "named_cases": 14,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Go2_P04FloatsCompressed\n=== PAUSE TestSlot_Go2_P04FloatsCompressed\n=== RUN   TestSlot_Go2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Go2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Go2_P04FloatsCompressed\n=== CONT  TestSlot_Go2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Go2_P04FloatsCompressedNegativeControl (0.29s)\n--- PASS: TestSlot_Go2_P04FloatsCompressed (0.56s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.561s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 13 more printed no record\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\ncase-0012: exit=90 missing-output: the driver exited 0 with no record\ncase-0013: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"go2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 13 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

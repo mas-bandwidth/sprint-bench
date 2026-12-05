@@ -1,0 +1,50 @@
+{
+  "receipt": "reference-green",
+  "card": "cpp2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "71029f2d14e50b9366d0639a3a5d62b92791d19aa424fcbcb95c6980c4f39742",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "3422389f76c6039a93ba00737d62cc1252e222c13b343c96a87fc9bc31d4403f",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:59:12Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "command": "./run.sh --diagnose cpp2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_cpp2_p05-int128-fixed.go": "b8aab1c5f4ebcf9d58c8d32b960b5b5ec1feb2b7d907fb5c7814e6e23f8eef91",
+    "internal/codegen/cpp2/runtime/slot_p05-int128-fixed.hpp": "950b5769238b0499a2c1d1cc1dfe1d3fecd6e9cb84fcc76e4ec63baa36be6483",
+    "internal/codegen/cpp2/slot_p05-int128-fixed.go": "98c2e4b1b476af121fcbee3eff4fec034ba2a7727012b175ba66396d6a77da49",
+    "internal/codegen/cpp2/slot_p05-int128-fixed_test.go": "d8e46c647ae707cb33ae9c3391099f3ebe5f116957852250e40d3e44e33ee0bf"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 19.3,
+  "verdict": {
+    "card": "cpp2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 31,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P05Int128Fixed\n=== PAUSE TestSlot_Cpp2_P05Int128Fixed\n=== RUN   TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Cpp2_P05Int128Fixed\n=== CONT  TestSlot_Cpp2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Cpp2_P05Int128FixedNegativeControl (0.78s)\n--- PASS: TestSlot_Cpp2_P05Int128Fixed (0.79s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.795s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

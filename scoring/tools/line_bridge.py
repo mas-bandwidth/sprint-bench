@@ -30,7 +30,11 @@ past_end, nonzero_padding, trailing_data (wire damage), value_out_of_range or
 invalid_value (a value or length off its declared range), non_finite_float,
 embedded_nul, invalid_utf8. The bridge names them in the referee's ledger
 vocabulary (SPEC_TO_LEDGER); the older ledger names are accepted unchanged.
-A non-zero exit, no line, or a malformed line is a failed case.
+A non-zero exit or a malformed line is a failed case; a driver that was killed by
+a signal or could not start (126, 127) did not fail on its own: 93 and 92. A driver that exits 0 with
+no record at all, or with two or more complete records, has given no single
+answer: the bridge ends 90 (missing-output) or 91 (duplicate-result) and the
+scorer holds the case instead of failing it.
 """
 import base64
 import json
@@ -345,8 +349,26 @@ def main(argv):
     toks = tokens(slot, req)
     proc = subprocess.run(runner + toks, input=(" ".join(toks) + "\n").encode("ascii"),
                           stdout=subprocess.PIPE)
-    if proc.returncode != 0:
+    # The driver's own ending, kept apart from a wrong answer (tools/compare_cases.py
+    # BRIDGE_EXIT): 92 when its launcher could not start a tool (126, 127), 93 when it
+    # was killed by a signal (named on stderr, after the driver has gone).
+    code = proc.returncode
+    if code in (126, 127):
+        return 92
+    if code < 0 or 128 < code <= 192:
+        sys.stderr.flush()
+        sys.stderr.write(f"\nline_bridge: driver ended on signal {-code if code < 0 else code - 128}\n")
+        return 93
+    if code != 0:
         return 1
+    # A driver that exited 0 without one completed record gave no answer to compare:
+    # 90 for no record at all, 91 for two or more complete ones. The scorer holds
+    # both (tools/compare_cases.py BRIDGE_EXIT); neither is a wrong answer.
+    lines = [line for line in proc.stdout.split(b"\n") if line.strip()]
+    if not lines:
+        return 90
+    if len(lines) > 1 and all(re.match(rb"(ok|refuse)( |\r?$)", line) for line in lines):
+        return 91
     out = proc.stdout.decode("ascii")
     if not out.endswith("\n") or out.count("\n") != 1:
         return 1

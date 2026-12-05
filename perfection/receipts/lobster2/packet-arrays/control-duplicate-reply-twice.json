@@ -1,0 +1,94 @@
+{
+  "receipt": "control-duplicate-reply-twice",
+  "card": "lobster2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "8a1af75afe1487474074fd09c260a31ecf3a80e932f291ef0ec6039868672ab7",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "bdfa89be468c52443e1e9a23be306da048c87eeb42f5a684f9fac2047d96af0a",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:32:09Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_lobster2_p07-packet-arrays.go": "288acc642d4647832e03aef6dbda134745a377cbee1470cd377ad4b6acac7c4a",
+    "internal/codegen/lobster2/runtime/slot_p07-packet-arrays.lobster": "7d7e71a1c0c795ed920ba74433db27f0a8939b592e82de95c04c747ac6dbc06a",
+    "internal/codegen/lobster2/slot_p07-packet-arrays.go": "2ee891c4010d6bd315090999412ff4e36ca4ccf2ae71c897f6e7f02e1f0ed47b",
+    "internal/codegen/lobster2/slot_p07-packet-arrays_test.go": "800780a8264b28e52ec8175fc354b0f6dbc1e91fe29211fbf30a2e0463be5d70"
+  },
+  "control": "twice",
+  "transform": "twice (extra-record): lobster2 cannot repeat the driver's own record, so one extra complete record ('refuse wire') is printed before the real one",
+  "edited_file": "internal/codegen/lobster2/runtime/slot_p07-packet-arrays.lobster",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 20 more printed more than one record",
+  "bar_asks": "hold (duplicate-result)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 15.4,
+  "verdict": {
+    "card": "lobster2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "hold",
+    "cases": 21,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 20 more printed more than one record",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0001",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0002",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0003",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0004",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0005",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0006",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      },
+      {
+        "case": "case-0007",
+        "exit": "91",
+        "detail": "duplicate-result: the driver exited 0 with more than one record"
+      }
+    ],
+    "named_cases": 21,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P07PacketArrays\n=== PAUSE TestSlot_Lobster2_P07PacketArrays\n=== RUN   TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Lobster2_P07PacketArrays\n=== CONT  TestSlot_Lobster2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Lobster2_P07PacketArrays (0.01s)\n--- PASS: TestSlot_Lobster2_P07PacketArraysNegativeControl (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.014s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 20 more printed more than one record\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0012: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0013: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0014: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0015: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0016: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0017: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0018: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0019: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0020: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"lobster2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 21, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 20 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

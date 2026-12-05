@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "goose2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+  "brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "99ade44e1c6ac78691f9c7cc62ad96f06b6de6c39a0088274cabecc267292e01",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:10:02Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose goose2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_goose2_p01-const-enum-flags.go": "2692de38a88e11303e0e86d43e5228a8a556c7bbfc72f7f50157213a72e66fa6",
+    "internal/codegen/goose2/runtime/slot_p01-const-enum-flags.goose": "f9b8587cc93e6733d4bb15dfffd869def7f012ca1f77e745b8cd7a04d6936f5b",
+    "internal/codegen/goose2/slot_p01-const-enum-flags.go": "310a3a718d7c5dea4aa79636be08a0dd907dc5b33ebe3f3b16a845533ef254bc",
+    "internal/codegen/goose2/slot_p01-const-enum-flags_test.go": "04f91fd3cf3ed1a8fa966a0ba9b0c17d0d89e45a6c13b14535fee191406d58d7"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 13.7,
+  "verdict": {
+    "card": "goose2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 16,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Goose2_P01ConstEnumFlags\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlags\n=== RUN   TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Goose2_P01ConstEnumFlags\n=== CONT  TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Goose2_P01ConstEnumFlagsNegativeControl (0.01s)\n--- PASS: TestSlot_Goose2_P01ConstEnumFlags (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.022s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

@@ -1,0 +1,92 @@
+{
+  "receipt": "control-wrong",
+  "card": "java2/table-scalars",
+  "slot": "t01-table-scalars",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "be6e609412c9c826395db7c861b07128329860b0a49143bab7dd6488fade7020",
+  "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "061e5bf2ede26e1738d2c8b5a05cb1d41b79d8f04248c075a13549fe3ae55506",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:20:44Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/table-scalars <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_t01-table-scalars",
+  "submitted": {
+    "compiler/carries_java2_t01-table-scalars.go": "73ad9ab91d2738c0091333f8cf233efba3185277f3fe7ede329ae0ea1828c7a4",
+    "internal/codegen/java2/runtime/slot_t01-table-scalars.java": "195f9f9c90907321977389c151fe97ae370ec0f63b8a4a8aaaafea3e2122b582",
+    "internal/codegen/java2/slot_t01-table-scalars.go": "2dccb17d21ff30ddcae13571d833b15a78f8c3ea186e55c9ecd96ca0af495f3a",
+    "internal/codegen/java2/slot_t01-table-scalars_test.go": "87cfa92f1c2c03fffa0116a3a1ecabcbeba362525e7ebfcc0319052cb73a9ee4"
+  },
+  "found": true,
+  "mutation": {
+    "file": "internal/codegen/java2/runtime/slot_t01-table-scalars.java",
+    "op": "flip-comparison",
+    "line": 44,
+    "diff": "line 44: for (int i = 2; i < tokens.length; i++) { -> for (int i = 2; i <= tokens.length; i++) {",
+    "edit": {
+      "op": "flip-comparison",
+      "line": 44,
+      "before": "for (int i = 2; i < tokens.length; i++) {",
+      "after": "for (int i = 2; i <= tokens.length; i++) {",
+      "start": 26,
+      "old": "<",
+      "new": "<="
+    }
+  },
+  "gate_caught_mutant": true,
+  "named_case": {
+    "case": "case-0001",
+    "exit": "0",
+    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+  },
+  "attempts": [
+    {
+      "file": "internal/codegen/java2/runtime/slot_t01-table-scalars.java",
+      "op": "flip-comparison",
+      "diff": "line 44: for (int i = 2; i < tokens.length; i++) { -> for (int i = 2; i <= tokens.length; i++) {",
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red",
+      "red_kind": "named-mismatch",
+      "named": "case-0001",
+      "cause": "gate test failure: --- FAIL: TestSlot_Java2_T01TableScalars",
+      "seconds": 7.9
+    }
+  ],
+  "expect": "referee red with a named mismatched case",
+  "meets_bar": true,
+  "exit": 1,
+  "seconds": 7.9,
+  "verdict": {
+    "card": "java2/table-scalars",
+    "slot": "t01-table-scalars",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 3,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Java2_T01TableScalars",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
+      }
+    ],
+    "named_cases": 1,
+    "build": null
+  },
+  "red_kind": "named-mismatch",
+  "output_tail": "=== RUN   TestSlot_Java2_T01TableScalars\n=== PAUSE TestSlot_Java2_T01TableScalars\n=== RUN   TestSlot_Java2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Java2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Java2_T01TableScalars\n=== CONT  TestSlot_Java2_T01TableScalarsNegativeControl\n=== NAME  TestSlot_Java2_T01TableScalars\n    slot_t01-table-scalars_test.go:97: all-defaults encode = \"refuse wire_damaged\", want \"ok 80 01000000000000000000\"\n--- FAIL: TestSlot_Java2_T01TableScalars (0.64s)\n--- PASS: TestSlot_Java2_T01TableScalarsNegativeControl (0.68s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.683s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0002: exit=0 ok\n{\"card\": \"java2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_T01TableScalars\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "mutant-red"
+}

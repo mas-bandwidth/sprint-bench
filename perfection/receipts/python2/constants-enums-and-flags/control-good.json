@@ -1,0 +1,51 @@
+{
+  "receipt": "control-good",
+  "card": "python2/constants-enums-and-flags",
+  "slot": "p01-const-enum-flags",
+  "revision": 1,
+  "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+  "brief_sha256": "a5e98702d0fe3515768de9959c9a79250a89274e58e994b45895c92723c24122",
+  "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "004ae35534c28e11eb984f9ca3dc38e7e77423a7281e266017d6b54fe7d82140",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:43:06Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose python2/constants-enums-and-flags <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p01-const-enum-flags",
+  "submitted": {
+    "compiler/carries_python2_p01-const-enum-flags.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
+    "internal/codegen/python2/runtime/slot_p01-const-enum-flags.py": "bff9f7c14643280730be8649af04d84c8918508373407be189c3ec9a54c7773d",
+    "internal/codegen/python2/slot_p01-const-enum-flags.go": "c56f5bbc15f569fe5567ff4616950db9e4502d9021cef47faf4e5606cd480514",
+    "internal/codegen/python2/slot_p01-const-enum-flags_test.go": "5eb6c5b9c72360a1624dcfc6b427cf0d156762c84d65da53133d70f7f747f502"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 11.6,
+  "verdict": {
+    "card": "python2/constants-enums-and-flags",
+    "slot": "p01-const-enum-flags",
+    "revision": 1,
+    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 16,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Python2_P01ConstEnumFlags\n=== PAUSE TestSlot_Python2_P01ConstEnumFlags\n=== RUN   TestSlot_Python2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Python2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Python2_P01ConstEnumFlags\n=== CONT  TestSlot_Python2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Python2_P01ConstEnumFlagsNegativeControl (0.02s)\n--- PASS: TestSlot_Python2_P01ConstEnumFlags (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.023s\nREFEREE_VERDICT=green\n{\"card\": \"python2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

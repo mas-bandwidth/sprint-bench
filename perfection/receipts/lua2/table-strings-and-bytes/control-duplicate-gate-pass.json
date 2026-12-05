@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-pass",
+  "card": "lua2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+  "brief_sha256": "44dc35fdcf8cff9f8e222686c7f18a292ec31d8e66d16101f87da20f84a56f60",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "26284a6567c790322489c5f8b6ba0cd58311bf12c1b286cbac9a6eae592c659a",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:41:58Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lua2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_lua2_t04-table-strings-bytes.go": "06278b1598167663fa8762a4ac4e1557ef98f639a15723730344ec76a6ec3c49",
+    "internal/codegen/lua2/runtime/slot_t04-table-strings-bytes.lua": "d49a0e41035d3d222c2959736928f93b94f4a3d0c8828b255b09eca49b9769df",
+    "internal/codegen/lua2/slot_t04-table-strings-bytes.go": "d48222f1d87a0f77c0d90b660a227c17ede04431999dea9bc3aa6a8a594fe047",
+    "internal/codegen/lua2/slot_t04-table-strings-bytes_test.go": "22a311b8d9cf3aa3e4b087daa78fc40ea68902be2eaa19dfbf507bd5464de2da"
+  },
+  "control": "gate-dup-pass",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/lua2/slot_t04-table-strings-bytes_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Lua2_T04TableStringsBytes has 2 terminal results",
+  "bar_asks": "hold (terminal results)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 7.9,
+  "verdict": {
+    "card": "lua2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 5,
+    "verdict": "hold",
+    "cause": "TestSlot_Lua2_T04TableStringsBytes has 2 terminal results",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lua2_T04TableStringsBytes\n--- PASS: TestSlot_Lua2_T04TableStringsBytes (0.00s)\n=== PAUSE TestSlot_Lua2_T04TableStringsBytes\n=== RUN   TestSlot_Lua2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Lua2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Lua2_T04TableStringsBytes\n=== CONT  TestSlot_Lua2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Lua2_T04TableStringsBytesNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_T04TableStringsBytes (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.007s\nREFEREE_VERDICT=green\n{\"card\": \"lua2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"hold\", \"cause\": \"TestSlot_Lua2_T04TableStringsBytes has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "lobster2/ranged-integers",
+  "slot": "p03-ranged-int",
+  "revision": 1,
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "b194258f2593a7d38e9d765b2e6e935a7096d99e1381a3d1bef73844ef764fd4",
+  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "a9e30af542ab0f6b1be4fa4ca76f704bd78e7f1c9e2698f8209c2b642a8c560b",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:33:08Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose lobster2/ranged-integers <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p03-ranged-int",
+  "submitted": {
+    "compiler/carries_lobster2_p03-ranged-int.go": "ba68b04d9443d1967f8cf58398487bce59a186f21fea883a6b96f2ee603eadc7",
+    "internal/codegen/lobster2/runtime/slot_p03-ranged-int.lobster": "1206c96b4e6a8029cd1533279af785b7ed3c5a647fae3ea8c2c4fbc9ed9d09ed",
+    "internal/codegen/lobster2/slot_p03-ranged-int.go": "30b66d1a8c67c7ee0aa840ad6ffe4f1c30dcb50c96fa5c2880c93b85d991d8bd",
+    "internal/codegen/lobster2/slot_p03-ranged-int_test.go": "56265c1d5a838803691923704fcbeb7735ff547d4fc05211a4a604c31cd86e81"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/lobster2/slot_p03-ranged-int_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Lobster2_P03RangedIntNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 10.0,
+  "verdict": {
+    "card": "lobster2/ranged-integers",
+    "slot": "p03-ranged-int",
+    "revision": 1,
+    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 14,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Lobster2_P03RangedIntNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Lobster2_P03RangedInt\n=== PAUSE TestSlot_Lobster2_P03RangedInt\n=== CONT  TestSlot_Lobster2_P03RangedInt\n--- PASS: TestSlot_Lobster2_P03RangedInt (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.042s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Lobster2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

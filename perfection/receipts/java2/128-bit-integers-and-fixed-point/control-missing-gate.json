@@ -1,0 +1,53 @@
+{
+  "receipt": "control-missing-gate",
+  "card": "java2/128-bit-integers-and-fixed-point",
+  "slot": "p05-int128-fixed",
+  "revision": 2,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "5cece8eedccf95b7a62e5945348d18f5d10cb0f8ed3f35a78f23887a022b81ff",
+  "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "23b392216936a091518cf2739cb6aabd59d470514cfa7876b1156ec0e4833791",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:17:20Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/128-bit-integers-and-fixed-point <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p05-int128-fixed",
+  "submitted": {
+    "compiler/carries_java2_p05-int128-fixed.go": "e848af8e371664459a57a7b1c29db8d41c22846dc25f21f7cba404f2158ba648",
+    "internal/codegen/java2/runtime/slot_p05-int128-fixed.java": "58bc1e94a39defd550f731a59525b8871e0e231b70946e853791ec13c77a98c9",
+    "internal/codegen/java2/slot_p05-int128-fixed.go": "78b192514561e3220621736c8de538d4cdff241c22c72bbedbed69a727940ba8",
+    "internal/codegen/java2/slot_p05-int128-fixed_test.go": "494461e79ace0f7ec533523f1989375403f9b82fd73e2f2d26caa6c5911e3c8e"
+  },
+  "control": "gate-missing",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/java2/slot_p05-int128-fixed_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Java2_P05Int128FixedNegativeControl",
+  "bar_asks": "hold (gate incomplete)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 20.5,
+  "verdict": {
+    "card": "java2/128-bit-integers-and-fixed-point",
+    "slot": "p05-int128-fixed",
+    "revision": 2,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 31,
+    "verdict": "hold",
+    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Java2_P05Int128FixedNegativeControl",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Java2_P05Int128Fixed\n=== PAUSE TestSlot_Java2_P05Int128Fixed\n=== CONT  TestSlot_Java2_P05Int128Fixed\n--- PASS: TestSlot_Java2_P05Int128Fixed (0.76s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.766s\nREFEREE_VERDICT=green\n{\"card\": \"java2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Java2_P05Int128FixedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

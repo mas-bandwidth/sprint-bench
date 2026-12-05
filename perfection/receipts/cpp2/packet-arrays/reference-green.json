@@ -1,0 +1,50 @@
+{
+  "receipt": "reference-green",
+  "card": "cpp2/packet-arrays",
+  "slot": "p07-packet-arrays",
+  "revision": 1,
+  "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+  "brief_sha256": "64fe275a92eb6de609b1475f551ddf6e96151ee317865beba79b976569c33ef9",
+  "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b75c95578302847cf83b5ab2f3df4f85462518d586888eb44ff75c4a4a4d2bc6",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T02:58:44Z",
+  "checkout": "0f69294e5a9dd483569e731984ac9864b59b9da4",
+  "command": "./run.sh --diagnose cpp2/packet-arrays <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p07-packet-arrays",
+  "submitted": {
+    "compiler/carries_cpp2_p07-packet-arrays.go": "83c32d234cec48e414c685e01f99cddce5251ef271a2b4a93a628c1265497335",
+    "internal/codegen/cpp2/runtime/slot_p07-packet-arrays.hpp": "c1977fb0a1b5c184b668147335e2d4b0657605bfdd3f7da66d846eeedd3a0a4f",
+    "internal/codegen/cpp2/slot_p07-packet-arrays.go": "6c6033ec7bfcab6f3ce47108bac030d6b0abc43db5768da9c5ce9eae173ccbe6",
+    "internal/codegen/cpp2/slot_p07-packet-arrays_test.go": "eb54a971610a2537c447b8916c63ee5ed7e5bc16e8eeccacfab325a2206597a6"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 16.5,
+  "verdict": {
+    "card": "cpp2/packet-arrays",
+    "slot": "p07-packet-arrays",
+    "revision": 1,
+    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 21,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Cpp2_P07PacketArrays\n=== PAUSE TestSlot_Cpp2_P07PacketArrays\n=== RUN   TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Cpp2_P07PacketArrays\n=== CONT  TestSlot_Cpp2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Cpp2_P07PacketArrays (0.76s)\n--- PASS: TestSlot_Cpp2_P07PacketArraysNegativeControl (0.82s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.831s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

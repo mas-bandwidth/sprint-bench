@@ -1,0 +1,79 @@
+{
+  "receipt": "control-duplicate-reply-verdict",
+  "card": "java2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "70fdd43492804abd52db2d1023b802ead400d023",
+  "brief_sha256": "8151c4901a1f7a7cdf1cefeb0fb28c263aa3d71c77a4308501b33dab31a9b4c6",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "facb2a9ba830ab92364f6dfb563a49d5a97d496728b86850f3c267880b857bfc",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:17:40Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose java2/integer-bits <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p02-int-bits",
+  "submitted": {
+    "compiler/carries_java2_p02-int-bits.go": "f076625ed44818d30b306514c0ec2afdeef2220086d922513a0bb9bc7dddd64a",
+    "internal/codegen/java2/runtime/slot_p02-int-bits.java": "be49a27ce7f8188eff2d380a72c66e3f04bbb9a7a655def88a88abf479643b29",
+    "internal/codegen/java2/slot_p02-int-bits.go": "3a367b29c85920e93f69f4c7dc2916e0c60c62aeffe65e882140a9e1cdc525aa",
+    "internal/codegen/java2/slot_p02-int-bits_test.go": "4cb682976c13ea176caf22d1578c3d6d0d566d685480c7b63ebabeb6d872ed12"
+  },
+  "control": "verdict",
+  "transform": "verdict",
+  "edited_file": "internal/codegen/java2/runtime/slot_p02-int-bits.java",
+  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
+  "bar_asks": "fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 13.7,
+  "verdict": {
+    "card": "java2/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "70fdd43492804abd52db2d1023b802ead400d023",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "red",
+    "cases": 6,
+    "verdict": "fail",
+    "cause": "referee: case-0000: exit=1 case exited nonzero",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0001",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0002",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0003",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      },
+      {
+        "case": "case-0005",
+        "exit": "1",
+        "detail": "case exited nonzero"
+      }
+    ],
+    "named_cases": 5,
+    "build": null
+  },
+  "red_kind": "case-exit",
+  "output_tail": "=== RUN   TestSlot_Java2_P02IntBits\n=== PAUSE TestSlot_Java2_P02IntBits\n=== RUN   TestSlot_Java2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Java2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Java2_P02IntBits\n=== CONT  TestSlot_Java2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Java2_P02IntBitsNegativeControl (1.22s)\n--- PASS: TestSlot_Java2_P02IntBits (5.22s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t5.222s\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=0 ok\ncase-0005: exit=1 case exited nonzero\n{\"card\": \"java2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": ""
+}

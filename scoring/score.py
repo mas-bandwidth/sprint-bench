@@ -11,9 +11,15 @@ per-case launches, judge) and prints one REFEREE_VERDICT line: green, red,
 hold or timeout. Exit status 0 is green, 1 is red, 2 is a hold (an
 infrastructure error: a missing tool or pinned dependency, a launcher that
 could not start; REFEREE_HOLD names it) and 3 is a timeout. Red needs a
-witnessed failure: a case whose reply differs from the ledger or is not one
-line, a case that exits nonzero, or a candidate that does not compile
-against the driver. A timeout is its own category and never a red.
+witnessed failure: a case that gave one completed reply which differs from
+the ledger or is malformed, a case that exits nonzero, or a candidate that
+does not compile against the driver, and a complete suite: every case
+finished on its own. A case that exits 0 with no record at all
+(missing-output) or with more than one complete record (duplicate-result),
+a build or case killed by a signal (signal N), and a tool or runtime that
+could not be started (missing-tool) hold the whole run with the cause and
+the case named, whatever the other cases did. A timeout is its own category
+and never a red. Every red prints REFEREE_RED=<case id>: <kind of failure>.
 
 The build and cases run in separate Linux namespaces. The trusted scorer
 retains the expectations, result files and final verdict on the host.
@@ -34,6 +40,7 @@ MAX_OUT_BYTES = 1 << 20
 sys.path.insert(0, str(ROOT))
 import toolchains  # noqa: E402
 import candidate_wall
+from tools.case_ledger import ledger_path
 from run_card import copy_submission
 
 
@@ -53,13 +60,13 @@ def write_result(res_dir, exit_str, trunc, out, err):
     (res_dir / "stderr").write_bytes(err)
 
 
-def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
+def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
     """Per-case detail for a red verdict: which cases failed, and how."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
+    rows = compare_cases.cases(slot, ledger)
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
-    total = sum(1 for line in (ROOT / "cases" / (slot + ".jsonl")).read_text().splitlines() if line.strip())
+    total = sum(1 for line in ledger.read_text().splitlines() if line.strip())
     print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
           "the rest are smoke controls the judge skips)")
     build = results / "build"
@@ -80,6 +87,11 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
             tail = (result / "stdout").read_bytes()[-200:].decode("utf-8", "replace").replace("\n", " ").strip()
             if tail:
                 stderr_tail = f" | stdout: ...{tail}"
+        if exit_code != "0" and build_exit == "0":
+            kind, detail = compare_cases.case_outcome(result, expected, bridged(manifest))
+            if kind in ("hold", "timeout"):
+                print(f"{cid}: exit={exit_code} {kind}: {detail or 'ran out of time'}{stderr_tail}")
+                continue
         if exit_code != "0":
             reason = "build failed; case not run" if build_exit != "0" else "case exited nonzero"
             print(f"{cid}: exit={exit_code} {reason}{stderr_tail}")
@@ -94,26 +106,39 @@ def diagnose(results: Path, plan_dir: Path, slot: str) -> None:
                 print(f"{cid}: exit=0 mismatch: expected {json.dumps(expected)[:300]} "
                       f"got {json.dumps(actual)[:300]}{stderr_tail}")
         except compare_cases.CandidateFailure as exc:
+            if str(exc) in (compare_cases.MISSING, compare_cases.DUPLICATE):
+                print(f"{cid}: exit=0 {exc}: stdout holds "
+                      + ("no record" if str(exc) == compare_cases.MISSING else "more than one record")
+                      + f", got {raw[-120:]!r}{stderr_tail}")
+                continue
             print(f"{cid}: exit=0 {exc}: stdout must be exactly one line ending in one newline, "
                   f"got {raw[-120:]!r}{stderr_tail}")
 
 
-def witnessed_mismatch(results: Path, plan_dir: Path, slot: str) -> bool:
-    """True when some finished case's reply was read and is wrong or malformed."""
+def bridged(manifest: dict) -> bool:
+    """True when the plan launches each case through the trusted tools/line_bridge.py."""
+    return any("line_bridge.py" in str(arg) for arg in manifest["launch"]["argv"])
+
+
+def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
+    """The parent's own reading of every case: (verdict, cause). compare_cases.suite, plus one
+    thing only the parent knows: a case that exited nonzero with an infrastructure signature on
+    its stderr (a runtime or pinned dependency that is not installed) did not fail on its own."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ROOT / "cases" / (slot + ".jsonl"))
-    manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
-    for (_, expected), case in zip(rows, manifest["cases"]):
-        result = results / case["id"]
-        if not (result / "exit").is_file() or (result / "exit").read_text().strip() != "0":
-            continue
-        try:
-            if not compare_cases.same(compare_cases.response((result / "stdout").read_bytes(), 512 * 1024), expected):
-                return True
-        except compare_cases.CandidateFailure:
-            return True
-    return False
+    rows = compare_cases.cases(slot, ledger)
+    ids = [case["id"] for case in manifest["cases"]]
+    verdict, cause, outcomes = compare_cases.suite(rows, results, bridged(manifest), ids)
+    if verdict in ("red", "timeout"):
+        # a missing tool is a hold whatever else happened: it outranks a timeout elsewhere
+        # in the suite as well as a red (hold beats timeout beats red)
+        for cid, what, detail in outcomes:
+            if what == "wrong" and detail.startswith("exited "):
+                text = (results / cid / "stderr").read_bytes().decode("utf-8", "replace")
+                signature = toolchains.infra_signature(text)
+                if signature:
+                    return "hold", f"missing-tool: {cid} {detail} with: {signature}"
+    return verdict, cause
 
 
 def main() -> int:
@@ -137,7 +162,7 @@ def grade() -> int:
     if not cand_src.is_dir():
         print(f"missing candidate dir {cand_src}", file=sys.stderr)
         return 2
-    if not (ROOT / "cases" / (slot + ".jsonl")).is_file():
+    if not ledger_path(ROOT, lang, slot).is_file():
         print(f"no case ledger for slot {slot}", file=sys.stderr)
         return 2
 
@@ -176,7 +201,8 @@ def grade() -> int:
             print("REFEREE_HOLD=panel.json does not match this tree: " + stale)
             return 2
         trusted_digest = panel.load()["scoring_sha256"]
-        held = toolchains.hold_reason(lang)
+        from tools.case_ledger import pin_problem
+        held = pin_problem(ROOT.parent / "cards", ROOT, lang, slot) or toolchains.hold_reason(lang)
         if held:
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=" + held)
@@ -202,9 +228,13 @@ def grade() -> int:
         if b_exit == "timeout\n":
             print("REFEREE_VERDICT=timeout")
             return 3
-        if b_exit.strip() in ("125", "126", "127") or (b_exit != "0\n" and toolchains.infra_signature(build_text)):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import compare_cases
+        build_state = compare_cases.exit_state(b_exit.strip())
+        if build_state or (b_exit != "0\n" and toolchains.infra_signature(build_text)):
+            # the build did not finish on its own: killed by a signal, or a tool is missing
             print("REFEREE_VERDICT=hold")
-            print("REFEREE_HOLD=build " + (toolchains.infra_signature(build_text) or f"exited {b_exit.strip()}: a tool is missing"))
+            print("REFEREE_HOLD=build " + (toolchains.infra_signature(build_text) or build_state))
             sys.stderr.write(build_text[-1000:] + "\n")
             return 2
 
@@ -242,19 +272,23 @@ def grade() -> int:
             print(f"REFEREE_HOLD=the judge could not be started ({type(exc).__name__})")
             return 2
         said_green = f"SPRINT-CARDS-REFEREE-PASS {nonce}" in (r.stdout or "").splitlines()
+        final_ledger = staged / "ledger.jsonl"
+        if b_exit != "0\n" or b_trunc:
+            own, own_cause = "red", "build: the candidate does not build against the driver"
+        else:
+            own, own_cause = referee_suite(results, manifest, slot, final_ledger)
+        # Two readers must agree before anything but a hold is said: the staged judge (its exit
+        # status and, for green, this run's nonce) and the parent's own reading of the results.
         if r.returncode == 0 and said_green:
-            print("REFEREE_VERDICT=green")
-            return 0
-        if any(e in ("125", "126", "127") for e in case_exits):
-            print("REFEREE_VERDICT=hold")
-            print("REFEREE_HOLD=a case launcher could not start (exit 125, 126 or 127)")
-            return 2
-        # Red is the judge's own finished word, and only that: it exits 1, cleanly, having
-        # compared the results. A judge that was killed, that is missing, that failed inside
-        # (it says "phase failed"), or that exited 0 without the pass line for this run's
-        # nonce decided nothing, whatever the case outputs look like: that is a hold.
-        judge_finished_red = r.returncode == 1 and "phase failed" not in (r.stderr or "")
-        if not judge_finished_red:
+            judge_said = "green"
+        elif r.returncode == 1 and "phase failed" not in (r.stderr or ""):
+            judge_said = "red"
+        elif r.returncode == 5 and "SPRINT-CARDS-REFEREE-INCOMPLETE" in (r.stdout or "").splitlines():
+            judge_said = "incomplete"
+        else:
+            # A judge that was killed, that is missing, that failed inside (it says "phase
+            # failed"), or that exited 0 without the pass line for this run's nonce decided
+            # nothing, whatever the case outputs look like: that is a hold.
             print("REFEREE_VERDICT=hold")
             if r.returncode == 0:
                 why = "the judge exited 0 without the pass line for this run's nonce"
@@ -266,26 +300,38 @@ def grade() -> int:
                 why = f"the judge exited {r.returncode}, which is not a verdict"
             print("REFEREE_HOLD=" + why)
             return 2
-        witnessed = (b_exit != "0\n" or any(e not in ("0", "timeout") for e in case_exits)
-                     or witnessed_mismatch(results, plan_dir, slot))
-        if case_exits and "timeout" in case_exits and not witnessed:
-            # nothing was seen to be wrong; some case only ran out of time
-            print("REFEREE_VERDICT=timeout")
-            return 3
-        if not witnessed:
-            # the judge said red, and no failing build or case can be shown for it
+        if judge_said == "green" and own == "green":
+            print("REFEREE_VERDICT=green")
+            return 0
+        if own == "hold":
+            # A case that did not finish on its own (killed, a missing tool, no record, more
+            # than one record) holds the whole suite, whatever the other cases did: red is
+            # only a complete suite with a wrong case.
             print("REFEREE_VERDICT=hold")
-            print("REFEREE_HOLD=the judge reported red but no failing build or case was witnessed")
+            print("REFEREE_HOLD=" + own_cause)
+            if want_diagnose:
+                diagnose(results, plan_dir, slot, final_ledger)
             return 2
-        print("REFEREE_VERDICT=red")
-        if want_diagnose:
-            diagnose(results, plan_dir, slot)
-        if b_exit != "0\n":
-            sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
-        if r.stderr:
-            sys.stderr.write(r.stderr)
-        return 1
-
+        if own == "timeout":
+            print("REFEREE_VERDICT=timeout")
+            print("REFEREE_TIMEOUT=" + own_cause)
+            return 3
+        if judge_said == "red" and own == "red":
+            print("REFEREE_VERDICT=red")
+            print("REFEREE_RED=" + own_cause)  # the case id and the kind of failure, never a value
+            if want_diagnose:
+                diagnose(results, plan_dir, slot, final_ledger)
+            if b_exit != "0\n":
+                sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
+            if r.stderr:
+                sys.stderr.write(r.stderr)
+            return 1
+        print("REFEREE_VERDICT=hold")
+        if judge_said == "red" and own == "green":
+            print("REFEREE_HOLD=the judge reported red but no failing build or case was witnessed")
+        else:
+            print(f"REFEREE_HOLD=the judge ({judge_said}) and the scorer's own reading ({own}) disagree")
+        return 2
 
 if __name__ == "__main__":
     sys.exit(main())

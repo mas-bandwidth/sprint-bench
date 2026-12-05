@@ -1,0 +1,52 @@
+{
+  "receipt": "control-good",
+  "card": "go2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 1,
+  "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+  "brief_sha256": "328a8baf28458de61f31cf607110e3519c857a8f8c35ebbbd5ad4b9853066347",
+  "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
+  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "reference_sha256": "b829a349cd9de540439e9d7e355a0c6d107a0e2adf304fc5127a52b0e3fd7082",
+  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T03:11:29Z",
+  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "command": "./run.sh --diagnose go2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_go2_t04-table-strings-bytes.go": "650a9eed5c8b5cf238fe7c6fbb92e35ebfb9b0364cb704bdacdc9e5e61816663",
+    "internal/codegen/go2/runtime/slot_t04-table-strings-bytes.go": "560d1608894867568671cfbb8b60614d7b13a1ea9b9a79198e941256ff59a2b0",
+    "internal/codegen/go2/runtime/slot_t04-table-strings-bytes.go.tmpl": "0552906b7ab699648b3e1bd43dcda467d17d94b0f603f044050357b2e17017df",
+    "internal/codegen/go2/slot_t04-table-strings-bytes.go": "71b6f53d7ab6d417dacf856e503cffb175c13689d9a8ada5b275775c4927ee9e",
+    "internal/codegen/go2/slot_t04-table-strings-bytes_test.go": "ea88de50cc85f015582503a46808c2ad401ea2fc8e360e36d7909497d9b12433"
+  },
+  "expect": "verdict pass",
+  "meets_bar": true,
+  "paths_missing_from_tree": [],
+  "exit": 0,
+  "seconds": 11.6,
+  "verdict": {
+    "card": "go2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 1,
+    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+    "gate_exit": 0,
+    "gate": "pass",
+    "referee": "green",
+    "cases": 5,
+    "verdict": "pass",
+    "cause": "",
+    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Go2_T04TableStringsBytes\n=== PAUSE TestSlot_Go2_T04TableStringsBytes\n=== RUN   TestSlot_Go2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Go2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Go2_T04TableStringsBytes\n=== CONT  TestSlot_Go2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Go2_T04TableStringsBytesNegativeControl (0.25s)\n--- PASS: TestSlot_Go2_T04TableStringsBytes (0.54s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.544s\nREFEREE_VERDICT=green\n{\"card\": \"go2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 5, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "stderr_tail": "",
+  "same_run_as": "reference-green"
+}

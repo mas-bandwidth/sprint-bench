@@ -4,9 +4,10 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: c2b8f453befb1d5562d376f4b4ba9e9990889b04
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
+revision: 3
 canary: sprint-cards-a1994ead-554a-403a-a26c-a9cfe05d365d
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: e9db45ed96586b05180c59905ef638734819a805ee31e3670a89d3bc8de37d66
 ---
 tier: pro
 BASE: c2b8f453befb1d5562d376f4b4ba9e9990889b04
@@ -59,6 +60,7 @@ THE TASK.
   | 4 | `value_out_of_range` | a read offset above its span |
   | 5 | `invalid_value` | a write-side value outside its domain |
 
+- Refusal order follows the stream: the field read comes first, so `past_end` and then `value_out_of_range` win over the end checks; then `docs/PACKET-WIRE-ALGORITHM.md` §3 `END` refuses a whole byte left after the field as `trailing_data` before it checks the final byte's unused bits for `nonzero_padding`.
 - A write outside its domain refuses as `invalid_value`: an `int128` value below `MIN` or above `MAX`, a `uint128` value below zero or above `2^128 - 1`, a scaled fixed raw outside its raw bounds. `p05_encode_uint128` is handed `value` as the canonical base-10 token itself, a string of any length, so `-1` and `340282366920938463463374607431768211456` (`2^128`, a 129-bit value) both reach it and both return status `5`; neither wraps, clamps nor truncates.
 - The referee's driver passes the request as a token line (tokens as argv after `--` and as a matching line on stdin): `encode uint128 VALUE` / `decode uint128 HEX`; `encode int128 MIN MAX VALUE` / `decode int128 MIN MAX HEX`; `encode fixed I F MIN MAX RAW` / `decode fixed I F MIN MAX HEX`; `encode ufixed I F MIN MAX RAW` / `decode ufixed I F MIN MAX HEX`. `encode` returns `ok BITS HEX`; `decode` returns `ok BITS INTEGER`; a refusal returns `refuse <token>`. Numeric tokens are canonical base-10 integers; byte tokens are lowercase hex, or a single hyphen for empty input or output. The `integer_bits` argument bounds the declaration only and does not change the wire.
 

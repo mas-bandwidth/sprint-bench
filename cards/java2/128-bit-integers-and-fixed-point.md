@@ -4,9 +4,10 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 70fdd43492804abd52db2d1023b802ead400d023
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
+revision: 3
 canary: sprint-cards-89c0a2ac-1ded-4090-a87b-410ee77f795e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: e9db45ed96586b05180c59905ef638734819a805ee31e3670a89d3bc8de37d66
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023
@@ -48,7 +49,7 @@ The two tests are `TestSlot_Java2_P05Int128Fixed` and `TestSlot_Java2_P05Int128F
 
 Read every corpus file from the repository at test time; never hard-code fixture bytes in the runtime or the test.
 
-- `third_party/serialize.py/conformance/int128.txt`, `uint128.txt` and `fixed.txt` (`docs/PACKET-WIRE-ALGORITHM.md` §6 row 4). Records are separated by blank lines; `#` lines are comments; each record has `operation` (`int128`, `uint128` or `fixed`), `name`, `param` lines (for `fixed`: `integer_bits`, `fraction_bits`, `min`, `max`), `bytes` (space-separated uppercase hex pairs, possibly empty), then `expect value = <decimal>` with `consumed <bits>`, or `expect refused <reason>`. Run every record as one field at bit zero in a whole packet: an accepted record must decode to exactly that value and bit count and re-encode to the same bytes; a refused record must refuse with the record's own token (`value_out_of_range`, `past_end`).
+- `third_party/serialize.py/conformance/int128.txt`, `uint128.txt` and `fixed.txt` (`docs/PACKET-WIRE-ALGORITHM.md` §6 row 4). Records are separated by blank lines; `#` lines are comments; each record has `operation` (`int128`, `uint128` or `fixed`), `name`, `param` lines (for `fixed`: `integer_bits`, `fraction_bits`, `min`, `max`), `bytes` (space-separated uppercase hex pairs, possibly empty), then `expect value = <integer>` (decimal, or `0x` hex with an optional leading minus) with `consumed <bits>` and possibly a `writer canonical` line, or `expect refused <reason>`. Run every record as one field at bit zero in a whole packet: an accepted record must decode to exactly that value and bit count and re-encode to the same bytes; a refused record must refuse with the record's own token (`value_out_of_range`, `past_end`).
 - The `fixed` records' `min`/`max` are whole-unit bounds: `fixed(I,F)` with `min = -100, max = 100` has raw bounds `-100 * 2^F`/`100 * 2^F`.
 
 ## REFUSALS AND NEGATIVE CONTROL
@@ -63,7 +64,7 @@ Read every corpus file from the repository at test time; never hard-code fixture
 
 ## REFUSAL NAMES
 
-Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read offset above its span), `invalid_value` (a write-side value outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the field read, then the end checks).
+Every refusal is named by the trial surface's own tokens: `value_out_of_range` (a read offset above its span), `invalid_value` (a write-side value outside its domain), `past_end`, `trailing_data` and `nonzero_padding` (in stream order: the field read first, so `past_end` and then `value_out_of_range` win over the end checks; then §3 `END`, which refuses a whole byte left after the field as `trailing_data` before it checks the final byte's unused bits for `nonzero_padding`).
 
 ## TRIAL DRIVER CONTRACT (PUBLIC RUNTIME CALL SURFACE)
 

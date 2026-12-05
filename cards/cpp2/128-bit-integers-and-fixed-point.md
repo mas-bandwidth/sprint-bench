@@ -4,9 +4,10 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 5baf8fcae1c28b7c8f68ef4ba5a4588145741f69
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
+revision: 3
 canary: sprint-cards-b7a53ac1-dd32-42ce-a530-fbace8560417
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: e9db45ed96586b05180c59905ef638734819a805ee31e3670a89d3bc8de37d66
 ---
 tier: pro
 BASE: 5baf8fcae1c28b7c8f68ef4ba5a4588145741f69
@@ -47,7 +48,7 @@ For encode, ARG is the canonical decimal integer or fixed raw scaled integer. Re
 
 A bare uint128 occupies 128 bits, low 64-bit half first. Ranged int128 stores the unsigned offset from MIN in the bit length of MAX minus MIN. Compute the span and the offset without signed overflow, including ranges crossing zero. In Q I.F, I+F selects the native storage width (8, 16, 32, 64 or 128). For `fixed`, I includes the sign bit. MIN and MAX are inclusive whole-unit bounds. Shift both by F to get the allowed raw interval. Encode raw minus raw_min in the bit length of raw_max minus raw_min, least significant 32-bit group first. If MIN equals MAX this costs zero bits and the reader materializes the unique raw value. Final unused high bits are zero. Preserve exactness through decimal parsing, comparisons, arithmetic, bit grouping and formatting across all 128 bits.
 
-Emit `refuse invalid_value` for writes outside the field domain: an int128 ARG below MIN or above MAX, a uint128 ARG below zero or above 2^128 - 1, a fixed raw ARG outside the allowed raw interval. The encode ARG is handed to the entry function as the decimal token itself, an ASCII string of any length, so `encode uint128 -1` and `encode uint128 340282366920938463463374607431768211456` (2^128, a 129-bit value) are both complete requests and both reply `refuse invalid_value`. Never wrap, clamp or truncate. Emit `refuse value_out_of_range` for a read offset beyond the declared span, `refuse past_end` for a short packet, `refuse trailing_data` for a whole extra byte and `refuse nonzero_padding` for a nonzero terminal partial byte's unused bits. Perform END after the field.
+Emit `refuse invalid_value` for writes outside the field domain: an int128 ARG below MIN or above MAX, a uint128 ARG below zero or above 2^128 - 1, a fixed raw ARG outside the allowed raw interval. The encode ARG is handed to the entry function as the decimal token itself, an ASCII string of any length, so `encode uint128 -1` and `encode uint128 340282366920938463463374607431768211456` (2^128, a 129-bit value) are both complete requests and both reply `refuse invalid_value`. Never wrap, clamp or truncate. Emit `refuse value_out_of_range` for a read offset beyond the declared span, `refuse past_end` for a short packet, `refuse trailing_data` for a whole extra byte and `refuse nonzero_padding` for a nonzero terminal partial byte's unused bits. Perform END after the field: the field read comes first, so `past_end` and then `value_out_of_range` win over the end checks; END then refuses a whole byte left after the field as `trailing_data` before it checks the final byte's unused bits for `nonzero_padding`.
 
 Replay the public single-field records in `third_party/serialize.py/conformance/uint128.txt`, `third_party/serialize.py/conformance/int128.txt` and `third_party/serialize.py/conformance/fixed.txt`. Read the bytes, consumed counts and verdicts from the files. Convert any hexadecimal integer literal in the corpus to an exact decimal token in the Go test harness. A writer-canonical record must reproduce its bytes. Include an unsigned fixed declaration, two unequal 64-bit lanes, a full-width uint128, and an equal-bound fixed declaration. For example, `encode fixed 8 8 -100 100 -832` gives `ok 16 c060`; `decode ufixed 8 8 2 2 -` gives `ok 0 512`.
 

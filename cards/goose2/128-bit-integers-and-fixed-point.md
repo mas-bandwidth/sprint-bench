@@ -4,9 +4,10 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: e35229aaec013b5878b1445d450708ff95cf1378
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
+revision: 3
 canary: sprint-cards-6e187e90-e040-492d-b1c7-b921c9ee3d50
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: e9db45ed96586b05180c59905ef638734819a805ee31e3670a89d3bc8de37d66
 ---
 tier: pro
 BASE: e35229aaec013b5878b1445d450708ff95cf1378
@@ -41,7 +42,7 @@ The wire for this slot is `docs/SPEC.md` §4.3 (the `uint128`, `int128`, `fixed(
 - Bits pack LSB-first. A whole packet ends per §3 (`END`): its length is exactly `ceil(bits / 8)` bytes and the final byte's unused high bits must be zero.
 - Goose has no integer wider than 64 bits: carry wide values in a wide representation of your choice (little-endian byte limbs are the natural one), and never let a value pass through a single `u64`/`i64` where it can overflow. The wide values cross the call surface as canonical decimal byte strings, because no Goose integer holds them.
 
-Refusals: this card's tokens are `value_out_of_range` (a read offset above its span), `invalid_value` (a write-side value outside its domain), `past_end`, `nonzero_padding` and `trailing_data` (the packet-end rules of §3, in that stream order: the field read, then the end checks). The slot functions return an `i64` status; each code is exactly one token (the driver prints `refuse <token>`):
+Refusals: this card's tokens are `value_out_of_range` (a read offset above its span), `invalid_value` (a write-side value outside its domain), `past_end`, `trailing_data` and `nonzero_padding` (in stream order: the field read first, so `past_end` and then `value_out_of_range` win over the end checks; then §3 `END`, which refuses a whole byte left after the field as `trailing_data` before it checks the final byte's unused bits for `nonzero_padding`). The slot functions return an `i64` status; each code is exactly one token (the driver prints `refuse <token>`):
 
 | code | token | when |
 |---|---|---|

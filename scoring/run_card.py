@@ -323,7 +323,8 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
     if len(markers) == 1 and REFEREE_EXIT.get(markers[0]) == returncode:
         if markers[0] == "hold":
             why = re.search(r"^REFEREE_HOLD=(.+)$", stdout, re.M)
-            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ")):
+            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ", "signal ", "missing-tool",
+                                                 "missing case ledger", "case ledger ")):
                 return "hold", "referee: " + why.group(1)  # the submission's own output, not infrastructure
             return "hold", "referee infrastructure: " + (why.group(1) if why else "unnamed")
         return markers[0], ""
@@ -392,7 +393,13 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
         out["referee"] = "timeout"
         if out["gate"] == "pass":
             cause = "referee exceeded its time limit"
-    if out["referee"] == "red" and out["gate"] == "pass":
+    named = re.search(r"^REFEREE_RED=(.+)$", out["referee_output"], re.M)
+    if out["referee"] == "red":
+        # the failing case and the kind of failure are kept on every red, with or without --diagnose
+        out["referee_case"] = named.group(1)[:240] if named else ""
+    if out["referee"] == "red" and out["gate"] == "pass" and named and "--diagnose" not in sys.argv:
+        cause = "referee: " + named.group(1)[:240]
+    elif out["referee"] == "red" and out["gate"] == "pass":
         # name the first witnessed failure when the referee printed its per-case lines
         first = re.search(r"^((?:build|case-\d+): (?!exit=0 ok).+)$", out["referee_output"], re.M)
         cause = "referee: " + (first.group(1)[:240] if first else "red (run with --diagnose for the case)")

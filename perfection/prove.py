@@ -662,6 +662,21 @@ def meets(name: str, r: dict | None) -> bool:
     return bool(r.get("matches_bar"))
 
 
+def same_reference(got: dict) -> bool:
+    """The six reference-dependent bar receipts must come from ONE reference.
+
+    reference-green, mutant-red, control-good, control-wrong, control-missing-silent and
+    control-duplicate-reply-twice each record the digest of the reference they were made from.
+    A card counts only when all six name the same, real reference: receipts of different
+    submissions never add up to one card's proof. base-red is checked apart: it must be the
+    empty submission."""
+    base = got.get("base-red") or {}
+    if base.get("reference_sha256") != "empty" or base.get("submitted"):
+        return False
+    digests = {(got.get(name) or {}).get("reference_sha256") for name in BAR if name != "base-red"}
+    return len(digests) == 1 and re.fullmatch(r"[0-9a-f]{64}", next(iter(digests)) or "") is not None
+
+
 def current_digests(root: Path) -> tuple[str, dict]:
     """(scoring_sha256, {card: cases_sha256, brief_sha256}) computed from the tree itself, not panel.json."""
     sys.path.insert(0, str(root / "scoring"))
@@ -696,7 +711,9 @@ def summary(out: Path, root: Path = ROOT) -> str:
         ok = [meets(b, got[b]) for b in BAR]
         for b, k in zip(BAR, ok):
             n[b] += k
-        n["all"] += all(ok)
+        n["all"] += all(ok) and same_reference(got)
+        if all(ok) and not same_reference(got):
+            table[-1] += " receipts are from different references: not counted |"
     head = ["| language | cards | all seven | " + " | ".join(b.replace("control-", "c-") for b in BAR) + " |",
             "|" + "---|" * (len(BAR) + 3)]
     for lang in sorted(per_lang):

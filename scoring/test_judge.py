@@ -309,6 +309,114 @@ class RecordContractTest(JudgeProcessTest):
         self.assertFalse(any("line_bridge.py" in str(arg) for argv in launch for arg in argv))
 
 
+class CompleteSuiteTest(JudgeProcessTest):
+    """Fail means finished on its own and wrong. A killed case, a missing tool or a case out
+    of time is never red, and never lets a wrong case elsewhere make the run red."""
+
+    WRONG = b'{"ok":false,"reason":"nope"}\n'
+
+    def run_with(self, changes):
+        return self.score(None, lambda i, reply: changes.get(i, (0, reply)))
+
+    def test_a_killed_case_holds_with_its_signal(self):
+        for status, signal in ((-9, 9), (137, 9), (-15, 15), (139, 11)):
+            code, text = self.run_with({2: (status, b"")})
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD=signal {signal}: case-0002", text)
+            self.assertEqual(run_card.judge_referee(text, code), ("hold", f"referee: signal {signal}: case-0002 did not finish on its own"))
+
+    def test_a_missing_tool_holds(self):
+        for status in (125, 126, 127):
+            code, text = self.run_with({2: (status, b"")})
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD=missing-tool (exit {status}): case-0002", text)
+
+    def test_a_wrong_case_beside_an_unfinished_one_is_never_red(self):
+        # both orders: the wrong case first, and the unfinished case first
+        for wrong, other in ((1, 6), (6, 1)):
+            for status, want in ((-9, 2), (127, 2), ("timeout", 3)):
+                code, text = self.run_with({wrong: (0, self.WRONG), other: (status, b"")})
+                self.assertEqual(code, want, text)
+                self.assertNotIn("REFEREE_VERDICT=red", text)
+                self.assertNotIn("REFEREE_RED", text)
+                self.assertEqual(run_card.judge_referee(text, code)[0], "hold" if want == 2 else "timeout")
+
+    def test_a_timeout_alone_is_a_timeout(self):
+        code, text = self.run_with({4: ("timeout", b"")})
+        self.assertEqual((code, run_card.judge_referee(text, code)[0]), (3, "timeout"), text)
+
+    def test_hold_beats_timeout(self):
+        code, text = self.run_with({1: ("timeout", b""), 4: (-9, b"")})
+        self.assert_hold(code, text)
+
+    def test_a_complete_suite_with_a_wrong_case_is_red_and_names_the_case(self):
+        code, text = self.run_with({4: (0, self.WRONG), 7: (0, self.WRONG)})
+        self.assertEqual(code, 1, text)
+        self.assertIn("REFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\n", text)
+        self.assertNotIn("nope", text)  # the id and the kind of failure, never a value
+        code, text = self.run_with({5: (2, b"")})
+        self.assertIn("REFEREE_RED=case-0005: exited 2", text)
+        self.assertEqual(code, 1)
+
+    def test_run_card_keeps_the_case_on_a_normal_red(self):
+        gate_out = out(f"--- PASS: {A} (0.1s)", f"--- PASS: {B} (0.1s)", "PASS")
+        real_run, real_gate, real_hold = run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason
+        try:
+            toolchains.hold_reason = lambda lang: ""
+            run_card.candidate_wall.run = lambda argv, *a, **kw: run_card.subprocess.CompletedProcess(
+                argv, 0, gate_out.encode(), b"")
+            run_card.subprocess.run = lambda argv, **kw: run_card.subprocess.CompletedProcess(
+                argv, 1, "REFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\n", "")
+            with tempfile.TemporaryDirectory() as td:
+                got = run_card.score_candidate({"language": "zig", "slot": "f01-fixed-form-core", "done_when": DW}, Path(td))
+        finally:
+            run_card.subprocess.run, run_card.candidate_wall.run, toolchains.hold_reason = real_run, real_gate, real_hold
+        self.assertEqual((got["verdict"], got["referee_case"]), ("fail", "case-0004: mismatch"))
+        self.assertEqual(got["cause"], "referee: case-0004: mismatch")
+
+    def test_a_killed_build_holds(self):
+        import score
+        real = score.run_case
+        calls = []
+
+        def killed_build(argv, cwd, env, timeout_sec, request=None, protected=()):
+            calls.append(request)
+            return "-9\n", False, b"", b""
+        saved = (score.run_case, toolchains.hold_reason, sys.argv)
+        import contextlib, io
+        text = io.StringIO()
+        try:
+            score.run_case, toolchains.hold_reason = killed_build, lambda lang: ""
+            with tempfile.TemporaryDirectory() as candidate:
+                sys.argv = ["score.py", self.LANG, self.SLOT, candidate]
+                with contextlib.redirect_stdout(text), contextlib.redirect_stderr(io.StringIO()):
+                    code = score.main()
+        finally:
+            score.run_case, toolchains.hold_reason, sys.argv = saved
+        self.assert_hold(code, text.getvalue())
+        self.assertIn("REFEREE_HOLD=build signal 9", text.getvalue())
+        self.assertEqual(calls, [None])  # no case was run
+
+    def test_a_missing_runtime_in_a_case_holds(self):
+        signature = toolchains.INFRA_SIGNATURES[0]
+        real = self.score
+
+        import score
+        real_write = score.write_result
+
+        def write(res_dir, exit_str, trunc, out_bytes, err):
+            if res_dir.name == "case-0003":
+                exit_str, out_bytes, err = "1\n", b"", signature.encode()
+            real_write(res_dir, exit_str, trunc, out_bytes, err)
+        score.write_result = write
+        try:
+            code, text = real(None)
+        finally:
+            score.write_result = real_write
+        self.assert_hold(code, text)
+        self.assertIn("REFEREE_HOLD=missing-tool: case-0003", text)
+
+
 class BridgedRecordContractTest(RecordContractTest):
     """The same contract where the trusted line bridge sits between the scorer and the driver."""
 
@@ -338,9 +446,29 @@ class BridgedRecordContractTest(RecordContractTest):
 
     def test_nonzero_exit_is_red_and_direct_launches_cannot_claim_the_bridge_statuses(self):
         launch = []
-        for status in (1, 3, 92):
+        for status in (1, 3, 94):
             self.assert_red(*self.score(None, self.one(4, lambda reply: (status, b"")), launch))
         self.assertTrue(all(any("line_bridge.py" in str(arg) for arg in argv) for argv in launch))
+
+    def test_the_bridge_reports_a_killed_driver_and_a_missing_tool(self):
+        for status, cause in ((92, "missing-tool"), (93, "signal")):
+            code, text = self.score(None, self.one(3, lambda reply: (status, b"")))
+            self.assert_hold(code, text)
+            self.assertIn(f"REFEREE_HOLD={cause}", text)
+            self.assertIn("case-0003", text)
+        self.assertEqual(self.bridge("exit 127"), (92, b""))
+        self.assertEqual(self.bridge("exit 126"), (92, b""))
+        self.assertEqual(self.bridge("kill -9 $$"), (93, b""))
+        self.assertEqual(self.bridge("echo ok 7; kill -15 $$"), (93, b""))
+        import subprocess
+        request = b'{"v":1,"slot":"p02-int-bits","op":"decode","params":{"schema":{"fields":[{"name":"a","width":8}]}},"input":{"bytes":"07"}}'
+        done = subprocess.run([sys.executable, "-I", str(panel.ROOT / "scoring/tools/line_bridge.py"), self.SLOT,
+                               "/bin/sh", "-c", "echo 'line_bridge: driver ended on signal 3' >&2; kill -9 $$", "driver"],
+                              input=request, capture_output=True)
+        sys.path.insert(0, str(Path(__file__).parent / "tools"))
+        import compare_cases as cc
+        # the bridge's own line comes last, after the driver has gone: a forged one is not read
+        self.assertEqual(cc.exit_state(str(done.returncode), True, done.stderr), "signal 9")
 
     def bridge(self, script):
         """Run the real bridge over one request with a stand-in driver: (exit, stdout)."""

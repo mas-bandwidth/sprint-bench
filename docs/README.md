@@ -168,7 +168,10 @@ The last line of output is one JSON object:
   failure), a harness command that did not exit 0, any nonzero exit
   without a named failure, or a referee case that exits 0 having printed
   no record at all (`missing-output`) or more than one complete record
-  (`duplicate-result`): such a case gave no single answer to compare. Hold beats red, and a held card is not
+  (`duplicate-result`): such a case gave no single answer to compare.
+  A build or case killed by a signal (`signal N`) and a tool or runtime
+  that could not be started (`missing-tool`) hold too. A fail needs a
+  complete suite: every case finished on its own and one is wrong. Hold beats red, and a held card is not
   scored: fix the cause and run it again.
 - `timeout`: a time limit ran out. A timeout is its own category and is
   never a failure.

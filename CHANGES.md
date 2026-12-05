@@ -533,3 +533,7 @@ Revisions 1 and 2 collapse write-range and read-range refusals into framing dama
 ## Rust table scalars, revision 4
 
 The native driver reads the Rust module’s slot constant and the parent compares its value. The brief makes helper visibility the solver’s choice. Runtime wire behavior is unchanged. Earlier evidence identifies the revision and ledger it exercised.
+
+## Rust table scalars, revision 5
+
+The referee exercises writer ordering and the byte width of undeclared integer fields. Read and write use the same four-field runtime API.

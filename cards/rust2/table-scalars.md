@@ -4,8 +4,8 @@ feature: table scalars
 slot: t01-table-scalars
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
-revision: 4
-cases_sha256: 0df2b4ec499931fd2e359b982c2543de9698e6c2dded7407c4ce1b3703a1b890
+revision: 5
+cases_sha256: 4bb9979def220c51b005123f4ff6e752c2ca7505d584842a0a9f0696334c66cc
 canary: sprint-cards-276b4dc3-a999-425f-af0a-bf4faebd921a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -60,7 +60,7 @@ Assert every field value, the bit count and the bytes in both directions; a test
 
 ## REFUSALS AND NEGATIVE CONTROL
 
-Exercise the codec in the two named Go tests, including both endpoints of a field range and a value immediately outside it. The reader resolves each entry through the id table, including fields it skips. Skip a well-framed undeclared integer field, including its payload, and continue with the following known fields. Default any known field that is absent. In the negative control change the id of a present, non-default field into an undeclared id; decoding still succeeds and that field takes its default. The unchanged packet retains its original value.
+Exercise the codec in the two named Go tests, including both endpoints of a field range and a value immediately outside it. The reader resolves each entry through the id table, including fields it skips. Skip a well-framed undeclared integer field, including its payload, and continue with the following known fields. Accept known entries in any writer order. On encode, emit this schema’s non-default fields in declaration order. Undeclared fields have no argument in the encode API. Default any known field that is absent. In the negative control change the id of a present, non-default field into an undeclared id; decoding still succeeds and that field takes its default. The unchanged packet retains its original value.
 
 The following names form the Rust slot's observable contract. For single-fault inputs:
 

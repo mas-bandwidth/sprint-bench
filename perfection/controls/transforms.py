@@ -188,8 +188,7 @@ __attribute__((constructor)) static void prove_control(void) {
     while ((got = read(fd[0], buf, sizeof buf)) > 0) {
         for (i = 0; i < got; i++) {
             if (n < sizeof line) line[n++] = buf[i];
-            if (buf[i] == '
-') { prove_twice_put(line, n); prove_twice_put(line, n); n = 0; }
+            if (buf[i] == '\n') { prove_twice_put(line, n); prove_twice_put(line, n); n = 0; }
         }
     }
     if (n) prove_twice_put(line, n);

@@ -154,6 +154,131 @@ local function say(line)
   io.flush()
 end
 
+-- A comma-separated list of decimal 64-bit integers ("a,b,c"), or nil.
+local function parse_list(s)
+  if type(s) ~= "string" or s == "" then return nil end
+  local out = {}
+  for item in (s .. ","):gmatch("([^,]*),") do
+    local v = parse_i64(item)
+    if v == nil then return nil end
+    out[#out + 1] = v
+  end
+  return out
+end
+
+-- "lo:hi,lo:hi,...": the fields of one packet in declaration order, or nil.
+local function parse_ranges(s)
+  if type(s) ~= "string" or s == "" then return nil end
+  local out = {}
+  for item in (s .. ","):gmatch("([^,]*),") do
+    local a, b = item:match("^(-?[0-9]+):(-?[0-9]+)$")
+    if not a then return nil end
+    local lo, hi = parse_i64(a), parse_i64(b)
+    if lo == nil or hi == nil then return nil end
+    out[#out + 1] = {lo, hi}
+  end
+  return out
+end
+
+local function slurp(path)
+  local f = io.open(path, "rb")
+  if not f then return nil end
+  local data = f:read("a")
+  f:close()
+  return data
+end
+
+-- The assembled runtime module: the tree's runtimeLua (runtime.go, outside the
+-- card's PATHS) with the candidate slot file spliced in just before the final
+-- `return M`, as buildRuntime() does. A runtime.go that cannot be read is the
+-- trial's fault (exit 127, never a wrong answer); a slot file that breaks the
+-- assembled module is the candidate's.
+local function assembled(slot_path)
+  local go = slurp("../internal/codegen/lua2/runtime.go")
+  local base = go and go:match("const runtimeLua = `(.-)`")
+  local cut
+  if base then
+    local from = 1
+    while true do
+      local at = base:find("return M", from, true)
+      if not at then break end
+      cut = at
+      from = at + 1
+    end
+  end
+  if not cut then os.exit(127) end
+  local slot = slurp(slot_path)
+  if not slot then fail() end
+  local env = setmetatable({}, {__index = _G})
+  local chunk = load(base:sub(1, cut - 1) .. slot .. "\n" .. base:sub(cut), "=schema_lua2_runtime", "t", env)
+  if not chunk then fail() end
+  local ok, M = pcall(chunk)
+  if not ok or type(M) ~= "table" then fail() end
+  if type(M.putRanged) ~= "function" or type(M.getRanged) ~= "function" then fail() end
+  return M
+end
+
+-- One packet of ranged fields through the assembled module: M.getRanged per
+-- field over M.BitReader, then the packet end; or M.putRanged per field over
+-- M.BitWriter. Only the runtime's own refusal classes are refusals.
+local function packet(req)
+  local fields = parse_ranges(req.params.ranges)
+  if not fields or req.input.__n ~= 1 then fail() end
+  local M = assembled(arg[1])
+  if req.op == "decode" then
+    if type(req.input.bytes) ~= "string" then fail() end
+    local bytes = unhex(req.input.bytes)
+    if not bytes then fail() end
+    local values, bits = {}, nil
+    local ok, err = pcall(function()
+      local r = M.BitReader.new(bytes, #bytes)
+      for i, f in ipairs(fields) do
+        local v = M.getRanged(r, f[1], f[2])
+        if math.type(v) ~= "integer" then error("not an integer") end
+        values[i] = string.format("%d", v)
+      end
+      bits = r.bits_read
+      r:finish()
+    end)
+    if not ok then
+      if type(err) == "table" and err.class == M.Refused then
+        say('{"ok":false,"reason":"wire"}\n')
+        return
+      end
+      fail()
+    end
+    if math.type(bits) ~= "integer" then fail() end
+    say(string.format('{"ok":true,"value":{"integers":"%s","bits":%d}}\n', table.concat(values, ","), bits))
+    return
+  end
+  if req.op == "encode" then
+    local values = parse_list(req.input.integers)
+    if not values or #values ~= #fields then fail() end
+    local out, bits
+    local ok, err = pcall(function()
+      local w = M.BitWriter.new()
+      for i, f in ipairs(fields) do
+        M.putRanged(w, f[1], f[2], values[i])
+      end
+      bits = w.bits_written
+      w:flush()
+      out = w:bytes()
+    end)
+    if not ok then
+      if type(err) == "table" and err.class == M.InvalidValue then
+        say('{"ok":false,"reason":"range"}\n')
+        return
+      end
+      fail()
+    end
+    if type(out) ~= "string" or math.type(bits) ~= "integer" then fail() end
+    say(string.format('{"ok":true,"value":{"bytes":"%s","bits":%d}}\n',
+      (out:gsub(".", function(c) return string.format("%02x", c:byte()) end)), bits))
+    return
+  end
+  fail()
+end
+
 local function main()
   if #arg ~= 1 then fail() end
   local env = setmetatable({}, {__index = _G})
@@ -170,7 +295,12 @@ local function main()
   pos = skip(body, pos)
   if pos ~= #body + 1 then fail() end
   if not keycount(req, 5) or req.v ~= 1 or req.slot ~= "p03-ranged-int" then fail() end
-  if type(req.op) ~= "string" or not keycount(req.params, 2) or type(req.input) ~= "table" then fail() end
+  if type(req.op) ~= "string" or type(req.params) ~= "table" or type(req.input) ~= "table" then fail() end
+  if keycount(req.params, 1) and type(req.params.ranges) == "string" then
+    packet(req)
+    return
+  end
+  if not keycount(req.params, 2) then fail() end
   if type(req.params.min) ~= "string" or type(req.params.max) ~= "string" then fail() end
   local lo = parse_i64(req.params.min)
   local hi = parse_i64(req.params.max)

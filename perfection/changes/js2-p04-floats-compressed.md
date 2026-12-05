@@ -46,3 +46,53 @@
 referee red); the reference is `pass`; mutants of the reference are `fail` with named cases on
 the new rows (trailing-data test before the finite test; the fold without its last float32
 rounding; the compressed decode without the finite check); the four isolation controls.
+
+## js2/floats-and-compressed-floats: revision 3
+
+**Root cause.** Four defects on revision 2.
+
+1. The brief names three wire refusals (`past_end`, `trailing_data`, `nonzero_padding`) and an
+   order between them, but the line bridge mapped all three to one ledger reason for this slot,
+   so a solution that swapped them, or answered one token for every wire fault, passed every row.
+2. Every scored compressed triple gave the same `steps` whether the fold rounded to float32 or
+   ran in double, and whether it took `ceil` or `round`: the brief's central arithmetic was not
+   discriminated.
+3. The brief required the two-field `CompressedProbe` read and write (the second field starts at
+   bit 10) but left its surface to the solver, so nothing in the referee reached it; every
+   referee row was one field at bit 0.
+4. The brief named the referee's driver file, which the solver cannot see at BASE, and cited the
+   rounding-to-infinity conformance record one line off.
+
+**The fix.**
+
+- Brief: the probe helpers are pinned as two trial functions, `p04DecodeCompressedProbe(bytes)`
+  and `p04EncodeCompressedProbe(boundaryStep, offsetStep)`, with their returns and refusals; the
+  order paragraph says "field by field" and gives the probe's order case; the contract opens
+  "The referee imports this one module under Node v26 and calls:"; the record is cited at its
+  `name` line (`compressed_float.txt:437`).
+- Line bridge, p04 only: a request whose params carry `"native_reason": true` is answered with
+  the driver's own refusal token (one of the five the brief names), unmapped; a
+  `compressed_probe` layout is passed as `decode compressed_probe HEX` /
+  `encode compressed_probe BOUNDARY OFFSET`. Rows without the flag, and every other slot, are
+  answered as before.
+- Driver `scoring/js2/driver_p04.mjs`: the `compressed_probe` layout calls the two probe
+  functions and checks their reply shapes.
+- Ledger: 84 rows, 78 scored. The nine wire-fault rows now carry `native_reason` and expect
+  their own token. New rows: the end-rule order (`e80700` for `[0, 10]` at 0.01 is
+  `trailing_data`); triples where the folds differ (`[0, 0.3]` at 0.01: float32 gives 31 steps,
+  double and round give 30; `[0, 2.1]` at 0.3: float32 gives 7 steps in 3 bits, double gives 8 in
+  4; `[0, 1]` at 0.3: ceil gives 4, round 3); twelve `CompressedProbe` rows (accepted packets,
+  either field out of range, the field check before `past_end`, `past_end`, `trailing_data`,
+  encode accepted and refused for each field). Every expected value was derived twice: an
+  independent rational-arithmetic model of PACKET-WIRE-ALGORITHM §2.1, §2.4, §2.5, §3, §3.3, §3.4,
+  and a reference implementation through the scorer.
+
+**What it voids.** Every result for `js2/floats-and-compressed-floats` on revision 2 (brief
+`930e4fd9…`, cases `3bb76d48…`): the brief, the suite, the driver and the bridge's p04 answers
+changed.
+
+**Proof.** `perfection/receipts/js2/floats-and-compressed-floats/`: BASE is `fail`; a reference
+written to this brief is `pass`; one-edit mutants of it are `fail` with named cases on the new
+or re-pointed rows: `trailing_data`/`nonzero_padding` swapped, one token for all wire faults,
+the fold in double, `round` for `ceil`, the probe's second field read at a byte boundary, the
+probe's second field not range-checked.

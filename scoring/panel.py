@@ -6,8 +6,10 @@
 
 panel.json lists every card with its revision, its pinned BASE, the SHA-256
 of its brief (the card file's bytes after the front matter: what a solver is
-given), the SHA-256 of its case ledger and the ledger digest the card's front
-matter requires (`cases_sha256:`, "" when none), plus one digest over the scoring
+given), the SHA-256 of the case ledger it is graded on (its language's own
+ledger in the tree, else the ledger its front matter declares, else the
+shared ledger) and the ledger digest the card's front matter requires
+(`cases_sha256:`, "" when none), plus one digest over the scoring
 code. The panel digest is the SHA-256 of all of that in canonical JSON, so
 two runs are comparable exactly when they name the same panel digest. Any
 change to a brief, a ledger or the scorer changes the digest; a changed
@@ -24,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PANEL = ROOT / "panel.json"
 sys.path.insert(0, str(ROOT / "scoring" / "tools"))
-from case_ledger import ledger_path
+from case_ledger import selected_sha256
 
 
 def sha(data: bytes) -> str:
@@ -37,14 +39,17 @@ def card_rows() -> list[dict]:
         text = path.read_bytes()
         front, body = text[4:].split(b"\n---\n", 1)
         meta = dict(line.split(": ", 1) for line in front.decode().splitlines() if ": " in line)
-        ledger = ledger_path(ROOT / "scoring", path.parent.name, meta["slot"])
+        declared = meta.get("cases_sha256", "").strip()
         rows.append({"card": f"{path.parent.name}/{path.stem}", "slot": meta["slot"],
                      "base": meta["base"], "revision": int(meta.get("revision", 1)),
-                     "brief_sha256": sha(body), "cases_sha256": sha(ledger.read_bytes()),
+                     "brief_sha256": sha(body),
+                     # the ledger the card is graded on: its own file in the tree, else the
+                     # ledger it declares (a private one), else the shared public ledger
+                     "cases_sha256": selected_sha256(ROOT / "scoring", path.parent.name, meta["slot"], declared),
                      # the ledger digest the card itself requires (front matter), "" when it
                      # declares none: the pin decides whether the card is graded at all, so it
                      # is part of the card's identity and of the panel digest
-                     "pinned_cases_sha256": meta.get("cases_sha256", "").strip()})
+                     "pinned_cases_sha256": declared})
     for path in sorted((ROOT / "cards" / "port").glob("*/*/*.md")):
         front, body = path.read_bytes()[4:].split(b"\n---\n", 1)
         meta = dict(line.split(": ", 1) for line in front.decode().splitlines() if ": " in line)

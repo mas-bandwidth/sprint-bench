@@ -158,8 +158,12 @@ class PinnedDigestIdentityTest(unittest.TestCase):
         self.assertEqual(len({none_digest, a_digest, b_digest}), 3)
         self.assertEqual((none_row["pinned_cases_sha256"], a_row["pinned_cases_sha256"], b_row["pinned_cases_sha256"]),
                          ("", "a" * 64, "b" * 64))
-        for field in ("brief_sha256", "cases_sha256", "base", "revision"):  # nothing else moved
+        for field in ("brief_sha256", "base", "revision"):  # nothing else moved
             self.assertEqual(none_row[field], a_row[field])
+        # with no ledger of its own in the tree, the row names the ledger the card declares
+        self.assertEqual((a_row["cases_sha256"], b_row["cases_sha256"]), ("a" * 64, "b" * 64))
+        shared = panel.ROOT / "scoring" / "cases" / "p03-ranged-int.jsonl"
+        self.assertEqual(none_row["cases_sha256"], hashlib.sha256(shared.read_bytes()).hexdigest())
         self.assertEqual(none_others, a_others)
         self.assertEqual(a_others, b_others)
         # reversed witness: the same declaration gives the same identity again
@@ -175,3 +179,56 @@ class PinnedDigestIdentityTest(unittest.TestCase):
             path = Path(td) / "panel.json"
             path.write_text(json.dumps(stored))
             self.assertIn("pinned_cases_sha256", panel.verify(path))
+
+
+class PanelSelectsDeclaredLedgerTest(unittest.TestCase):
+    """A panel row names the ledger its card is graded on: the one the card declares,
+    never the shared public file the public tree falls back to."""
+
+    def test_every_declared_card_names_its_declared_ledger(self):
+        rows = panel.card_rows()
+        declared = [r for r in rows if r["pinned_cases_sha256"] and "/" in r["card"] and r["card"].count("/") == 1]
+        self.assertTrue(declared)
+        for row in declared:
+            lang = row["card"].split("/")[0]
+            if (panel.ROOT / "scoring" / "cases" / lang / (row["slot"] + ".jsonl")).exists():
+                continue  # a ledger of its own in the tree is hashed as it is
+            self.assertEqual(row["cases_sha256"], row["pinned_cases_sha256"], row["card"])
+        odin = next(r for r in rows if r["card"] == "odin/ranged-integers")
+        shared = hashlib.sha256((panel.ROOT / "scoring" / "cases" / "p03-ranged-int.jsonl").read_bytes()).hexdigest()
+        self.assertNotEqual(odin["cases_sha256"], shared)
+        self.assertEqual(odin["cases_sha256"], odin["pinned_cases_sha256"])
+
+    def test_an_undeclared_card_names_the_shared_ledger(self):
+        rows = {r["card"]: r for r in panel.card_rows()}
+        row = rows["python2/ranged-integers"]
+        self.assertEqual(row["pinned_cases_sha256"], "")
+        shared = panel.ROOT / "scoring" / "cases" / "p03-ranged-int.jsonl"
+        self.assertEqual(row["cases_sha256"], hashlib.sha256(shared.read_bytes()).hexdigest())
+
+    def test_installed_private_ledger_gives_the_same_row_and_a_wrong_one_shows(self):
+        from tools.case_ledger import pin_problem, selected_sha256
+        with tempfile.TemporaryDirectory() as td:
+            scoring = Path(td) / "scoring"
+            cases = scoring / "cases"
+            (cases / "odin").mkdir(parents=True)
+            (cases / "p03-ranged-int.jsonl").write_bytes(b"shared\n")
+            private = b"private\n"
+            want = hashlib.sha256(private).hexdigest()
+            # public tree: no private file; the row names the declared ledger, not the shared one
+            self.assertEqual(selected_sha256(scoring, "odin", "p03-ranged-int", want), want)
+            self.assertEqual(selected_sha256(scoring, "odin", "p03-ranged-int", ""),
+                             hashlib.sha256(b"shared\n").hexdigest())
+            # private install of the declared ledger: the same row as the public tree
+            own = cases / "odin" / "p03-ranged-int.jsonl"
+            own.write_bytes(private)
+            self.assertEqual(selected_sha256(scoring, "odin", "p03-ranged-int", want), want)
+            # a wrong installed ledger is named as itself, so the row shows the mismatch
+            own.write_bytes(b"wrong\n")
+            got = selected_sha256(scoring, "odin", "p03-ranged-int", want)
+            self.assertEqual(got, hashlib.sha256(b"wrong\n").hexdigest())
+            self.assertNotEqual(got, want)
+            cards = Path(td) / "cards" / "odin"
+            cards.mkdir(parents=True)
+            (cards / "ranged.md").write_text(f"---\nslot: p03-ranged-int\nrevision: 2\ncases_sha256: {want}\n---\nbrief\n")
+            self.assertIn("digest mismatch", pin_problem(Path(td) / "cards", scoring, "odin", "p03-ranged-int"))

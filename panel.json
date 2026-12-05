@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
+ "digest": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948",
  "version": "3",
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "cards": [
@@ -98,8 +98,8 @@
    "card": "cpp2/128-bit-integers-and-fixed-point",
    "slot": "p05-int128-fixed",
    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-   "revision": 1,
-   "brief_sha256": "71029f2d14e50b9366d0639a3a5d62b92791d19aa424fcbcb95c6980c4f39742",
+   "revision": 2,
+   "brief_sha256": "08cfb9a11fc712cb19d34ab96c8478d61ace2c0a3867c3a31d32bc9a1cc093da",
    "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
    "pinned_cases_sha256": ""
   },
@@ -467,8 +467,8 @@
    "card": "goose2/128-bit-integers-and-fixed-point",
    "slot": "p05-int128-fixed",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "075b05f1000463d1622f7f4ae636c65b73e73620dc3faad1fe0b8fbd6737366d",
+   "revision": 2,
+   "brief_sha256": "304ccbe94a8ec6c74fee96bdc775bb125dc7bc1489eb517fca7d51c77c89816f",
    "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
    "pinned_cases_sha256": ""
   },
@@ -476,8 +476,8 @@
    "card": "goose2/constants-enums-and-flags",
    "slot": "p01-const-enum-flags",
    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-   "revision": 1,
-   "brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
+   "revision": 2,
+   "brief_sha256": "1f04ba737e7aa7ad35c6b7cfa60baf9f3b91ac6c94a04cf6d138ae4b29985005",
    "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
    "pinned_cases_sha256": ""
   },
@@ -845,8 +845,8 @@
    "card": "lobster2/128-bit-integers-and-fixed-point",
    "slot": "p05-int128-fixed",
    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-   "revision": 1,
-   "brief_sha256": "2352271980962bc6fc40db3b3a1f33832c7fd48bd1549fb539c87d3fd1c6bddf",
+   "revision": 2,
+   "brief_sha256": "8845dd4b24cf6a35f96529cd22ea2e31b341b004d2e5f5a73ca266bfdacd7e3a",
    "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
    "pinned_cases_sha256": ""
   },
@@ -1025,8 +1025,8 @@
    "card": "moo2/128-bit-integers-and-fixed-point",
    "slot": "p05-int128-fixed",
    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-   "revision": 1,
-   "brief_sha256": "9b00938f6f064e99e55a5dcedf9da10487cb63423713018c461b5ef138939e0e",
+   "revision": 2,
+   "brief_sha256": "0179d78d4f0b800bed19468a088e0281a1931a44da1eabd24fca87b26ae35eda",
    "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
    "pinned_cases_sha256": ""
   },
@@ -1295,8 +1295,8 @@
    "card": "rust2/128-bit-integers-and-fixed-point",
    "slot": "p05-int128-fixed",
    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-   "revision": 1,
-   "brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+   "revision": 2,
+   "brief_sha256": "0875ae6d40b07916efa92f1684ebbef8b268b51912c09215be44dbd83343cf72",
    "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
    "pinned_cases_sha256": ""
   },

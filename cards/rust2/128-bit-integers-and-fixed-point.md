@@ -4,6 +4,7 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-34c6012a-e26c-4cb3-8243-fc30b0319a4e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -73,7 +74,7 @@ Every refusal is named by the trial surface's own tokens: `value_out_of_range` (
   - `pub fn encode_fixed(integer_bits: u32, fraction_bits: u32, min: i128, max: i128, raw_value: i128) -> Result<(Vec<u8>, u64), Reason>` and `pub fn decode_fixed(integer_bits: u32, fraction_bits: u32, min: i128, max: i128, raw: &[u8]) -> Result<(i128, u64), Reason>`
   - `pub fn encode_ufixed(integer_bits: u32, fraction_bits: u32, min: u128, max: u128, raw_value: u128) -> Result<(Vec<u8>, u64), Reason>` and `pub fn decode_ufixed(integer_bits: u32, fraction_bits: u32, min: u128, max: u128, raw: &[u8]) -> Result<(u128, u64), Reason>`
   Each encode returns `Ok((bytes, bits))` and each decode `Ok((value, bits))`, with `bits` the field's logical bit count before terminal padding. The `integer_bits` argument bounds the declaration only and does not change the wire.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens as argv and as a matching line on stdin): `encode uint128 VALUE` / `decode uint128 HEX`; `encode int128 MIN MAX VALUE` / `decode int128 MIN MAX HEX`; `encode fixed I F MIN MAX RAW` / `decode fixed I F MIN MAX HEX`; `encode ufixed I F MIN MAX RAW` / `decode ufixed I F MIN MAX HEX`. `encode` returns `ok BITS HEX`; `decode` returns `ok BITS INTEGER`; a refusal returns `refuse <token>`. Numeric tokens are canonical base-10 integers; byte tokens are lowercase hex, or a single hyphen for empty input or output.
+- The referee's driver passes the request as a token line (tokens as argv and as a matching line on stdin): `encode uint128 VALUE` / `decode uint128 HEX`; `encode int128 MIN MAX VALUE` / `decode int128 MIN MAX HEX`; `encode fixed I F MIN MAX RAW` / `decode fixed I F MIN MAX HEX`; `encode ufixed I F MIN MAX RAW` / `decode ufixed I F MIN MAX HEX`. `encode` returns `ok BITS HEX`; `decode` returns `ok BITS INTEGER`; a refusal returns `refuse <token>`. Numeric tokens are canonical base-10 integers; byte tokens are lowercase hex, or a single hyphen for empty input or output.
 
 Return exactly these replies and never panic: a panic, a missing function or any other reply shape is a failed case.
 

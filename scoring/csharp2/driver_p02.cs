@@ -16,26 +16,28 @@ namespace Schema
 
         public static int Main(string[] args)
         {
-            if (args.Length != 3) return 1;
-            int[] widths = Widths(args[1]);
+            if (args.Length < 3) return 1;
+            bool native = args[0] == "encode-abi" || args[0] == "decode-abi";
+            if (args.Length != (args[0] == "encode-abi" ? 4 : 3)) return 1;
+            int[] widths = native && args[1] == "-" ? Array.Empty<int>() : Widths(args[1]);
             if (widths == null) return 1;
             int total = 0;
             foreach (int w in widths) total += w;
-            if (args[0] == "decode")
+            if (args[0] == "decode" || args[0] == "decode-abi")
             {
                 byte[] src = Hex(args[2]);
                 if (src == null) return 1;
                 var values = new ulong[widths.Length];
-                var bits = new int[1];
+                var bits = new int[] { -1 };
                 int rc = P02IntBits.Decode(widths, src, values, bits);
-                if (rc != 0) return Refuse(rc);
-                var sb = new StringBuilder("ok");
+                if (rc != 0) return native ? Say("ok " + rc) : Refuse(rc);
+                var sb = new StringBuilder(native ? "ok 0 " + bits[0] : "ok");
                 foreach (ulong v in values) sb.Append(' ').Append(v.ToString(CultureInfo.InvariantCulture));
                 return Say(sb.ToString());
             }
-            if (args[0] == "encode")
+            if (args[0] == "encode" || args[0] == "encode-abi")
             {
-                string[] parts = args[2].Split(',');
+                string[] parts = native && args[2] == "-" ? Array.Empty<string>() : args[2].Split(',');
                 if (parts.Length != widths.Length) return 1;
                 var values = new ulong[parts.Length];
                 for (int i = 0; i < parts.Length; i++)
@@ -44,12 +46,21 @@ namespace Schema
                     if (!ulong.TryParse(parts[i], NumberStyles.None, CultureInfo.InvariantCulture, out values[i]))
                         return Say("refuse invalid_value");
                 }
-                var dst = new byte[(total + 7) / 8 + 8];
-                var written = new int[1];
-                var bits = new int[1];
+                int capacity = (total + 7) / 8 + 8;
+                if (native)
+                {
+                    if (!int.TryParse(args[3], NumberStyles.None, CultureInfo.InvariantCulture, out int requested)
+                        || requested < capacity || requested > 1048576) return 1;
+                    capacity = requested;
+                }
+                var dst = new byte[capacity];
+                if (native) Array.Fill(dst, (byte)255);
+                var written = new int[] { -1 };
+                var bits = new int[] { -1 };
                 int rc = P02IntBits.Encode(widths, values, dst, written, bits);
-                if (rc != 0) return Refuse(rc);
+                if (rc != 0) return native ? Say("ok " + rc) : Refuse(rc);
                 if (written[0] < 0 || written[0] > dst.Length) return 1;
+                if (native) return Say("ok 0 " + bits[0] + " " + written[0] + " " + ToHex(dst, written[0]));
                 return Say("ok " + bits[0].ToString(CultureInfo.InvariantCulture) + " " + ToHex(dst, written[0]));
             }
             return 1;

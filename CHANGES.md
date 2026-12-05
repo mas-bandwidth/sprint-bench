@@ -291,3 +291,6 @@ The referee checks standalone and assembled exports, every field-elision pattern
 ## Lua scalar table r3
 
 The brief now specifies integer widening within Pilot's four fields and named form-byte refusals before trailer validation. Re-prove r2 results against the expanded revision.
+### C# integer bits, revision 2
+
+The native referee now observes exact packet-end status codes, decoded bit counts and encoded lengths across independent field layouts. Revision 1 outcomes measure the earlier, coarser checks and do not qualify the revision 2 card.

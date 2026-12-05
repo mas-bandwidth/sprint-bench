@@ -48,10 +48,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "f03f70534c9c14847177783febd8bc08249852bfd881d626d7432e76f49c87e1",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-kotlin.tsv",
+     "blockers": "A: table-blobs.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
     },
     "rowan": {
      "verdict": "fix",
@@ -70,6 +70,11 @@
   "no_open_defect": {
    "status": "open",
    "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: table-blobs.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
+    },
     {
      "source": "rowan review",
      "state": "open",

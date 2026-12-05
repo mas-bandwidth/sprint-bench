@@ -39,7 +39,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "99f6df99ec0aecdc82ff41a073f0e3ba26e07ba72f940709c807e909238b7597",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-zig.tsv",
+     "blockers": "F: cook-form.md specifies a Form-5 image, a single order byte, and a RootConfig layout digest, contradicting cited SPEC-TABLES 7.1 (SCHMCOOK header, a u64 byte_order word, and build_version)."
     },
     "rowan": {
      "verdict": "none",
@@ -68,12 +68,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "F: cook-form.md specifies a Form-5 image, a single order byte, and a RootConfig layout digest, contradicting cited SPEC-TABLES 7.1 (SCHMCOOK header, a u64 byte_order word, and build_version)."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

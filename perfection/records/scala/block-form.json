@@ -39,7 +39,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "47575a4f9b358f52ecf082b577fb8d41a6694b91993a2c6ab38bfd3b3211d9c3",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-scala.tsv",
+     "blockers": "A: block-form.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
     },
     "rowan": {
      "verdict": "none",
@@ -68,12 +68,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: block-form.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

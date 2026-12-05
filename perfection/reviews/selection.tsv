@@ -2,7 +2,7 @@ card	rank	decision	note
 c2/constants-enums-and-flags	11	admit	
 goose2/constants-enums-and-flags	20	admit	retained reference: Terra
 python2/constants-enums-and-flags	26	admit	
-scala/integer-bits	31	admit	retained reference: workflow canonical
+scala/integer-bits	31	admit	retained reference: Terra (the workflow canonical tree is a cross-check only)
 python2/128-bit-integers-and-fixed-point	48	admit	
 go2/128-bit-integers-and-fixed-point	56	admit	
 kotlin/table-pointer-lists	74	admit	retained reference: workflow canonical

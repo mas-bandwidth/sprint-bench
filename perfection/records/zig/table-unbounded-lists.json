@@ -39,7 +39,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -48,10 +48,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "2161bdbbce1e1774fd2b1fbd9834624b0b3b35206533626055f1e7f514604fbb",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-zig.tsv",
+     "blockers": "F: table-unbounded-lists.md requires a declared count limit and a limit-plus-one refusal, but SPEC-TABLES 2.9 and 3 give an unbounded list no count bound; an unfittable count is wire_damaged and an in"
     },
     "rowan": {
      "verdict": "none",
@@ -68,12 +68,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "F: table-unbounded-lists.md requires a declared count limit and a limit-plus-one refusal, but SPEC-TABLES 2.9 and 3 give an unbounded list no count bound; an unfittable count is wire_damaged and an in"
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

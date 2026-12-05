@@ -54,10 +54,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "b194258f2593a7d38e9d765b2e6e935a7096d99e1381a3d1bef73844ef764fd4",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "A: ranged-integers.md defines refusal tokens wire and range, ledger-private names, in place of the conformance corpus tokens."
     },
     "rowan": {
      "verdict": "none",
@@ -80,6 +80,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: ranged-integers.md defines refusal tokens wire and range, ledger-private names, in place of the conformance corpus tokens."
     }
    ],
    "evidence": []

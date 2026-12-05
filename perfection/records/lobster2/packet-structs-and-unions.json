@@ -54,10 +54,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "a74d88d9b0e1a85d8d5b667a3dc5811a9d9342f57e05e7f7115fe9ba366434b3",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "B: packet-structs-and-unions.md cites tools/line_bridge.py, which is absent at BASE."
     },
     "rowan": {
      "verdict": "none",
@@ -80,6 +80,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "B: packet-structs-and-unions.md cites tools/line_bridge.py, which is absent at BASE."
     }
    ],
    "evidence": []

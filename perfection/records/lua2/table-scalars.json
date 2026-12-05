@@ -59,16 +59,16 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "pass",
+     "bound_brief_sha256": "348445da2bb4dfc279894af2b5702d5f89a558e1f0ac3d7c6cbe39466fa8618c",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lua2.tsv",
+     "blockers": ""
     },
     "rowan": {
-     "verdict": "fix",
+     "verdict": "pass",
      "bound_brief_sha256": "f57c089ff98bde2875917379f7d899f4423bcd06e959e4821107eff948298f57",
-     "source": "perfection/reviews/rowan/lua2__table-scalars@e5049127.json",
-     "blockers": "R1 (tests_what_it_claims); R2 (other)"
+     "source": "perfection/reviews/rowan/lua2__table-scalars@e5049127-v2.json",
+     "blockers": ""
     },
     "emma": {
      "verdict": "none",
@@ -85,11 +85,6 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
-    },
-    {
-     "source": "rowan review",
-     "state": "open",
-     "note": "R1 (tests_what_it_claims); R2 (other)"
     }
    ],
    "evidence": []

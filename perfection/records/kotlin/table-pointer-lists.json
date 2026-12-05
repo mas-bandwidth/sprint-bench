@@ -16,21 +16,23 @@
  "bar": {
   "proved": {
    "status": "open",
-   "evidence": {},
+   "evidence": {
+    "base-red": "perfection/receipts/kotlin/table-pointer-lists/base-red.json",
+    "reference-green": "perfection/receipts/kotlin/table-pointer-lists/reference-green.json"
+   },
    "missing": [
-    "base-red",
-    "reference-green",
     "mutant-red"
    ],
    "one_reference": false,
-   "reference_sha256": "",
-   "base_kind": ""
+   "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
+   "base_kind": "red"
   },
   "judge_isolation": {
    "status": "open",
-   "evidence": {},
+   "evidence": {
+    "control-good": "perfection/receipts/kotlin/table-pointer-lists/control-good.json"
+   },
    "missing": [
-    "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
@@ -54,7 +56,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "a3fc6bcafbe6ff5c2633754731268a08cb0617e35c2055fdceaf7804c5deca11",
-     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "source": "relayed by coordinator 2026-12-04 (not yet in his table)",
      "blockers": ""
     },
     "rowan": {

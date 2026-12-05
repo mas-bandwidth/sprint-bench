@@ -61,7 +61,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
-     "source": "relayed by coordinator 2026-12-04 (exact current bytes)",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-rust2.tsv",
      "blockers": ""
     },
     "rowan": {

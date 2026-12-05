@@ -45,7 +45,7 @@
    "suspect": false
   },
   "independent_review": {
-   "status": "open",
+   "status": "fail",
    "reviewers": {
     "stella": {
      "verdict": "none",
@@ -54,10 +54,10 @@
      "note": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "7462a0d54e622d269db94fbe8c4a4334a182be9a2f780fc59051edf962bee077",
+     "source": "johnny/unscored-78@f0761238:reviews/johnny-lobster2.tsv",
+     "blockers": "E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps."
     },
     "rowan": {
      "verdict": "none",
@@ -74,12 +74,15 @@
    }
   },
   "no_open_defect": {
-   "status": "pass",
-   "defects": [],
-   "evidence": [
-    "perfection/reviews/verdicts.tsv",
-    "perfection/reviews/held.tsv"
-   ]
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps."
+    }
+   ],
+   "evidence": []
   }
  },
  "approved": false,

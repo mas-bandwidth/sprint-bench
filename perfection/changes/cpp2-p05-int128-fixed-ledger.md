@@ -23,4 +23,4 @@ and fixed; ufixed raw values at and above 2^127 in a 128-bit field; the uint128 
 
 **What it voids.** Every result for cpp2/128-bit-integers-and-fixed-point on an earlier revision.
 
-**Proof.** `perfection/receipts/cpp2/128-bit-integers-and-fixed-point/`.
+**Proof.** `perfection/receipts/cpp2/128-bit-integers-and-fixed-point/`, scored with the pinned 75-row ledger installed: the unmodified BASE is fail (gate fail, referee red); a reference is pass on all 75 rows; a mechanical mutant is red with a named case; two hand mutants of the reference are red at `case-0031`, the first added row (offset equal to a 2^64 span): `mutant-excl-max-red` (an offset equal to a nonzero span refused) and `mutant-ceil-log2-red` (the width taken as ceil(log2(span))). Both pass every one of the 31 earlier rows by construction.

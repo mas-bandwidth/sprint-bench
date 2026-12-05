@@ -14,6 +14,15 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Go fixed atan2 revision 2
+
+The Go card defines both raw arguments over the inclusive symmetric range
+from `-INT64_MAX` through `INT64_MAX`. The supplied absolute-value helper can
+represent every magnitude in that range. The parent validates both fixture
+sets before executing a candidate. Forty boundary cases extend the Go ledger.
+Other languages retain their original ledger. Evidence from revision 1
+remains archived on its original qualification panel and cannot qualify r2.
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

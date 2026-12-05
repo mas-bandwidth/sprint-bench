@@ -6,10 +6,10 @@ slot: port-fixed-atan2
 base: 7b64949beb3502b9e17a77ab41d6a8770d0ba373
 base_repo: mas-bandwidth/sprint-card-corpus
 base_ref: port-bases/fixed
-revision: 1
+revision: 2
 owned: atan2.go
 base_files_sha256: ae91973f835dc7fff0df24242b9bf46d07ae22f81053ac25aeeb34666a9f4a60
-cases_sha256: b61fd769c829f5a02d3b87be36cc39ff671028c9caf8a92252875ef16800f5ac
+cases_sha256: 7e2b67cd6fbacec7bb293e2ae63bca5e7f05746942ed340101d7d29241e4c2a3
 ---
 tier: pro
 BASE: 7b64949beb3502b9e17a77ab41d6a8770d0ba373
@@ -36,6 +36,8 @@ The tree at BASE is a Go port of `fixed`, a deterministic fixed-point maths libr
 ## THE STANDARD
 
 The operation names below are language-neutral. This port's names, signatures and calling conventions are the ones THE INTERFACE declares (for example `insert_entry` where a language reserves `insert`, or callbacks passed with each call where a language cannot store functions): THE INTERFACE decides names and shapes, THE STANDARD decides behaviour.
+
+**Input domain.** Both arguments `y` and `x` range from `-9223372036854775807` through `9223372036854775807`, inclusive. This is the symmetric raw fixed-point range from `MinValue` to `MaxValue` at BASE. The decimal value `-9223372036854775808` lies outside the card's domain in either position. Callers supply in-domain arguments, so their absolute magnitudes fit in `int64`. No special return or panic is required for an out-of-domain call.
 
 A deterministic `atan2` on Q48.16 `fixed` values (raw signed 64-bit integers; `r` stands for `r / 65536`), evaluated in Q32.32 integers, where `r` stands for `r / 2^32`. The result must be bit-identical to the following procedure. The scalar unit (`abs`, `min`, `max`) is supplied at BASE.
 

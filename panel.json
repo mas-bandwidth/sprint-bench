@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-qualification-ports-policy-2",
- "digest": "3a6c8f57896183230a71ac9cc7b159e62884864632e515b1d18ae642ab9e5b43",
- "version": "qualification-ports-policy-2",
- "scoring_sha256": "14dead6e4b784f8d057cda369feab06728be491073128e0165ce07ba83922657",
+ "panel": "sprint-bench-panel-qualification-ports-go-atan2-r2",
+ "digest": "27802398900b3a06d95218c8c35b1671b910b436041a5ec18edcaaf857ac2eb0",
+ "version": "qualification-ports-go-atan2-r2",
+ "scoring_sha256": "0860a15487d528065a05b32f6732d784f26e704b935f728ce09638ee0616a17d",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -1216,10 +1216,10 @@
    "card": "port/fixed/go2/atan2",
    "slot": "port-fixed-atan2",
    "base": "7b64949beb3502b9e17a77ab41d6a8770d0ba373",
-   "revision": 1,
-   "brief_sha256": "0bcc7fd57b1a5fcec362193c76fa006e561a7b497079654a287178e63b7e837d",
-   "cases_sha256": "b61fd769c829f5a02d3b87be36cc39ff671028c9caf8a92252875ef16800f5ac",
-   "pinned_cases_sha256": "b61fd769c829f5a02d3b87be36cc39ff671028c9caf8a92252875ef16800f5ac",
+   "revision": 2,
+   "brief_sha256": "4838aea54d19bbcb6892bf4032aeafe61f74b13676958221afe63802cffe359b",
+   "cases_sha256": "7e2b67cd6fbacec7bb293e2ae63bca5e7f05746942ed340101d7d29241e4c2a3",
+   "pinned_cases_sha256": "7e2b67cd6fbacec7bb293e2ae63bca5e7f05746942ed340101d7d29241e4c2a3",
    "base_files_sha256": "ae91973f835dc7fff0df24242b9bf46d07ae22f81053ac25aeeb34666a9f4a60",
    "owned": "atan2.go"
   },
@@ -1833,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-qualification-ports-policy-1",
-  "digest": "7b761557c2afee0c6d79e7807971dccfbe25720e055bcf609e2cdbcf98409542"
+  "panel": "sprint-bench-panel-qualification-ports-policy-2",
+  "digest": "3a6c8f57896183230a71ac9cc7b159e62884864632e515b1d18ae642ab9e5b43"
  }
 }

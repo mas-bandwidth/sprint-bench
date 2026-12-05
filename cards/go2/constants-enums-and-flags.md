@@ -3,9 +3,11 @@ language: go2
 feature: constants enums and flags
 slot: p01-const-enum-flags
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-3f84e11e-71cd-4350-8b9c-71ccb2cf5dc6
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: eb9273e21f940954d35f8245bc0433764a55ae702e720d3be9c5650c159d8963
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

@@ -3,9 +3,11 @@ language: go2
 feature: packet arrays
 slot: p07-packet-arrays
 base: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-45298d1a-6e24-4e3b-9b05-02195f9b600e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: adc95faa2e8ea6bc7bf7e73a1280b460db0eca8437746987651c0139274ab808
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

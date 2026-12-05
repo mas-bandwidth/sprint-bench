@@ -3,9 +3,11 @@ language: python2
 feature: ranged integers
 slot: p03-ranged-int
 base: 711a162d8021ad1486f554f8e95c0af52dabac31
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-03576c50-6771-4e4a-9335-fc23303a4a7a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 351541df845a12f78d6d2c01d1467b8b0aa3cf3ce0daa7c3aa6b75aaaf0d871b
 ---
 tier: pro
 BASE: 711a162d8021ad1486f554f8e95c0af52dabac31

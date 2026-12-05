@@ -3,9 +3,11 @@ language: java2
 feature: floats and compressed floats
 slot: p04-floats-compressed
 base: 70fdd43492804abd52db2d1023b802ead400d023
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-148018ed-350a-4452-bb83-c386a9b5d705
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 36d84620e33fef8699e614784bee0d6c62e491054e005ddc900739ee06079007
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023

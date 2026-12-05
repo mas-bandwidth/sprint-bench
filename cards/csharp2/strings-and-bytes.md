@@ -3,9 +3,11 @@ language: csharp2
 feature: strings and bytes
 slot: p06-strings-bytes
 base: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb
+revision: 2
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-0540c6c1-e4aa-409e-9950-5b14c591a7ed
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 99b28314f22a1879a28cd02a3815f48c0da5ef977db548a8b04a80beb1d2f642
 ---
 tier: pro
 BASE: 96c68a4acdcec005f7b28826bc32ddd54cafb4eb

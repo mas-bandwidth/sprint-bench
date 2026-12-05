@@ -247,7 +247,8 @@ def cases(slot, path):
             ledger.append((payload, expected))
     if {ok for _, ok in operations} != {False, True}:
         raise InfrastructureError("missing accept or refusal")
-    if slot == "p03-ranged-int" and operations != {
+    # A language's ledger may add the registered-slot hook observation to the codec suite.
+    if slot == "p03-ranged-int" and operations - {("registered-slot", True)} != {
             (op, ok) for op in ("encode", "decode") for ok in (True, False)}:
         raise InfrastructureError("incomplete ranged integer coverage")
     return ledger

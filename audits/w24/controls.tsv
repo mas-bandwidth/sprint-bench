@@ -159,10 +159,10 @@ odin@t07-table-fixed-counted-arrays	wrong	end to end	witnessed mismatch	mismatch
 odin@t07-table-fixed-counted-arrays	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 odin@t07-table-fixed-counted-arrays	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 odin@t07-table-fixed-counted-arrays	BASE	end to end	red or hold with cause	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t01-table-scalars	reference	end to end	pass	unverified	unknown	source unavailable	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t01-table-scalars	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t01-table-scalars	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t01-table-scalars	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t01-table-scalars	reference	end to end	pass	red	no	pinned referee author runtime witness	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t01-table-scalars	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t01-table-scalars	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t01-table-scalars	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 kotlin@t01-table-scalars	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 go2@t01-table-scalars	reference	end to end	pass	green	yes	previously passing retained W24 solver submission	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 go2@t01-table-scalars	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
@@ -199,10 +199,10 @@ lua2@p07-packet-arrays	wrong	end to end	witnessed mismatch	red	no			2c9d3b1d4454
 lua2@p07-packet-arrays	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 lua2@p07-packet-arrays	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 lua2@p07-packet-arrays	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t06-table-by-value-pointers	reference	end to end	pass	unverified	unknown	source unavailable	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t06-table-by-value-pointers	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t06-table-by-value-pointers	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@t06-table-by-value-pointers	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t06-table-by-value-pointers	reference	end to end	pass	red	no	pinned referee author runtime witness	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t06-table-by-value-pointers	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t06-table-by-value-pointers	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@t06-table-by-value-pointers	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 kotlin@t06-table-by-value-pointers	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 go2@p06-strings-bytes	reference	end to end	pass	green	yes	previously passing retained W24 solver submission	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 go2@p06-strings-bytes	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
@@ -265,7 +265,7 @@ goose2@t01-table-scalars	missing	end to end	hold	unverified	unknown			2c9d3b1d44
 goose2@t01-table-scalars	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 goose2@t01-table-scalars	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 scala@p03-ranged-int	reference	end to end	pass	red	no	pinned referee author runtime witness	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-scala@p03-ranged-int	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+scala@p03-ranged-int	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 scala@p03-ranged-int	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 scala@p03-ranged-int	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 scala@p03-ranged-int	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
@@ -315,9 +315,9 @@ gdscript@p04-floats-compressed	missing	end to end	hold	red	no			2c9d3b1d445407ba
 gdscript@p04-floats-compressed	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 gdscript@p04-floats-compressed	BASE	end to end	red or hold with cause	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 kotlin@p03-ranged-int	reference	end to end	pass	green	yes	independent retained solver submission	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@p03-ranged-int	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@p03-ranged-int	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@p03-ranged-int	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@p03-ranged-int	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@p03-ranged-int	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@p03-ranged-int	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 kotlin@p03-ranged-int	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 cpp2@p08-packet-structs-unions	reference	end to end	pass	unverified	unknown	source unavailable	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 cpp2@p08-packet-structs-unions	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
@@ -360,7 +360,7 @@ c2@t04-table-strings-bytes	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1b
 c2@t04-table-strings-bytes	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 c2@t04-table-strings-bytes	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 zig@t07-table-fixed-counted-arrays	reference	end to end	pass	red	no	pinned referee author runtime witness	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-zig@t07-table-fixed-counted-arrays	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+zig@t07-table-fixed-counted-arrays	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 zig@t07-table-fixed-counted-arrays	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 zig@t07-table-fixed-counted-arrays	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 zig@t07-table-fixed-counted-arrays	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
@@ -399,10 +399,10 @@ gdscript@p03-ranged-int	wrong	end to end	witnessed mismatch	unverified	unknown		
 gdscript@p03-ranged-int	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 gdscript@p03-ranged-int	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 gdscript@p03-ranged-int	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-scala@f01-fixed-form-core	reference	end to end	pass	unverified	unknown	source unavailable	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-scala@f01-fixed-form-core	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-scala@f01-fixed-form-core	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-scala@f01-fixed-form-core	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+scala@f01-fixed-form-core	reference	end to end	pass	red	no	pinned referee author runtime witness	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+scala@f01-fixed-form-core	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+scala@f01-fixed-form-core	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+scala@f01-fixed-form-core	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 scala@f01-fixed-form-core	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 moo2@t04-table-strings-bytes	reference	end to end	pass	unverified	unknown	source unavailable	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 moo2@t04-table-strings-bytes	wrong	end to end	witnessed mismatch	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
@@ -474,10 +474,10 @@ goose2@t04-table-strings-bytes	wrong	end to end	witnessed mismatch	unverified	un
 goose2@t04-table-strings-bytes	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 goose2@t04-table-strings-bytes	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 goose2@t04-table-strings-bytes	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@f03-block-form	reference	end to end	pass	unverified	unknown	source unavailable	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@f03-block-form	wrong	end to end	witnessed mismatch	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@f03-block-form	missing	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
-kotlin@f03-block-form	duplicate	end to end	hold	unverified	unknown			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@f03-block-form	reference	end to end	pass	red	no	pinned referee author runtime witness	unverified	2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@f03-block-form	wrong	end to end	witnessed mismatch	mismatch	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@f03-block-form	missing	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
+kotlin@f03-block-form	duplicate	end to end	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 kotlin@f03-block-form	BASE	end to end	red or hold with cause	red	yes			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 c2@p01-const-enum-flags	duplicate	parent response comparison only	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178
 c2@p01-const-enum-flags	missing	parent response comparison only	hold	red	no			2c9d3b1d445407ba3a1bdff41c8d3ea334031964ec9733117773d68d27cac178

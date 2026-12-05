@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Scala table-scalars r6
+
+The private scorer exercises unused trailer IDs and foreign scalar fields between known fields on both declarations. The brief makes the corresponding traversal and trailer checks explicit. Previous runs remain attached to their original revisions.
+
 ## Scala table-scalars r5
 
 The private scorer now checks each integer field’s declared range on both generated declarations, including accepted endpoints, and checks reads with undeclared fields. The brief identifies the two archived SimState fixtures by manifest row and distinguishes their use from the Pilot round trip. Results from r4 and earlier remain attached to their original revisions.

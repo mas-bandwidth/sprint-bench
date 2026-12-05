@@ -1,5 +1,5 @@
-// Trial driver for js2 p04-floats-compressed: speaks tools/line_bridge.py's
-// token line over the candidate's public p04 call surface.
+// Trial driver for js2 p04-floats-compressed: reads the referee's token line
+// and calls the candidate's public p04 call surface.
 // Usage: node driver.mjs <slot_p04-floats-compressed.mjs> <op> <layout> ...
 import { pathToFileURL } from "node:url";
 
@@ -109,6 +109,31 @@ if (layout === "float32" || layout === "float64") {
   } else if (op === "encode") {
     if (!/^(?:0|[1-9][0-9]*)$/.test(args[6])) fail();
     const got = call(mod.p04EncodeCompressed, min, max, res, Number(args[6]));
+    if (isRefusal(got, ["value_out_of_range"])) {
+      say("refuse " + got[0]);
+    } else if (okHex(got)) {
+      say("ok " + got[2] + " " + (got[1] === "" ? "-" : got[1]));
+    } else {
+      fail();
+    }
+  } else {
+    fail();
+  }
+} else if (layout === "compressed_probe") {
+  if (op === "decode") {
+    if (args.length !== 4) fail();
+    const got = call(mod.p04DecodeCompressedProbe, fromHex(args[3]));
+    if (isRefusal(got, ["value_out_of_range", "past_end", "nonzero_padding", "trailing_data"])) {
+      say("refuse " + got[0]);
+    } else if (Array.isArray(got) && got.length === 4 && got[0] === "ok" &&
+               [got[1], got[2], got[3]].every((n) => Number.isSafeInteger(n) && n >= 0)) {
+      say("ok " + got[3] + " " + got[1] + " " + got[2]);
+    } else {
+      fail();
+    }
+  } else if (op === "encode") {
+    if (args.length !== 5 || !args.slice(3).every((t) => /^(?:0|[1-9][0-9]*)$/.test(t))) fail();
+    const got = call(mod.p04EncodeCompressedProbe, Number(args[3]), Number(args[4]));
     if (isRefusal(got, ["value_out_of_range"])) {
       say("refuse " + got[0]);
     } else if (okHex(got)) {

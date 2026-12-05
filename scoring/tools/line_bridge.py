@@ -16,8 +16,12 @@ ever sees tokens. An empty byte string is the token "-". Hex is lowercase.
     encode float32|float64 IEEEBITSHEX -> "ok BITS HEX"                  | "refuse REASON"
     decode compressed_float MIN MAX RESOLUTION HEX     -> "ok BITS STEP" | "refuse REASON"
     encode compressed_float MIN MAX RESOLUTION STEP    -> "ok BITS HEX"  | "refuse REASON"
-      (MIN MAX RESOLUTION are decimal strings as in the request; STEP is a
-       non-negative decimal integer, the quantized step index)
+    decode compressed_probe HEX                  -> "ok BITS BOUNDARY OFFSET" | "refuse REASON"
+    encode compressed_probe BOUNDARY OFFSET      -> "ok BITS HEX"             | "refuse REASON"
+      (MIN MAX RESOLUTION are decimal strings as in the request; STEP, BOUNDARY
+       and OFFSET are non-negative decimal integers, quantized step indices; a
+       request whose params carry "native_reason": true is answered with the
+       driver's own refusal token, unmapped)
   p06-strings-bytes
     decode string|bytes MAX HEX  -> "ok BITS PAYLOADHEX" | "refuse REASON"
     encode string|bytes MAX HEX  -> "ok BITS WIREHEX"    | "refuse REASON"
@@ -48,6 +52,7 @@ REASON = re.compile(r"[a-z0-9_]+\Z")
 
 _WIRE = {"past_end": "wire", "nonzero_padding": "wire", "trailing_data": "wire", "wire": "wire"}
 _RANGE = ("value_out_of_range", "invalid_value")
+P04_NATIVE = ("past_end", "trailing_data", "nonzero_padding", "value_out_of_range", "non_finite_float")
 SPEC_TO_LEDGER = {
     "p01-const-enum-flags": {**_WIRE, "rejected": "wire", "invalid_value": "range"},
     "t01-table-scalars": {},
@@ -293,6 +298,8 @@ def tokens(slot, req):
         if lay == "compressed_float":
             return [op, lay, p["min"], p["max"], p["resolution"],
                     hexarg(inp["bytes"]) if op == "decode" else inp["integer"]]
+        if lay == "compressed_probe":
+            return [op, lay, hexarg(inp["bytes"])] if op == "decode" else [op, lay, inp["boundary"], inp["offset"]]
         raise ValueError("layout")
     if slot == "p06-strings-bytes":
         return [op, p["layout"], p["max"], hexarg(inp["bytes"])]
@@ -304,6 +311,11 @@ def answer(slot, req, line):
         return p07_answer(req, line)
     parts = line.split(" ")
     if len(parts) == 2 and parts[0] == "refuse" and REASON.match(parts[1]):
+        if slot == "p04-floats-compressed" and req["params"].get("native_reason") is True:
+            # a row that names the native refusal: the three wire faults stay apart
+            if parts[1] not in P04_NATIVE:
+                raise ValueError("unknown p04 native reason")
+            return {"ok": False, "reason": parts[1]}
         return {"ok": False, "reason": SPEC_TO_LEDGER[slot].get(parts[1], parts[1])}
     if not parts or parts[0] != "ok":
         raise ValueError("verdict")
@@ -330,6 +342,10 @@ def answer(slot, req, line):
             if len(rest) != 1 or not re.fullmatch("[0-9a-f]{%d}" % width, rest[0]):
                 raise ValueError("ieee bits")
             return {"ok": True, "value": {"bits": rest[0]}}
+        if p["layout"] == "compressed_probe":
+            if len(rest) != 3 or not all(DEC.match(v) for v in rest[1:]):
+                raise ValueError("probe steps")
+            return {"ok": True, "value": {"boundary": rest[1], "offset": rest[2], "bits": bits(rest[0])}}
         if len(rest) != 2 or not DEC.match(rest[1]):
             raise ValueError("step")
         return {"ok": True, "value": {"integer": rest[1], "bits": bits(rest[0])}}

@@ -1,34 +1,40 @@
-"""Generator hook checks for the native family (c2, cpp2, rust2, odin).
+"""Generator hook observations for the native family (c2, cpp2, rust2, odin).
 
-Each check calls the slot hook the card's brief names, inside its own BASE
-package, and requires the result the brief contracts:
+Each observation calls the slot hook the card's brief names, inside its own
+BASE package, and reports typed metadata about the result:
 
-- registered-success (c2, cpp2): the slot's single registration is present in
-  the package registry and calling it returns nil.
-- registered-success with a stipulated return (rust2): the registry entry is
-  the slot's named hook function and calling it on a unit returns exactly
-  (nil, nil). An empty hook is the contracted result, not a defect.
-- typed-hook-return (odin p03): emitRangedInt returns nil for a non-nil unit
-  and an error for a nil unit.
+- registered-success (c2, cpp2): {"registered", "returned_success"}: the
+  slot's registration is present in the package registry, and calling it
+  returned nil.
+- registered-success with a stipulated return (rust2): {"registered",
+  "returned_success", "nil_files"}: the hook, called on a unit, returned a nil
+  error and a nil output map. An empty hook is the contracted result.
+- typed-hook-return (odin p03): {"returned_success", "nil_unit_refused"}:
+  emitRangedInt returned nil for a non-nil unit and an error for a nil unit.
 
-The BASE hook returns its named unimplemented error, so on the untouched BASE
-every check fails with a named cause. The check runs in the build phase: a
-probe file is added to the package with `go build -overlay` (it replaces any
-candidate file of the same name) and a small main program calls it. The probe
-prints one line; the build accepts only the exact success line for this slot,
-so a hook that exits the process, panics or returns an error fails the build,
-and the probe's own exit status never reaches the scorer (a failed check is
-exit 1, a completed red; a missing `go` stays the shell's 127, a hold).
+The build phase runs the card's normal build, then compiles an observer: a
+probe file added to the package with `go build -overlay` (it replaces any
+candidate file of the same name) and a main program that prints one reply,
+{"ok": true, "value": {...}}. A ledger request with op OP for the card's slot
+is routed to the observer; every other request runs the card's normal launch.
+The trusted parent compares the reply with the ledger like any other case, so
+the untouched BASE hook (which returns its named unimplemented error) is one
+completed reply with returned_success false: a named mismatch on that case,
+while every other reply is unchanged. A hook that panics is recovered and
+observed as not returning success. A missing tool or an observer that cannot
+start stays a hold.
 """
 from __future__ import annotations
 
-import re
-
 MODULE = "github.com/mas-bandwidth/schema/v3"
-PKG_FILE = "hook_probe_pkg.go.txt"
-MAIN_FILE = "hook_probe_main.go.txt"
-# The overlay target inside the candidate package directory.
-OVERLAY_NAME = "zz_sprint_bench_hook_probe.go"
+OP = "registered-slot"
+PKG_FILE = "hook_observer_pkg.go.txt"
+MAIN_FILE = "hook_observer_main.go.txt"
+# The overlay target inside the candidate package directory, and the
+# observer's directory and binary relative to the module root.
+OVERLAY_NAME = "zz_sprint_bench_hook_observer.go"
+OBSERVER_DIR = ".trial-hook"
+OBSERVER = OBSERVER_DIR + "/inspect"
 
 # Slots whose served brief carries the registered-success contract. Every
 # c2/cpp2/rust2 brief for these slots says: keep the single registration and
@@ -43,131 +49,120 @@ REGISTERED_LANGS = frozenset({"c2", "cpp2", "rust2"})
 TYPED_RETURN = frozenset({("odin", "p03-ranged-int")})
 
 
-def success_line(slot: str) -> str:
-    return "hook-probe ok " + slot
-
-
-def rust2_hook_name(slot: str) -> str:
-    """The rust2 hook function a slot's file defines: p07-packet-arrays -> slotP07PacketArrays."""
-    if not re.fullmatch(r"[ptf][0-9]{2}(-[a-z0-9]+)+", slot):
-        raise ValueError("invalid slot: " + slot)
-    return "slot" + "".join(part[:1].upper() + part[1:] for part in slot.split("-"))
-
-
-_RECOVER = '''	defer func() {
-		if r := recover(); r != nil {
-			fmt.Fprintln(os.Stderr, "hook-probe: the hook panicked:", r)
-			said = "the hook panicked"
-		}
-	}()
-'''
-
-
-def _package_probe(lang: str, slot: str) -> str:
-    ok = success_line(slot)
-    head = f"package {lang}\n\nimport (\n\t\"fmt\"\n\t\"os\"\n"
-    if lang == "rust2":
-        head += '\t"reflect"\n\n\t"github.com/mas-bandwidth/schema/v3/ir"\n'
-    elif lang == "odin":
-        head += '\n\t"github.com/mas-bandwidth/schema/v3/ir"\n'
-    head += ")\n\n// SprintBenchHookProbe calls the slot hook and reports whether it kept its contract.\n"
-    head += "func SprintBenchHookProbe() (said string) {\n" + _RECOVER
-    if lang == "c2":
-        body = f'''	hook, ok := slotHookFor("{slot}")
-	if !ok || hook == nil {{
-		return "no hook is registered for {slot}"
-	}}
-	if err := hook(); err != nil {{
-		fmt.Fprintln(os.Stderr, "hook-probe: the hook returned:", err)
-		return "the registered hook returned an error"
-	}}
-	return "{ok}"
-'''
-    elif lang == "cpp2":
-        body = f'''	hook, ok := slotHooks["{slot}"]
-	if !ok || hook == nil {{
-		return "no hook is registered for {slot}"
-	}}
-	if err := hook(); err != nil {{
-		fmt.Fprintln(os.Stderr, "hook-probe: the hook returned:", err)
-		return "the registered hook returned an error"
-	}}
-	return "{ok}"
-'''
-    elif lang == "rust2":
-        name = rust2_hook_name(slot)
-        body = f'''	hook, ok := slotHooks["{slot}"]
-	if !ok || hook == nil {{
-		return "no hook is registered for {slot}"
-	}}
-	if reflect.ValueOf(hook).Pointer() != reflect.ValueOf({name}).Pointer() {{
-		return "the registry entry for {slot} is not {name}"
-	}}
-	out, err := hook(&ir.Unit{{Package: "probe"}})
-	if err != nil {{
-		fmt.Fprintln(os.Stderr, "hook-probe: the hook returned:", err)
-		return "the registered hook returned an error"
-	}}
-	if out != nil {{
-		return "the registered hook returned a non-nil output map"
-	}}
-	return "{ok}"
-'''
-    elif (lang, slot) == ("odin", "p03-ranged-int"):
-        body = f'''	if err := emitRangedInt(&ir.Unit{{Package: "probe"}}); err != nil {{
-		fmt.Fprintln(os.Stderr, "hook-probe: emitRangedInt returned:", err)
-		return "emitRangedInt returned an error for a non-nil unit"
-	}}
-	if err := emitRangedInt(nil); err == nil {{
-		return "emitRangedInt returned nil for a nil unit"
-	}}
-	return "{ok}"
-'''
-    else:
-        raise ValueError(f"no hook contract for {lang}/{slot}")
-    return head + body + "}\n"
-
-
 def applies(lang: str, slot: str) -> bool:
     return (lang in REGISTERED_LANGS and slot in REGISTERED_SLOTS) or (lang, slot) in TYPED_RETURN
 
 
-def sources(lang: str, slot: str) -> list[tuple[str, str]]:
-    """(filename, text) of the two probe sources, written into the build's work directory."""
+def _check(lang, slot):
     if not applies(lang, slot):
         raise ValueError(f"no hook contract for {lang}/{slot}")
-    main = ("package main\n\nimport (\n\t\"fmt\"\n\n"
-            f"\tprobe \"{MODULE}/internal/codegen/{lang}\"\n)\n\n"
-            "func main() {\n\tfmt.Println(probe.SprintBenchHookProbe())\n}\n")
-    return [(PKG_FILE, _package_probe(lang, slot)), (MAIN_FILE, main)]
 
 
-def step(lang: str, slot: str, package_dir: str, main_dir: str) -> str:
-    """Shell text that builds and runs the probe; ends the build with status 1 on a broken hook.
+def keys(lang: str, slot: str) -> tuple[str, ...]:
+    _check(lang, slot)
+    if lang == "odin":
+        return ("returned_success", "nil_unit_refused")
+    if lang == "rust2":
+        return ("registered", "returned_success", "nil_files")
+    return ("registered", "returned_success")
+
+
+def expected(lang: str, slot: str) -> dict:
+    """The reply the brief's contract requires (every observed property true)."""
+    return {"ok": True, "value": dict.fromkeys(keys(lang, slot), True)}
+
+
+def ledger_row(lang: str, slot: str, canary: str) -> dict:
+    """The ledger row that asks for this card's hook observation."""
+    request = {"v": 1, "slot": slot, "op": OP, "params": {}, "input": {}}
+    return {"canary": canary, "slot": slot, "request": request,
+            "expected": expected(lang, slot), "score_ready": True}
+
+
+def _package_observer(lang: str, slot: str) -> str:
+    _check(lang, slot)
+    needs_ir = lang in ("rust2", "odin")
+    out = [f"package {lang}", ""]
+    if needs_ir:
+        out += [f'import "{MODULE}/ir"', ""]
+    out += ["// SprintBenchHookObservation calls the slot hook and reports what it returned.",
+            "func SprintBenchHookObservation() (observation map[string]bool) {"]
+    out.append("\tobservation = map[string]bool{" + ", ".join(f'"{k}": false' for k in keys(lang, slot)) + "}")
+    # A hook that panics did not return success: the observation stays as filled so far.
+    out += ["\tdefer func() { _ = recover() }()"]
+    if lang == "odin":
+        out += ['\tobservation["returned_success"] = emitRangedInt(&ir.Unit{Package: "probe"}) == nil',
+                '\tobservation["nil_unit_refused"] = emitRangedInt(nil) != nil']
+    else:
+        lookup = f'slotHookFor("{slot}")' if lang == "c2" else f'slotHooks["{slot}"]'
+        out += [f"\thook, present := {lookup}",
+                '\tobservation["registered"] = present && hook != nil',
+                '\tif !observation["registered"] {', "\t\treturn", "\t}"]
+        if lang == "rust2":
+            out += ['\tfiles, err := hook(&ir.Unit{Package: "probe"})',
+                    '\tobservation["nil_files"] = files == nil',
+                    '\tobservation["returned_success"] = err == nil']
+        else:
+            out += ['\tobservation["returned_success"] = hook() == nil']
+    out += ["\treturn", "}", ""]
+    return "\n".join(out)
+
+
+def sources(lang: str, slot: str) -> list[tuple[str, str]]:
+    """(filename, text) of the two observer sources, written into the build's work directory."""
+    main = ("package main\n\nimport (\n\t\"encoding/json\"\n\t\"os\"\n\n"
+            f"\ttarget \"{MODULE}/internal/codegen/{lang}\"\n)\n\n"
+            "func main() {\n\tobservation := target.SprintBenchHookObservation()\n"
+            "\tif err := json.NewEncoder(os.Stdout).Encode(map[string]any{\"ok\": true, \"value\": observation}); err != nil {\n"
+            "\t\tos.Exit(1)\n\t}\n}\n")
+    return [(PKG_FILE, _package_observer(lang, slot)), (MAIN_FILE, main)]
+
+
+def build_step(lang: str, slot: str, package_dir: str) -> str:
+    """Shell text, appended to the card's build, that compiles the observer.
 
     package_dir is a shell expression for the candidate package directory
-    (absolute), main_dir one for a fresh directory inside the module, given
-    relative to the module root (it starts with ./). The probe sources are in
-    the current directory under PKG_FILE and MAIN_FILE.
+    (absolute). The observer sources are in the current directory under
+    PKG_FILE and MAIN_FILE. A package that does not compile with the observer
+    fails the build (a red); a missing go is the shell's 127 (a hold).
     """
-    if not applies(lang, slot):
-        raise ValueError(f"no hook contract for {lang}/{slot}")
-    expect = success_line(slot)
+    _check(lang, slot)
     return f'''
-# Generator hook check ({lang}/{slot}): call the slot hook under its BASE package.
+# Generator hook observer ({lang}/{slot}): compiled within the card's BASE package.
 hook_pkg={package_dir}
 hook_module="${{hook_pkg%/internal/codegen/*}}"
 hook_work="$PWD"
-/bin/mkdir "$hook_module/{main_dir}"
-/bin/mv {MAIN_FILE} "$hook_module/{main_dir}/main.go"
+/bin/mkdir "$hook_module/{OBSERVER_DIR}" "$hook_module/{OBSERVER_DIR}/src"
+/bin/mv {MAIN_FILE} "$hook_module/{OBSERVER_DIR}/src/main.go"
 /usr/bin/python3 -I -c 'import json, sys; json.dump({{"Replace": {{sys.argv[1]: sys.argv[2]}}}}, sys.stdout)' \\
     "$hook_pkg/{OVERLAY_NAME}" "$hook_work/{PKG_FILE}" > "$hook_work/hook_overlay.json"
 (cd "$hook_module" && CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off GOFLAGS=-mod=readonly \\
-    go build -tags schema_leg_{lang} -overlay "$hook_work/hook_overlay.json" -o "$hook_work/hook-probe" ./{main_dir})
-hook_said=$("$hook_work/hook-probe" </dev/null) || {{ echo "hook-probe: {lang}/{slot}: the probe exited $?" >&2; exit 1; }}
-if [ "$hook_said" != "{expect}" ]; then
-    echo "hook-probe: {lang}/{slot}: $hook_said" >&2
-    exit 1
-fi
-/bin/rm -rf "$hook_module/{main_dir}" "$hook_work/hook-probe" "$hook_work/hook_overlay.json" "$hook_work/{PKG_FILE}"
+    go build -tags schema_leg_{lang} -overlay "$hook_work/hook_overlay.json" -o "$hook_module/{OBSERVER}" ./{OBSERVER_DIR}/src)
+/bin/rm -rf "$hook_module/{OBSERVER_DIR}/src" "$hook_work/hook_overlay.json" "$hook_work/{PKG_FILE}"
 '''
+
+
+# Runs in the case wall from the candidate root. The parent owns the comparison.
+ROUTE = r'''import json
+import os
+import sys
+
+slot, op, observer, *original = sys.argv[1:]
+with open(os.environ["SPRINT_BENCH_REQUEST"], "rb") as source:
+    request = json.load(source)
+argv = [observer] if request.get("slot") == slot and request.get("op") == op else original
+try:
+    os.execv(argv[0], argv)
+except FileNotFoundError:
+    sys.exit(127)
+except PermissionError:
+    sys.exit(126)
+'''
+
+
+def wrap_launch(lang: str, slot: str, launch: list[str]) -> list[str]:
+    """The card's launch, with OP requests for this slot sent to the observer."""
+    _check(lang, slot)
+    if not launch[0].startswith("/"):
+        raise ValueError("the wrapped launch must name an absolute executable")
+    return ["/usr/bin/python3", "-I", "-c", ROUTE, slot, OP, "./" + OBSERVER, *launch]

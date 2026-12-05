@@ -75,11 +75,12 @@ def recipe(lang, slot, root):
         command = "/usr/bin/python3 -I ./.trial-native/bridge.py " + command
     launch = ["/bin/sh", "-c", f'exec {command} < "$SPRINT_BENCH_REQUEST"']
     if hook_native.applies(lang, slot):
-        # The brief's typed hook return, checked under the BASE package (tools/hook_native.py).
+        # The brief's typed hook return, observed under the BASE package (tools/hook_native.py).
         probe = hook_native.sources(lang, slot)
         build[2] += ''.join(f"printf '%s' \"${4 + i}\" > {name}\n" for i, (name, _) in enumerate(probe))
-        build[2] += hook_native.step(lang, slot, '"${runtime%/runtime}"', ".trial-hookprobe")
+        build[2] += hook_native.build_step(lang, slot, '"${runtime%/runtime}"')
         build.extend(text for _, text in probe)
+        launch = hook_native.wrap_launch(lang, slot, launch)
     if (lang, slot) == ("odin", "p04-floats-compressed"):
         adapter = root / "controls" / "odin04"
         shape = (adapter / "shape.go.in").read_text(encoding="utf-8")

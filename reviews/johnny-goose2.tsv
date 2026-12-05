@@ -1,0 +1,11 @@
+card	reviewer	verdict	tests_claim	leak	ambiguity	unfair	standalone	problem
+goose2/128-bit-integers-and-fixed-point	johnny	pass	yes	no	no	no	yes	
+goose2/constants-enums-and-flags	johnny	pass	yes	no	no	no	yes	
+goose2/floats-and-compressed-floats	johnny	pass	yes	no	no	no	yes	
+goose2/integer-bits	johnny	pass	yes	no	no	no	yes	
+goose2/packet-arrays	johnny	pass	yes	no	no	no	yes	
+goose2/packet-structs-and-unions	johnny	pass	yes	no	no	no	yes	
+goose2/ranged-integers	johnny	pass	yes	no	no	no	yes	
+goose2/strings-and-bytes	johnny	pass	yes	no	no	no	yes	
+goose2/table-scalars	johnny	pass	yes	no	no	no	yes	
+goose2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes	

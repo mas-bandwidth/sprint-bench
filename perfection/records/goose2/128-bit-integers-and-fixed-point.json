@@ -11,11 +11,13 @@
  "selection": {
   "batch": 1,
   "decision": "hold",
-  "note": "Rowan FIX on the served bytes (uint128 write refusal not stated)"
+  "note": "Rowan FIX on the served bytes (uint128 write refusal not stated)",
+  "proof_source": ""
  },
  "bar": {
   "proved": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {
     "base-red": "perfection/receipts/goose2/128-bit-integers-and-fixed-point/base-red.json"
    },
@@ -25,17 +27,42 @@
    ],
    "one_reference": true,
    "reference_sha256": "",
-   "base_kind": "red"
+   "base_kind": "red",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
   },
   "judge_isolation": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
   },
   "completable": {
    "status": "pass",

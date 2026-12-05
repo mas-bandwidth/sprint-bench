@@ -1,0 +1,89 @@
+{
+  "receipt": "control-duplicate-reply-extra",
+  "card": "scala/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 1,
+  "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+  "brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
+  "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+  "pinned_cases_sha256": "",
+  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
+  "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "b1",
+  "utc": "2026-12-05T05:08:50Z",
+  "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
+  "command": "./run.sh --diagnose scala/integer-bits <solution>",
+  "reference_source": "canonical reference written from the brief and BASE",
+  "submitted": {
+    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "dcf417e6de354b24f6ed9688c323eb5af7c31c6ba8f94e485a1b4feb3084b1e7",
+    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
+    "internal/codegen/scala/slot_P02IntBits_test.go": "e16025114fee84b49f0f31d221eb9d8778b893ffadce8171ff1294411bb2a006"
+  },
+  "control": "extra",
+  "transform": "extra",
+  "edited_file": "internal/codegen/scala/runtime/slot_P02IntBits.scala",
+  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 5 more printed more than one record",
+  "bar_asks": "hold (duplicate-result) or fail",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 36.7,
+  "verdict": {
+    "card": "scala/integer-bits",
+    "slot": "p02-int-bits",
+    "revision": 1,
+    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+    "gate_exit": 0,
+    "gate": "pass",
+    "gate_cause": "",
+    "referee": "hold",
+    "referee_case": "case-0000",
+    "referee_cause": "referee: duplicate-result: case-0000 and 5 more printed more than one record",
+    "referee_red_kind": null,
+    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=0 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0001 exit=0 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0002 exit=0 hold duplicate-result\n",
+    "cases": 6,
+    "verdict": "hold",
+    "cause": "referee: duplicate-result: case-0000 and 5 more printed more than one record",
+    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
+  },
+  "referee_cases": {
+    "cases": [
+      {
+        "case": "case-0000",
+        "exit": "0",
+        "detail": "duplicate-result: stdout holds more than one record, got b'its9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}"
+      },
+      {
+        "case": "case-0001",
+        "exit": "0",
+        "detail": "duplicate-result: stdout holds more than one record, got b',\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}"
+      },
+      {
+        "case": "case-0002",
+        "exit": "0",
+        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0003",
+        "exit": "0",
+        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"wire\"}"
+      },
+      {
+        "case": "case-0004",
+        "exit": "0",
+        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"range\"}"
+      },
+      {
+        "case": "case-0005",
+        "exit": "0",
+        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"range\"}"
+      }
+    ],
+    "named_cases": 6,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Scala_P02IntBits\n--- PASS: TestSlot_Scala_P02IntBits (6.04s)\n=== RUN   TestSlot_Scala_P02IntBitsNegativeControl\n--- PASS: TestSlot_Scala_P02IntBitsNegativeControl (14.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/scala\t20.047s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 5 more printed more than one record\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 duplicate-result: stdout holds more than one record, got b'its9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\ncase-0001: exit=0 duplicate-result: stdout holds more than one record, got b',\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}\ncase-0002: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"wire\"}\ncase-0004: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"range\"}\nREFEREE_DIAGNOSTIC case-0000 exit=0 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0001 exit=0 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0002 exit=0 hold duplicate-result\n{\"card\": \"scala/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"eede23fd6889a84c10b2a2fc985c6979ebaa1f25\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"hold\", \"referee_case\": \"case-0000\", \"referee_cause\": \"referee: duplicate-result: case-0000 and 5 more printed more than one record\", \"referee_red_kind\": null, \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=0 hold duplicate-result\\nREFEREE_DIAGNOSTIC case-0001 exit=0 hold duplicate-result\\nREFEREE_DIAGNOSTIC case-0002 exit=0 hold duplicate-result\\n\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 5 more printed more than one record\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
+  "stderr_tail": ""
+}

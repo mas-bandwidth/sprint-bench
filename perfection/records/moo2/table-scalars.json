@@ -12,6 +12,7 @@
  "bar": {
   "proved": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "base-red",
@@ -20,17 +21,42 @@
    ],
    "one_reference": true,
    "reference_sha256": "",
-   "base_kind": ""
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
   },
   "judge_isolation": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
   },
   "completable": {
    "status": "pass",
@@ -60,10 +86,10 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": ""
+     "verdict": "fix",
+     "bound_brief_sha256": "f6cba4e4663104423f53d045b69d72adbdbe24417769b843a6aaa5fba1bafb1a",
+     "source": "perfection/reviews/rowan/moo2__table-scalars@b97728f1.json",
+     "blockers": "R1 (tests_what_it_claims)"
     },
     "emma": {
      "verdict": "none",
@@ -80,6 +106,11 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
+    },
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims)"
     }
    ],
    "evidence": []

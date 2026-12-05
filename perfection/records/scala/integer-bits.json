@@ -11,32 +11,58 @@
  "selection": {
   "batch": 1,
   "decision": "admit",
-  "note": "retained reference: Terra (the workflow canonical tree is a cross-check only)"
+  "note": "retained reference: Terra (the workflow canonical tree is a cross-check only)",
+  "proof_source": "stella-w24"
  },
  "bar": {
   "proved": {
-   "status": "open",
+   "status": "pass",
+   "source": "stella-w24",
    "evidence": {
-    "base-red": "perfection/receipts/scala/integer-bits/base-red.json",
-    "reference-green": "perfection/receipts/scala/integer-bits/reference-green.json"
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/base-b078cf3b191f126f.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/reference-210a07e121f10484.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/wrong-afc0c8c61047c3c3.json"
    },
-   "missing": [
-    "mutant-red"
-   ],
-   "one_reference": false,
-   "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
-   "base_kind": "red"
+   "missing": [],
+   "one_reference": true,
+   "reference_sha256": "514c7839fbc986c0739842283068d2b593f53399e48a1a041c309a04eee3d7a3",
+   "reference_model": "gpt-6.1-terra",
+   "cross_check": {
+    "status": "pass",
+    "source": "prove.py",
+    "evidence": {
+     "base-red": "perfection/receipts/scala/integer-bits/base-red.json",
+     "reference-green": "perfection/receipts/scala/integer-bits/reference-green.json",
+     "mutant-red": "perfection/receipts/scala/integer-bits/mutant-red.json"
+    },
+    "missing": [],
+    "one_reference": true,
+    "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
+    "base_kind": "red"
+   }
   },
   "judge_isolation": {
    "status": "open",
+   "source": "stella-w24",
    "evidence": {
-    "control-good": "perfection/receipts/scala/integer-bits/control-good.json"
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/reference-210a07e121f10484.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/wrong-afc0c8c61047c3c3.json"
    },
    "missing": [
-    "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "cross_check": {
+    "status": "pass",
+    "source": "prove.py",
+    "evidence": {
+     "control-good": "perfection/receipts/scala/integer-bits/control-good.json",
+     "control-wrong": "perfection/receipts/scala/integer-bits/control-wrong.json",
+     "control-missing-silent": "perfection/receipts/scala/integer-bits/control-missing-silent.json",
+     "control-duplicate-reply-twice": "perfection/receipts/scala/integer-bits/control-duplicate-reply-twice.json"
+    },
+    "missing": []
+   }
   },
   "completable": {
    "status": "open",
@@ -82,6 +108,6 @@
    ]
   }
  },
- "approved": false,
+ "approved": true,
  "perfected": false
 }

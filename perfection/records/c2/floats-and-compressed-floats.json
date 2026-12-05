@@ -12,6 +12,7 @@
  "bar": {
   "proved": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {
     "base-red": "perfection/receipts/c2/floats-and-compressed-floats/base-red.json"
    },
@@ -21,17 +22,42 @@
    ],
    "one_reference": true,
    "reference_sha256": "",
-   "base_kind": "red"
+   "base_kind": "red",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
   },
   "judge_isolation": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
   },
   "completable": {
    "status": "pass",

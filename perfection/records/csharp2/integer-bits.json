@@ -12,6 +12,7 @@
  "bar": {
   "proved": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "base-red",
@@ -20,17 +21,42 @@
    ],
    "one_reference": true,
    "reference_sha256": "",
-   "base_kind": ""
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
   },
   "judge_isolation": {
    "status": "open",
+   "source": "prove.py",
    "evidence": {},
    "missing": [
     "control-good",
     "control-wrong",
     "control-missing-silent",
     "control-duplicate-reply-twice"
-   ]
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
   },
   "completable": {
    "status": "pass",
@@ -60,10 +86,10 @@
      "blockers": ""
     },
     "rowan": {
-     "verdict": "fix",
+     "verdict": "pass",
      "bound_brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
-     "source": "perfection/reviews/rowan/csharp2__integer-bits@9306f6ec.json",
-     "blockers": "R1 (tests_what_it_claims)"
+     "source": "perfection/reviews/rowan/csharp2__integer-bits@ffcf8622.json",
+     "blockers": ""
     },
     "emma": {
      "verdict": "none",
@@ -80,11 +106,6 @@
      "source": "stella review",
      "state": "open",
      "note": "fix"
-    },
-    {
-     "source": "rowan review",
-     "state": "open",
-     "note": "R1 (tests_what_it_claims)"
     },
     {
      "source": "scorer",

@@ -16,16 +16,16 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | goose2 | 10 | **0** | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | java2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | js2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| kotlin | 12 | **0** | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| kotlin | 12 | **0** | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
 | lobster2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | lua2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | moo2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | odin | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | python2 | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rust2 | 10 | **0** | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| scala | 11 | **0** | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| scala | 11 | **1** | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 | zig | 10 | **0** | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| total | 174 | **0** | 16 | 2 | 0 | 2 | 0 | 0 | 0 |
+| total | 174 | **1** | 16 | 2 | 2 | 2 | 2 | 2 | 1 |
 
 ## Every card
 
@@ -120,7 +120,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | kotlin/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-by-value-pointers |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-fixed-and-counted-arrays |  |  |  |  |  |  |  |  |  |  |  |
-| kotlin/table-pointer-lists | fail | pass |  | pass |  |  |  |  |  |  |  |
+| kotlin/table-pointer-lists | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output |  |  |  |  |  |
 | kotlin/table-scalars |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | kotlin/table-unbounded-lists |  |  |  |  |  |  |  |  |  |  |  |
@@ -187,7 +187,7 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | scala/block-form |  |  |  |  |  |  |  |  |  |  |  |
 | scala/fixed-form-core |  |  |  |  |  |  |  |  |  |  |  |
 | scala/floats-and-compressed-floats |  |  |  |  |  |  |  |  |  |  |  |
-| scala/integer-bits | fail | pass |  | pass |  |  |  |  |  |  |  |
+| scala/integer-bits | fail | pass | fail (gate fail) | pass | fail (gate fail) | hold missing-output | hold duplicate-result | hold gate incomplete | hold terminal results | hold duplicate-result | fail named |
 | scala/ranged-integers |  |  |  |  |  |  |  |  |  |  |  |
 | scala/strings-and-bytes |  |  |  |  |  |  |  |  |  |  |  |
 | scala/table-blobs |  |  |  |  |  |  |  |  |  |  |  |
@@ -232,3 +232,4 @@ The seven: base-red (gate fail, referee red); reference-green (pass); mutant-red
 | python2/constants-enums-and-flags | stale | stale | stale | stale |
 | rust2/128-bit-integers-and-fixed-point | stale | stale | stale | stale |
 | rust2/strings-and-bytes | stale | stale | stale | stale |
+| scala/integer-bits | hold terminal results | pass |  | fail named |

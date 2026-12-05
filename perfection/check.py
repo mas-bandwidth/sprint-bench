@@ -54,12 +54,76 @@ def load_evidence(root: Path = ROOT) -> dict:
     for path in sorted((here / "runs").glob("*.tsv")):
         for n, r in enumerate(tsv(path), start=2):
             runs.append(dict(r, _pointer=f"perfection/runs/{path.name}:{n}"))
+    panel_digest = json.loads((root / "panel.json").read_text(encoding="utf-8")).get("digest", "")
     return {"root": root, "scoring": scoring, "rows": rows, "served": served, "runs": runs,
+            "panel": panel_digest, "external": load_external(root),
             "verdicts": tsv(here / "reviews" / "verdicts.tsv"), "held": tsv(here / "reviews" / "held.tsv"),
             "ranks": {r["card"]: r["w24_rank"] for r in tsv(here / "reviews" / "scored.tsv")},
             # the first batch agreed between the reviewers: admit (once proved) or hold, per card
-            "selection": {r["card"]: {"batch": 1, "decision": r["decision"], "note": r.get("note", "")}
+            "selection": {r["card"]: {"batch": 1, "decision": r["decision"], "note": r.get("note", ""),
+                                      "proof_source": r.get("proof_source", "")}
                           for r in tsv(here / "reviews" / "selection.tsv")}}
+
+
+EXTERNAL = "perfection/external/stella-w24"
+
+
+def load_external(root: Path) -> dict:
+    """Stella's published control receipts ({card: [receipt + _pointer]}), one JSON per observed attempt."""
+    out = {}
+    base = root / EXTERNAL
+    for path in sorted(base.rglob("*.json")):
+        try:
+            r = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("card") and r.get("control"):
+            out.setdefault(r["card"], []).append(dict(r, _pointer=path.relative_to(root).as_posix()))
+    return out
+
+
+def external_proof(ev: dict, card: str, briefs: set) -> dict:
+    """What the external receipts prove for this card on this exact revision and scorer.
+
+    A receipt counts only when it names this tree's scorer digest, panel digest, BASE, revision,
+    ledger and (public or served) brief. base: not green. reference: pass. wrong: fail with the
+    witnessed kind `mismatch` and a named case. missing / duplicate: hold with that cause and a
+    named case. reference, wrong, missing and duplicate must name ONE reference digest.
+    """
+    row = ev["rows"][card]
+    mine = [r for r in ev.get("external", {}).get(card, [])
+            if r.get("scoring_sha256") == ev["scoring"] and r.get("panel") == ev["panel"]
+            and r.get("base") == row["base"] and r.get("revision") == row["revision"]
+            and r.get("ledger_sha256") in (row["cases_sha256"], row["pinned_cases_sha256"])
+            and r.get("brief_sha256") in briefs and r.get("route") == "public-stock-development"]
+
+    def ok(r):
+        c = r["control"]
+        if c == "base":
+            return r.get("outcome") in ("fail", "hold") and r.get("reason_kind") in ("build-error", "missing-output", "mismatch")
+        if c == "reference":
+            return r.get("outcome") == "pass" and r.get("gate") == "pass" and r.get("referee") == "green"
+        if c == "wrong":
+            return r.get("outcome") == "fail" and r.get("reason_kind") == "mismatch" and bool(r.get("case_ids"))
+        if c == "missing":
+            return r.get("outcome") == "hold" and r.get("reason_kind") == "missing-output" and bool(r.get("case_ids"))
+        if c == "duplicate":
+            return r.get("outcome") == "hold" and r.get("reason_kind") == "duplicate-result" and bool(r.get("case_ids"))
+        return False
+    good = [r for r in mine if ok(r)]
+    base = next((r for r in good if r["control"] == "base"), None)
+    best = {"proved": {}, "controls": {}, "reference_sha256": "", "reference_model": ""}
+    for ref in sorted({r.get("reference_sha256") for r in good if r["control"] == "reference" and r.get("reference_sha256")}):
+        by = {c: next((r for r in good if r["control"] == c and r.get("reference_sha256") == ref), None)
+              for c in ("reference", "wrong", "missing", "duplicate")}
+        proved = {"base-red": base, "reference-green": by["reference"], "mutant-red": by["wrong"]}
+        controls = {"control-good": by["reference"], "control-wrong": by["wrong"],
+                    "control-missing-silent": by["missing"], "control-duplicate-reply-twice": by["duplicate"]}
+        score = sum(v is not None for v in proved.values()) + sum(v is not None for v in controls.values())
+        if score > sum(v is not None for v in best["proved"].values()) + sum(v is not None for v in best["controls"].values()) or not best["proved"]:
+            best = {"proved": proved, "controls": controls, "reference_sha256": ref,
+                    "reference_model": (by["reference"] or {}).get("reference_model") or ""}
+    return best
 
 
 def receipts(ev: dict, card: str) -> dict:
@@ -99,15 +163,35 @@ def derive(ev: dict, card: str) -> dict:
         missing = [n for n in names if not met[n]]
         return met, evidence, missing
 
-    met, evidence, missing = item(PROOF)
-    proved = {"status": "pass" if not missing and one else "open", "evidence": evidence, "missing": missing,
-              "one_reference": one,
-              "reference_sha256": (got["reference-green"] or {}).get("reference_sha256", "") if met["reference-green"] else "",
-              "base_kind": (got["base-red"] or {}).get("base_kind", "") if met["base-red"] else ""}
-    met, evidence, missing = item(CONTROLS)
-    isolation = {"status": "pass" if not missing and one else "open", "evidence": evidence, "missing": missing}
-
     briefs = {row["brief_sha256"], served.get("served_brief_sha256", "")} - {""}
+    chosen = ev.get("selection", {}).get(card) or {}
+    ext = external_proof(ev, card, briefs)
+
+    def from_external(part, names):
+        got_ext = {n: ext[part].get(n) for n in names}
+        missing = [n for n in names if got_ext[n] is None]
+        return {"status": "pass" if not missing else "open", "source": "stella-w24",
+                "evidence": {n: r["_pointer"] for n, r in got_ext.items() if r is not None}, "missing": missing}
+
+    met, evidence, missing = item(PROOF)
+    own = {"status": "pass" if not missing and one else "open", "source": "prove.py", "evidence": evidence, "missing": missing,
+           "one_reference": one,
+           "reference_sha256": (got["reference-green"] or {}).get("reference_sha256", "") if met["reference-green"] else "",
+           "base_kind": (got["base-red"] or {}).get("base_kind", "") if met["base-red"] else ""}
+    theirs = dict(from_external("proved", PROOF), one_reference=True, reference_sha256=ext["reference_sha256"],
+                  reference_model=ext["reference_model"])
+    met, evidence, missing = item(CONTROLS)
+    own_iso = {"status": "pass" if not missing and one else "open", "source": "prove.py", "evidence": evidence, "missing": missing}
+    their_iso = from_external("controls", CONTROLS)
+    # Which proof stands: the agreed selection may require the retained-reference receipts
+    # (then this repository's own prove.py receipts are a cross-check only); otherwise either
+    # complete set serves, the external one first.
+    if chosen.get("proof_source") == "stella-w24":
+        proved, isolation = dict(theirs, cross_check=own), dict(their_iso, cross_check=own_iso)
+    else:
+        proved = theirs if theirs["status"] == "pass" else (own if own["status"] == "pass" else dict(own, other=theirs))
+        isolation = their_iso if their_iso["status"] == "pass" else (own_iso if own_iso["status"] == "pass" else dict(own_iso, other=their_iso))
+
     mine = [r for r in ev["runs"] if r.get("card") == card and r.get("brief_sha256") in briefs]
     solves = [{"model": r.get("model", ""), "harness": r.get("harness", ""), "evidence": r["_pointer"]}
               for r in mine if r.get("verdict") == "pass"]

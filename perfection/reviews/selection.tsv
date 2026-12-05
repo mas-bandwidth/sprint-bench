@@ -1,12 +1,12 @@
-card	rank	decision	note
-c2/constants-enums-and-flags	11	admit	
-goose2/constants-enums-and-flags	20	admit	retained reference: Terra
-python2/constants-enums-and-flags	26	admit	
-scala/integer-bits	31	admit	retained reference: Terra (the workflow canonical tree is a cross-check only)
-python2/128-bit-integers-and-fixed-point	48	admit	
-go2/128-bit-integers-and-fixed-point	56	admit	
-kotlin/table-pointer-lists	74	admit	retained reference: workflow canonical
-c2/128-bit-integers-and-fixed-point	75	admit	
-rust2/128-bit-integers-and-fixed-point	77	admit	
-lua2/128-bit-integers-and-fixed-point	86	admit	
-goose2/128-bit-integers-and-fixed-point	71	hold	Rowan FIX on the served bytes (uint128 write refusal not stated)
+card	rank	decision	note	proof_source
+c2/constants-enums-and-flags	11	admit		
+goose2/constants-enums-and-flags	20	admit	retained reference: Terra	stella-w24
+python2/constants-enums-and-flags	26	admit		
+scala/integer-bits	31	admit	retained reference: Terra (the workflow canonical tree is a cross-check only)	stella-w24
+python2/128-bit-integers-and-fixed-point	48	admit		
+go2/128-bit-integers-and-fixed-point	56	admit		
+kotlin/table-pointer-lists	74	admit	retained reference: workflow canonical	
+c2/128-bit-integers-and-fixed-point	75	admit		
+rust2/128-bit-integers-and-fixed-point	77	admit		
+lua2/128-bit-integers-and-fixed-point	86	admit		
+goose2/128-bit-integers-and-fixed-point	71	hold	Rowan FIX on the served bytes (uint128 write refusal not stated)	

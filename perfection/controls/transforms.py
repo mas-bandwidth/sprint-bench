@@ -531,9 +531,10 @@ foreign prove_twice_libc {
 }
 prove_twice_done: bool
 prove_put :: proc(b: []u8) {
-	o := 0
+	o: int = 0
 	for o < len(b) {
-		w := prove_c_write(1, &b[o], uint(len(b) - o))
+		left: int = len(b) - o
+		w := prove_c_write(1, &b[o], uint(left))
 		if w <= 0 { return }
 		o += w
 	}

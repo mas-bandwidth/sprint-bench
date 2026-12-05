@@ -2,36 +2,36 @@
   "receipt": "base-red",
   "card": "lua2/ranged-integers",
   "slot": "p03-ranged-int",
-  "revision": 1,
+  "revision": 2,
   "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-  "brief_sha256": "de5aceadd85e75cc384fda13f55d0a163aed734878bf12d3a0fcc24d373e67f5",
-  "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
-  "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
+  "brief_sha256": "9deabec7d75e354567ea0558a525a17b666b15bad12508261cdec66578921966",
+  "cases_sha256": "e6649a08327db9b5e84e0078bda434f4f11165232eaed350d129138640667cbe",
+  "scoring_sha256": "4ad6271829efd0a4f44af4387c2d71dee0afbc8ba7127fa7a4e92a15030f2a42",
   "reference_sha256": "empty",
-  "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
+  "panel": "42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:36:06Z",
-  "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
+  "utc": "2026-12-05T05:02:48Z",
+  "checkout": "cc3354194f710fadccc18490150b1ce48e220f58",
   "command": "./run.sh --diagnose lua2/ranged-integers <solution>",
   "reference_source": "empty solution dir",
   "submitted": {},
   "expect": "verdict fail, gate fail, referee red",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 9.4,
+  "seconds": 29.4,
   "verdict": {
     "card": "lua2/ranged-integers",
     "slot": "p03-ranged-int",
-    "revision": 1,
+    "revision": 2,
     "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
     "gate_exit": 1,
     "gate": "fail",
     "referee": "red",
-    "cases": 14,
+    "cases": 59,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt, TestSlot_Lua2_P03RangedIntNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
+    "panel": "42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7"
   },
   "referee_cases": {
     "cases": [
@@ -76,10 +76,10 @@
         "detail": "case exited nonzero"
       }
     ],
-    "named_cases": 10,
+    "named_cases": 59,
     "build": null
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Lua2_P03RangedInt\n=== PAUSE TestSlot_Lua2_P03RangedInt\n=== RUN   TestSlot_Lua2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Lua2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Lua2_P03RangedInt\n    slot_p03-ranged-int_test.go:9: unimplemented: lua2-p03-ranged-int\n--- FAIL: TestSlot_Lua2_P03RangedInt (0.00s)\n=== CONT  TestSlot_Lua2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:14: unimplemented: lua2-p03-ranged-int\n--- FAIL: TestSlot_Lua2_P03RangedIntNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\n{\"card\": \"lua2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt, TestSlot_Lua2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
+  "output_tail": "=== RUN   TestSlot_Lua2_P03RangedInt\n=== PAUSE TestSlot_Lua2_P03RangedInt\n=== RUN   TestSlot_Lua2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Lua2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Lua2_P03RangedInt\n    slot_p03-ranged-int_test.go:9: unimplemented: lua2-p03-ranged-int\n=== CONT  TestSlot_Lua2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:14: unimplemented: lua2-p03-ranged-int\n--- FAIL: TestSlot_Lua2_P03RangedInt (0.00s)\n--- FAIL: TestSlot_Lua2_P03RangedIntNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.004s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 59 scored cases (the ledger has 59 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\ncase-0031: exit=1 case exited nonzero\ncase-0032: exit=1 case exited nonzero\ncase-0033: exit=1 case exited nonzero\ncase-0034: exit=1 case exited nonzero\ncase-0035: exit=1 case exited nonzero\ncase-0036: exit=1 case exited nonzero\ncase-0037: exit=1 case exited nonzero\ncase-0038: exit=1 case exited nonzero\ncase-0039: exit=1 case exited nonzero\ncase-0040: exit=1 case exited nonzero\ncase-0041: exit=1 case exited nonzero\ncase-0042: exit=1 case exited nonzero\ncase-0043: exit=1 case exited nonzero\ncase-0044: exit=1 case exited nonzero\ncase-0045: exit=1 case exited nonzero\ncase-0046: exit=1 case exited nonzero\ncase-0047: exit=1 case exited nonzero\ncase-0048: exit=1 case exited nonzero\ncase-0049: exit=1 case exited nonzero\ncase-0050: exit=1 case exited nonzero\ncase-0051: exit=1 case exited nonzero\ncase-0052: exit=1 case exited nonzero\ncase-0053: exit=1 case exited nonzero\ncase-0054: exit=1 case exited nonzero\ncase-0055: exit=1 case exited nonzero\ncase-0056: exit=1 case exited nonzero\ncase-0057: exit=1 case exited nonzero\ncase-0058: exit=1 case exited nonzero\n{\"card\": \"lua2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 2, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 59, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt, TestSlot_Lua2_P03RangedIntNegativeControl\", \"panel\": \"42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7\"}\n",
   "stderr_tail": ""
 }

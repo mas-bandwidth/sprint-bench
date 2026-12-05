@@ -129,12 +129,16 @@ def run_one(args, card_path: Path) -> dict:
     # Three states are kept apart: whether a submission was made (the harness's
     # side), what the gate said and what the referee said (the scorer's side).
     # The verdict is drawn from them; none of them stands in for another.
-    outcome = {"card": f"{lang}/{card_path.stem}", "slot": slot,
+    outcome = {"card": meta.get("card_id", f"{lang}/{card_path.stem}"), "slot": slot,
                "revision": int(meta.get("revision", 1)), "passed": False, "verdict": "hold",
                "cause": "", "submission": "none", "harness_exit": None,
                "gate_exit": None, "gate": "not-run", "referee": "not-run", "error": ""}
     limit = args.card_timeout or None  # 0 means no time limit
-    held = toolchains.hold_reason(lang)
+    if "library" in meta:
+        import port_adapter
+        held = port_adapter.preflight(meta)
+    else:
+        held = toolchains.hold_reason(lang)
     if held:
         # never spend an attempt, or a red, on a machine that cannot score the card
         outcome["cause"] = held
@@ -144,7 +148,7 @@ def run_one(args, card_path: Path) -> dict:
     try:
         with tempfile.TemporaryDirectory(prefix="sprint-bench-card-") as td:
             candidate = Path(td) / "candidate"
-            run_card.schema_export(meta["base_sha"], lang, candidate)
+            run_card.export_card(meta, candidate)
             try:
                 if args.harness_command:
                     # the agent gets the same toolchain environment the gate and the
@@ -268,12 +272,12 @@ def main() -> int:
     if not args.api_key_env:
         args.api_key_env = "OPENAI_API_KEY" if args.api == "openai" else "ANTHROPIC_API_KEY"
 
-    cards = sorted((ROOT / "cards").glob("*/*.md"))
+    cards = sorted(list((ROOT / "cards").glob("*/*.md")) + list((ROOT / "cards/port").glob("*/*/*.md")))
     if args.lang:
         cards = [c for c in cards if c.parent.name == args.lang]
     if args.cards:
         wanted = set(args.cards.split(","))
-        cards = [c for c in cards if f"{c.parent.name}/{c.stem}" in wanted]
+        cards = [c for c in cards if c.relative_to(ROOT / "cards").with_suffix("").as_posix() in wanted]
     elif args.limit:
         cards = cards[: args.limit]
     if not cards:

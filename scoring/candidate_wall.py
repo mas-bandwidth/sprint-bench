@@ -143,7 +143,7 @@ def command(argv, cwd, env, request=None, protected=(), identity_files=None):
                    'bench-wall', *argv]
 
 
-def run(argv, cwd, env, timeout, request=None, *, protected=()):
+def run(argv, cwd, env, timeout, request=None, *, protected=(), stream_limit=MAX_STREAM):
     fds = ()
     try:
         fds = identity_fds()
@@ -173,7 +173,7 @@ def run(argv, cwd, env, timeout, request=None, *, protected=()):
                         continue
                     output = streams[key.data]
                     output.extend(chunk)
-                    if len(output) > MAX_STREAM + (len(READY) if key.data else 0):
+                    if len(output) > stream_limit + (len(READY) if key.data else 0):
                         raise WallError('candidate output exceeded the capture limit')
             left = None if deadline is None else max(0, deadline - time.monotonic())
             rc = proc.wait(timeout=left)

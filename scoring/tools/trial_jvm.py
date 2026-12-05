@@ -228,9 +228,11 @@ def recipe(lang, slot, root):
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")
     if (lang, slot) == ("scala", "p04-floats-compressed"):
-        # The Scala card's revision 2 names a second compressed declaration whose
-        # float32 step count differs from its float64 projection.
+        # The Scala card names further compressed declarations whose float32 step
+        # counts differ from their float64 projections.
         unit_text += "type Offset { value float32 | min = -0.5, max = 6.4, resolution = 0.3 }\n"
+        # Revision 3 adds a declaration whose packet spans two bytes.
+        unit_text += "type Span { value float32 | min = -3, max = 12.6, resolution = 0.02 }\n"
     if slot == "t06-table-by-value-pointers":
         # The approved Scene unit is the public Graph.schema prefix through
         # Scene. Its later Depot and Album declarations require unrelated

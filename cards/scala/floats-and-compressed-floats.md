@@ -4,8 +4,8 @@ feature: floats and compressed floats
 slot: p04-floats-compressed
 base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
-cases_sha256: 0c5f5456a30540eee1913f2396414129223a11a99f107e6196e8217fd95e9440
+revision: 3
+cases_sha256: dc4603cf3240fcb08bc2a187d3e862521c797defb841f6a181ee534dedf846b8
 canary: sprint-cards-813043f3-90d3-4f94-9ee1-57ae051c14d7
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -33,8 +33,8 @@ Replace both failing witnesses in the owned Go test file. Call runSlotNative wit
 
 TRIAL DRIVER CONTRACT (PUBLIC TRANSPORT).
 - Read `test/conformance/scala/TRIAL.md` and `test/conformance/scala/trial-driver`.
-- The trial harness runs `schema generate --lang scala --out emitted unit` on `package trial` declaring `type Float32 { value float32 }`, `type Float64 { value float64 }`, `type Compressed { value float32 | min = 0, max = 10, resolution = 0.1 }`, and `type Offset { value float32 | min = -0.5, max = 6.4, resolution = 0.3 }`, compiles `emitted/*.scala`, and invokes `trial.P04FloatsCompressed` with one JSON line on stdin.
-- `params` is `{"layout":"float32"}`, `{"layout":"float64"}`, or `{"layout":"compressed_float","min":"<min>","max":"<max>","resolution":"<resolution>"}` carrying the declared triple of `Compressed` (`"0"`, `"10"`, `"0.1"`) or of `Offset` (`"-0.5"`, `"6.4"`, `"0.3"`); the triple selects the emitted type.
+- The trial harness runs `schema generate --lang scala --out emitted unit` on `package trial` declaring `type Float32 { value float32 }`, `type Float64 { value float64 }`, `type Compressed { value float32 | min = 0, max = 10, resolution = 0.1 }`, `type Offset { value float32 | min = -0.5, max = 6.4, resolution = 0.3 }`, and `type Span { value float32 | min = -3, max = 12.6, resolution = 0.02 }`, compiles `emitted/*.scala`, and invokes `trial.P04FloatsCompressed` with one JSON line on stdin.
+- `params` is `{"layout":"float32"}`, `{"layout":"float64"}`, or `{"layout":"compressed_float","min":"<min>","max":"<max>","resolution":"<resolution>"}` carrying the declared triple of `Compressed` (`"0"`, `"10"`, `"0.1"`), of `Offset` (`"-0.5"`, `"6.4"`, `"0.3"`) or of `Span` (`"-3"`, `"12.6"`, `"0.02"`); the triple selects the emitted type.
 - For `float32` / `float64`: `decode` takes `input: {"bytes":"<lowercase wire hex>"}` and outputs `{"ok":true,"value":{"bits":"<lowercase 8- or 16-hex IEEE-754 raw bits>"}}` (preserving `-0.0` and subnormals); `encode` takes `input: {"bits":"<lowercase 8- or 16-hex IEEE-754 raw bits>"}` and outputs `{"ok":true,"value":{"bytes":"<lowercase wire hex>","bits":32|64}}`. NaN or Infinity on either `decode` or `encode` returns `{"ok":false,"reason":"non_finite_float"}`; a truncated packet or a trailing byte returns `{"ok":false,"reason":"wire"}`.
 - For `compressed_float` the value travels as a real binary32 number, and the step count and bit width are the float32 ones of the selected declaration (`ir.CompressedFloatParams`). `encode` takes `input: {"float":"<lowercase 8-hex IEEE-754 binary32 raw bits>"}`, quantizes that value by PACKET-WIRE-ALGORITHM §2.5, and outputs `{"ok":true,"value":{"bytes":"<lowercase wire hex>","bits":<bit width>}}`. On `encode`, NaN or Infinity returns `{"ok":false,"reason":"non_finite_float"}` and a finite value below `min` or above `max` (compared as binary32) returns `{"ok":false,"reason":"out_of_range"}`; `-0.0` is in range wherever `0.0` is. `decode` takes `input: {"bytes":"<lowercase wire hex>"}` and outputs `{"ok":true,"value":{"integer":"<decimal step index>","float":"<lowercase 8-hex raw bits of the binary32 value §3.4 reconstructs>","bits":<bit width>}}`. On `decode`, a step index above the step count returns `{"ok":false,"reason":"compressed_above_steps"}`; an empty or truncated packet, a trailing byte, or a nonzero padding bit returns `{"ok":false,"reason":"wire"}`.
 

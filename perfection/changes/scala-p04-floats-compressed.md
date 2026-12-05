@@ -66,3 +66,39 @@ Through the scorer: BASE is fail (gate fail, referee red); a reference implement
 on every case; mutants of it are fail with a named case among the new rows (a swapped refusal, an
 encoder that clamps off-range values, a wire sized from `Field.Steps`, a decode that omits the
 reconstructed value). The receipts are kept with the private referee.
+
+# scala/floats-and-compressed-floats: revision 3
+
+## Root cause
+
+The revision-2 case ledger was published by mistake, so its cases no longer test anything a
+solver could not have read. With two compressed declarations whose endpoint and step-count
+packets are single bytes, several boundary cases had only one possible request each.
+
+## The fix
+
+- Unit: the trial unit gains a third compressed declaration, `type Span { value float32 |
+  min = -3, max = 12.6, resolution = 0.02 }`, whose packet spans two bytes and whose float32
+  step count also differs from its binary64 projection. The brief names it beside `Compressed`
+  and `Offset`; `scoring/tools/trial_jvm.py` adds it to the Scala unit.
+- Cases: a fresh ledger of 93 cases, kept with the private referee and pinned by the card's
+  `cases_sha256`. It covers every class of the revision-2 ledger (float32 and float64 values
+  and refusals, each compressed declaration's endpoints, interior steps, rounding boundaries,
+  every writer refusal, steps above the count, nonzero padding, truncated and over-long
+  packets) with new values, and shares no request with the revision-2 ledger or with any other
+  ledger of this slot.
+
+## What this voids
+
+Every result recorded for `scala/floats-and-compressed-floats` at revision 2: the brief, the
+unit and the cases changed. The scoring digest changes with `scoring/tools/trial_jvm.py`.
+
+## Proof
+
+Every expected reply was derived twice and the two agree on every row: a script that follows the
+pinned algorithm with correctly rounded float32 operations, and the packet codecs the Go
+generator at the head of the schema repository emits for the same three-declaration unit.
+Through the scorer: BASE is fail; a reference implementation is pass on every case; the earlier
+hand mutants (a swapped refusal, an encoder that clamps, a wire sized from `Field.Steps`, a
+decode that omits the reconstructed value) are fail with a named case. The receipts are kept
+with the private referee.

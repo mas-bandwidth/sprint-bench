@@ -133,7 +133,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | moo2/strings-and-bytes | 58 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | moo2/table-scalars | 6 | 2 | open | open | pass | fix | pass | fix | none | 2 |  |  |
 | moo2/table-strings-and-bytes | 82 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
-| odin/block-form | 66 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |
+| odin/block-form | 66 | 1 | open | open | pass | fix | fix | none | none | 2 |  |  |
 | odin/cook-form | 84 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |
 | odin/floats-and-compressed-floats | 13 | 2 | open | open | open | fix | fix | none | none | 2 |  |  |
 | odin/integer-bits |  | 1 | open | open | open | none | fix | none | none | 1 |  |  |

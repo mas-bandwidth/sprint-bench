@@ -290,6 +290,9 @@ def tokens(slot, req):
         lay = p["layout"]
         if lay in ("float32", "float64"):
             return [op, lay, hexarg(inp["bytes"]) if op == "decode" else inp["bits"]]
+        if lay == "compressed_value":
+            return [op, lay, p["min"], p["max"], p["resolution"],
+                    inp["integer"] if op == "decode" else inp["bits"]]
         if lay == "compressed_float":
             return [op, lay, p["min"], p["max"], p["resolution"],
                     hexarg(inp["bytes"]) if op == "decode" else inp["integer"]]
@@ -324,6 +327,14 @@ def answer(slot, req, line):
         if len(rest) != len(fields) or not all(DEC.match(v) for v in rest):
             raise ValueError("values")
         return {"ok": True, "value": {f["name"]: v for f, v in zip(fields, rest)}}
+    if slot == "p04-floats-compressed" and p["layout"] == "compressed_value":
+        if len(rest) != 1:
+            raise ValueError("compressed arithmetic reply")
+        if op == "decode" and re.fullmatch("[0-9a-f]{8}", rest[0]):
+            return {"ok": True, "value": {"bits": rest[0]}}
+        if op == "encode" and DEC.fullmatch(rest[0]):
+            return {"ok": True, "value": {"integer": rest[0]}}
+        raise ValueError("compressed arithmetic value")
     if slot == "p04-floats-compressed" and op == "decode":
         if p["layout"] in ("float32", "float64"):
             width = 8 if p["layout"] == "float32" else 16

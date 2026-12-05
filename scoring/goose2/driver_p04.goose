@@ -5,6 +5,8 @@
 //   encode float32|float64 IEEEBITSHEX          -> ok BITS HEX    | refuse REASON
 //   decode compressed_float MIN MAX RES HEX     -> ok BITS STEP   | refuse REASON
 //   encode compressed_float MIN MAX RES STEP    -> ok BITS HEX    | refuse REASON
+//   decode compressed_value MIN MAX RES INTEGER -> ok IEEEBITSHEX | refuse REASON
+//   encode compressed_value MIN MAX RES IEEEBITSHEX -> ok STEP | refuse REASON
 import os;
 import .p04;
 
@@ -152,6 +154,38 @@ fn main() {
         format(reply, digits * 4);
         reply.push(' ');
         push_hex(reply, out[..]);
+        say(reply[..]);
+        return;
+    }
+    if toks[1] == "compressed_value" {
+        if toks.len != 6 { die(); }
+        let min = parse_f32(toks[2]);
+        let max = parse_f32(toks[3]);
+        let res = parse_f32(toks[4]);
+        if decode {
+            var step: u64 = 0;
+            if !parse_u64(toks[5], step) || step > 4294967295 { die(); }
+            let status, value = p04_dequantize(min, max, res, step as! u32);
+            if status != 0 { refuse(status); return; }
+            var values: f32[>..] = [];
+            values.push(value);
+            let img = to_bytes(values);
+            if img.len != 5 || img[0] != 4 { die(); }
+            let raw = (img[1] as u32) | ((img[2] as u32) << 8)
+                    | ((img[3] as u32) << 16) | ((img[4] as u32) << 24);
+            reply.append("ok ");
+            push_bits_hex(reply, raw, 8);
+        } else {
+            let raw = parse_hex_bits(toks[5], 8);
+            var img: u8[5] = [4, (raw & 255) as u8, ((raw >> 8) & 255) as u8,
+                              ((raw >> 16) & 255) as u8, ((raw >> 24) & 255) as u8];
+            let values, ok = from_bytes<f32[>..]>(img[..]);
+            if !ok || values.len != 1 { die(); }
+            let status, step = p04_quantize(min, max, res, values[0]);
+            if status != 0 { refuse(status); return; }
+            reply.append("ok ");
+            format(reply, step);
+        }
         say(reply[..]);
         return;
     }

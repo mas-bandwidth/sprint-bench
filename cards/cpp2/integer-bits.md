@@ -70,7 +70,7 @@ NegativeControl: copy `probebits.bin` into `t.TempDir()`, truncate the copy by o
   | `8` | `invalid_utf8` | ill-formed UTF-8 in a `string`: `third_party/serialize.py/conformance/string.txt` |
 
   This slot uses only the codes named below; read side uses `value_out_of_range`, write side `invalid_value`.
-- `widths[i]` is field `i`'s raw width in bits, in declaration order.
+- `widths[i]` is field `i`'s raw width in bits, in declaration order. For calls whose widths are all valid, their mathematical sum is at most `INT_MAX` (the maximum value of the native `int` used for `*bits`). A larger sum is outside this ABI's input domain. Widths outside [1,64] still follow the explicit refusal rules below.
 - `p02_decode` treats `in[0..n)` as one whole packet (no slack bytes past `n` are guaranteed; never read `in[n]` or beyond). In this order: a width outside [1,64] returns `5` (`invalid_value`); `n < CEIL8(sum of widths)` returns `1` (`past_end`); `n > CEIL8(sum of widths)` returns `3` (`trailing_data`); a set unused bit in the final byte returns `2` (`nonzero_padding`). On success it fills `values[0..nfields)` with the unsigned field values and sets `*bits` to the sum of the widths.
 - `p02_encode` returns `5` (`invalid_value`) for a width outside [1,64], a value that does not fit its width (`value >= 2^width` for width < 64; `docs/SPEC.md` §5.1 row 2), or `cap < CEIL8(sum of widths)`. Otherwise it writes exactly `CEIL8(sum of widths)` bytes with the unused high bits of the final byte zero, sets `*nout` to that byte count and `*bits` to the sum of the widths. Zero fields encode to zero bytes and zero bits. A decimal value above 2^64-1 cannot reach the call; the driver itself prints `refuse invalid_value` for it.
 

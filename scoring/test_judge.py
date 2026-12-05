@@ -156,8 +156,9 @@ class BothWitnessesTest(unittest.TestCase):
         got = self.run_pair("fail", "red")
         self.assertEqual((got["verdict"], got["referee_case"]), ("fail", "case-0004: mismatch"))
         self.assertIn(A, got["gate_cause"])
-        self.assertIn(A, got["cause"])
-        self.assertIn("case-0004: mismatch", got["cause"])
+        self.assertEqual(got["cause"], got["gate_cause"])  # the gate decided; the referee's witness is beside it
+        self.assertEqual(got["referee_cause"], "referee: case-0004: mismatch")
+        self.assertEqual(got["referee_red_kind"], "mismatch")
 
     def test_every_pair_keeps_its_witnesses(self):
         for gate in self.GATE:
@@ -809,6 +810,64 @@ class PanelTest(unittest.TestCase):
             panel.PANEL = real
             sys.argv = argv
 
+
+
+class FinalReceiptTest(unittest.TestCase):
+    def run_receipt(self, referee_stdout, referee_exit, gate_result="FAIL", referee_stderr=""):
+        import contextlib
+        import io
+        import json
+        from unittest.mock import patch
+
+        card = "cpp2/integer-bits"
+        meta = run_card.parse_card(panel.ROOT / "cards" / (card + ".md"))
+        names = run_card.gate_tests(meta["done_when"])
+        gate_output = "\n".join(f"--- {gate_result}: {name} (0.1s)" for name in names)
+        gate = run_card.subprocess.CompletedProcess([], int(gate_result == "FAIL"), gate_output.encode(), b"")
+        referee = run_card.subprocess.CompletedProcess([], referee_exit, referee_stdout, referee_stderr)
+        with tempfile.TemporaryDirectory() as submission, contextlib.ExitStack() as stack:
+            stack.enter_context(patch.object(run_card.sys, "argv", ["run.sh", card, submission]))
+            stack.enter_context(patch.object(run_card, "panel_id", return_value={"digest": "test"}))
+            stack.enter_context(patch.object(run_card, "schema_export", side_effect=lambda sha, lang, dest: dest.mkdir()))
+            stack.enter_context(patch.object(run_card, "toolchain_env", return_value={}))
+            stack.enter_context(patch.object(toolchains, "hold_reason", return_value=""))
+            stack.enter_context(patch.object(run_card.candidate_wall, "run", return_value=gate))
+            stack.enter_context(patch.object(run_card.subprocess, "run", return_value=referee))
+            capture = stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+            self.assertEqual(run_card.main(), 1)
+        return json.loads(capture.getvalue().splitlines()[-1])
+
+    def test_named_case_build_and_case_exit_survive_a_gate_failure(self):
+        for witness, kind in [("case-0000: mismatch", "mismatch"),
+                              ("build: the candidate does not build against the driver", "build-error"),
+                              ("case-0000: exited 1", "case-exit"),
+                              ("build: output limit", "output-limit")]:
+            with self.subTest(kind=kind):
+                result = self.run_receipt("REFEREE_VERDICT=red\nREFEREE_RED=" + witness + "\n", 1)
+                self.assertEqual((result["gate"], result["referee"], result["verdict"]), ("fail", "red", "fail"))
+                self.assertEqual(result["cause"], result["gate_cause"])
+                self.assertIn("gate test failure", result["gate_cause"])
+                self.assertEqual(result["referee_case"], witness)
+                self.assertEqual(result["referee_cause"], "referee: " + witness)
+                self.assertEqual(result["referee_red_kind"], kind)
+
+    def test_hold_and_timeout_retain_both_causes(self):
+        for verdict, marker, code, detail in [
+                ("hold", "HOLD", 2, "missing-output: case-0002 printed no record"),
+                ("hold", "HOLD", 2, "duplicate-result: case-0003 printed more than one record"),
+                ("timeout", "TIMEOUT", 3, "case-0002 ran out of time"),
+                ("timeout", "TIMEOUT", 3, "build exceeded its time limit")]:
+            with self.subTest(detail=detail):
+                result = self.run_receipt(f"REFEREE_VERDICT={verdict}\nREFEREE_{marker}={detail}\n", code)
+                self.assertIn("gate test failure", result["gate_cause"])
+                self.assertIn(detail, result["referee_cause"])
+                self.assertEqual(result["referee"], verdict)
+                self.assertIsNone(result["referee_red_kind"])
+
+    def test_stderr_does_not_supply_a_missing_referee_witness(self):
+        result = self.run_receipt("REFEREE_VERDICT=red\n", 1, "PASS", "REFEREE_RED=case-0099: mismatch\n")
+        self.assertEqual(result["referee_case"], "")
+        self.assertEqual(result["referee_red_kind"], "unknown")
 
 if __name__ == "__main__":
     unittest.main()

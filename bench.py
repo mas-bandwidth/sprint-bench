@@ -195,8 +195,9 @@ def run_one(args, card_path: Path) -> dict:
                 keep.parent.mkdir(parents=True, exist_ok=True)
                 shutil.rmtree(keep, ignore_errors=True)
                 run_card.copy_submission(candidate, keep)
-            for key in ("gate_exit", "gate", "referee", "verdict", "cause"):
-                outcome[key] = scored[key]
+            for key in ("gate_exit", "gate", "gate_cause", "referee", "referee_case", "referee_cause", "referee_diagnostic",
+                        "verdict", "cause"):
+                outcome[key] = scored.get(key, "")
             outcome["gate_output"] = tail(scored["gate_output"])
             outcome["referee_output"] = tail(scored["referee_output"])
             outcome["passed"] = scored["verdict"] == "pass"

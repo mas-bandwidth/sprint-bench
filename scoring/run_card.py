@@ -333,10 +333,12 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
 
 
 def combine(gate: str, referee: str) -> str:
-    """One verdict from the gate's and the referee's: hold beats red, a
-    witnessed red beats a timeout, and pass needs both sides."""
-    sides = {gate, {"green": "pass", "red": "fail"}.get(referee, referee)}
-    for verdict in ("hold", "fail", "timeout"):
+    """One verdict from the gate's and the referee's. Fail needs both sides
+    to have completed: a hold on either side beats everything, then a timeout
+    on either side beats a red on the other (a timeout never becomes a fail),
+    then a red on either side is a fail, and pass needs both sides."""
+    sides = {gate, {"green": "pass", "red": "fail", "not-run": "hold"}.get(referee, referee)}
+    for verdict in ("hold", "timeout", "fail"):
         if verdict in sides:
             return verdict
     return "pass" if sides == {"pass"} else "hold"
@@ -346,8 +348,8 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
                     gate_timeout: float | None = 900, referee_timeout: float | None = 1800) -> dict:
     """Run a card's gate and referee on a prepared candidate tree and judge both."""
     lang, slot = meta["language"], meta["slot"]
-    out = {"gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
-           "gate_output": "", "referee_output": ""}
+    out = {"gate_exit": None, "gate": "hold", "gate_cause": "", "referee": "not-run", "referee_case": "",
+           "referee_cause": "", "referee_diagnostic": "", "verdict": "hold", "cause": "", "gate_output": "", "referee_output": ""}
     held = toolchains.hold_reason(lang)
     if held:
         out["cause"] = held
@@ -378,33 +380,49 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
         return out
     except subprocess.TimeoutExpired:
         out["gate"], cause = judge_gate(meta["done_when"], None, "", timed_out=True)
+    out["gate_cause"] = cause if out["gate"] != "pass" else ""
     score_argv = [sys.executable, "-IB", str(ROOT / "scoring" / "score.py")]
     if diagnose:
         score_argv.append("--diagnose")
     score_argv += [lang, slot, str(snapshot)]
+    referee_cause = ""
     try:
         score = subprocess.run(score_argv, cwd=ROOT, env=env, capture_output=True, text=True,
                                errors="replace", timeout=referee_timeout)
         out["referee_output"] = (score.stdout or "") + (score.stderr or "")
-        out["referee"], why = judge_referee(score.stdout or "", score.returncode)
-        if why and out["gate"] != "hold":
-            cause = why  # a referee hold decides the verdict; name it, not the gate's finding
+        out["referee"], referee_cause = judge_referee(score.stdout or "", score.returncode)
+        shown = (score.stderr or "").find("REFEREE_DIAGNOSTIC ")
+        if out["referee"] != "green" and shown >= 0:
+            # compiler lines, exit statuses and the candidate's own stderr: never dropped
+            out["referee_diagnostic"] = (score.stderr or "")[shown:][:6000]
     except subprocess.TimeoutExpired:
-        out["referee"] = "timeout"
-        if out["gate"] == "pass":
-            cause = "referee exceeded its time limit"
+        out["referee"], referee_cause = "timeout", "referee exceeded its time limit"
+    # Both components keep their own witness in the result, whatever the final verdict is:
+    # the gate's outcome and cause, and the referee's outcome, case and cause.
     named = re.search(r"^REFEREE_RED=(.+)$", out["referee_output"], re.M)
+    late = re.search(r"^REFEREE_TIMEOUT=(.+)$", out["referee_output"], re.M)
     if out["referee"] == "red":
-        # the failing case and the kind of failure are kept on every red, with or without --diagnose
-        out["referee_case"] = named.group(1)[:240] if named else ""
-    if out["referee"] == "red" and out["gate"] == "pass" and named and "--diagnose" not in sys.argv:
-        cause = "referee: " + named.group(1)[:240]
-    elif out["referee"] == "red" and out["gate"] == "pass":
-        # name the first witnessed failure when the referee printed its per-case lines
         first = re.search(r"^((?:build|case-\d+): (?!exit=0 ok).+)$", out["referee_output"], re.M)
-        cause = "referee: " + (first.group(1)[:240] if first else "red (run with --diagnose for the case)")
+        out["referee_case"] = named.group(1)[:240] if named else ""
+        referee_cause = "referee: " + (out["referee_case"] or (first.group(1)[:240] if first else
+                                                              "red (run with --diagnose for the case)"))
+    elif out["referee"] == "timeout":
+        out["referee_case"] = late.group(1)[:240] if late else ""
+        referee_cause = "referee timeout: " + (out["referee_case"] or "the referee exceeded its time limit")
+    elif out["referee"] in ("hold", "not-run"):
+        case = re.search(r"\b(case-\d+)\b", referee_cause)
+        out["referee_case"] = case.group(1) if case else ""
+    out["referee_cause"] = referee_cause
     out["verdict"] = combine(out["gate"], out["referee"])
-    out["cause"] = cause if out["verdict"] != "pass" else ""
+    # The cause names the component that decided the verdict; when both sides say the same
+    # thing, both are named.
+    side = {"green": "pass", "red": "fail"}.get(out["referee"], out["referee"])
+    deciding = [text for word, text in ((out["gate"], out["gate_cause"]), (side, out["referee_cause"]))
+                if word == out["verdict"] and text]
+    if out["verdict"] == "pass":
+        out["cause"] = ""
+    else:
+        out["cause"] = "; ".join(deciding) or out["gate_cause"] or out["referee_cause"] or "the scoring did not complete"
     return out
 
 

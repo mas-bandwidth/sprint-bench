@@ -360,6 +360,11 @@ def main(argv):
         sys.stderr.write(f"\nline_bridge: driver ended on signal {-code if code < 0 else code - 128}\n")
         return 93
     if code != 0:
+        if not proc.stdout.strip():
+            # its own nonzero exit and no record at all: missing output, the status kept
+            sys.stderr.flush()
+            sys.stderr.write(f"\nline_bridge: driver exited {code} with no record\n")
+            return 94
         return 1
     # A driver that exited 0 without one completed record gave no answer to compare:
     # 90 for no record at all, 91 for two or more complete ones. The scorer holds

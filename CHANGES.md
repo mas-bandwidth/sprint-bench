@@ -70,6 +70,19 @@ Fix, the same contract in both places:
   `cases_sha256:` in its front matter. The referee holds (`missing case ledger`, `case ledger
   digest mismatch`, `case ledger not pinned`) unless the ledger it would use is exactly that
   one, so a revised card is never graded on the old shared suite by fallback.
+- **A nonzero exit with no reply is missing output**, held with the exit status kept
+  (`missing-output: case-NNNN printed no record and exited N`; behind the bridge, status 94).
+  A nonzero exit beside a reply stays a completed failure (red, `exited N`). Consequence, stated
+  plainly: the BASE stubs of the interpreted languages (js2, lua2, python2, part of moo2 and
+  gdscript) raise and print nothing, so BASE there is gate fail + referee hold = `hold`, not
+  `fail`; for the compiled languages BASE does not build against the driver and stays red.
+- **A build error is red with cause `build-error`**, and the compiler's output is kept.
+- **Both witnesses in the final JSON**: `gate`, `gate_cause`, `referee`, `referee_case`,
+  `referee_cause`, `referee_diagnostic` (exit statuses, compiler lines and the candidate's own
+  stderr for cases that did not come out ok), whatever the verdict. `REFEREE_TIMEOUT` names
+  its case. **Combine**: a hold on either side beats everything; a timeout on either side beats
+  a red on the other (gate fail + referee timeout is a timeout, never a fail); a fail needs
+  both sides complete.
 - **Identity.** A card's panel row carries `pinned_cases_sha256`, the digest its front matter
   declares ("" when none), so changing only the declared pin changes the row and the panel
   digest. A proof receipt (`perfection/prove.py`) is bound to BASE, revision, brief, ledger,

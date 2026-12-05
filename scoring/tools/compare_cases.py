@@ -42,7 +42,8 @@ MISSING, DUPLICATE = "missing-output", "duplicate-result"
 # tools/line_bridge.py ends with these statuses when the language driver it ran exited 0
 # and printed no record, or more than one. Only a bridged launch may be read this way.
 MISSING_TOOL, SIGNAL = "missing-tool", "signal"
-BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE, 92: MISSING_TOOL, 93: SIGNAL}
+BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE, 92: MISSING_TOOL, 93: SIGNAL, 94: MISSING}
+BRIDGE_EXITED = re.compile(rb"^line_bridge: driver exited ([0-9]{1,3}) with no record$", re.M)
 BRIDGE_SIGNAL = re.compile(rb"^line_bridge: driver ended on signal ([0-9]{1,3})$", re.M)
 
 
@@ -95,11 +96,21 @@ def case_outcome(result, expected, via_bridge=False):
     if state:
         return "hold", state
     code = int(code_text)
+    if via_bridge and code == 94:
+        found = BRIDGE_EXITED.findall(stderr[-200:])
+        return "hold", f"{MISSING} (exited {found[-1].decode() if found else 'nonzero'})"
     if via_bridge and BRIDGE_EXIT.get(code) in (MISSING, DUPLICATE):
         return "hold", BRIDGE_EXIT[code]
     if truncated:
         return "wrong", "output limit"
     if code != 0:
+        # A process that ended with its own nonzero status and gave NO reply answered nothing:
+        # that is missing output, held with the exit status kept. With a reply it is a
+        # completed failure.
+        # (Behind the bridge the bridge's own 94 says this; its plain 1 is a completed
+        # malformed or failed reply and prints nothing itself.)
+        if not via_bridge and record_state(stdout) == MISSING:
+            return "hold", f"{MISSING} (exited {code})"
         return "wrong", f"exited {code}"
     try:
         return ("ok", "") if same(response(stdout, 512 * 1024), expected) else ("wrong", "mismatch")
@@ -131,6 +142,9 @@ def suite(rows, results, via_bridge=False, ids=None):
         more = sum(1 for _, d in hit if d == detail) - 1
         also = f" and {more} more" if more else ""
         if kind == "hold":
+            if detail.startswith(MISSING + " (exited "):
+                status = detail[len(MISSING) + 2:-1]
+                return "hold", f"{MISSING}: {cid}{also} printed no record and {status}", outcomes
             return "hold", f"{detail}: {cid}{also} " + HOLD_TEXT.get(detail, "did not finish on its own"), outcomes
         if kind == "timeout":
             return "timeout", f"{cid}{also} ran out of time", outcomes

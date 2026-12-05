@@ -1,0 +1,53 @@
+{
+ "card": "lua2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 1,
+ "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+ "brief_sha256": "f186a6fa434459f105bab61d96de2b70ca870b83d5f4665a7b2ad0f5307311ed",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [],
+ "notes": [
+  "All 31 ledger rows reproduced by an independent Python reference written from the brief alone (span = raw_max - raw_min, bits = bit length, offset LSB-first, field refusals before END): 0 mismatches. No row depends on the relative order of value_out_of_range, nonzero_padding and trailing_data.",
+  "Ledger scores encode and decode for all four layouts (uint128 rows 3-8, int128 rows 9-15, fixed rows 1-2,16-19,23-24,28, ufixed rows 20-22,25-27,29-31) and each of the five refusal tokens (invalid_value 7,8,11,18,22,27; value_out_of_range 2,12; past_end 3,31; trailing_data 6; nonzero_padding 15,19), zero-bit equal bounds (25-27), spans of 128 bits crossing zero (9-12), F > 64 (23-24, 29-30). None of the scored inputs equals a corpus record, so replaying the corpus alone does not pass.",
+  "Both brief examples check: encode fixed 8 8 -100 100 -832 -> ok 16 c060 (fixed.txt fixed-q8-8-worked-example); decode ufixed 8 8 2 2 - -> ok 0 512.",
+  "Token order in the brief table matches scoring/tools/line_bridge.py p05_tokens (lines 146-153); reply shapes match p05_answer (156-165); '-' for an empty image matches hexarg/unhex; SPEC_TO_LEDGER for p05 is empty so the brief's five tokens are compared verbatim with the ledger's reasons.",
+  "Entry point matches scoring/lua2/driver_tokens.lua: loadfile(path,'t',env) with env inheriting _G, rawget(env,'run'), one string reply with no newline.",
+  "BASE: all four PATHS exist as stubs; both test names in DONE-WHEN exist and t.Fatalf at BASE; lua2run and buildRuntime exist (foundation_test.go:28, runtime.go:52); the three conformance files exist with the cited records (Q8.8 upper endpoint 00 C8, hex literals in uint128-distinct-halves and int128-72-bit-span-three-groups); SPEC.md 4.3 (line 1319) and 4.6 (1483) and PACKET-WIRE-ALGORITHM.md 1-3 exist and agree with the brief (bitlen(B-A)+F equals bit length of the raw span for A<B; A==B costs zero bits).",
+  "No leak: the only Lua or Go files in BASE mentioning int128/uint128 under internal/codegen are the p05 and t03 stubs; runtimeLua has no 128-bit or fixed code. third_party/serialize.py is a Python reference of the published algorithm, not a Lua solution, and holds none of the scored inputs."
+ ],
+ "unverified": [
+  "The scorer was not run (Linux only); the claim that a genuine Lua solution passes rests on reading the bridge and driver, not on execution.",
+  "Did not read line_bridge.py's main() beyond tokens()/answer(), nor trial-driver.py end to end; the stdin-equals-argv check in driver_tokens.lua is assumed satisfied by the bridge as its header comment states.",
+  "Whether filling the slot file changes any foundation test expectation (a byte-pinned runtime) was checked only by grep of foundation_test.go for golden/sha/stub: none found."
+ ],
+ "inputs_read": [
+  "review-src@8d59ea5:cards/lua2/128-bit-integers-and-fixed-point.md",
+  "review-src:scoring/cases/p05-int128-fixed.jsonl",
+  "review-src:scoring/tools/line_bridge.py",
+  "review-src:scoring/tools/trial_other.py",
+  "review-src:scoring/tools/compare_cases.py (head)",
+  "review-src:scoring/lua2/driver_tokens.lua",
+  "review-src:scoring/lua2/driver.lua",
+  "BASE:internal/codegen/lua2/slot_p05-int128-fixed.go",
+  "BASE:internal/codegen/lua2/runtime/slot_p05-int128-fixed.lua",
+  "BASE:internal/codegen/lua2/slot_p05-int128-fixed_test.go",
+  "BASE:compiler/carries_lua2_p05-int128-fixed.go",
+  "BASE:internal/codegen/lua2/runtime.go",
+  "BASE:internal/codegen/lua2/foundation_test.go (lua2run)",
+  "BASE:third_party/serialize.py/conformance/uint128.txt",
+  "BASE:third_party/serialize.py/conformance/int128.txt",
+  "BASE:third_party/serialize.py/conformance/fixed.txt",
+  "BASE:docs/SPEC.md 4.3, 4.6 (128/fixed passages), 5.1",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md headings and section 3"
+ ]
+}

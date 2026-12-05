@@ -1,0 +1,115 @@
+{
+ "card": "python2/table-scalars",
+ "revision": 1,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "884d5ca42b1121fc0c6d164da8bea3f5ab396a9c62c9e413d9a4181dc6b1af71",
+ "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "884d5ca42b1121fc0c6d164da8bea3f5ab396a9c62c9e413d9a4181dc6b1af71",
+ "scored_rank": null,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:114"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "884d5ca42b1121fc0c6d164da8bea3f5ab396a9c62c9e413d9a4181dc6b1af71",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-python2.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "pass",
+   "defects": [],
+   "evidence": [
+    "perfection/reviews/verdicts.tsv",
+    "perfection/reviews/held.tsv"
+   ]
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

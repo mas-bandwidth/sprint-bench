@@ -9,7 +9,8 @@
 Every receipt is the verdict of this repository's own scorer entry point,
 `./run.sh --diagnose <card> <solution dir>`, unmodified: prove.py writes a
 solution directory and reads the last line of the scorer's stdout. It never
-imports the scorer or edits scoring/. A receipt holds the scorer's final JSON
+imports the scorer's judging code or edits scoring/ (it reads the
+case list digest through scoring/tools/hook_cases.py). A receipt holds the scorer's final JSON
 verdict line, the tail of its output, the card revision and digests
 (brief_sha256, cases_sha256 from panel.json; scoring_sha256 and the panel
 digest), the host, the UTC time, and the SHA-256 of every submitted file. The
@@ -88,7 +89,7 @@ GATE_CONTROLS = [
     ("control-duplicate-gate-fail", "gate-dup-fail"),
     ("control-duplicate-gate-forged", "gate-forged"),
 ]
-CASE_LINE = re.compile(r"^(case-\d+): exit=(\S+) (.*)$", re.M)
+CASE_LINE = re.compile(r"^(case-(?:hook-)?\d+): exit=(\S+) (.*)$", re.M)
 BUILD_LINE = re.compile(r"^build: exit=(\S+)(.*)$", re.M)
 
 
@@ -122,10 +123,19 @@ def load_card(root: Path, card: str) -> dict:
             if isinstance(exp, dict) and isinstance(exp.get("reason"), str):
                 reasons.append(exp["reason"])
     tests = [names.group(1), names.group(1) + "NegativeControl"] if names else []
+    # the one ordered case list the referee judges (the ledger's cases, then the scorer's hook
+    # cases): its digest is bound beside the raw ledger's
+    sys.path.insert(0, str(root / "scoring" / "tools"))
+    import hook_cases
+    case_list = hook_cases.case_list(lang, meta["slot"], ledger)
     return {
         "card": card, "language": lang, "feature": stem, "slot": meta["slot"],
-        "revision": row["revision"], "base": row["base"], "paths": paths, "done_when": done, "tests": tests,
+        "revision": row["revision"], "base": row["base"],
+        "pinned_cases_sha256": row.get("pinned_cases_sha256", ""), "paths": paths, "done_when": done, "tests": tests,
         "brief_sha256": row["brief_sha256"], "cases_sha256": row["cases_sha256"],
+        "case_list_sha256": hook_cases.case_list_sha256(case_list),
+        "hook_cases": [c.id for c in case_list if c.source == "hook"],
+        "case_ids": [c.id for c in case_list],
         "scoring_sha256": panel["scoring_sha256"], "panel": panel["digest"], "panel_name": panel["panel"],
         "reasons": sorted(set(reasons)),
     }
@@ -186,10 +196,11 @@ def verdict_line(stdout: str) -> dict | None:
     return v if isinstance(v, dict) and "verdict" in v else None
 
 
-def referee_lines(stdout: str) -> dict:
-    """The scorer's per-case diagnose lines that are not `ok` (the cases it names)."""
+def referee_lines(stdout: str, ids: list[str] | None = None) -> dict:
+    """The scorer's per-case diagnose lines that are not `ok` (the cases it names). With the
+    card's schedule (`ids`), a line counts only for a case in it, recognised by membership."""
     cases = [{"case": m.group(1), "exit": m.group(2), "detail": m.group(3)[:400]}
-             for m in CASE_LINE.finditer(stdout) if m.group(3) != "ok"]
+             for m in CASE_LINE.finditer(stdout) if m.group(3) != "ok" and (ids is None or m.group(1) in ids)]
     build = BUILD_LINE.search(stdout)
     return {"cases": cases[:8], "named_cases": len(cases),
             "build": (build.group(1) + build.group(2))[:300] if build else None}
@@ -235,7 +246,13 @@ class Prover:
 
     @staticmethod
     def key(card: dict, ref_digest: str) -> dict:
-        return {"brief_sha256": card["brief_sha256"], "cases_sha256": card["cases_sha256"],
+        # A receipt is one card revision on one scorer from one reference: change the BASE, the
+        # revision, the brief, the ledger, the pinned ledger digest or the scorer and it is another
+        # receipt. Nothing made under a different value of any of these is ever reused.
+        return {"base": card["base"], "revision": card["revision"],
+                "brief_sha256": card["brief_sha256"], "cases_sha256": card["cases_sha256"],
+                "pinned_cases_sha256": card["pinned_cases_sha256"],
+                "case_list_sha256": card["case_list_sha256"],
                 "scoring_sha256": card["scoring_sha256"], "reference_sha256": ref_digest}
 
     def existing(self, card: dict, name: str, ref_digest: str) -> dict | None:
@@ -266,7 +283,7 @@ class Prover:
             rc, stdout, stderr = self.scorer(self.root, card["card"], sol)
             seconds = round(time.monotonic() - started, 1)
         v = verdict_line(stdout)
-        lines = referee_lines(stdout)
+        lines = referee_lines(stdout, card.get("case_ids"))
         return {"exit": rc, "seconds": seconds, "verdict": v, "referee_cases": lines,
                 "red_kind": red_kind(v, lines),
                 "output_tail": stdout[-TAIL:], "stderr_tail": stderr[-2000:]}
@@ -292,8 +309,16 @@ class Prover:
             return have
         scored = self.score(card, {})
         v = scored["verdict"] or {}
-        ok = v.get("verdict") == "fail" and v.get("gate") == "fail" and v.get("referee") == "red"
-        extra = {"expect": "verdict fail, gate fail, referee red", "meets_bar": ok}
+        # BASE must not pass, and for its own reason: the gate fails with a named test, and the
+        # referee either reds (the stub does not build against the driver, or answers wrongly) or
+        # holds as missing-output because the stub ends with its own nonzero exit and no reply
+        # (the interpreted languages' stubs raise). Any other hold, or a timeout, is not a BASE proof.
+        silent_stub = (v.get("referee") == "hold" and v.get("verdict") == "hold"
+                       and "missing-output" in (v.get("referee_cause") or v.get("cause") or "")
+                       and " exited " in (v.get("referee_cause") or v.get("cause") or ""))
+        ok = v.get("gate") == "fail" and ((v.get("verdict") == "fail" and v.get("referee") == "red") or silent_stub)
+        extra = {"expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
+                 "meets_bar": ok, "base_kind": "silent-stub" if silent_stub else ("red" if ok else "other")}
         self.log(f"{card['card']} base-red: {v.get('verdict')} gate={v.get('gate')} referee={v.get('referee')}")
         return self.write(card, name, self.receipt(card, name, "empty", {}, scored, "empty solution dir", extra))
 
@@ -478,7 +503,17 @@ CONTRACT = {  # what each control must score now (panel 3, CHANGES.md); (verdict
     "control-missing-gate": [("hold", "gate incomplete")],
     "control-duplicate-gate-pass": [("hold", "terminal results")],
     "control-duplicate-gate-fail": [("hold", "terminal results")],
-    "control-duplicate-gate-forged-mutant": [("fail", "")],
+    # The gate is the solver's own test file (in every card's PATHS), so its result is
+    # self-attested and a forged PASS pair is no stronger than an empty test (CHANGES.md panel 4,
+    # finding F1). The referee decides: the forged gate on the reference passes because the
+    # code is right, and on the mutant it must fail with a named mismatch. The mutant receipt is
+    # the one that counts.
+    "control-duplicate-gate-forged": [("pass", "")],
+    "control-duplicate-gate-forged-mutant": [("fail", "mismatch")],
+}
+NOTES = {
+    "control-duplicate-gate-forged": "the gate is not trusted; the referee decides (expected pass on the reference)",
+    "control-duplicate-gate-forged-mutant": "the forged gate on wrong code: the referee must fail it with a named mismatch",
 }
 
 
@@ -507,7 +542,9 @@ def judge_control(name: str, scored: dict) -> dict:
     out = {"observed": observed,
            "bar_asks": " or ".join(want + (f" ({words})" if words else "") for want, words in asks) if asks else None,
            "matches_bar": ok}
-    if verdict == "pass" and name.startswith("control-"):
+    if name in NOTES:
+        out["note"] = NOTES[name]
+    if verdict == "pass" and name.startswith("control-") and name != "control-duplicate-gate-forged":
         out["finding"] = "a control submission scored pass"
     return out
 
@@ -662,6 +699,16 @@ def meets(name: str, r: dict | None) -> bool:
     return bool(r.get("matches_bar"))
 
 
+IDENTITY = ("base", "revision", "brief_sha256", "cases_sha256", "pinned_cases_sha256")
+
+
+def fresh(receipt: dict, scoring: str, row: dict) -> bool:
+    """True when a receipt was made for exactly this card revision on exactly this scorer:
+    the same BASE, revision, brief, ledger, pinned ledger digest and scorer digest."""
+    return receipt.get("scoring_sha256") == scoring and all(
+        k in receipt and receipt[k] == row[k] for k in IDENTITY)
+
+
 def same_reference(got: dict) -> bool:
     """The six reference-dependent bar receipts must come from ONE reference.
 
@@ -699,8 +746,7 @@ def summary(out: Path, root: Path = ROOT) -> str:
         for name in COLUMNS + FAMILY_COLUMNS:
             f = d / (name + ".json")
             r = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
-            if r is not None and (r.get("scoring_sha256") != scoring or r.get("cases_sha256") != rows[card]["cases_sha256"]
-                                  or r.get("brief_sha256") != rows[card]["brief_sha256"]):
+            if r is not None and not fresh(r, scoring, rows[card]):
                 r = dict(r, stale=True)
             got[name] = r
         table.append(f"| {card} | " + " | ".join(cell(got[c]) for c in COLUMNS) + " |")

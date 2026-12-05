@@ -1,0 +1,58 @@
+{
+ "card": "moo2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "f04957b8009ec61bce510b425477f70ee7c797be",
+ "revision": 2,
+ "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
+ "brief_sha256": "0179d78d4f0b800bed19468a088e0281a1931a44da1eabd24fca87b26ae35eda",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The replay paragraph asks the gate to 'Include an unsigned fixed declaration' among records replayed from the public corpus, but fixed.txt carries only `operation fixed` records (34 of them, no ufixed operation or unsigned marker). The solver has to invent the ufixed case or replay a non-negative-bound fixed record under the ufixed token; the brief does not say which. Gate-only: the referee scores ufixed from its own rows (20-22, 25-27, 29-31) and the brief gives one ufixed example.",
+   "evidence": "card body: 'Include an unsigned fixed declaration, two unequal 64-bit lanes, a full-width uint128, and an equal-bound fixed declaration'; BASE third_party/serialize.py/conformance/fixed.txt: every record is 'operation fixed', grep for ufixed/unsigned finds nothing",
+   "suggested_fix": "Say 'also replay one fixed.txt record with non-negative bounds through the ufixed layout (the wire law is the same)' or point at the brief's own `decode ufixed 8 8 2 2 -` example as the unsigned declaration."
+  }
+ ],
+ "unverified": [
+  "The task named a card-own ledger scoring/cases/moo2/p05-int128-fixed.jsonl; that path does not exist at f04957b8 (git show fails; only scoring/cases/c2 and scoring/cases/scala subdirectories exist), so the shared scoring/cases/p05-int128-fixed.jsonl (31 rows) was reviewed and digested.",
+  "Scorer not run (reading review). All 31 expected replies and both brief examples were reproduced by an independent Python reference written from the brief (0 mismatches), but no Moo solution was executed.",
+  "That `moo driver.moo -a TOKENS...` hands tokens beginning with '-' (row 7 '-36893488147419103225', the empty-image token '-' in row 25) to the script unchanged rather than parsing them as CLI options: read from trial_other.py only, not run.",
+  "That the moo 1.3.0 binary on the scoring host is a release (saturating) build rather than a checked (overflow-raising) build; either way the brief's limb/decimal-string guidance covers it."
+ ],
+ "inputs_read": [
+  "sprint-bench@f04957b8:cards/moo2/128-bit-integers-and-fixed-point.md",
+  "sprint-bench@f04957b8:scoring/cases/p05-int128-fixed.jsonl",
+  "sprint-bench@f04957b8:scoring/moo2/driver_tokens.moo",
+  "sprint-bench@f04957b8:scoring/moo2/driver.moo",
+  "sprint-bench@f04957b8:scoring/tools/line_bridge.py",
+  "sprint-bench@f04957b8:scoring/tools/trial_other.py",
+  "sprint-bench@f04957b8:docs/README.md",
+  "schema@6f89f09c:internal/codegen/moo2/slot_p05-int128-fixed.go",
+  "schema@6f89f09c:internal/codegen/moo2/runtime/slot_p05-int128-fixed.moo",
+  "schema@6f89f09c:internal/codegen/moo2/slot_p05-int128-fixed_test.go",
+  "schema@6f89f09c:compiler/carries_moo2_p05-int128-fixed.go",
+  "schema@6f89f09c:internal/codegen/moo2/runtime.moo",
+  "schema@6f89f09c:internal/codegen/moo2/runtime.go",
+  "schema@6f89f09c:internal/codegen/moo2/slots.go",
+  "schema@6f89f09c:internal/codegen/moo2/foundation_test.go",
+  "schema@6f89f09c:docs/lang/moo/README.md",
+  "schema@6f89f09c:docs/lang/moo/DESIGN.md (grep)",
+  "schema@6f89f09c:docs/PACKET-WIRE-ALGORITHM.md (sections 1.4, 2.4, 3.3)",
+  "schema@6f89f09c:docs/SPEC.md (section list, 4.3 fixed/ufixed rows)",
+  "schema@6f89f09c:third_party/serialize.py/conformance/fixed.txt",
+  "schema@6f89f09c:third_party/serialize.py/conformance/int128.txt",
+  "schema@6f89f09c:third_party/serialize.py/conformance/uint128.txt"
+ ]
+}

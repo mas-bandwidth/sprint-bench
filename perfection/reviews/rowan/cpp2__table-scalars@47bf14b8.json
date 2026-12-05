@@ -1,0 +1,56 @@
+{
+ "card": "cpp2/table-scalars",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "47bf14b81647953afbe7fe3c412ca2e3253a808e",
+ "revision": 2,
+ "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
+ "brief_sha256": "30b3c4e68582c5c91e4f447025378cc884403365749479018e68b54f1ade72be",
+ "cases_file": "scoring/cases/cpp2/t01-table-scalars.jsonl",
+ "cases_sha256": "3cb509f1a2632ccc903a6779bba1e063287e3c8e11e714de977e6b22e0cc5aee",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Each field's bounds are scored on one side only in several places: beta's upper bound (100001) is never scored in either direction and beta has no encode refusal row at all; gamma's upper bound is unscored on encode and its lower bound on decode; alpha's lower bound and delta's are unscored on decode. A solution with one of those bounds wrong or missing still passes the referee.",
+   "evidence": "scoring/cases/cpp2/t01-table-scalars.jsonl rows 28-32 (encode invalid_value: alpha=1001, alpha=-1001, gamma=-10000000001, delta=60001, delta=-1) and rows 33-36 (decode out_of_range: alpha=1001 'e903', beta=-100001 '5f79feff', gamma=10000000001 '01e40b5402000000', delta=60001 '61ea'); 1-based row numbers",
+   "suggested_fix": "Add encode rows beta=100001, beta=-100001, gamma=10000000001 (invalid_value) and decode rows for alpha=-1001, beta=100001, gamma=-10000000001 (out_of_range)."
+  }
+ ],
+ "unverified": [
+  "The scorer, the gate and a reference solution were not run (reading review). Instead a Python model written from the brief alone reproduced the expected reply of all 49 ledger rows (encode bytes/bits, decode fields, and each refusal token).",
+  "That scoring/c2/driver_tokens.c compiles as C++20 under -Wall -Werror against a conforming cpp2rt::t01_run (read only; signature and const-ness look compatible).",
+  "cpp2run skips (t.Skipf) when no c++ is installed (foundation_test.go:160-162), so the public gate would go green without compiling anything on a host with no C++ compiler; not checked against the runner's toolchain guarantees."
+ ],
+ "inputs_read": [
+  "REVIEW-BRIEF.md",
+  "sprint-bench@47bf14b8:cards/cpp2/table-scalars.md",
+  "sprint-bench@47bf14b8:scoring/cases/cpp2/t01-table-scalars.jsonl",
+  "sprint-bench@47bf14b8:scoring/trial-driver.py",
+  "sprint-bench@47bf14b8:scoring/tools/trial_other.py",
+  "sprint-bench@47bf14b8:scoring/tools/trial_native.py",
+  "sprint-bench@47bf14b8:scoring/tools/line_bridge.py",
+  "sprint-bench@47bf14b8:scoring/tools/compare_cases.py",
+  "sprint-bench@47bf14b8:scoring/tools/case_ledger.py",
+  "sprint-bench@47bf14b8:scoring/c2/driver_tokens.c",
+  "sprint-bench@47bf14b8:docs/README.md (first 150 lines)",
+  "schema@5baf8fca:internal/codegen/cpp2/slot_t01-table-scalars.go",
+  "schema@5baf8fca:internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp",
+  "schema@5baf8fca:internal/codegen/cpp2/slot_t01-table-scalars_test.go",
+  "schema@5baf8fca:compiler/carries_cpp2_t01-table-scalars.go",
+  "schema@5baf8fca:tables/t01pilot/Pilot.schema",
+  "schema@5baf8fca:internal/codegen/cpp2/foundation_test.go",
+  "schema@5baf8fca:internal/codegen/cpp2/slots.go",
+  "schema@5baf8fca:internal/codegen/cpp2/cpp2_runtime.hpp (includes, uleb/fnv helpers, TableWriter, TableReader.open)",
+  "schema@5baf8fca:docs/SPEC-TABLES.md (section headings; parts of sections 3, 4, 5, 22; refusal-token greps)",
+  "schema@5baf8fca: tree listing and greps for t01pilot, t01_run, the Pilot field IDs and the public example bytes"
+ ]
+}

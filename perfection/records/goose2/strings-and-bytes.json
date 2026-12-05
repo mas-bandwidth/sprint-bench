@@ -1,0 +1,115 @@
+{
+ "card": "goose2/strings-and-bytes",
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "2ff67ec867c3ac7a4d4eee1c58e29070655b61d6ecf062365547c21a8c406243",
+ "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "820b4c64d8cc2c97322e8eff7c3205f989c24cef3326519c38e91c07517d689f",
+ "scored_rank": null,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:49"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "2ff67ec867c3ac7a4d4eee1c58e29070655b61d6ecf062365547c21a8c406243",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-goose2.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "pass",
+   "defects": [],
+   "evidence": [
+    "perfection/reviews/verdicts.tsv",
+    "perfection/reviews/held.tsv"
+   ]
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

@@ -1,0 +1,118 @@
+{
+ "card": "lobster2/floats-and-compressed-floats",
+ "revision": 1,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "7462a0d54e622d269db94fbe8c4a4334a182be9a2f780fc59051edf962bee077",
+ "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "6e9468ae59bf65b9996b19e264f0a1ed8501420f2e75f42e55ac20e4f8c44f21",
+ "scored_rank": null,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:78"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "fix",
+     "bound_brief_sha256": "7462a0d54e622d269db94fbe8c4a4334a182be9a2f780fc59051edf962bee077",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-lobster2.tsv",
+     "blockers": "E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps."
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps."
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

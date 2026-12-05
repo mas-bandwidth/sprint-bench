@@ -1,0 +1,2 @@
+package f03empty
+table Empty { marked bool }

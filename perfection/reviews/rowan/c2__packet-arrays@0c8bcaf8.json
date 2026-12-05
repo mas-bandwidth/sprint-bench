@@ -1,0 +1,64 @@
+{
+ "card": "c2/packet-arrays",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "0c8bcaf8e2ab9905c5ee04574359a41a8006adad",
+ "revision": 2,
+ "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
+ "brief_sha256": "130b9959dca0a6500aa24fddc65f53350300d83cb00bd2d6b207e75e4d715923",
+ "cases_file": "scoring/cases/c2/p07-packet-arrays.jsonl",
+ "cases_sha256": "121e539388236a5fa6ca29bccbf2d1bcda2caad618cd915c3dad88ee97d36013",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief names three distinct read-side wire refusals (past_end, trailing_data, nonzero_padding) but the referee cannot tell them apart: the bridge folds all three into the ledger reason \"wire\". A decoder that answers `refuse past_end` for every truncated, padded or over-long image passes all 62 rows. Only value_out_of_range (spare count) is distinguished.",
+   "evidence": "scoring/tools/line_bridge.py p07_answer: reasons = {\"past_end\": \"wire\", \"trailing_data\": \"wire\", \"nonzero_padding\": \"wire\", \"value_out_of_range\": \"count_out_of_range\"}; ledger rows 5, 6, 15, 16, 17, 26, 27, 33, 34, 35, 43, 44 all expect {\"ok\": false, \"reason\": \"wire\"}.",
+   "suggested_fix": "Give the c2 ledger three reasons (past_end / trailing_data / nonzero_padding) and map each token to its own in p07_answer, or say in the brief that the three are scored as one class."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "Row 21 sends the element token `-1` and expects the write refusal. The brief defines elements as decimal 0-65535 and gives invalid_value for 'violations', but never says what a syntactically non-decimal element (a sign, a letter, an empty item) returns; a solver that treats it as a malformed request and returns NULL (the brief's 'transport failure') fails the row. invalid_value is the only write refusal the brief names, so the intended reading is findable.",
+   "evidence": "ledger row 21 counted-element: values [\"40312\", \"-1\", \"25841\"] -> {\"ok\": false, \"reason\": \"range\"}; brief: \"On write check the count and every element (0\u201365535), returning `refuse invalid_value` for violations.\"",
+   "suggested_fix": "Add one clause: an element that is negative, above 65535 or not a decimal integer is `refuse invalid_value`."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (reading review). I recomputed all 62 expected replies with an independent Python model of the brief (count minus MIN in bitlen(MAX-MIN) bits, 16-bit LSB-first elements, spare count before elements, END check): 62 of 62 match, including both public examples in the brief.",
+  "Not compiled: that a header using c2_runtime.h's c2_reader/c2_writer builds under the referee's `cc -std=c11 -O1 -Wall -Werror -DSLOT_HEADER=... -DSLOT_RUN=c2_p07_run driver.c c2_runtime.c` line, and that the foundation suite still compiles every emitted unit once the header holds static inline definitions (c2.go:99 emits every slot header into each unit). By reading, unused static inline functions do not warn and the header may include \"c2_runtime.h\" itself (its guard C2_RUNTIME_H allows the double include).",
+  "The 'proven' claim (BASE fails both, a reference passes both) is taken from the front matter, not reproduced."
+ ],
+ "inputs_read": [
+  "cards/c2/packet-arrays.md@0c8bcaf8",
+  "docs/README.md@0c8bcaf8",
+  "scoring/cases/c2/p07-packet-arrays.jsonl@0c8bcaf8",
+  "scoring/tools/line_bridge.py@0c8bcaf8",
+  "scoring/tools/compare_cases.py@0c8bcaf8",
+  "scoring/tools/trial_other.py@0c8bcaf8",
+  "scoring/c2/driver_tokens.c@0c8bcaf8",
+  "scoring/c2/driver.c@0c8bcaf8 (p03, head)",
+  "scoring/c2/materialize_runtime.py@0c8bcaf8",
+  "scoring/score.py, scoring/run_card.py, scoring/trial-driver.py@0c8bcaf8 (grep for ledger and bridge use)",
+  "BASE internal/codegen/c2/slot_p07-packet-arrays.go",
+  "BASE internal/codegen/c2/runtime/slot_p07-packet-arrays.h",
+  "BASE internal/codegen/c2/slot_p07-packet-arrays_test.go",
+  "BASE compiler/carries_c2_p07-packet-arrays.go",
+  "BASE internal/codegen/c2/runtime.go",
+  "BASE internal/codegen/c2/slots.go",
+  "BASE internal/codegen/c2/foundation_test.go (lines 1-112, helper list)",
+  "BASE internal/codegen/c2/c2.go (grep)",
+  "BASE docs/PACKET-WIRE-ALGORITHM.md \u00a72-\u00a73",
+  "BASE docs/SPEC.md (headings, \u00a74.6 array/count lines, \u00a75.1 token lines)",
+  "BASE tree listing for internal/codegen/c2, compiler/*c2*, third_party/serialize.py/conformance; BASE grep for p07/packet-arrays"
+ ]
+}

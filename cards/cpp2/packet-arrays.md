@@ -4,6 +4,8 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: 5baf8fcae1c28b7c8f68ef4ba5a4588145741f69
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3
 canary: sprint-cards-517e3798-1bee-441a-9937-b9c76507175a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -33,7 +35,7 @@ The caller passes one complete request as `argc` borrowed, NUL-terminated ASCII 
 
 ## Fixed and counted packet arrays of uint16
 
-This task covers one array field at bit zero. Fixed arrays contain exactly N bare uint16 elements. Counted arrays have inclusive bounds MIN and MAX. Encode the count minus MIN in the bit length of MAX minus MIN and immediately follow it with the used elements. Each element consumes 16 bits, low bit first, including when the first element starts partway through a byte. The fixed layout has no count prefix. See `docs/SPEC.md` §4.6 and `docs/PACKET-WIRE-ALGORITHM.md` §§2–3.
+This task covers one array field at bit zero. Fixed arrays contain exactly N bare uint16 elements. Counted arrays have inclusive bounds MIN and MAX. N, MIN and MAX are decimal tokens that differ between requests: N is at least 1, and MIN is below MAX and may be 0. Derive the count width from the bounds of each request. Encode the count minus MIN in the bit length of MAX minus MIN and immediately follow it with the used elements. Each element consumes 16 bits, low bit first, including when the first element starts partway through a byte. The fixed layout has no count prefix. See `docs/SPEC.md` §4.6 and `docs/PACKET-WIRE-ALGORITHM.md` §§2–3.
 
 | Token array in order | Success |
 |---|---|

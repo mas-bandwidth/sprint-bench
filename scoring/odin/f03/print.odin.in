@@ -1,0 +1,14 @@
+package main
+import "core:fmt"
+import declarations "../generated"
+
+main :: proc() {
+    fmt.println("begin")
+    for t in declarations.block_tables {
+        fmt.printf("T\t%s\t%d\n",t.table,t.projection_size)
+    }
+    for a in declarations.block_arrays {
+        fmt.printf("A\t%s\t%s\t%d\t%d\t%d\n",a.table,a.field,a.triple_offset,a.stride,a.max)
+    }
+    fmt.println("end")
+}

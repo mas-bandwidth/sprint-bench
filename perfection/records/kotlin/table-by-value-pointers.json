@@ -1,0 +1,112 @@
+{
+ "card": "kotlin/table-by-value-pointers",
+ "revision": 1,
+ "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+ "brief_sha256": "dd95ea4c40a81fec6f9f8091c33ffa79227218c636dcdec2c390a288d3938c01",
+ "cases_sha256": "698b3cfa42ce4151e07336b95bfdedc3b69912d4cc452073ea81d202cb1e3ad2",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "ae4f8d19b71040608b7b4d8c57f7bdca3654adbe3adf16b152d97676a26f342b",
+ "scored_rank": 41,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": false,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "open",
+   "solves": [],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "ae4f8d19b71040608b7b4d8c57f7bdca3654adbe3adf16b152d97676a26f342b",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "dd95ea4c40a81fec6f9f8091c33ffa79227218c636dcdec2c390a288d3938c01",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-kotlin.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "fix",
+     "bound_brief_sha256": "ae4f8d19b71040608b7b4d8c57f7bdca3654adbe3adf16b152d97676a26f342b",
+     "source": "perfection/reviews/rowan/kotlin__table-by-value-pointers@served.json [first-pass review, superseded standard]",
+     "blockers": "R1 (unambiguous); R2 (tests_what_it_claims)"
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (unambiguous); R2 (tests_what_it_claims)"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

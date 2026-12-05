@@ -1,0 +1,128 @@
+{
+ "card": "lobster2/ranged-integers",
+ "revision": 1,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "b194258f2593a7d38e9d765b2e6e935a7096d99e1381a3d1bef73844ef764fd4",
+ "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "436e7f6b74b0bbca08726057ce3c11b80dfca78ca4e99838aa8280115c336012",
+ "scored_rank": 61,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:76"
+    }
+   ],
+   "fails": [
+    {
+     "kind": "build-error",
+     "evidence": "perfection/runs/stock-dsflash.tsv:180"
+    }
+   ],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "fix",
+     "bound_brief_sha256": "436e7f6b74b0bbca08726057ce3c11b80dfca78ca4e99838aa8280115c336012",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "fix",
+     "bound_brief_sha256": "b194258f2593a7d38e9d765b2e6e935a7096d99e1381a3d1bef73844ef764fd4",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-lobster2.tsv",
+     "blockers": "A: ranged-integers.md defines refusal tokens wire and range, ledger-private names, in place of the conformance corpus tokens."
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "stella review",
+     "state": "open",
+     "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: ranged-integers.md defines refusal tokens wire and range, ledger-private names, in place of the conformance corpus tokens."
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

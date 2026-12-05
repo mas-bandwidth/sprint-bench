@@ -1,0 +1,44 @@
+{
+ "card": "rust2/packet-arrays",
+ "reviewer": "rowan",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 2,
+ "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+ "brief_sha256": "b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a",
+ "served_brief_sha256": "b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a",
+ "private_referee_revision": "3f9a79c843a22a35117aa883b0f0ec70b7e8a2ac",
+ "private_cases_sha256": "153a9e0aa0bb2a93b14b53560996071e488c3b49f028a063ec22238fe38b78fd",
+ "private_cases_count": 43,
+ "public_commit": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
+ "public_body_equals_served": true,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R4",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

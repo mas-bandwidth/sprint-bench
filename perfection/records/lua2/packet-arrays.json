@@ -1,0 +1,118 @@
+{
+ "card": "lua2/packet-arrays",
+ "revision": 1,
+ "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+ "brief_sha256": "e18f3ed6f511dab7d2c838c9aaade567e6799d54c21fcb764ef1c09826e997a6",
+ "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "e18f3ed6f511dab7d2c838c9aaade567e6799d54c21fcb764ef1c09826e997a6",
+ "scored_rank": 40,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:89"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "fix",
+     "bound_brief_sha256": "e18f3ed6f511dab7d2c838c9aaade567e6799d54c21fcb764ef1c09826e997a6",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "e18f3ed6f511dab7d2c838c9aaade567e6799d54c21fcb764ef1c09826e997a6",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-lua2.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "stella review",
+     "state": "open",
+     "note": "fix"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

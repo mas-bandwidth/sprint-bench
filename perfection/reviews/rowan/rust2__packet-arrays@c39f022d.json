@@ -1,0 +1,72 @@
+{
+ "card": "rust2/packet-arrays",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "c39f022d",
+ "revision": 2,
+ "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+ "brief_sha256": "b037fe198a9d78352c763cc0001a25870f46823c93a356c2e953a7e0e20e8b7a",
+ "cases_file": "scoring/cases/p07-packet-arrays.jsonl",
+ "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee scores one fixed length (4) and one counted span (2..6, a 3-bit count) only. The general bits_required count width, the zero-bit count when Min == Max, a Min of 0 and the empty list (all stated in the brief, two of them as public vectors) are never scored, so a codec that hard-codes a 3-bit count field passes the referee.",
+   "evidence": "scoring/cases/p07-packet-arrays.jsonl: all 21 rows have params {\"count\":\"4\"} or {\"min\":\"2\",\"max\":\"6\"}; brief PUBLIC VECTORS `encode counted 0 6 -` -> `ok 3 00` and REFUSAL NAMES 'count field occupies zero bits' have no ledger row.",
+   "suggested_fix": "Add rows for a second span and the degenerate ones, e.g. counted 0..6 empty write/read (ok 3, bytes 00), counted 3..3 write/read (48 bits, no count), counted 1..300 (9-bit count), fixed count 1."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief says the referee checks which Reason variant the codec returned, but the bridge folds PastEnd, NonzeroPadding and TrailingData into one ledger reason `wire`, so a codec that returns PastEnd for every kind of wire damage passes. Only ValueOutOfRange vs wire (decode) and InvalidValue (encode) are told apart.",
+   "evidence": "scoring/tools/line_bridge.py p07_answer: `reasons = ({\"past_end\": \"wire\", \"trailing_data\": \"wire\", \"nonzero_padding\": \"wire\", \"value_out_of_range\": \"count_out_of_range\"} if decode else {\"invalid_value\": \"range\"})`; the native_reason branch is used by no ledger row; rows fixed-short, fixed-extra, counted-short, counted-pad, counted-extra all expect reason `wire`. Brief REFUSAL NAMES: 'The referee checks which Rust `Reason` variant the codec returned.'",
+   "suggested_fix": "Set params.native_reason true on the wire rows and expect past_end / trailing_data / nonzero_padding by name (the bridge already supports it), or soften the brief sentence."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "A cited section is off by one: the array rules are in PACKET-WIRE-ALGORITHM.md \u00a72.3 WRITE_FIELD (write) and \u00a73.3 (read), not \u00a72.4, which is WRITE_SCALAR (it holds the bare uintN row). The brief restates both array rules in full, so nothing is lost.",
+   "evidence": "Brief THE STANDARD: '\u00a72.4 (the fixed and counted array rows)'; BASE docs/PACKET-WIRE-ALGORITHM.md line 227 '### 2.3 WRITE_FIELD' / line 229 '**Arrays.** `[N]T`: ...', line 244 '### 2.4 WRITE_SCALAR', line 432 (\u00a73.3) read-side arrays.",
+   "suggested_fix": "Cite '\u00a72.3 and \u00a73.3 (the array rules) and \u00a72.4 (the bare uintN row)'."
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief asks for counted arrays with equal bounds (zero-bit count, even 0..0), which BASE's spec calls a compile error; the brief is explicit so the solver can follow it, and no row scores it. Behaviour for min > max, and for counted == false with min != max, is unstated and unscored.",
+   "evidence": "Brief REFUSAL NAMES: 'Counted arrays whose bounds are equal still use the counted API'; BASE docs/PACKET-WIRE-ALGORITHM.md \u00a72.3: 'The count range is never degenerate: `[Min..N]T` with Min >= N is a compile error.'",
+   "suggested_fix": "Add one sentence: the trial surface never sends min > max, nor fixed with min != max; equal counted bounds are a trial-surface extension of the spec."
+  }
+ ],
+ "unverified": [
+  "Nothing was compiled or run: that the BASE tree fails the gate and that a brief-only solution builds under rustc 1.98.1 with scoring/rust2/driver_p07.rs is from reading only.",
+  "The scorer's wall and build recipe (scoring/tools/trial_other.py rust2 entry) were read only for the rustc command and the bridge wiring, not traced end to end."
+ ],
+ "inputs_read": [
+  "cards/rust2/packet-arrays.md@c39f022d",
+  "scoring/cases/p07-packet-arrays.jsonl@c39f022d (all 21 rows recomputed independently: all match; no scoring/cases/rust2/ ledger exists)",
+  "scoring/rust2/driver_p07.rs@c39f022d",
+  "scoring/tools/line_bridge.py@c39f022d",
+  "scoring/tools/compare_cases.py@c39f022d (first 150 lines)",
+  "scoring/tools/trial_other.py@c39f022d (rust2 recipe and bridged-slot lines)",
+  "BASE internal/codegen/rust2/slot_p07-packet-arrays.go",
+  "BASE internal/codegen/rust2/runtime/slot_p07-packet-arrays.rs",
+  "BASE internal/codegen/rust2/slot_p07-packet-arrays_test.go",
+  "BASE compiler/carries_rust2_p07-packet-arrays.go",
+  "BASE internal/codegen/rust2/slots.go, slots_test.go, stubs.go, rust2.go, foundation_test.go, runtime.go (head)",
+  "BASE docs/PACKET-WIRE-ALGORITHM.md \u00a72.1-\u00a72.4, \u00a73, \u00a73.2, \u00a73.3",
+  "BASE docs/SPEC.md \u00a74.3 (wire model, array rows), \u00a75.1 excerpts",
+  "BASE docs/PORT-RUST2.md (head)"
+ ]
+}

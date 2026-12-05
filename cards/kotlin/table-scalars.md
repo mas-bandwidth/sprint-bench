@@ -2,10 +2,12 @@
 language: kotlin
 feature: table scalars
 slot: t01-table-scalars
+revision: 2
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-13e6813a-9f8c-4673-bf33-82d823916896
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2
 ---
 tier: pro
 BASE: 6fdf1beabd6d540e61db226adebfa034dd6805fd
@@ -23,6 +25,7 @@ Read docs/PACKET-WIRE-ALGORITHM.md and docs/FIXED-FORM-ALGORITHM.md. This card f
 
 THE TASK
 Emit Form-1 scalar field bodies and default elision using IR kinds and values. Compare the encoded edge fields and default root with the manifest's oracle family.
+The generator is also run against an independently compiled Pilot declaration with reordered fields, different signed and unsigned widths, and different defaults. Derive field order, kind, width, limits and elided values from the checked declaration. Both declarations use the same package, root, field names and trial entry point. The request carries the values to encode or the bytes to decode. It carries no schema description.
 Shared inputs: testdata/wire/tables/scalars_default.bin testdata/wire/tables/scalars_edges.bin.
 Positive: compare native decoded field values and canonical re-encoding with the independent oracle. For text, dumps, or descriptors compare the corresponding canonical output.
 Refusal: Truncate a fixed-width scalar body within its declared extent.

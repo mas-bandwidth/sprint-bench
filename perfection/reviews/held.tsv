@@ -1,0 +1,18 @@
+card	source	note
+goose2/128-bit-integers-and-fixed-point	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+goose2/constants-enums-and-flags	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+goose2/packet-arrays	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+goose2/packet-structs-and-unions	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+lobster2/128-bit-integers-and-fixed-point	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+lobster2/constants-enums-and-flags	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+lobster2/packet-arrays	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+lobster2/packet-structs-and-unions	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+lobster2/table-scalars	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+lobster2/table-strings-and-bytes	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+rust2/128-bit-integers-and-fixed-point	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+rust2/constants-enums-and-flags	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+rust2/packet-arrays	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+rust2/packet-structs-and-unions	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+rust2/table-scalars	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+rust2/table-strings-and-bytes	ruling 2026-12-05: zero dependencies	the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)
+csharp2/*	scorer	csharp2 grades are held out of every proof on pin 6cd5d4b4: .NET first-use race in the candidate wall; proofs wait for the next pin

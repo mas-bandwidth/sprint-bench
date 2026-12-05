@@ -10,20 +10,28 @@ one changes neither the panel digest nor the scorer digest.
 ## The bar
 
 1. **proved** — on the current rules, through this repository's scorer (`./run.sh`): the
-   unmodified BASE is red, a reference is green at gate and referee, and at least one mutant of
+   unmodified BASE is not green (a build-error red where the stub does not build against the
+   driver; a missing-output hold where the stub raises and prints nothing), a reference is
+   green at gate and referee, and at least one mutant of
    that reference is red at the referee with a named mismatch. The reference tree is never
    committed; the record holds its file digests and where it came from.
 2. **judge_isolation** — the verdict is decided outside the submission's process, shown by four
    controls through the scorer for the card's language family: good → green; wrong → red with a
    named mismatch; missing output → hold; duplicate result → hold.
-3. **solvable_discriminating** — in the run history on the card's current revision, at least one
-   model solved it from the card text alone, and at least one finished attempt (any model, any
-   named harness) is a fail. Per-model counts are recorded as pass / fail / hold / timeout. A
-   timeout or a hold is never a fail and is never evidence for or against a card.
-4. **independent_review** — a reviewer with no context but the card (brief, public gate, the
-   referee's cases and driver, the BASE tree, and a reference when one exists) confirms that it
-   tests what it claims, leaks no answer in the brief or the BASE, is unambiguous and fair, and
-   depends on nothing outside itself.
+3. **completable** — at least one model solved the card from the card text alone, on record
+   (`perfection/runs/*.tsv`, bound by the brief's digest). These are flash/pro tier cards to throw
+   into a sprint and expect completed: discrimination between models is not required and not
+   wanted. A card that models repeatedly get WRONG is suspect and is checked for a flaw. A FAIL is
+   an attempt that finished on its own and was red, always named by kind: `mismatch`,
+   `build-error`, `case-exit` or `malformed-reply`; all four are fails in model results. Two wrong
+   outputs (`mismatch` or `malformed-reply`) mark the card suspect. Holds (including `harness-reply`: the harness
+   never handed code to the scorer, e.g. a reply that is not JSON) and timeouts are never fails and
+   never evidence against a card. Only a witnessed `mismatch` is a card-proof witness
+   (item 1's mutant-red); the other fail kinds never prove a card.
+4. **independent_review** — every awake AI (stella, johnny, rowan; emma when hers land, never
+   blocking) reads the card cold (brief, gate, the scored cases and driver, the BASE tree, a
+   reference when one exists) and passes it on the exact current revision: it tests what it
+   claims, leaks no answer, is unambiguous and fair, and depends on nothing outside itself.
 5. **no_open_defect** — no open defect or suspect from any run, review or audit; each defect
    found is fixed, and the fixed revision is proved again (item 1).
 
@@ -32,8 +40,12 @@ match the tree, or the record is stale and counts for nothing.
 
 ## Layout
 
-- `perfection/<language>/<feature>.json` — one record per card (schema: `perfection/schema.json`).
+- `perfection/records/<language>/<feature>.json` — one record per card, written only by `check.py build`.
+- `perfection/PERFECTION.md` — the counts and the per-bar-item table for every card.
+- `perfection/reviews/verdicts.tsv` — one row per reviewer verdict, bound to brief digests; `served-briefs.tsv`
+  (the public and the privately served digest of every brief), `scored.tsv`, `held.tsv`.
 - `perfection/receipts/` — scorer verdict lines and control receipts the records point to.
 - `perfection/reviews/` — the independent reviews, one file per batch.
 - `perfection/runs/` — per-attempt tables of the solve runs made for items 1 and 3.
-- `perfection/check.py` — validates every record against the tree and writes `PERFECTION.md`.
+- `perfection/check.py` — `build` derives every record from the evidence; `check` fails when a record and
+  its evidence disagree. **approved** = three reviews on the exact revision + item 1; **perfected** = all five.

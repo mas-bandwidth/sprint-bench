@@ -1,0 +1,109 @@
+{
+ "card": "python2/128-bit-integers-and-fixed-point",
+ "revision": 1,
+ "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
+ "brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+ "scored_rank": 48,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": "",
+  "proof_source": ""
+ },
+ "bar": {
+  "proved": {
+   "status": "pass",
+   "source": "stella-w24",
+   "evidence": {
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/base-8156cf3b7f218f8f.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/reference-ea8dec40b129bc86.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/wrong-0718725038ceb2db.json"
+   },
+   "missing": [],
+   "one_reference": true,
+   "reference_sha256": "04a3b0b22d6eb53f7b7ff436a2a748ef08109c3239d800c40569cb87a79946fa",
+   "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
+  },
+  "judge_isolation": {
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/048-python2-p05-int128-fixed/reference-da5782e5ff4b459a.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/048-python2-p05-int128-fixed/wrong-da5782e5ff4b459a.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/048-python2-p05-int128-fixed/missing-da5782e5ff4b459a.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/048-python2-p05-int128-fixed/duplicate-da5782e5ff4b459a.json"
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:102"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/048-python2-128-bit-integers-and-fixed-point/reference-ea8dec40b129bc86.json"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/048-python2-p05-int128-fixed/reference-da5782e5ff4b459a.json"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-python2.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "fix",
+     "bound_brief_sha256": "d7fd67aa3f3c5c34321c15e1c1024452be8f0f1495d067fb834596400ad67f6a",
+     "source": "perfection/reviews/rowan/python2__128-bit-integers-and-fixed-point@served-v2.json [adversarial-v2]",
+     "blockers": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (tests_what_it_claims); R5 (standalone)"
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (tests_what_it_claims); R5 (standalone)"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

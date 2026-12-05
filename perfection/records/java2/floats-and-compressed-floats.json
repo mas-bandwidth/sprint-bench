@@ -1,0 +1,118 @@
+{
+ "card": "java2/floats-and-compressed-floats",
+ "revision": 1,
+ "base": "70fdd43492804abd52db2d1023b802ead400d023",
+ "brief_sha256": "0930ce920adb5694b32da84adba390d08c32ea1c7a278bc5bcd84bb864a31bde",
+ "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "0e3497e93d42c969e307eecb989fd6fc23a1851754e51884d08724341db11a77",
+ "scored_rank": null,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": true,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:56"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "johnny": {
+     "verdict": "fix",
+     "bound_brief_sha256": "0930ce920adb5694b32da84adba390d08c32ea1c7a278bc5bcd84bb864a31bde",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-java2.tsv",
+     "blockers": "F: floats-and-compressed-floats.md PUBLIC VECTORS says decodeCompressed accepts the compressed_float.txt non_finite record and only dequantize returns 3, while COMPRESSED DECODE THAT ROUNDS TO INFINIT"
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "F: floats-and-compressed-floats.md PUBLIC VECTORS says decodeCompressed accepts the compressed_float.txt non_finite record and only dequantize returns 3, while COMPRESSED DECODE THAT ROUNDS TO INFINIT"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

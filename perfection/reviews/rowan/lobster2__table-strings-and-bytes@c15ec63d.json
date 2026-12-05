@@ -1,0 +1,84 @@
+{
+ "card": "lobster2/table-strings-and-bytes",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "c15ec63df993e165e861b7fc06cc9afe7ab67975",
+ "revision": 2,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af",
+ "cases_file": "scoring/cases/lobster2/t04-table-strings-bytes.jsonl",
+ "cases_sha256": "e37b7eb5e4b300758b76417f15d0e4203d8bd140e0b14cbdfa08149002df87f5",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief cites 'the \u00a716 value representation' of docs/SPEC-TABLES.md, but \u00a716 at BASE is the JSON text form, not the Form-1 value representation. Harmless because the brief states the whole wire itself (a codec written from the brief paragraph alone reproduces all 57 ledger rows), but the citation sends a solver to an irrelevant 1,700-line section.",
+   "evidence": "card THE STANDARD: 'the Form-1 table wire of `docs/SPEC-TABLES.md` \u00a73, the \u00a716 value representation and the \u00a722 canonical writes'; BASE docs/SPEC-TABLES.md:16661 '## 16. The text form: JSON in and out of one table' (\u00a722 at :21221 'The write algorithm' is correct; the string/bytes kind rows are in \u00a73 at :5156-5157).",
+   "suggested_fix": "Drop the \u00a716 citation or replace it with '\u00a73 (kind table) and \u00a722'."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief requires the writer to refuse an ill-formed UTF-8 title, but the referee cannot score it: encode titles travel as JSON strings and line_bridge.py re-encodes them as UTF-8, so only well-formed text reaches t04_encode. Only the solver's own gate covers it. (Decode-side ill-formed UTF-8 is scored by 5 rows; encode-side interior NUL, 25-byte title/payload and seq domain are scored.)",
+   "evidence": "scoring/tools/line_bridge.py flat_token: 'return \"s:\" + value.encode(\"utf-8\").hex()'; ledger encode refusals (rows 14-20) are 25 x 'a', 12 x '\u00e9'+'a', 'a\\u0000b', 25-byte payload, seq 1001, -1, 4294967303: none ill-formed.",
+   "suggested_fix": "Accept as a transport limit, or say in the trial contract that encode-side UTF-8 refusal is proven by the gate only."
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The brief forbids hardcoding a fixture's bytes or bit counts in the test, then requires the test to assert the literal 'ok 80 01000000000000000000'. A solver can reconcile them (the defaults packet is no checked-in fixture), but the two sentences read as contradictory.",
+   "evidence": "card THE STANDARD: 'Never hardcode a fixture's bytes or bit counts in the runtime or the test.' vs THE TASK: 'the all-defaults record encodes to `ok 80 01000000000000000000`'.",
+   "suggested_fix": "Say 'never hardcode packet bytes in the runtime; the test may assert the stated defaults vector'."
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The blob's outer 'total length' must agree with the inner tag+length+payload; the brief describes the layout but does not say a disagreement refuses. One ledger row depends on it: a reader that ignores the outer total and trusts the inner length accepts the packet with payload 'abc'. A careful reader derives it (and SPEC-TABLES \u00a73 :5157 says 'exactly that many bytes'), so this is not a blocker.",
+   "evidence": "ledger row 57: decode 01010e04060361626300e5e9b563d0a9b8cf0100000000000000 -> wire_damaged (total 4, inner length 3); card: 'a natural-number total length, the byte `6`, a natural-number byte length, then the payload'.",
+   "suggested_fix": "Add 'the total length must equal exactly the bytes that follow it (tag, length, payload); any disagreement refuses'."
+  },
+  {
+   "id": "R5",
+   "check": "other",
+   "severity": "minor",
+   "claim": "REPORT wording is stale: 'its negative control went red where the digest says' refers to a digest the card never defines. No effect on scoring.",
+   "evidence": "card REPORT paragraph, last sentence.",
+   "suggested_fix": "Reword to 'its negative control refuses or reads different values for the altered packet'."
+  }
+ ],
+ "unverified": [
+  "Could not run the scorer or Lobster: that the BASE stub compiles under `lobster --pak` alone, that driver_t04.lobster compiles against the stated signatures (multi-return `-> int, string, int`), and that its write_int8_le/ensure_size hex decoding is byte-exact for values above 0x7f are read, not run.",
+  "The 'proven' claim (gate and referee red at BASE, green with a genuine implementation) is not re-run; by reading, both stub tests t.Fatalf at BASE and the stub runtime defines no t04_encode/t04_decode.",
+  "Expected replies were checked with my own Python codec written from the brief paragraph alone: 57/57 rows match (FNV-1a-64 ids, declaration-order entries, int32 written at kind 4, widening from kinds 2/3, refusals). Behaviours with no ledger row (a stored value equal to its default, an unknown field id, entries out of declaration order, an unreferenced id, a 10-byte overlong LEB128) are neither scored nor fully fixed by the brief; they cannot affect the score.",
+  "Whether Lobster emits warnings for the slot file in a form the runner's grep filter ('^[^ ]+[.]lobster[(][0-9]+[)]: warning: ') does not catch."
+ ],
+ "inputs_read": [
+  "cards/lobster2/table-strings-and-bytes.md@c15ec63d",
+  "scoring/cases/lobster2/t04-table-strings-bytes.jsonl@c15ec63d (all 57 rows)",
+  "scoring/lobster2/driver_t04.lobster@c15ec63d",
+  "scoring/tools/line_bridge.py@c15ec63d",
+  "scoring/tools/trial_other.py@c15ec63d (lobster2 recipe lines 56-59, 88-92)",
+  "docs/README.md@c15ec63d (first 150 lines)",
+  "BASE internal/codegen/lobster2/slot_t04-table-strings-bytes.go",
+  "BASE internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster",
+  "BASE internal/codegen/lobster2/slot_t04-table-strings-bytes_test.go",
+  "BASE compiler/carries_lobster2_t04-table-strings-bytes.go",
+  "BASE tables/t04pilot/Note.schema",
+  "BASE internal/codegen/lobster2/wire.lobster (definitions list, bitreader)",
+  "BASE internal/codegen/lobster2/foundation_test.go (function list)",
+  "BASE internal/codegen/lobster2/runtime/ (all slot files are 302-338 byte stubs)",
+  "BASE docs/PORT-LOBSTER2.md (wire contract section)",
+  "BASE docs/SPEC-TABLES.md (headings, \u00a73 kind rows 5156-5157, \u00a722 heading)"
+ ]
+}

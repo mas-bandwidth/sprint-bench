@@ -39,11 +39,40 @@ def report_failure(case_id, reason, expected, actual):
 
 
 MISSING, DUPLICATE = "missing-output", "duplicate-result"
-# tools/line_bridge.py ends with these statuses when the language driver it ran exited 0
-# and printed no record, or more than one. Only a bridged launch may be read this way.
+# tools/line_bridge.py ends with these statuses to carry the language driver's own ending
+# (its docstring lists them). Only a bridged launch may be read this way; in a direct launch
+# they are ordinary nonzero exits. The bridge names the driver's true exit status on its own
+# last stderr line, written after the driver has gone.
 MISSING_TOOL, SIGNAL = "missing-tool", "signal"
-BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE, 92: MISSING_TOOL, 93: SIGNAL}
+OUTPUT_LIMIT = "output-limit"
+EXITED_AFTER_REPLY, MALFORMED, BRIDGE_ERROR = "exited-after-reply", "malformed", "bridge-error"
+BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE, 92: MISSING_TOOL, 93: SIGNAL, 94: MISSING,
+               95: EXITED_AFTER_REPLY, 96: MALFORMED, 97: BRIDGE_ERROR}
+BRIDGE_EXITED = re.compile(rb"^line_bridge: driver exited ([0-9]{1,3}) with no record$", re.M)
+BRIDGE_REPLIED = re.compile(rb"^line_bridge: driver exited ([0-9]{1,3}) after a reply$", re.M)
 BRIDGE_SIGNAL = re.compile(rb"^line_bridge: driver ended on signal ([0-9]{1,3})$", re.M)
+BRIDGE_LAST = re.compile(rb"line_bridge: ([^\n]{1,200})\n?\Z")
+
+
+def bridge_line(stderr):
+    """The bridge's own last stderr line ("" when there is none)."""
+    found = BRIDGE_LAST.search(stderr[-300:])
+    return found.group(1).decode("ascii", "replace") if found else ""
+
+
+def driver_exit(code_text, via_bridge=False, stderr=b""):
+    """The driver's true exit status as text: behind the bridge, the status the bridge
+    named on its last line (0 for a reply it found malformed); otherwise the case's own."""
+    if not via_bridge or not re.fullmatch(r"9[0-7]", code_text):
+        return code_text
+    line = bridge_line(stderr)
+    for pattern in (BRIDGE_EXITED, BRIDGE_REPLIED):
+        found = pattern.fullmatch(("line_bridge: " + line).encode())
+        if found:
+            return found.group(1).decode()
+    if " exited 0 " in f" {line} ":
+        return "0"
+    return code_text
 
 
 def exit_state(code_text, via_bridge=False, stderr=b""):
@@ -68,6 +97,11 @@ def exit_state(code_text, via_bridge=False, stderr=b""):
         return f"{MISSING_TOOL} (exit {code})"
     if via_bridge and BRIDGE_EXIT.get(code) == MISSING_TOOL:
         return f"{MISSING_TOOL} (the driver's launcher exited 126 or 127)"
+    if via_bridge and BRIDGE_EXIT.get(code) == BRIDGE_ERROR:
+        return f"{BRIDGE_ERROR} (the line bridge could not translate the request)"
+    if via_bridge and code not in BRIDGE_EXIT and code != 0:
+        # the bridge itself failed (a crash is its exit 1): the submission was not judged
+        return f"{BRIDGE_ERROR} (the line bridge exited {code})"
     if via_bridge and BRIDGE_EXIT.get(code) == SIGNAL:
         found = BRIDGE_SIGNAL.findall(stderr[-200:])
         return "signal " + (found[-1].decode() if found else "unknown")
@@ -95,19 +129,39 @@ def case_outcome(result, expected, via_bridge=False):
     if state:
         return "hold", state
     code = int(code_text)
+    if via_bridge and code == 94:
+        found = BRIDGE_EXITED.findall(stderr[-200:])
+        return "hold", f"{MISSING} (exited {found[-1].decode() if found else 'nonzero'})"
     if via_bridge and BRIDGE_EXIT.get(code) in (MISSING, DUPLICATE):
         return "hold", BRIDGE_EXIT[code]
+    if via_bridge and code == 95:
+        # the driver's own nonzero exit beside a reply: a completed failure, its true status named
+        found = BRIDGE_REPLIED.findall(stderr[-300:])
+        return "wrong", f"exited {found[-1].decode() if found else 'nonzero'}"
+    if via_bridge and code == 96:
+        # the driver exited 0 with one reply the bridge could not read: a malformed reply, the
+        # same kind the direct reader names "invalid response"
+        return "wrong", "invalid response"
     if truncated:
-        return "wrong", "output limit"
+        # an imposed limit, like a time limit: never a wrong answer, a hold with the limit named
+        return "hold", OUTPUT_LIMIT
     if code != 0:
+        # A process that ended with its own nonzero status and gave NO reply answered nothing:
+        # that is missing output, held with the exit status kept. With a reply it is a
+        # completed failure.
+        if record_state(stdout) == MISSING:
+            return "hold", f"{MISSING} (exited {code})"
         return "wrong", f"exited {code}"
     try:
         return ("ok", "") if same(response(stdout, 512 * 1024), expected) else ("wrong", "mismatch")
     except CandidateFailure as exc:
+        if str(exc) == "output limit":
+            return "hold", OUTPUT_LIMIT
         return ("hold", str(exc)) if str(exc) in (MISSING, DUPLICATE) else ("wrong", str(exc))
 
 
-HOLD_TEXT = {MISSING: "printed no record", DUPLICATE: "printed more than one record"}
+HOLD_TEXT = {MISSING: "printed no record", DUPLICATE: "printed more than one record",
+             OUTPUT_LIMIT: "passed the scorer's output limit (an imposed limit, never a failure)"}
 
 
 def suite(rows, results, via_bridge=False, ids=None):
@@ -131,6 +185,9 @@ def suite(rows, results, via_bridge=False, ids=None):
         more = sum(1 for _, d in hit if d == detail) - 1
         also = f" and {more} more" if more else ""
         if kind == "hold":
+            if detail.startswith(MISSING + " (exited "):
+                status = detail[len(MISSING) + 2:-1]
+                return "hold", f"{MISSING}: {cid}{also} printed no record and {status}", outcomes
             return "hold", f"{detail}: {cid}{also} " + HOLD_TEXT.get(detail, "did not finish on its own"), outcomes
         if kind == "timeout":
             return "timeout", f"{cid}{also} ran out of time", outcomes

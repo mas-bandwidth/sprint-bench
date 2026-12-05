@@ -19,7 +19,7 @@ finished on its own. A case that exits 0 with no record at all
 a build or case killed by a signal (signal N), and a tool or runtime that
 could not be started (missing-tool) hold the whole run with the cause and
 the case named, whatever the other cases did. A timeout is its own category
-and never a red. Every red prints REFEREE_RED=<case id>: <kind of failure>.
+and never a red, and so is an imposed limit: output past the scorer's limit (output-limit) holds. Every red prints REFEREE_RED=<case id>: <kind of failure>.
 
 The build and cases run in separate Linux namespaces. The trusted scorer
 retains the expectations, result files and final verdict on the host.
@@ -60,15 +60,18 @@ def write_result(res_dir, exit_str, trunc, out, err):
     (res_dir / "stderr").write_bytes(err)
 
 
-def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
+def diagnose(results: Path, plan_dir: Path, lang: str, slot: str, ledger: Path) -> None:
     """Per-case detail for a red verdict: which cases failed, and how."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ledger)
+    import hook_cases
+    case_list = hook_cases.case_list(lang, slot, ledger)
+    rows = [(case.payload, case.expected) for case in case_list]
     manifest = json.loads((plan_dir / "plan.json").read_text(encoding="utf-8"))
     total = sum(1 for line in ledger.read_text().splitlines() if line.strip())
-    print(f"diagnose: {len(rows)} scored cases (the ledger has {total} rows; "
-          "the rest are smoke controls the judge skips)")
+    hooks = sum(1 for case in case_list if case.source == "hook")
+    print(f"diagnose: {len(rows)} scored cases ({len(rows) - hooks} from the ledger, which has {total} rows, "
+          f"the rest smoke controls the judge skips; {hooks} hook cases from the scorer)")
     build = results / "build"
     build_exit = (build / "exit").read_text().strip() if (build / "exit").is_file() else "missing"
     if build_exit != "0":
@@ -88,9 +91,16 @@ def diagnose(results: Path, plan_dir: Path, slot: str, ledger: Path) -> None:
             if tail:
                 stderr_tail = f" | stdout: ...{tail}"
         if exit_code != "0" and build_exit == "0":
-            kind, detail = compare_cases.case_outcome(result, expected, bridged(manifest))
+            via = bridged(manifest)
+            kind, detail = compare_cases.case_outcome(result, expected, via)
+            err = (result / "stderr").read_bytes() if (result / "stderr").is_file() else b""
+            # behind the line bridge, the driver's own exit status, as the bridge named it
+            exit_code = compare_cases.driver_exit(exit_code, via, err)
             if kind in ("hold", "timeout"):
                 print(f"{cid}: exit={exit_code} {kind}: {detail or 'ran out of time'}{stderr_tail}")
+                continue
+            if kind == "wrong" and exit_code == "0":
+                print(f"{cid}: exit=0 {detail}: the line bridge could not read the driver's one reply{stderr_tail}")
                 continue
         if exit_code != "0":
             reason = "build failed; case not run" if build_exit != "0" else "case exited nonzero"
@@ -120,23 +130,50 @@ def bridged(manifest: dict) -> bool:
     return any("line_bridge.py" in str(arg) for arg in manifest["launch"]["argv"])
 
 
-def referee_suite(results: Path, manifest: dict, slot: str, ledger: Path):
+def referee_suite(results: Path, manifest: dict, lang: str, slot: str, ledger: Path):
     """The parent's own reading of every case: (verdict, cause). compare_cases.suite, plus one
     thing only the parent knows: a case that exited nonzero with an infrastructure signature on
     its stderr (a runtime or pinned dependency that is not installed) did not fail on its own."""
     sys.path.insert(0, str(ROOT / "tools"))
     import compare_cases
-    rows = compare_cases.cases(slot, ledger)
-    ids = [case["id"] for case in manifest["cases"]]
+    import hook_cases
+    case_list = hook_cases.case_list(lang, slot, ledger)
+    ids = [case.id for case in case_list]
+    if ids != [case["id"] for case in manifest["cases"]] or \
+            manifest.get("case_list_sha256") != hook_cases.case_list_sha256(case_list):
+        return "hold", "case list: the parent's case list is not the planned one", []
+    rows = [(case.payload, case.expected) for case in case_list]
     verdict, cause, outcomes = compare_cases.suite(rows, results, bridged(manifest), ids)
-    if verdict == "red":
+    if verdict != "green":
+        # a missing tool is named as such whatever else happened: it outranks a timeout
+        # elsewhere in the suite, a red, and the plain missing-output of the same case
         for cid, what, detail in outcomes:
-            if what == "wrong" and detail.startswith("exited "):
+            if "exited " in detail:
                 text = (results / cid / "stderr").read_bytes().decode("utf-8", "replace")
                 signature = toolchains.infra_signature(text)
                 if signature:
-                    return "hold", f"missing-tool: {cid} {detail} with: {signature}"
-    return verdict, cause
+                    return "hold", f"missing-tool: {cid} {detail} with: {signature}", outcomes
+    return verdict, cause, outcomes
+
+
+def diagnostics(results: Path, outcomes, limit: int = 3, via_bridge: bool = False) -> str:
+    """The candidate's own stderr for the cases that did not come out ok, so the reason a case
+    held or failed is never lost (exit status and the tail of its stderr; never an expected value)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import compare_cases
+    lines = []
+    for cid, what, detail in outcomes:
+        if what == "ok" or len(lines) >= limit:
+            continue
+        result = results / cid
+        code = (result / "exit").read_text().strip() if (result / "exit").is_file() else "missing"
+        err = (result / "stderr").read_bytes() if (result / "stderr").is_file() else b""
+        if via_bridge:
+            # the driver's own exit status, as the line bridge named it on its last line
+            code = compare_cases.driver_exit(code, True, err)
+        tail = err[-600:].decode("utf-8", "replace").strip()
+        lines.append(f"REFEREE_DIAGNOSTIC {cid} exit={code} {what} {detail}" + (f"\n{tail}" if tail else ""))
+    return "\n".join(lines) + ("\n" if lines else "")
 
 
 def main() -> int:
@@ -225,7 +262,13 @@ def grade() -> int:
         build_text = (b_out + b_err).decode("utf-8", "replace")
         if b_exit == "timeout\n":
             print("REFEREE_VERDICT=timeout")
+            print("REFEREE_TIMEOUT=build exceeded its time limit")
             return 3
+        if b_trunc:
+            # an imposed limit, never a failure: the build's output passed the scorer's limit
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=output-limit: the build passed the scorer's output limit")
+            return 2
         sys.path.insert(0, str(ROOT / "tools"))
         import compare_cases
         build_state = compare_cases.exit_state(b_exit.strip())
@@ -271,10 +314,13 @@ def grade() -> int:
             return 2
         said_green = f"SPRINT-CARDS-REFEREE-PASS {nonce}" in (r.stdout or "").splitlines()
         final_ledger = staged / "ledger.jsonl"
-        if b_exit != "0\n" or b_trunc:
-            own, own_cause = "red", "build: the candidate does not build against the driver"
+        outcomes = []
+        if b_exit != "0\n":
+            own, own_cause = "red", "build: build-error (the candidate does not build against the driver)"
         else:
-            own, own_cause = referee_suite(results, manifest, slot, final_ledger)
+            own, own_cause, outcomes = referee_suite(results, manifest, lang, slot, final_ledger)
+        if own != "green":
+            sys.stderr.write(diagnostics(results, outcomes, via_bridge=bridged(manifest)))
         # Two readers must agree before anything but a hold is said: the staged judge (its exit
         # status and, for green, this run's nonce) and the parent's own reading of the results.
         if r.returncode == 0 and said_green:
@@ -308,7 +354,7 @@ def grade() -> int:
             print("REFEREE_VERDICT=hold")
             print("REFEREE_HOLD=" + own_cause)
             if want_diagnose:
-                diagnose(results, plan_dir, slot, final_ledger)
+                diagnose(results, plan_dir, lang, slot, final_ledger)
             return 2
         if own == "timeout":
             print("REFEREE_VERDICT=timeout")
@@ -318,9 +364,11 @@ def grade() -> int:
             print("REFEREE_VERDICT=red")
             print("REFEREE_RED=" + own_cause)  # the case id and the kind of failure, never a value
             if want_diagnose:
-                diagnose(results, plan_dir, slot, final_ledger)
+                diagnose(results, plan_dir, lang, slot, final_ledger)
             if b_exit != "0\n":
-                sys.stderr.write(f"build exited {b_exit.strip()}:\n{b_err.decode('utf-8', 'replace')[-1000:]}\n")
+                # the compiler's own words, kept with the verdict
+                sys.stderr.write(f"REFEREE_DIAGNOSTIC build exit={b_exit.strip()} build-error\n"
+                                 f"{(b_out + b_err).decode('utf-8', 'replace')[-2000:]}\n")
             if r.stderr:
                 sys.stderr.write(r.stderr)
             return 1

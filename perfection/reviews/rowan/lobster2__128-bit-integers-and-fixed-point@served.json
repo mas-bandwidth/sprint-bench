@@ -1,0 +1,42 @@
+{
+ "card": "lobster2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": null,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "fb9ea2127729e5da3ec850d35b8156c91293bb628f99c33a178d4c4410dcb02c",
+ "served_brief_sha256": "fb9ea2127729e5da3ec850d35b8156c91293bb628f99c33a178d4c4410dcb02c",
+ "private_referee_revision": "139ce7e27ae87a6c6026a95584496590a888060f",
+ "private_cases_sha256": "3c10bc6992d8c0c117b4ef4fd8a99d510a1960070038af506024d5db08afb6a0",
+ "private_cases_count": 31,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor"
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor"
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

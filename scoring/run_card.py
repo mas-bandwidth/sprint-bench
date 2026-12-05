@@ -323,7 +323,7 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
     if len(markers) == 1 and REFEREE_EXIT.get(markers[0]) == returncode:
         if markers[0] == "hold":
             why = re.search(r"^REFEREE_HOLD=(.+)$", stdout, re.M)
-            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ", "signal ", "missing-tool",
+            if why and why.group(1).startswith(("missing-output: ", "duplicate-result: ", "output-limit: ", "signal ", "missing-tool",
                                                  "missing case ledger", "case ledger ")):
                 return "hold", "referee: " + why.group(1)  # the submission's own output, not infrastructure
             return "hold", "referee infrastructure: " + (why.group(1) if why else "unnamed")
@@ -332,11 +332,70 @@ def judge_referee(stdout: str, returncode) -> tuple[str, str]:
                     f"(verdict lines {markers}, exit {returncode})")
 
 
+def schedule(lang: str, slot: str) -> list[str]:
+    """The card's case ids in order: its ledger's cases, then the scorer's hook cases."""
+    sys.path.insert(0, str(ROOT / "scoring" / "tools"))
+    import hook_cases
+    return [c.id for c in hook_cases.case_list(lang, slot, ledger_path(ROOT / "scoring", lang, slot))]
+
+
+def red_kind(witness: str, ids: list[str] | None = None) -> str:
+    """Classify the trusted referee's first red witness without exposing candidate data.
+
+    With the card's schedule (`ids`), a case is recognised only by membership in it, never by
+    the shape of its name; a witness naming a case outside the schedule is "unknown"."""
+    item, _, reason = witness.partition(": ")
+    if item == "build":
+        return "output-limit" if reason == "output limit" else "build-error"
+    if (item not in ids) if ids is not None else not re.fullmatch(r"case-(?:hook-)?\d+", item):
+        return "unknown"
+    if reason == "mismatch":
+        return "mismatch"
+    if re.fullmatch(r"exited (\d+|nonzero)", reason):
+        return "case-exit"
+    if reason == "output limit":
+        return "output-limit"
+    if reason in ("invalid response", "expected one record"):
+        return "malformed-reply"
+    return "unknown"
+
+
+# The counting rule. A fail is an attempt whose code finished on its own and was red; its kind
+# is named. Holds and timeouts are never fails. Only a witnessed mismatch is a card-proof
+# witness (a reference's mutant must be red with a named mismatch); the other kinds are fails
+# of the attempt and prove nothing about the card's cases.
+FAIL_KINDS = ("mismatch", "build-error", "case-exit", "malformed-reply",
+              "gate-test-failure")   # the public gate's --- FAIL (the referee did not go red)
+# An imposed limit (time, output size) is never a fail: the scorer holds output-limit and
+# reports a time limit as timeout.
+
+
+def fail_kind(result: dict) -> str | None:
+    """The named kind of a fail ("" for a fail no witness names), None when it is not a fail."""
+    if result.get("verdict") != "fail":
+        return None
+    if result.get("referee") == "red":
+        return result.get("referee_red_kind") or ""
+    cause = result.get("gate_cause") or ""
+    if cause.startswith("gate build error"):
+        return "build-error"
+    if cause.startswith("gate test failure"):
+        return "gate-test-failure"
+    return ""
+
+
+def proof_witness(result: dict) -> bool:
+    """True only for a referee red witnessed as a mismatch: what a card proof needs."""
+    return result.get("referee") == "red" and result.get("referee_red_kind") == "mismatch"
+
+
 def combine(gate: str, referee: str) -> str:
-    """One verdict from the gate's and the referee's: hold beats red, a
-    witnessed red beats a timeout, and pass needs both sides."""
-    sides = {gate, {"green": "pass", "red": "fail"}.get(referee, referee)}
-    for verdict in ("hold", "fail", "timeout"):
+    """One verdict from the gate's and the referee's. Fail needs both sides
+    to have completed: a hold on either side beats everything, then a timeout
+    on either side beats a red on the other (a timeout never becomes a fail),
+    then a red on either side is a fail, and pass needs both sides."""
+    sides = {gate, {"green": "pass", "red": "fail", "not-run": "hold"}.get(referee, referee)}
+    for verdict in ("hold", "timeout", "fail"):
         if verdict in sides:
             return verdict
     return "pass" if sides == {"pass"} else "hold"
@@ -346,11 +405,11 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
                     gate_timeout: float | None = 900, referee_timeout: float | None = 1800) -> dict:
     """Run a card's gate and referee on a prepared candidate tree and judge both."""
     lang, slot = meta["language"], meta["slot"]
-    out = {"gate_exit": None, "gate": "hold", "referee": "not-run", "verdict": "hold", "cause": "",
-           "gate_output": "", "referee_output": ""}
+    out = {"gate_exit": None, "gate": "hold", "gate_cause": "", "referee": "not-run", "referee_case": "",
+           "referee_cause": "", "referee_red_kind": None, "referee_diagnostic": "", "verdict": "hold", "cause": "", "gate_output": "", "referee_output": ""}
     held = toolchains.hold_reason(lang)
     if held:
-        out["cause"] = held
+        out["gate_cause"] = out["cause"] = held
         return out
     with tempfile.TemporaryDirectory(prefix="sprint-bench-submission-") as td:
         snapshot = Path(td) / "submission"
@@ -359,7 +418,7 @@ def score_candidate(meta: dict, candidate: Path, diagnose: bool = False,
             copy_submission(candidate, snapshot)
             copy_submission(snapshot, gate_workspace)
         except (OSError, ValueError, RecursionError) as exc:
-            out["cause"] = "cannot snapshot the submission: " + str(exc)
+            out["gate_cause"] = out["cause"] = "cannot snapshot the submission: " + str(exc)
             return out
         return score_snapshot(meta, snapshot, gate_workspace, candidate, out, diagnose, gate_timeout, referee_timeout)
 
@@ -374,37 +433,62 @@ def score_snapshot(meta, snapshot, gate_workspace, source, out, diagnose, gate_t
         out["gate_output"] = (gate.stdout + gate.stderr).decode("utf-8", errors="replace")
         out["gate"], cause = judge_gate(meta["done_when"], gate.returncode, out["gate_output"])
     except candidate_wall.WallError as exc:
-        out["cause"] = "public gate isolation: " + str(exc)
+        out["gate_cause"] = out["cause"] = "public gate isolation: " + str(exc)
         return out
     except subprocess.TimeoutExpired:
         out["gate"], cause = judge_gate(meta["done_when"], None, "", timed_out=True)
+    out["gate_cause"] = cause if out["gate"] != "pass" else ""
     score_argv = [sys.executable, "-IB", str(ROOT / "scoring" / "score.py")]
     if diagnose:
         score_argv.append("--diagnose")
     score_argv += [lang, slot, str(snapshot)]
+    referee_cause, trusted = "", ""
     try:
         score = subprocess.run(score_argv, cwd=ROOT, env=env, capture_output=True, text=True,
                                errors="replace", timeout=referee_timeout)
-        out["referee_output"] = (score.stdout or "") + (score.stderr or "")
-        out["referee"], why = judge_referee(score.stdout or "", score.returncode)
-        if why and out["gate"] != "hold":
-            cause = why  # a referee hold decides the verdict; name it, not the gate's finding
+        trusted = score.stdout or ""  # the parent scorer's own stdout: the only place a witness is read from
+        out["referee_output"] = trusted + (score.stderr or "")
+        out["referee"], referee_cause = judge_referee(trusted, score.returncode)
+        shown = (score.stderr or "").find("REFEREE_DIAGNOSTIC ")
+        if out["referee"] != "green" and shown >= 0:
+            # compiler lines, exit statuses and the candidate's own stderr: never dropped,
+            # and never read for a verdict or a witness
+            out["referee_diagnostic"] = (score.stderr or "")[shown:][:6000]
     except subprocess.TimeoutExpired:
-        out["referee"] = "timeout"
-        if out["gate"] == "pass":
-            cause = "referee exceeded its time limit"
-    named = re.search(r"^REFEREE_RED=(.+)$", out["referee_output"], re.M)
+        out["referee"], referee_cause = "timeout", "referee exceeded its time limit"
+    # Both components keep their own witness in the result, whatever the final verdict is:
+    # the gate's outcome and cause, and the referee's outcome, case and cause.
     if out["referee"] == "red":
-        # the failing case and the kind of failure are kept on every red, with or without --diagnose
-        out["referee_case"] = named.group(1)[:240] if named else ""
-    if out["referee"] == "red" and out["gate"] == "pass" and named and "--diagnose" not in sys.argv:
-        cause = "referee: " + named.group(1)[:240]
-    elif out["referee"] == "red" and out["gate"] == "pass":
-        # name the first witnessed failure when the referee printed its per-case lines
-        first = re.search(r"^((?:build|case-\d+): (?!exit=0 ok).+)$", out["referee_output"], re.M)
-        cause = "referee: " + (first.group(1)[:240] if first else "red (run with --diagnose for the case)")
+        names = re.findall(r"^REFEREE_RED=(.+)$", trusted, re.M)
+        witness = names[0][:240] if len(names) == 1 else ""
+        out["referee_case"] = witness
+        try:
+            ids = schedule(lang, slot)
+        except Exception:  # an unreadable schedule names nothing
+            ids = []
+        out["referee_red_kind"] = red_kind(witness, ids)
+        referee_cause = "referee: " + (witness or "red without a unique witness")
+    elif out["referee"] == "timeout":
+        timed = re.findall(r"^REFEREE_TIMEOUT=(.+)$", trusted, re.M)
+        out["referee_case"] = timed[0][:240] if len(timed) == 1 else ""
+        referee_cause = "referee timeout: " + (out["referee_case"] or "the referee exceeded its time limit")
+    elif out["referee"] in ("hold", "not-run"):
+        case = re.search(r"\b(case-(?:hook-)?\d+)\b", referee_cause)
+        out["referee_case"] = case.group(1) if case else ""
+    out["referee_cause"] = referee_cause
     out["verdict"] = combine(out["gate"], out["referee"])
-    out["cause"] = cause if out["verdict"] != "pass" else ""
+    out["fail_kind"] = fail_kind(out)
+    # The cause names the component that decided the verdict; when both sides say the same
+    # thing, both are named.
+    side = {"green": "pass", "red": "fail"}.get(out["referee"], out["referee"])
+    if out["verdict"] == "pass":
+        out["cause"] = ""
+    elif out["gate"] == out["verdict"] and out["gate_cause"]:
+        out["cause"] = out["gate_cause"]  # the gate decided (the referee's own witness is kept beside it)
+    elif side == out["verdict"] and out["referee_cause"]:
+        out["cause"] = out["referee_cause"]
+    else:
+        out["cause"] = out["gate_cause"] or out["referee_cause"] or "the scoring did not complete"
     return out
 
 
@@ -449,6 +533,14 @@ def main() -> int:
         sys.stdout.write(scored["referee_output"])
         ledger = ledger_path(ROOT / "scoring", lang, slot)
         cases = sum(1 for line in ledger.read_text().splitlines() if line.strip()) if ledger.is_file() else 0
+        # the one ordered case list the referee judges: the ledger's cases, then the scorer's hook cases
+        try:
+            sys.path.insert(0, str(ROOT / "scoring" / "tools"))
+            import hook_cases
+            case_list = hook_cases.case_list(lang, slot, ledger)
+            case_ids, case_list_sha = [c.id for c in case_list], hook_cases.case_list_sha256(case_list)
+        except Exception:  # an unreadable or refused ledger: the referee has already held it
+            case_ids, case_list_sha = [], ""
         result = {
             "card": f"{lang}/{card_path.stem}",
             "slot": slot,
@@ -456,8 +548,17 @@ def main() -> int:
             "base": meta["base_sha"],
             "gate_exit": scored["gate_exit"],
             "gate": scored["gate"],
+            "gate_cause": scored["gate_cause"],
             "referee": scored["referee"],
+            "referee_case": scored["referee_case"],
+            "referee_cause": scored["referee_cause"],
+            "referee_red_kind": scored["referee_red_kind"],
+            "referee_diagnostic": scored["referee_diagnostic"],
+            "fail_kind": scored.get("fail_kind"),
             "cases": cases,
+            "case_list": len(case_ids),
+            "hook_cases": [c for c in case_ids if c.startswith("case-hook-")],
+            "case_list_sha256": case_list_sha,
             "verdict": scored["verdict"],
             "cause": scored["cause"],
             "panel": panel["digest"],

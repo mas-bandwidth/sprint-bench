@@ -1,0 +1,44 @@
+{
+ "card": "lua2/table-scalars",
+ "reviewer": "rowan",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "fail",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 3,
+ "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
+ "brief_sha256": "f57c089ff98bde2875917379f7d899f4423bcd06e959e4821107eff948298f57",
+ "served_brief_sha256": "f57c089ff98bde2875917379f7d899f4423bcd06e959e4821107eff948298f57",
+ "private_referee_revision": "04e5347320e6dd1849648e739e8ff98e1844a266",
+ "private_cases_sha256": "20620ed4caf6ab7170e9826ccb4b733163672a818cb701c7eaa6bb1619fed0b2",
+ "private_cases_count": 113,
+ "public_commit": "e5049127",
+ "public_body_equals_served": true,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "blocker"
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "blocker"
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor"
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

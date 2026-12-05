@@ -1,0 +1,22 @@
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "os"
+    "github.com/mas-bandwidth/schema/v3/compiler"
+    "github.com/mas-bandwidth/schema/v3/internal/codegen/odin"
+)
+func main() {
+    unit, err := compiler.New().Load(os.Args[3:])
+    if err != nil { fmt.Fprintln(os.Stderr, err); os.Exit(2) }
+    hookOK := odin.SprintBenchObserveF03Hook(unit) == nil
+    source, err := odin.EmitF03Block(unit)
+    emitOK := err == nil
+    status, err := json.Marshal(map[string]bool{"hook_ok":hookOK,"emitter_ok":emitOK})
+    if err != nil {panic(err)}
+    if err := os.WriteFile(os.Args[1],status,0600); err != nil {panic(err)}
+    if hookOK && emitOK {
+        if err := os.WriteFile(os.Args[2],[]byte(source),0600); err != nil {panic(err)}
+    }
+}

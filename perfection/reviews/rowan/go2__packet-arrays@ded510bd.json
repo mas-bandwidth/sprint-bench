@@ -1,0 +1,65 @@
+{
+ "card": "go2/packet-arrays",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "ded510bd8c5652b83c2ffbf7c25efd70f86a6543",
+ "revision": 2,
+ "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
+ "brief_sha256": "a0ed3988bbc9df810920b42cb29790810baabfc140f5cb1750e249ada96ef549",
+ "cases_file": "scoring/cases/go2/p07-packet-arrays.jsonl",
+ "cases_sha256": "031176f44f1f26e3f66b51ead617b0a81e0e452fe4d3ff0476d493d014cba545",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee builds and scores only the standalone runtime/slot_p07-packet-arrays.go; TASK item 1 (the p07 helpers in the .go.tmpl over the shared BitWriter/BitReader) is checked only by the test the solver writes, so a solution with a token template helper and a gate test that drives only the standalone file passes both.",
+   "evidence": "scoring/tools/trial_other.py go2 recipe: `go build -o driver driver.go \"$slot.go\"` after `/bin/cp \"$runtime/$slot.go\" .`; nothing renders or compiles slot_p07-packet-arrays.go.tmpl. DONE-WHEN runs only the two solver-written tests in slot_p07-packet-arrays_test.go.",
+   "suggested_fix": "Accept as the design of the go2 token slots, or drop the template half from the card; no ledger change is needed for the wire codec itself."
+  },
+  {
+   "id": "R2",
+   "check": "other",
+   "severity": "minor",
+   "claim": "The required standalone file is `package main` with no `func main` inside the module tree, so after the card lands a repository-wide `go build ./...` or `go vet ./...` reports 'function main is undeclared in the main package' for internal/codegen/go2/runtime. The brief only says that `go test ./internal/codegen/go2/` does not compile runtime/; neither the gate nor the referee is affected.",
+   "evidence": "Card, THE REPOSITORY last bullet: 'It is `package main`, so nothing in the repository imports it, and `go test ./internal/codegen/go2/` does not compile `runtime/`' and TRIAL DRIVER CONTRACT: 'with no `func main`, no build constraint'. BASE go.mod is module github.com/mas-bandwidth/schema/v3, and internal/codegen/go2/runtime/ holds no .go file at BASE.",
+   "suggested_fix": "Add one sentence to the brief saying a repository-wide `go build ./...` / `go vet ./...` is expected to reject that directory and is not part of DONE-WHEN, so a solver does not add a build constraint or a main to quiet it (either would break the referee build)."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (reading review): that the unmodified BASE fails the referee (no runtime/slot_p07-packet-arrays.go at BASE, so the build step's cp fails) and that a real implementation passes is inferred from reading, plus an independent Python reference of the brief's rules that reproduces all 61 ledger rows through line_bridge.p07_tokens/p07_answer and the driver_p07.go end-token rule.",
+  "That the scoring image has a local Go toolchain satisfying `go 1.26` with GOTOOLCHAIN=local GOPROXY=off.",
+  "The ledger rows carry canary sprint-cards-46858e53-... while the card front matter carries sprint-cards-45298d1a-...; I did not find which rule (if any) requires them to match. The card's cases_sha256 does match the ledger file."
+ ],
+ "inputs_read": [
+  "cards/go2/packet-arrays.md@ded510bd",
+  "scoring/cases/go2/p07-packet-arrays.jsonl@ded510bd (all 61 rows)",
+  "scoring/go2/driver_p07.go@ded510bd",
+  "scoring/go2/driver_tokens.go@ded510bd",
+  "scoring/tools/line_bridge.py@ded510bd",
+  "scoring/tools/compare_cases.py@ded510bd",
+  "scoring/tools/trial_other.py@ded510bd",
+  "scoring/trial-driver.py@ded510bd",
+  "BASE:internal/codegen/go2/slot_p07-packet-arrays.go",
+  "BASE:internal/codegen/go2/runtime/slot_p07-packet-arrays.go.tmpl",
+  "BASE:internal/codegen/go2/slot_p07-packet-arrays_test.go",
+  "BASE:compiler/carries_go2_p07-packet-arrays.go",
+  "BASE:internal/codegen/go2/slots.go",
+  "BASE:internal/codegen/go2/foundation_test.go",
+  "BASE:internal/codegen/go2/runtime.go.tmpl",
+  "BASE:internal/codegen/go2/go2.go (refuseField)",
+  "BASE:docs/PACKET-WIRE-ALGORITHM.md \u00a71.1, \u00a72.1, \u00a72.3, \u00a72.4, \u00a73, \u00a73.2, \u00a73.3",
+  "BASE:docs/SPEC.md \u00a74.3 (headings and uintN/array rows)",
+  "BASE:docs/PORT-GO2.md THE SLOTS",
+  "BASE:go.mod",
+  "BASE:make/go2.mk",
+  "BASE ls-tree for go2 paths; BASE grep for `func run(`, slotHooks consumers, refusal tokens"
+ ]
+}

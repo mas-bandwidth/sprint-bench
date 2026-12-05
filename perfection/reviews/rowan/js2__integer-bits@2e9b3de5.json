@@ -1,0 +1,76 @@
+{
+ "card": "js2/integer-bits",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "2e9b3de5853c1a971bf1dffebbc787d8d1508447",
+ "revision": 2,
+ "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+ "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
+ "cases_file": "scoring/cases/js2/p02-int-bits.jsonl",
+ "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "no_answer_leak",
+   "severity": "minor",
+   "claim": "BASE already holds a complete LSB-first bit cursor (putBits/putValue low-32-first, getBits/getValue with the exhaustion check, end() with the trailing-then-padding order) that a solver can copy into the slot file under p02 names. It is the foundation helper, not this slot's call surface: it throws instead of returning tokens, spells different reasons and has no hex or array shapes, so the scored answers are not handed over; the brief acknowledges it ('write your own bit cursor in this file').",
+   "evidence": "BASE internal/codegen/js2/runtime.mjs:35-160 (class BitWriter, class BitReader; end() at ~144 throws Refused('trailing bytes') / Refused('nonzero tail padding'))",
+   "suggested_fix": "None needed; optionally say in the brief that copying the BASE cursor's logic under p02-prefixed names is allowed."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "One write-refusal row never reaches the candidate: a value of 2^64 is answered 'refuse value_out_of_range' by the driver itself, so that row passes for any solution that loads. The other eight write-refusal rows (case-0005, 0040-0042, 0044-0047) do call p02Encode, so the behaviour is still scored.",
+   "evidence": "ledger row 5 (case-0004): input bits64 = \"18446744073709551616\", expected reason range; scoring/js2/driver_p02.mjs: `if (vals.some((v) => v > U64)) { say(\"refuse value_out_of_range\");`",
+   "suggested_fix": "None required; the row is inert rather than wrong. It could be replaced by 2^63 in a 63-bit field of that width list if a live row is wanted."
+  },
+  {
+   "id": "R3",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "THE STANDARD calls value_out_of_range the contract name 'in both directions, read and write' two bullets after saying there is no range rule on read. The trial contract is explicit that p02Decode returns only past_end, trailing_data or nonzero_padding, so no scored reply depends on the loose sentence.",
+   "evidence": "cards/js2/integer-bits.md, THE STANDARD bullet 2 ('there is no range rule on read') vs bullet 4 ('this card's contract name for that refusal in both directions, read and write'); TRIAL DRIVER CONTRACT p02Decode return list",
+   "suggested_fix": "Drop 'in both directions, read and write' or say 'on write; a read of this slot never returns it'."
+  }
+ ],
+ "unverified": [
+  "The scorer was not run (reading review). All 48 ledger rows were recomputed with an independent Python bit codec written for this review from the brief: every expected ok reply (bytes, bits, values) and every refusal class matched, and each of the 12 wire-refusal rows maps to exactly one token under the driver's length rule (past_end: case-0002, 0030, 0034, 0037, 0038; nonzero_padding: case-0003, 0031, 0032, 0035, 0036; trailing_data: case-0033, 0039).",
+  "Both public vectors were decoded from the BASE fixtures and match the brief's values, bit counts (202, 156) and lengths (26, 20 bytes); the four worked examples are ledger-consistent.",
+  "That node v26 and go are present in the solver's checkout environment, and that the gate's two stub tests fail at BASE under the real toolchain (by reading they do: both call t.Fatalf).",
+  "That appending a p02-prefixed slot file to runtime.mjs causes no name collision with other slots' stubs at BASE was checked only for runtime.mjs top-level names, not by running node.",
+  "Disclosure: a mistyped git command (zsh ate the ':c' after the commit variable) printed the head of this commit's diff, which includes perfection/changes/js2-p02-int-bits.md and part of a receipt. I did not open them on purpose and read no further; every statement above rests on my own reading and recomputation of the card, ledger, driver, bridge and BASE."
+ ],
+ "inputs_read": [
+  "cards/js2/integer-bits.md@2e9b3de5",
+  "scoring/cases/js2/p02-int-bits.jsonl@2e9b3de5",
+  "scoring/js2/driver_p02.mjs@2e9b3de5",
+  "scoring/js2/driver.mjs@2e9b3de5",
+  "scoring/tools/line_bridge.py@2e9b3de5",
+  "scoring/tools/trial_other.py@2e9b3de5",
+  "scoring/tools/compare_cases.py@2e9b3de5 (first 140 lines)",
+  "scoring/tools/case_ledger.py@2e9b3de5 (grep)",
+  "BASE internal/codegen/js2/slot_p02-int-bits.go",
+  "BASE internal/codegen/js2/runtime/slot_p02-int-bits.mjs",
+  "BASE internal/codegen/js2/slot_p02-int-bits_test.go",
+  "BASE compiler/carries_js2_p02-int-bits.go",
+  "BASE internal/codegen/js2/foundation_test.go",
+  "BASE internal/codegen/js2/runtime.go",
+  "BASE internal/codegen/js2/runtime.mjs (1-165 and top-level names)",
+  "BASE internal/codegen/js2/slots.go (grep)",
+  "BASE internal/codegen/js2/js2.go (grep classifyField)",
+  "BASE compiler/carries.go (carry* constants)",
+  "BASE examples/Wire.schema (ProbeBits)",
+  "BASE testdata/wire/probebits.bin/.bits",
+  "BASE testdata/wire/bench_bits.bin/.bits",
+  "BASE docs/SPEC.md and docs/PACKET-WIRE-ALGORITHM.md (section headings cited)",
+  "BASE third_party/serialize.py/conformance/bits.txt:154, end.txt:11,14, string.txt:121,137, compressed_float.txt:110"
+ ]
+}

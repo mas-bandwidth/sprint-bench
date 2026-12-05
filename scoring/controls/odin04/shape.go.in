@@ -1,0 +1,31 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strconv"
+
+	"github.com/mas-bandwidth/schema/v3/internal/codegen/odin"
+	"github.com/mas-bandwidth/schema/v3/ir"
+)
+
+func main() {
+	var req struct { Params, Input map[string]string }
+	if err := json.NewDecoder(os.Stdin).Decode(&req); err != nil { panic(err) }
+	get := func(name string) float64 {
+		v, err := strconv.ParseFloat(req.Params[name], 64)
+		if err != nil { panic(err) }
+		return v
+	}
+	steps, err := strconv.ParseInt(req.Input["steps"], 10, 64)
+	if err != nil { panic(err) }
+	field := &ir.Field{Name: "value", Type: ir.FieldType{Kind: ir.TFloat32},
+		HasFloatRange: true, FMin: get("min"), FMax: get("max"), Resolution: get("resolution"),
+		Round: "nearest", Steps: steps}
+	packet := &ir.Struct{Name: "Packet", Fields: []*ir.Field{field}, Items: []ir.Item{&ir.FieldItem{F: field}}}
+	unit := &ir.Unit{Package: "sample",
+		Structs: map[string]*ir.Struct{packet.Name: packet},
+		Files: []*ir.File{{Base: "Packet", Decls: []ir.Decl{packet}}}}
+	fmt.Printf("{\"ok\":true,\"value\":{\"accepted\":%t}}\n", odin.ObserveP04(unit) == nil)
+}

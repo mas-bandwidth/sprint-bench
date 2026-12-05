@@ -1,0 +1,65 @@
+{
+ "card": "lobster2/128-bit-integers-and-fixed-point",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "f04957b8009ec61bce510b425477f70ee7c797be",
+ "revision": 2,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "8845dd4b24cf6a35f96529cd22ea2e31b341b004d2e5f5a73ca266bfdacd7e3a",
+ "cases_file": "scoring/cases/p05-int128-fixed.jsonl",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief tells the solver to run every record of int128.txt and uint128.txt and speaks only of canonical decimal values, but two accepted corpus records spell the expected value as a hex literal. A test parser that reads base 10 only fails on them; the solver finds this on first run, so it costs a retry and no more.",
+   "evidence": "BASE third_party/serialize.py/conformance/int128.txt:80 `expect value = -0x0123456789ABCDEF`; uint128.txt:46 `expect value = 0x0123456789ABCDEFFEDCBA9876543210`. The corpus header cites STANDARD.md 'The vector format', which is not in the BASE tree (third_party/serialize.py holds only conformance/*.txt).",
+   "suggested_fix": "Add one sentence to the test bullet: corpus `param` and `expect value` integers may be decimal or 0x hex with an optional leading minus; convert them to canonical decimal on the Go side before calling the runtime."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee leaves a few stated behaviours unscored: an int128 write below MIN (only above MAX is scored), trailing_data on any layout but uint128, nonzero_padding on ufixed, and past_end on int128. A codec with a one-sided int128 write check would still pass the referee; the gate covers these only as far as the solver's own test does.",
+   "evidence": "scoring/cases/p05-int128-fixed.jsonl: the only int128 invalid_value row is row 11 `signed-above-max`; the only trailing_data row is row 6 `raw-complete-packet-end` (uint128); nonzero_padding rows are 15 (int128) and 19 (fixed); past_end rows are 3 (uint128) and 31 (ufixed).",
+   "suggested_fix": "Add ledger rows: int128 encode with value MIN-1 -> invalid_value; a fixed or int128 decode with one whole extra byte -> trailing_data; an int128 decode one byte short -> past_end."
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor",
+   "claim": "Two pieces of wording are muddled or stale: the negative-control sentence is hard to parse, and REPORT refers to a digest that the card never defines.",
+   "evidence": "Card body, negative control bullet: `add one to its offset (the first byte, for the Q8.8 worked example giving offset one past a value the reader accepts \u2014 use a record whose offset is below the span)`; REPORT: `its negative control went red where the digest says`.",
+   "suggested_fix": "Reword to: 'add one to the packet's first byte (for the Q8.8 worked example the offset becomes 24769, raw -831); pick a record whose offset is below its span'. In REPORT drop 'where the digest says'."
+  }
+ ],
+ "unverified": [
+  "The task named a per-language ledger scoring/cases/lobster2/p05-int128-fixed.jsonl at f04957b8; that path does not exist at this commit (git show fails; scoring/cases/ has only c2/ and scala/ subdirectories, and no ref in review-src has ever held the file). The shared scoring/cases/p05-int128-fixed.jsonl (31 rows) was reviewed in its place.",
+  "Nothing was run under Lobster: that a slot file of p05_ functions compiles alone with `lobster --pak`, that scoring/lobster2/driver_p05.lobster type-checks against the eight signatures (multi-value assignment into pre-declared vars, command_line_arguments() after `--`), and that the runner's warning filter regex matches v2026.8 warning lines are read-only judgements.",
+  "That the public gate fails at BASE and passes with a genuine implementation (the stub tests call t.Fatalf at BASE, so the fail side is plain from reading; the pass side was not run).",
+  "That the solver's environment provides $LOBSTER / lobster-v2026.8 offline.",
+  "The brief's Lobster hints (top-level var reassignment in a loop failing to compile, warnings on stdout, one binding per name per scope) were not checked against the toolchain."
+ ],
+ "inputs_read": [
+  "cards/lobster2/128-bit-integers-and-fixed-point.md @f04957b8",
+  "scoring/cases/p05-int128-fixed.jsonl @f04957b8 (all 31 rows recomputed from the brief's rules with an independent Python model: 31/31 match)",
+  "scoring/lobster2/driver_p05.lobster @f04957b8",
+  "scoring/tools/line_bridge.py @f04957b8 (p05_tokens, p05_answer, answer, main)",
+  "scoring/tools/trial_other.py @f04957b8 (lobster2 recipe and bridged override)",
+  "scoring/tools/compare_cases.py @f04957b8 (head, case_outcome)",
+  "docs/README.md @f04957b8 (ledger layout lines)",
+  "BASE internal/codegen/lobster2/slot_p05-int128-fixed.go, runtime/slot_p05-int128-fixed.lobster, slot_p05-int128-fixed_test.go, compiler/carries_lobster2_p05-int128-fixed.go",
+  "BASE internal/codegen/lobster2/wire.lobster (bitwriter, bitreader, top-level names), foundation_test.go (lobster2run, lobsterBin, compileUnit, fixture)",
+  "BASE third_party/serialize.py/conformance/int128.txt, uint128.txt, fixed.txt (all 72 records simulated as whole packets under the brief's rules: 72/72 match, refusal tokens only past_end and value_out_of_range)",
+  "BASE docs/SPEC.md section 4.3 rows for uint128/int128/fixed/ufixed, 4.6, 5.1 row 1; docs/PACKET-WIRE-ALGORITHM.md section headings 1.4, 2.1, 2.4, 3; docs/PORT-LOBSTER2.md lines 205-225; docs/lang/lobster/ file list",
+  "BASE tree listing of internal/codegen/lobster2/ (every other slot file is a stub; no wide-integer or decimal code anywhere in the leg)"
+ ]
+}

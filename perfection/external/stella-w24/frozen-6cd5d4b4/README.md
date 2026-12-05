@@ -1,0 +1,15 @@
+# Frozen development receipts
+
+Each JSON file records one observed control attempt at sprint-bench commit `6cd5d4b4`. The route in the path identifies where it ran. The public-stock route uses the published scorer and ledger. The W24 private-route development receipts use the derived private referee and worker configuration for the named card. A fleet-wide W24 deployment or completed panel qualification requires its own evidence.
+
+The verdict fields preserve the grader's own categories. A build rejection or infrastructure hold is recorded even when a later trial succeeds. A wrong control establishes a behavioral failure only when it supplies a completed mismatch witness. The source receipt digest identifies the original private JSON or native grader log. A null nonce or attempt ID means the matching evidence supplied no such identifier. Recorded and planned case counts have separate fields. SHA256SUMS covers every exported control row.
+
+The private-mounted route runs the public scorer with the specified private ledger installed on a development worker. The panel digest distinguishes it from the stock install, including when both used the same binary. A missing-ledger control records a null effective ledger digest. A null completed count means the source receipt did not count completed per-case replies. Where controls are assembled from overlays, the control digest identifies the selected control overlay, and the reference digest identifies the reference archive beneath it.
+
+The [selected development controls](selected-development.tsv) identify the three specific attempts used in the ten-card frozen approval packet. For each candidate they name the original receipt digest and approved development proof digest. This index resolves earlier rank 20 infrastructure holds and its rejected first mutant without rewriting those original observations.
+
+Rows under `w24-deployed` are four-control results on the deployed worker and private referee. The original host result array is hashed as the source receipt, and each control is identified by its batch nonce and scorer attempt. Independent readback on the assigned host verified the start, score and diagnostic records first. The referee revision identifies the executable source. The referee outcome records the individual grade. Card approval and promotion are separate decisions.
+
+The completed [deployed verification ledger](w24-deployed.tsv) contains 40 host-verified controls over ten cards and seven workers. Every nonce is unique. The ledger SHA-256 is `0b1a97700f83b4442e4f1e4de5f0590ce499ff309e6a42e97edd2e311cc96ca7`. In each deployed JSON row, `receipt_sha256` and `started_sha256` identify that attempt's original individual receipt and start record. The reference, a witnessed wrong reply, missing output and duplicate output all produced the required results on each card.
+
+Ranks 20 and 77 in this frozen ten-card batch are revision 1 historical records. The [revision 2 engineering evidence](../r2-engineering-4199d8a7/README.md) and [revision-bound reviews](../independent-reviews/verdicts.tsv) track the replacement cards.

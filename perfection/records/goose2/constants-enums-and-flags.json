@@ -1,0 +1,136 @@
+{
+ "card": "goose2/constants-enums-and-flags",
+ "revision": 1,
+ "base": "e35229aaec013b5878b1445d450708ff95cf1378",
+ "brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
+ "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+ "scored_rank": 20,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": "retained reference: Terra",
+  "proof_source": "stella-w24"
+ },
+ "bar": {
+  "proved": {
+   "status": "pass",
+   "source": "stella-w24",
+   "evidence": {
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/base-a5fc95d4e82fbe52.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/reference-58e481f03e3f5743.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/wrong-650cfa1f6084af79.json"
+   },
+   "missing": [],
+   "one_reference": true,
+   "reference_sha256": "94436b21d999c6004c3743407abcc34a44ffdf82f1ffb3a24a014c056a96cccb",
+   "reference_model": "gpt-6.1-terra",
+   "cross_check": {
+    "status": "open",
+    "source": "prove.py",
+    "evidence": {
+     "base-red": "perfection/receipts/goose2/constants-enums-and-flags/base-red.json"
+    },
+    "missing": [
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "base_kind": "red"
+   }
+  },
+  "judge_isolation": {
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/reference-975dceed21cf35d5.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/wrong-975dceed21cf35d5.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/missing-975dceed21cf35d5.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/duplicate-975dceed21cf35d5.json"
+   },
+   "cross_check": {
+    "status": "open",
+    "source": "prove.py",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:39"
+    },
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/reference-58e481f03e3f5743.json"
+    },
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/reference-975dceed21cf35d5.json"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "70e74fcac656f397449d85d9d02a36e9a30af51dd08340b4739b355ab633f08c",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-goose2.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "pass-pending-rereview",
+     "bound_brief_sha256": "375f1acc9980945b1578f10f23665511ff283d40c33910ca8bc39b260438fbeb",
+     "source": "perfection/reviews/rowan/goose2__constants-enums-and-flags@served.json [first-pass review, superseded standard]",
+     "blockers": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "ruling 2026-12-05: zero dependencies",
+     "state": "open",
+     "note": "the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
+ ],
+ "approved": false,
+ "perfected": false
+}

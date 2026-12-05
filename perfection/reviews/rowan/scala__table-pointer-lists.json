@@ -1,0 +1,97 @@
+{
+ "card": "scala/table-pointer-lists",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 2,
+ "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+ "brief_sha256": "cc16469535abe8b558af84fea01b9f67d84fb148a5e9afafc7491f9e62fa9af6",
+ "cases_file": "scoring/cases/t09-table-pointer-lists.jsonl",
+ "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief lists testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin as a shared input and as the refusal witness for this listdemo Album card, but that vector is a graphdemo Scene wire with no list of pointers, and nothing at BASE says which schema it belongs to. Read at the Album root every field in it is an unknown id, so whether the Album reader must refuse it is not settled by the cited sections; the solver has to notice and build its own Album-shaped out-of-range vector.",
+   "evidence": "card THE TASK: 'Shared inputs: ... testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin' / 'Refusal: Reject an index beyond the node table'. Vector bytes: '01 01 0c 06 73 68 61 72 65 64 02 11 06 ...', id table entry 1 = 861b638ebaadbcc4 = fnv1a64('name'), entry 2 = 030c9a5fcc128f0a = fnv1a64('head') (tables/pointers/Graph.schema Scene); none of Album's ids (photos 30b13aff4ad9b140, cover 20ea4d408ea719aa) appear. testdata/conformance/tables/MANIFEST.txt has no line for it, and testdata/wire/tables/fuzz-vectors/INDEX.txt (cited by docs/SPEC-TABLES.md:9838) is absent from the BASE tree. The referee is unaffected: ledger row 5 is an Album wire with list slot index 0x0f.",
+   "suggested_fix": "In the brief, either drop that fixture and say 'Refusal: take list_shared.bin or list_before_pointer.bin and set a list slot or the cover index above node_count + 1; expect wire_damaged', or state that the vector is graphdemo Scene and is not read at the Album root."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee never scores a null list slot, an empty list, a null/absent cover, or an elided default field, although the brief's own shared inputs carry them (list_shared.bin has a null slot and no cover; list_before_pointer.bin has Photos with height elided). A solution that mishandles index 0 in a list, never elides, or does not materialize defaults on read passes the referee; only the solver-written gate would catch it.",
+   "evidence": "scoring/cases/t09-table-pointer-lists.jsonl rows 1-4: every case is photos=[A,A,B] with all widths and heights nonzero and cover non-null; rows 5-6 are refusals. BASE list_shared.bin: '0e 05 11 03 02 02 00' (third slot index 0) and node-table field at reference 2 (cover elided); list_before_pointer.bin records '04 07 05 08 02 00 00 00 00' (one field written).",
+   "suggested_fix": "Add ledger rows: decode and encode of list_shared.bin's value ({\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},null],\"cover\":null}) and of an Album with an empty photos list and a Photo with height 0."
+  },
+  {
+   "id": "R3",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Only encode row 2 pins the walk order (list before pointer). Rows 3-4, the case where cover shares a list node, give the same bytes under the wrong pointer-fields-first walk (cover A=2, then B=3), so the brief's headline property 'the list preceding a scalar pointer determines its index' rests on one row where cover is an unshared node.",
+   "evidence": "Ledger row 4 expected bytes '...0e 05 11 03 02 02 03 02 11 02...': A=2,B=3 under either walk. Row 2 '...11 03 02 02 03 02 11 04...' does differ (wrong walk gives 03 03 04 / 02).",
+   "suggested_fix": "Add an encode row shaped like list_before_pointer.bin: photos=[X,Y], cover=Y, so the correct walk writes list indices 2,3 and cover 3 while the wrong walk writes 3,2 and cover 2."
+  },
+  {
+   "id": "R4",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The brief names a type 'ir.Table' that does not exist at BASE; table declarations are *ir.Struct values in File.Tables.",
+   "evidence": "card TRIAL DRIVER CONTRACT: 'Mark handled `ir.Table` declarations in `feature.Output.Complete`'. BASE ir/ir.go:66 'Tables []*Struct'; internal/codegen/scala/scala.go: 'for _, t := range f.Tables { if !complete[t] {'.",
+   "suggested_fix": "Say 'Mark every handled table declaration (the *ir.Struct values in ir.File.Tables, here both Photo and Album) in feature.Output.Complete'."
+  },
+  {
+   "id": "R5",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The referee generates from one schema only (tables/lists/Shared.schema, root Album), so a handler that hard-codes Album and Photo instead of emitting from IR passes it. The scored values differ from the BASE fixtures, so the codec itself (numbering, node table, id table, &node text) is genuinely exercised.",
+   "evidence": "scoring/tools/trial_jvm.py: '\"t09-table-pointer-lists\": {\"listdemo\": (\"tables/lists/Shared.schema\",)}'; all six ledger rows carry params {\"unit\":\"listdemo\",\"root\":\"Album\"}.",
+   "suggested_fix": "Optional: add a second small unit (a renamed table with the pointer field declared before the list) to the recipe and ledger."
+  }
+ ],
+ "unverified": [
+  "Could not run the gate or referee (reading review): that Shared.schema compiles alone as a unit with a `fixed table` and no schema.lock, and that scala-cli 3.10.1 / munit 1.2.1 resolve offline, are taken from the card's proven status.",
+  "Whether a spec-conforming Album reader refuses pointer_index_past_table.bin (an out-of-range kind-17 index under a field id the reader does not declare); SPEC-TABLES \u00a73.1 says an index is bounds-checked but I found no sentence covering an unknown field's index.",
+  "Whether the in-package Go test can load a schema through package compiler (compiler/target_scala.go imports the scala generator, which may be an import cycle); a solver can build the ir.Unit by hand or shell out to cmd/schema.",
+  "revision: the card carries no revision field; 2 is the number of commits touching the card file in review-src.",
+  "Expected replies were checked by hand against SPEC-TABLES \u00a73, \u00a73.1, \u00a716.7, \u00a722.1-22.5 (ids are fnv1a64 of photos/cover/Photo/width/height, first-use id order, node table last, bits = 8 * length), not by running a reference."
+ ],
+ "inputs_read": [
+  "review-src: cards/scala/table-pointer-lists.md",
+  "review-src: scoring/cases/t09-table-pointer-lists.jsonl",
+  "review-src: scoring/trial-driver.py",
+  "review-src: scoring/tools/trial_jvm.py",
+  "review-src: scoring/tools/compare_cases.py",
+  "review-src: scoring/jvm/t09/Shared.schema",
+  "review-src: docs/README.md (first 150 lines)",
+  "BASE: internal/codegen/scala/slot_T09TablePointerLists.go",
+  "BASE: internal/codegen/scala/runtime/slot_T09TablePointerLists.scala",
+  "BASE: internal/codegen/scala/slot_T09TablePointerLists_test.go",
+  "BASE: internal/codegen/scala/scala.go",
+  "BASE: internal/codegen/scala/slots.go",
+  "BASE: internal/codegen/scala/slot_native_test.go",
+  "BASE: internal/codegen/scala/feature/feature.go",
+  "BASE: internal/codegen/scala/runtime/Wire.scala (head)",
+  "BASE: internal/codegen/scala/scala_test.go (head)",
+  "BASE: test/conformance/scala/TRIAL.md",
+  "BASE: test/conformance/scala/trial-driver",
+  "BASE: tables/lists/Shared.schema",
+  "BASE: tables/pointers/Graph.schema (head)",
+  "BASE: testdata/conformance/tables/MANIFEST.txt",
+  "BASE: testdata/wire/tables/list_shared.bin",
+  "BASE: testdata/wire/tables/list_before_pointer.bin",
+  "BASE: testdata/wire/tables/list_empty.bin",
+  "BASE: testdata/wire/tables/fuzz-vectors/pointer_index_past_table.bin",
+  "BASE: docs/SPEC-TABLES.md \u00a72.9 (controls), \u00a73 (head), \u00a73.1, \u00a716.7, \u00a722.1-22.5",
+  "BASE: ir/ir.go, ir/table.go, ir/tablewire.go, ir/tablelist.go (declarations)",
+  "BASE: ls-tree (507 files)"
+ ]
+}

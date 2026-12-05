@@ -1,0 +1,69 @@
+{
+ "card": "lobster2/table-scalars",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "6f46e36cc0e684fa2f36d6f2f195656918cd6981",
+ "revision": 2,
+ "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+ "brief_sha256": "5c08519eb78a10538d91adb331071dfdc8a61abec57a1c99ccd2717723fecc50",
+ "cases_file": "scoring/cases/lobster2/t01-table-scalars.jsonl",
+ "cases_sha256": "83b4f76cd6d2c41a8bee72b94af568c7231998ba1ef94fb3e412d76f6828755b",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "Three reader behaviours are never scored by the referee: an id-table entry naming no declared field (the gate's negative control, where the brief allows 'refuse or land on different values'), an id table with an unused or out-of-first-use-order entry (SPEC-TABLES section 3 refuses it; the brief's damage list does not name it), and a field stored explicitly at its default. Any behaviour on these passes; no scored row depends on them, so nothing is contradicted.",
+   "evidence": "ledger rows 19-28 (every accept row has ids all declared, all used, in first-use order); rows 29-50 (refusals: none with an undeclared id, an unused id or reordered refs); brief: 'require the read to refuse or land on different values'",
+   "suggested_fix": "Optional: add one decode row with an undeclared id (expected per SPEC-TABLES section 3: skipped, defaults returned) after stating the skip rule in the brief, or leave unscored as now."
+  },
+  {
+   "id": "R2",
+   "check": "unambiguous",
+   "severity": "minor",
+   "claim": "The decode result's third value ('bits') is not defined for decode: the brief defines bits only for encode ('eight times the byte count') yet asks the test to assert 'the bit count ... in both directions'. The referee driver discards it, so no scored reply depends on it.",
+   "evidence": "brief TRIAL DRIVER CONTRACT: 'each ok decode result is (0, [alpha, beta, gamma, delta], bits)'; scoring/lobster2/driver_t01.lobster: 'let st, values, _bits = t01_decode(drv_unhex(args[2]))'",
+   "suggested_fix": "Add 'bits is eight times the packet's byte count' to the decode result sentence."
+  },
+  {
+   "id": "R3",
+   "check": "other",
+   "severity": "minor",
+   "claim": "Two stale references in the brief. 'the section 16 value representation' points at SPEC-TABLES section 16, which is the JSON text form (int64 as a decimal string); that is the ledger's representation, not anything the Lobster token contract uses. The REPORT line says the negative control 'went red where the digest says', but no digest is defined anywhere in the brief.",
+   "evidence": "docs/SPEC-TABLES.md at BASE line 16661 '## 16. The text form: JSON in and out of one table'; brief THE STANDARD and REPORT paragraphs",
+   "suggested_fix": "Drop the section 16 citation (or say it only describes the ledger's JSON) and reword the REPORT clause to 'its negative control refused the modified packet'."
+  }
+ ],
+ "unverified": [
+  "Nothing was run (reading review): that scoring/lobster2/driver_t01.lobster compiles under lobster-v2026.8 against the two signatures the brief gives, and that 'lobster --pak' accepts a slot file of definitions only, are taken from reading.",
+  "The eight FNV-1a-64 field-name ids and the expected bytes of the 50 rows were checked structurally by hand (framing, kinds, widths, counts, ranges), not recomputed by program.",
+  "That the brief's widening rule (stored kind at or below the declared kind, same family) matches SPEC-TABLES section 4 word for word was not traced; the ledger (rows 27, 28, 45, 46, 47) agrees with the brief."
+ ],
+ "inputs_read": [
+  "cards/lobster2/table-scalars.md@6f46e36c",
+  "scoring/cases/lobster2/t01-table-scalars.jsonl@6f46e36c (all 50 rows)",
+  "scoring/lobster2/driver_t01.lobster@6f46e36c",
+  "scoring/tools/line_bridge.py@6f46e36c",
+  "scoring/tools/compare_cases.py@6f46e36c (first 150 lines)",
+  "scoring/tools/trial_other.py@6f46e36c (lobster2 recipe and bridged launch)",
+  "scoring/jvm/t01/Pilot.schema@6f46e36c",
+  "docs/README.md@6f46e36c",
+  "BASE:internal/codegen/lobster2/slot_t01-table-scalars.go",
+  "BASE:internal/codegen/lobster2/runtime/slot_t01-table-scalars.lobster",
+  "BASE:internal/codegen/lobster2/slot_t01-table-scalars_test.go",
+  "BASE:compiler/carries_lobster2_t01-table-scalars.go",
+  "BASE:internal/codegen/lobster2/foundation_test.go",
+  "BASE:internal/codegen/lobster2/lobster2.go (emitTable)",
+  "BASE:internal/codegen/lobster2/wire.lobster",
+  "BASE:tables/t01pilot/Pilot.schema",
+  "BASE:docs/SPEC-TABLES.md (headings; section 22.1, 22.2, 22.5; section 3 by grep; section 16 opening)",
+  "BASE:docs/PORT-LOBSTER2.md (by grep)"
+ ]
+}

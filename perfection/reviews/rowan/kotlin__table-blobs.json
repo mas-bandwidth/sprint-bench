@@ -1,0 +1,69 @@
+{
+ "card": "kotlin/table-blobs",
+ "reviewer": "rowan",
+ "reviewed_at_commit": "8d59ea586356f3d3af2cba0758d0312cfcf7f91b",
+ "revision": 2,
+ "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
+ "brief_sha256": "f03f70534c9c14847177783febd8bc08249852bfd881d626d7432e76f49c87e1",
+ "cases_file": "scoring/cases/t05-table-blobs.jsonl",
+ "cases_sha256": "f724c014e8c293d9cedd08a23eb96d463f5e9e1521c0433fc9217953fbe0c62b",
+ "verdict": "fix",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "fail",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "check": "unambiguous",
+   "severity": "blocker",
+   "claim": "The only blob_shared row in the ledger (row 8, 0-based index 7) is a double-fault wire: it is row 6's wire with the alias pointer index changed from 06 to 04, so thumb and alias share blob record 4 (blob_shared) AND blob record 6 ('diff') is now reached by no pointer, which the spec names wire_damaged. The spec says detection order is free, so a conforming reader that checks reachability before blob ownership answers wire_damaged and fails the referee, which demands exactly blob_shared.",
+   "evidence": "scoring/cases/t05-table-blobs.jsonl rows index 5 vs 7: the 322-hex-char inputs differ only at byte 21 ('06' -> '04'), node table still carries 5 records ('0c 27 05 ...  0a 04 64696666'); expected {\"ok\":false,\"reason\":\"blob_shared\"}. BASE docs/SPEC-TABLES.md:5884 'A blob record no pointer reaches is damage, wire_damaged, as every unreachable record is'; :10759-10760 'a record the walk never reaches is unreachable: both are damage. A second slot naming one blob record refuses (blob_shared)'; :10733 'DETECTION ORDER IS FREE, AND EACH LANGUAGE TAKES ITS FASTEST ... stops at the first condition it meets'. compare_cases.py same() requires the exact reason string.",
+   "suggested_fix": "Replace the row with a single-fault shared-blob wire: the BASE fixture the brief already names, testdata/wire/tables/blob_shared.bin (hex 01010c047477696e021102031102040c070105041020304000861b638ebaadbcc403b2f40f72193b61b746a665bb209250ffffffffffffffffe44f1c4f47c02e2f0500000000000000; one record, thumb and alias both index 2, nothing unreachable), expected blob_shared. Or drop the 'diff' record from the mutated wire and its node count/length/id table accordingly."
+  },
+  {
+   "id": "R2",
+   "check": "tests_what_it_claims",
+   "severity": "minor",
+   "claim": "The brief's named refusal 'Reject an out-of-range blob reference' is not scored by the referee: the only wire_damaged row is a one-byte truncation of the id-table entry count, which any trailer check catches without looking at pointer indices. None of the three fixtures the brief names (blob_empty, blob_shared, blob_equal_bytes .bin) is a ledger input either, though null/present-empty, equal-bytes-distinct-nodes (decode and encode) and blob_shared are each covered by other rows.",
+   "evidence": "scoring/cases/t05-table-blobs.jsonl row index 4: input equals row 0's bytes minus the final byte (438 vs 440 hex chars, prefix-identical), expected wire_damaged; no row carries a kind-17 index above node_count+1. Card line 28 'Refusal: Reject an out-of-range blob reference and the wire-refused blob_shared fixture.'",
+   "suggested_fix": "Add a decode row whose thumb or alias index is node_count+2 (expected wire_damaged per SPEC-TABLES.md:5989 'An index above node_count + 1 ... wire_damaged')."
+  }
+ ],
+ "unverified": [
+  "Could not run the scorer or a Kotlin solution (reading review); the ledger's accept rows were hand-decoded against SPEC-TABLES \u00a73/\u00a73.1/\u00a722 for framing, first-use id order, elision of kind=0 and null pointers, and the fnv1a64 blob type ids, and looked consistent, but byte-exact derivability of every expected encode was not machine-checked.",
+  "Size: there is no Kotlin table foundation at BASE (Wire.kt is a 119-line bit reader/writer), so the solver writes the whole Form-1 reader/writer, id table, node table, graph checks and a hand-rolled JSON parser/writer for the unit. Judged feasible for pro tier in one sitting but on the large side; not measured.",
+  "The card file carries no revision field; 'revision': 2 is the count of commits touching cards/kotlin/table-blobs.md in review-src.",
+  "Verified by running at BASE (macOS, go build -tags schema_leg_kotlin): 'schema generate --lang kotlin --out emitted unit' on a directory holding only Assets.schema reaches the Kotlin target and fails with 'kotlin: unsupported table Asset', i.e. no baseline/lock file is needed and the failure is the one the card is meant to cure. The JVM compile/launch steps were not run."
+ ],
+ "inputs_read": [
+  "review-src@8d59ea5:cards/kotlin/table-blobs.md",
+  "review-src:scoring/cases/t05-table-blobs.jsonl",
+  "review-src:scoring/trial-driver.py",
+  "review-src:scoring/tools/trial_jvm.py",
+  "review-src:scoring/tools/compare_cases.py",
+  "review-src:scoring/jvm/t05/Assets.schema",
+  "BASE:internal/codegen/kotlin/slot_t05-table-blobs.go",
+  "BASE:internal/codegen/kotlin/runtime/slot_t05-table-blobs.kt",
+  "BASE:internal/codegen/kotlin/slot_t05-table-blobs_test.go",
+  "BASE:internal/codegen/kotlin/slot_native_test.go",
+  "BASE:internal/codegen/kotlin/slots.go",
+  "BASE:internal/codegen/kotlin/kotlin.go",
+  "BASE:internal/codegen/kotlin/kotlin_test.go",
+  "BASE:internal/codegen/kotlin/feature/feature.go",
+  "BASE:internal/codegen/kotlin/runtime/Wire.kt (outline)",
+  "BASE:compiler/target_kotlin.go",
+  "BASE:compiler/compiler.go (outline)",
+  "BASE:ir/tablewire.go, ir/table.go (outline)",
+  "BASE:test/conformance/kotlin/TRIAL.md",
+  "BASE:test/conformance/kotlin/trial-driver",
+  "BASE:tables/blobs/Assets.schema",
+  "BASE:testdata/conformance/tables/MANIFEST.txt",
+  "BASE:testdata/wire/tables/blob_empty.bin, blob_shared.bin, blob_equal_bytes.bin",
+  "BASE:docs/SPEC-TABLES.md \u00a72.5, \u00a73 (wire, kinds), \u00a73.1, \u00a76.5 (conditions, detection order, the graph), \u00a716.7 (parts), \u00a722.2 (head)",
+  "BASE:docs/FIXED-FORM-ALGORITHM.md (headings only)"
+ ]
+}

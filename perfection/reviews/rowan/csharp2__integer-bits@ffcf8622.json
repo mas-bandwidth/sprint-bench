@@ -1,0 +1,29 @@
+{
+ "card": "csharp2/integer-bits",
+ "reviewer": "rowan",
+ "verdict": "pass",
+ "checks": {
+  "tests_what_it_claims": "pass",
+  "no_answer_leak": "pass",
+  "unambiguous": "pass",
+  "fair_brief": "pass",
+  "standalone": "pass"
+ },
+ "revision": 2,
+ "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
+ "brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
+ "served_brief_sha256": "f512a0e17ae99b7dd4b5b0e991526219de6a0f7475dc5fcf5b5ed075d3981975",
+ "private_referee_revision": "ffcf8622338357517c949cd70dd6ed3d79e81153",
+ "private_cases_sha256": "8cafff8c519a9cf69f859dd3800521d6186598e9de40e49d59cc79957552535f",
+ "private_cases_count": 25,
+ "public_commit": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
+ "public_body_equals_served": true,
+ "findings": [
+  {
+   "id": "R1",
+   "check": "fair_brief",
+   "severity": "minor"
+  }
+ ],
+ "note": "claim, evidence and suggested fix withheld: they quote the private case ledger"
+}

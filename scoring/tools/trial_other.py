@@ -10,6 +10,9 @@ language whose bridged build differs sets an entry in _BRIDGED_OVERRIDES.
 
 from pathlib import Path
 
+import hook_go_jvm_cs
+import hook_native
+
 P03 = "p03-ranged-int"
 TOKEN_SLOTS = frozenset({"p01-const-enum-flags", "p05-int128-fixed", "p07-packet-arrays", "p08-packet-structs-unions",
                          "t01-table-scalars", "t04-table-strings-bytes"})
@@ -87,8 +90,13 @@ goose check driver.goose
 
 # lobster2: lobster hands a program its own arguments only after "--", and it prints
 # compile warnings on stdout, so the runner drops those lines from the one-line reply.
-_LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\") || exit 1; "
-                    "printf '%s\\n' \"$out\" | grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: '; }; lobster2_reply")
+# The runner ends with lobster's own exit status, never the filter's: a driver whose every
+# line was a warning printed no record (the bridge's missing-output), not a failure, and a
+# nonzero exit, a missing tool (127) or a signal reach the bridge as they happened.
+_LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\"); status=$?; "
+                    "if [ -n \"$out\" ]; then printf '%s\\n' \"$out\" | "
+                    "grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: ' || :; fi; "
+                    "exit \"$status\"; }; lobster2_reply")
 _BRIDGED_OVERRIDES["lobster2"] = {s: (_RECIPES["lobster2"][2], _LOBSTER2_RUNNER, "driver.lobster") for s in BRIDGED}
 
 # These assets are public protocol adapters and compiler inputs, selected here
@@ -119,6 +127,11 @@ def recipe(lang, slot, root):
 /usr/bin/c++ -B/usr/bin/ -std=c++20 -O1 -Wall -Werror -I"$runtime" -DSLOT_HEADER='"cpp2_runtime.hpp"' -DSLOT_RUN=cpp2rt::{tag}_run driver.cpp -o driver"""
         if lang in {"python2", "lua2", "go2"} and slot in TOKEN_SLOTS:
             driver = root / lang / f"driver_tokens.{suffix}"
+        if lang == "lua2" and slot == "t01-table-scalars":
+            driver = root / lang / "driver_t01.lua"
+            compiler += '\npython3 -I assemble_t01.py "$runtime"'
+        if lang == "go2" and slot == "p07-packet-arrays":
+            driver = root / lang / "driver_p07.go"  # the token driver, plus the packet-end token check
         if lang == "moo2" and slot in TOKEN_SLOTS:
             driver = root / lang / "driver_tokens.moo"
             # At BASE the foundation and slots share one lexical Moo2 table.
@@ -130,12 +143,27 @@ def recipe(lang, slot, root):
         if not driver.exists():
             raise ValueError(f"unsupported trial pair: {lang}/{slot}")
     assets = [(filename, driver)]
+    if lang == "lua2" and slot == "t01-table-scalars":
+        assets.append(("assemble_t01.py", root / lang / "assemble_t01.py"))
+    if lang == "go2" and slot == "p02-int-bits":
+        assets.append(("trial_template.go", root / "go2/driver_p02_template.go"))
+        compiler = """sed 's/{{.Package}}/main/g' "$runtime/../runtime.go.tmpl" > foundation.go
+sed 's/{{.Package}}/main/g' "$runtime/$slot.go.tmpl" > slot_template.go
+printf 'module trial\n\ngo 1.26\n' > go.mod
+CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_template.go foundation.go slot_template.go "$slot.go"
+"""
     if lang == "goose2" and slot in {"t01-table-scalars", "t04-table-strings-bytes"}:
         assets.append(("table_transport.goose", root / "goose2/table_transport.goose"))
     if lang == "c2" and slot in TOKEN_SLOTS:
         assets.append(("materialize_runtime.py", root / "c2/materialize_runtime.py"))
     if lang == "csharp2":
         assets += [(name, root / lang / name) for name in ("NuGet.Config", "global.json", "driver.csproj")]
+    probe_assets = []
+    if hook_go_jvm_cs.applies(lang, slot):
+        # The brief keeps the slot registered and requires its hook to return nil:
+        # the build also compiles the hook observation (tools/hook_go_jvm_cs.py).
+        probe, probe_assets = hook_go_jvm_cs.step(lang, slot)
+        compiler += probe
 
     # Positional parameters preserve the adapters literally. They never enter
     # shell syntax. Keep caches out of the repository copied for each case.
@@ -157,6 +185,13 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
     build = ["/bin/sh", "-c", setup + env + compiler, "trial-build"]
     for name, source in assets:
         build.extend([name, source.read_text(encoding="utf-8")])
+    for name, text in probe_assets:
+        build.extend([name, text])
+    if hook_native.applies(lang, slot):
+        # The brief's slot hook contract, observed under the BASE package (tools/hook_native.py).
+        build[2] += hook_native.build_step(lang, slot, '"${runtime%/runtime}"')
+        for name, text in hook_native.sources(lang, slot):
+            build.extend([name, text])
     head = f'set -eu\ncd .trial-other\nexport slot=slot_{slot} tag={tag}\n' + env
     if slot == P03:
         launch = ["/bin/sh", "-c", head + f'exec {runner} < "$SPRINT_BENCH_REQUEST"']
@@ -165,4 +200,9 @@ while [ "$#" -gt 0 ]; do printf '%s' "$2" > "$1"; shift 2; done
         build.extend(["line_bridge.py", (root / "tools" / "line_bridge.py").read_text(encoding="utf-8")])
         launch = ["/bin/sh", "-c", head + f'exec /usr/bin/python3 -I line_bridge.py {slot} /bin/sh -c "$1 \\"\\$@\\"" {tag} < "$SPRINT_BENCH_REQUEST"',
                   "trial-launch", runner]
+    if probe_assets:
+        # The op "registered-slot" request reads the hook observation; every other request is unchanged.
+        launch = hook_go_jvm_cs.launch(slot, launch)
+    if hook_native.applies(lang, slot):
+        launch = hook_native.wrap_launch(lang, slot, launch)
     return build, launch

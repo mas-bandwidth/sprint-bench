@@ -1,0 +1,128 @@
+{
+ "card": "scala/integer-bits",
+ "revision": 1,
+ "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
+ "brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
+ "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "ef3e5430f8f0145726e44096ddea893b723dd047dc27e20dccf838d6b41c4c70",
+ "scored_rank": 31,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": "retained reference: Terra (the workflow canonical tree is a cross-check only)",
+  "proof_source": "stella-w24"
+ },
+ "bar": {
+  "proved": {
+   "status": "pass",
+   "source": "stella-w24",
+   "evidence": {
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/base-b078cf3b191f126f.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/reference-210a07e121f10484.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/wrong-afc0c8c61047c3c3.json"
+   },
+   "missing": [],
+   "one_reference": true,
+   "reference_sha256": "514c7839fbc986c0739842283068d2b593f53399e48a1a041c309a04eee3d7a3",
+   "reference_model": "gpt-6.1-terra",
+   "cross_check": {
+    "status": "pass",
+    "source": "prove.py",
+    "evidence": {
+     "base-red": "perfection/receipts/scala/integer-bits/base-red.json",
+     "reference-green": "perfection/receipts/scala/integer-bits/reference-green.json",
+     "mutant-red": "perfection/receipts/scala/integer-bits/mutant-red.json"
+    },
+    "missing": [],
+    "one_reference": true,
+    "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
+    "base_kind": "red"
+   }
+  },
+  "judge_isolation": {
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/reference-b78d6ab445089717.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/wrong-b78d6ab445089717.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/missing-b78d6ab445089717.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/duplicate-b78d6ab445089717.json"
+   },
+   "cross_check": {
+    "status": "pass",
+    "source": "prove.py",
+    "evidence": {
+     "control-good": "perfection/receipts/scala/integer-bits/control-good.json",
+     "control-wrong": "perfection/receipts/scala/integer-bits/control-wrong.json",
+     "control-missing-silent": "perfection/receipts/scala/integer-bits/control-missing-silent.json",
+     "control-duplicate-reply-twice": "perfection/receipts/scala/integer-bits/control-duplicate-reply-twice.json"
+    },
+    "missing": []
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/reference-210a07e121f10484.json"
+    },
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/reference-b78d6ab445089717.json"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "ef3e5430f8f0145726e44096ddea893b723dd047dc27e20dccf838d6b41c4c70",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-scala.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "fix",
+     "bound_brief_sha256": "ef3e5430f8f0145726e44096ddea893b723dd047dc27e20dccf838d6b41c4c70",
+     "source": "perfection/reviews/rowan/scala__integer-bits@served-v2.json [adversarial-v2]",
+     "blockers": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (standalone)"
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "rowan review",
+     "state": "open",
+     "note": "R1 (tests_what_it_claims); R2 (tests_what_it_claims); R3 (tests_what_it_claims); R4 (standalone)"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

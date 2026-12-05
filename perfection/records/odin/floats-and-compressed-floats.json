@@ -1,0 +1,117 @@
+{
+ "card": "odin/floats-and-compressed-floats",
+ "revision": 2,
+ "base": "d636f55229b9fd50b23d5ec573b9b0f99f6a6357",
+ "brief_sha256": "5a0240ce1faa01e6e72acb5cf04051258e4cb0e47cf88fda093365ac8303296e",
+ "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
+ "pinned_cases_sha256": "54eb9bf8b55376ee2c324401f1883a051da3f75c24082ae91a0f302a578a8ce7",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "411b8a01b0e263bd58471d55000f21e7a81aaad2255b3962f3a7522ed4617da9",
+ "scored_rank": 13,
+ "selection": null,
+ "bar": {
+  "proved": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "base-red",
+    "reference-green",
+    "mutant-red"
+   ],
+   "one_reference": false,
+   "reference_sha256": "",
+   "base_kind": "",
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "base-red",
+     "reference-green",
+     "mutant-red"
+    ],
+    "one_reference": true,
+    "reference_sha256": "",
+    "reference_model": ""
+   }
+  },
+  "judge_isolation": {
+   "status": "open",
+   "source": "prove.py",
+   "evidence": {},
+   "missing": [
+    "control-good",
+    "control-wrong",
+    "control-missing-silent",
+    "control-duplicate-reply-twice"
+   ],
+   "other": {
+    "status": "open",
+    "source": "stella-w24",
+    "evidence": {},
+    "missing": [
+     "control-good",
+     "control-wrong",
+     "control-missing-silent",
+     "control-duplicate-reply-twice"
+    ]
+   }
+  },
+  "completable": {
+   "status": "open",
+   "solves": [],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "fail",
+   "reviewers": {
+    "stella": {
+     "verdict": "fix",
+     "bound_brief_sha256": "411b8a01b0e263bd58471d55000f21e7a81aaad2255b3962f3a7522ed4617da9",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "fix",
+     "bound_brief_sha256": "411b8a01b0e263bd58471d55000f21e7a81aaad2255b3962f3a7522ed4617da9",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-odin.tsv",
+     "blockers": "A: floats-and-compressed-floats.md reason compressed_above_steps is absent at BASE; compressed_float.txt refuses an integer above steps as value_out_of_range, and a short read as past_end, not wire."
+    },
+    "rowan": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "stella review",
+     "state": "open",
+     "note": "fix"
+    },
+    {
+     "source": "johnny review",
+     "state": "open",
+     "note": "A: floats-and-compressed-floats.md reason compressed_above_steps is absent at BASE; compressed_float.txt refuses an integer above steps as value_out_of_range, and a short read as past_end, not wire."
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [],
+ "approved": false,
+ "perfected": false
+}

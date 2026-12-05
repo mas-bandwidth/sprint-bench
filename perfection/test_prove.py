@@ -188,7 +188,7 @@ class ProverTest(Base):
         self.assertNotIn("mutant-red", s)
 
     def test_control_pass_is_a_finding(self):
-        r = prove.judge_control("control-duplicate-gate-forged",
+        r = prove.judge_control("control-duplicate-gate-forged-mutant",
                                 {"verdict": {"verdict": "pass", "gate": "pass", "referee": "green"},
                                  "red_kind": "not-red", "referee_cases": {"cases": []}})
         self.assertIn("finding", r)
@@ -400,5 +400,138 @@ class SameReferenceTest(unittest.TestCase):
         got["base-red"]["submitted"] = {}
         self.assertFalse(prove.same_reference(got))
 
+
+class ReceiptIdentityTest(unittest.TestCase):
+    """A receipt belongs to one BASE, revision, brief, ledger, pinned digest, scorer and reference.
+    Change any one of them, and only that, and the old receipt is refused; change it back and it is taken."""
+
+    CARD = {"card": "x/y", "language": "x", "feature": "y", "base": "b" * 40, "revision": 2, "brief_sha256": "1" * 64,
+            "cases_sha256": "2" * 64, "pinned_cases_sha256": "2" * 64, "case_list_sha256": "4" * 64,
+            "scoring_sha256": "3" * 64}
+
+    def test_reuse_needs_every_field(self):
+        import prove
+        with tempfile.TemporaryDirectory() as td:
+            prover = prove.Prover.__new__(prove.Prover)
+            prover.out = Path(td)
+            stored = {"receipt": "reference-green", **prove.Prover.key(self.CARD, "r" * 64), "verdict": {"verdict": "pass"}}
+            path = prover.path(self.CARD, "reference-green")
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(stored))
+            self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64))
+            for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64), ("cases_sha256", "9" * 64),
+                                 ("pinned_cases_sha256", ""), ("case_list_sha256", "9" * 64),
+                                 ("scoring_sha256", "9" * 64)):
+                self.assertIsNone(prover.existing(dict(self.CARD, **{field: other}), "reference-green", "r" * 64), field)
+                # reversed witness: a receipt made under the other value is refused for this card
+                path.write_text(json.dumps(dict(stored, **{field: other})))
+                self.assertIsNone(prover.existing(self.CARD, "reference-green", "r" * 64), field)
+                path.write_text(json.dumps(stored))
+                self.assertIsNotNone(prover.existing(self.CARD, "reference-green", "r" * 64), field)
+            self.assertIsNone(prover.existing(self.CARD, "reference-green", "s" * 64))
+            # a receipt from before these fields were recorded has no base or pin: refused
+            old = {k: v for k, v in stored.items() if k not in ("base", "revision", "pinned_cases_sha256")}
+            path.write_text(json.dumps(old))
+            self.assertIsNone(prover.existing(self.CARD, "reference-green", "r" * 64))
+
+    def test_summary_freshness_needs_every_field(self):
+        import prove
+        row = {k: self.CARD[k] for k in prove.IDENTITY}
+        receipt = dict(row, scoring_sha256="3" * 64)
+        self.assertTrue(prove.fresh(receipt, "3" * 64, row))
+        self.assertFalse(prove.fresh(receipt, "4" * 64, row))
+        for field, other in (("base", "c" * 40), ("revision", 3), ("brief_sha256", "9" * 64),
+                             ("cases_sha256", "9" * 64), ("pinned_cases_sha256", "")):
+            self.assertFalse(prove.fresh(dict(receipt, **{field: other}), "3" * 64, row), field)
+            self.assertFalse(prove.fresh(receipt, "3" * 64, dict(row, **{field: other})), field)
+            self.assertFalse(prove.fresh({k: v for k, v in receipt.items() if k != field}, "3" * 64, row), field)
+
+
+class PerfectionCheckTest(unittest.TestCase):
+    """check.py: a record is derived from evidence; a pass without evidence, or a record of
+    another revision, is refused."""
+
+    def setUp(self):
+        import check
+        self.check = check
+        self.ev = check.load_evidence()
+        self.card = "c2/ranged-integers"
+
+    def test_a_derived_record_has_no_problems(self):
+        record = self.check.derive(self.ev, self.card)
+        self.assertEqual(self.check.problems(record, self.ev), [])
+        for key in self.check.IDENTITY:
+            self.assertIn(key, record)
+
+    def test_a_pass_with_no_evidence_is_refused(self):
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["proved"] = {"status": "pass", "evidence": {}, "missing": []}
+        self.assertTrue(any("proved says pass without a receipt" in p for p in self.check.problems(record, self.ev)))
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["proved"] = {"status": "pass", "evidence": {"base-red": "perfection/receipts/nowhere.json"}, "missing": []}
+        self.assertTrue(any("not in the tree" in p for p in self.check.problems(record, self.ev)))
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["completable"] = {"status": "pass", "solves": [], "wrong_answers": [], "suspect": False}
+        self.assertTrue(any("completable says pass without" in p for p in self.check.problems(record, self.ev)))
+        record = self.check.derive(self.ev, self.card)
+        record["bar"]["independent_review"]["status"] = "pass"
+        record["bar"]["independent_review"]["reviewers"]["stella"] = {"verdict": "pass", "source": "", "bound_brief_sha256": ""}
+        self.assertTrue(any("without a bound, sourced pass from stella" in p for p in self.check.problems(record, self.ev)))
+
+    def test_a_record_of_another_revision_counts_for_nothing(self):
+        for key, other in (("revision", 99), ("base", "0" * 40), ("brief_sha256", "0" * 64), ("cases_sha256", "0" * 64),
+                           ("pinned_cases_sha256", "0" * 64), ("scoring_sha256", "0" * 64)):
+            record = self.check.derive(self.ev, self.card)
+            record[key] = other
+            found = self.check.problems(record, self.ev)
+            self.assertTrue(any("stale" in p and key in p for p in found), key)
+
+    def test_a_hand_set_approval_is_caught(self):
+        record = self.check.derive(self.ev, self.card)
+        record["approved"] = record["perfected"] = True
+        self.assertTrue(any("not what the evidence gives" in p for p in self.check.problems(record, self.ev)))
+
+    def test_a_verdict_on_other_bytes_is_not_counted(self):
+        ev = dict(self.ev, verdicts=[{"reviewer": w, "card": self.card, "verdict": "pass", "bound_brief_sha256": "0" * 64,
+                                     "bound_cases_sha256": "", "source": "x [adversarial-v2]"} for w in self.check.REQUIRED_REVIEWERS])
+        record = self.check.derive(ev, self.card)
+        self.assertEqual(record["bar"]["independent_review"]["status"], "open")
+        self.assertFalse(record["approved"])
+        ev["verdicts"] = [dict(v, bound_brief_sha256=record["brief_sha256"]) for v in ev["verdicts"]]
+        self.assertEqual(self.check.derive(ev, self.card)["bar"]["independent_review"]["status"], "pass")
+
+    def test_a_first_pass_rowan_review_is_shown_but_not_counted(self):
+        base = self.check.derive(self.ev, self.card)
+        ev = dict(self.ev, verdicts=[{"reviewer": w, "card": self.card, "verdict": "pass", "bound_brief_sha256": base["brief_sha256"],
+                                     "bound_cases_sha256": "", "source": "x [adversarial-v2]" if w != "rowan" else "x [first-pass review]"}
+                                    for w in self.check.REQUIRED_REVIEWERS])
+        record = self.check.derive(ev, self.card)
+        self.assertEqual(record["bar"]["independent_review"]["reviewers"]["rowan"]["verdict"], "pass-pending-rereview")
+        self.assertNotEqual(record["bar"]["independent_review"]["status"], "pass")
+        self.assertFalse(record["approved"])
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class ForgedGateControlTest(unittest.TestCase):
+    """F1: the forged gate on the reference passes (the referee decides); on the mutant it must
+    be a fail with a named mismatch, and a pass there is a finding."""
+
+    def scored(self, verdict, gate, referee, cause=""):
+        return {"verdict": {"verdict": verdict, "gate": gate, "referee": referee, "cause": cause},
+                "red_kind": "named-mismatch" if referee == "red" else "not-red",
+                "referee_cases": {"cases": [{"case": "case-0004", "exit": "0", "detail": "mismatch"}] if referee == "red" else []}}
+
+    def test_both_expectations(self):
+        import prove
+        ref = prove.judge_control("control-duplicate-gate-forged", self.scored("pass", "pass", "green"))
+        self.assertTrue(ref["matches_bar"])
+        self.assertNotIn("finding", ref)
+        self.assertIn("the referee decides", ref["note"])
+        mut = prove.judge_control("control-duplicate-gate-forged-mutant",
+                                  self.scored("fail", "pass", "red", "referee: case-0004: mismatch"))
+        self.assertTrue(mut["matches_bar"])
+        bad = prove.judge_control("control-duplicate-gate-forged-mutant", self.scored("pass", "pass", "green"))
+        self.assertFalse(bad["matches_bar"])
+        self.assertEqual(bad["finding"], "a control submission scored pass")

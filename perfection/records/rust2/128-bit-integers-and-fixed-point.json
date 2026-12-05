@@ -1,0 +1,111 @@
+{
+ "card": "rust2/128-bit-integers-and-fixed-point",
+ "revision": 1,
+ "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+ "brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+ "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
+ "pinned_cases_sha256": "",
+ "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
+ "served_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+ "scored_rank": 77,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": "",
+  "proof_source": ""
+ },
+ "bar": {
+  "proved": {
+   "status": "pass",
+   "source": "stella-w24",
+   "evidence": {
+    "base-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/base-8005d1cf0fb8809d.json",
+    "reference-green": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/reference-d62203cebbe4351a.json",
+    "mutant-red": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/wrong-f68037be26e52b5f.json"
+   },
+   "missing": [],
+   "one_reference": true,
+   "reference_sha256": "07ab485a2ed636e3cfad08f9dd5d538052eb3bf9faeba3b7ed6e94881ac03527",
+   "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
+  },
+  "judge_isolation": {
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/reference-80c13627616be73c.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/wrong-80c13627616be73c.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/missing-80c13627616be73c.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/duplicate-80c13627616be73c.json"
+   }
+  },
+  "completable": {
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:118"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/reference-d62203cebbe4351a.json"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/reference-80c13627616be73c.json"
+    }
+   ],
+   "fails": [],
+   "wrong_answers": [],
+   "suspect": false
+  },
+  "independent_review": {
+   "status": "open",
+   "reviewers": {
+    "stella": {
+     "verdict": "pass",
+     "bound_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+     "source": "stella cold read of the 96, 2026-12-04 (private record; verdict and digest only)",
+     "blockers": ""
+    },
+    "johnny": {
+     "verdict": "pass",
+     "bound_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-rust2.tsv",
+     "blockers": ""
+    },
+    "rowan": {
+     "verdict": "pass-pending-rereview",
+     "bound_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
+     "source": "perfection/reviews/rowan/rust2__128-bit-integers-and-fixed-point.json [first-pass review, superseded standard]",
+     "blockers": ""
+    },
+    "emma": {
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": ""
+    }
+   }
+  },
+  "no_open_defect": {
+   "status": "open",
+   "defects": [
+    {
+     "source": "ruling 2026-12-05: zero dependencies",
+     "state": "open",
+     "note": "the brief cites tools/line_bridge.py, a file absent at BASE; approved cards are pending the citation fix (revision 2, three re-reviews, its triplet)"
+    }
+   ],
+   "evidence": []
+  }
+ },
+ "flags": [
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
+ ],
+ "approved": false,
+ "perfected": false
+}

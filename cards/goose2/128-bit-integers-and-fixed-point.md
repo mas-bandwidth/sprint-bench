@@ -4,6 +4,7 @@ feature: 128-bit integers and fixed point
 slot: p05-int128-fixed
 base: e35229aaec013b5878b1445d450708ff95cf1378
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
 canary: sprint-cards-6e187e90-e040-492d-b1c7-b921c9ee3d50
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -51,6 +52,8 @@ Refusals: this card's tokens are `value_out_of_range` (a read offset above its s
 | `4` | `value_out_of_range` | a read offset above its span |
 | `5` | `invalid_value` | a write-side value outside its domain |
 
+A write outside its domain refuses as `invalid_value`: an `int128` value below `MIN` or above `MAX`, a `uint128` value below zero or above `2^128 - 1`, a scaled fixed raw outside its raw bounds. `p05_encode_uint128` is handed `value` as the canonical base-10 token itself, a byte string of any length, so `-1` and `340282366920938463463374607431768211456` (`2^128`, a 129-bit value) both reach it and both return status `5`; neither wraps, clamps nor truncates.
+
 Never hardcode a fixture's bytes or bit counts in the runtime or the test.
 
 ## THE TASK
@@ -75,7 +78,7 @@ Both tests fail at base and pass only through this slot's codec. Unit tests use 
   - `fn p05_encode_ufixed(integer_bits: i64, fraction_bits: i64, min: u8[:], max: u8[:], raw_value: u8[:], out: u8[>..]&) -> i64, i64`
   - `fn p05_decode_ufixed(integer_bits: i64, fraction_bits: i64, min: u8[:], max: u8[:], raw: u8[:], out: u8[>..]&) -> i64, i64`
 - Each function returns `status, bits`. On encode success `out` receives the packet bytes; on decode success `out` receives the canonical decimal value as bytes. On refusal `out` is untouched and the token is the status table's. The `integer_bits` argument bounds the declaration only and does not change the wire.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens arrive as one line on stdin, and as program arguments after `--`): `encode uint128 VALUE` / `decode uint128 HEX`; `encode int128 MIN MAX VALUE` / `decode int128 MIN MAX HEX`; `encode fixed I F MIN MAX RAW` / `decode fixed I F MIN MAX HEX`; `encode ufixed I F MIN MAX RAW` / `decode ufixed I F MIN MAX HEX`. `encode` returns `ok BITS HEX`; `decode` returns `ok BITS INTEGER`; a refusal returns `refuse <token>`. Numeric tokens are canonical base-10 integers; byte tokens are lowercase hex, or a single hyphen for empty input or output.
+- The referee's driver passes the request as a token line (tokens arrive as one line on stdin, and as program arguments after `--`): `encode uint128 VALUE` / `decode uint128 HEX`; `encode int128 MIN MAX VALUE` / `decode int128 MIN MAX HEX`; `encode fixed I F MIN MAX RAW` / `decode fixed I F MIN MAX HEX`; `encode ufixed I F MIN MAX RAW` / `decode ufixed I F MIN MAX HEX`. `encode` returns `ok BITS HEX`; `decode` returns `ok BITS INTEGER`; a refusal returns `refuse <token>`. Numeric tokens are canonical base-10 integers; byte tokens are lowercase hex, or a single hyphen for empty input or output.
 
 ## PUBLIC TEXT
 

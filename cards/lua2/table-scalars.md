@@ -3,6 +3,8 @@ language: lua2
 feature: table scalars
 slot: t01-table-scalars
 base: e44817ab4e08228cb2e42533e71db74a309d5bb7
+revision: 4
+cases_sha256: b1c3079a6c67b344729b808ae077a59b2879d72821fc1a4d87d0a3f7e7f30c2d
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-9d9bd8f8-1496-42c3-96d4-a9b80e353f40
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -19,7 +21,11 @@ TAGS: lang=lua2 slot=t01-table-scalars surface=table wave=secondary base_sha=e44
 
 Implement the t01-table-scalars codec in `internal/codegen/lua2/runtime/slot_t01-table-scalars.lua`. Keep the prewired Go registration in `internal/codegen/lua2/slot_t01-table-scalars.go`. The shared generator is outside PATHS. This card exercises the native slot directly. A local emission or fixture helper belongs in the slot Go file if needed. The compiler carry file in PATHS gates whole-generator support and requires no edit for this native slot.
 
-Lua 5.4.8 loads this file by itself with `loadfile(path, "t", env)`, where `env` inherits standard globals and has no `M`. Assign the callable `run(tokens)` in that environment. The foundation also splices the file into its runtime chunk with the local module table `M` in scope. Put helpers inside a `do ... end` block, use one slot-local implementation and export it as `M.slot_t01_table_scalars` in the foundation, or `run` when standalone. This keeps other slots' entry points independent. The standalone implementation has the Lua standard library available.
+Lua 5.4.8 loads this file by itself with `loadfile(path, "t", env)`, where `env` inherits standard globals and has no `M`. Assign the callable `run(tokens)` in that environment. The foundation also splices the file into its runtime chunk with the local module table `M` in scope. Put helpers inside a `do ... end` block, use one slot-local implementation and export it as `M.slot_t01_table_scalars` in the foundation, or `run` when standalone. This keeps other slots' entry points independent. The standalone implementation has the Lua standard library available. The referee calls each export independently with the same wire contract, including default elision and directory errors.
+
+The trial covers Pilot's four known integer fields. Encode uses the declared storage kind. On decode, a narrower integer of the same signedness is read at its wire width, sign-extended if signed, then checked against the destination field bounds (§4). Signed kinds 2, 3, 4, 5 and unsigned kinds 6, 7, 8, 9 denote 1, 2, 4, 8 bytes respectively. Refuse a wider or differently signed kind as `kind_mismatch`, even when its value fits. On encode, a value outside a declared bound gives `refuse invalid_value` (§22.2). On decode, a wire value outside the reader's bound gives `refuse out_of_range` (§4). Both endpoints are inclusive. No schema generation or additional field families are required.
+
+Inspect the first byte before the body or trailer (§3). Form 1 selects this codec. Form 2 gives `message_form_as_file`; every other present form gives `newer_form`. This applies even if the entire input is one byte. At this slot's ASCII interface an empty image or an incomplete form-1 directory gives `wire_damaged`.
 
 The input is a one-based dense array of ASCII strings in the order shown below. The function returns one complete ASCII reply string with single spaces between tokens, without a newline, printing or raising. The caller supplies the terminating newline. HEX uses two lowercase digits per octet, with `-` for an empty image. Decimal tokens use base ten, no leading zeroes and no plus sign.
 

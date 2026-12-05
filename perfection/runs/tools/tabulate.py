@@ -7,7 +7,7 @@ Each results file is a bench.py --out <name>.json.jsonl, given in the order the 
 attempt. --rescore names a file of re-scores (one JSON line each, with arm, card, the scorer's verdict line and the
 scoring_sha256 of the scorer that made it): a re-score is the same attempt scored again, never a new attempt.
 
-Columns (COLUMNS): attempt_id is "<run>:<line>"; kind is first, re-run after hold|timeout|void (the earlier entry made
+Columns (COLUMNS): attempt_id is "<host label>/<run>:<line>"; kind is first, re-run after hold|timeout|void (the earlier entry made
 no scored verdict, so it is the same attempt number), second attempt (after a pass or fail: attempt + 1, recorded beside
 the first) or re-score; re_run_of is the attempt_id the row follows up. reached_scorer is yes when a submission was
 scored (gate and referee ran), so a fail with reached_scorer=no is a harness format failure (the stock harness's
@@ -94,7 +94,7 @@ def rows(arm, host, model, harness, files, root: Path, keep: Path, rescore_file=
                 verdict, cause = "void-by-scorer-defect", clean(f"scorer finding {name}: {why}; the scorer said: {cause}")
         if verdict == "fail" and referee_case_timeout(r):
             verdict, cause = "timeout", clean(f"a referee case hit the scorer's own time limit (not finished, so not a fail); the scorer said: {cause}")
-        aid = f"{run}:{n}"
+        aid = f"{host.replace(' ', '-')}/{run}:{n}"
         before = prev.get(card)
         if resc:
             kind, rerun_of, attempt = "re-score", before[0] if before else "", before[1] if before else 1

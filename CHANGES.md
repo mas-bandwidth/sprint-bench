@@ -14,6 +14,10 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Scala table-scalars r4
+
+The brief now names the table declaration type and completion key used by the pinned Scala generator. The 31-case ledger and scorer are identical to r3. Attribute r3 solves to the r3 brief and label replays on r4 separately.
+
 ## Scala table-scalars r3
 
 The brief specifies the trial's field-range refusal on write and read. Both schema variants exercise values at the inclusive bounds and just beyond them. A damaged scalar now has one structural fault. Revision 2 receipts stay attached to that earlier brief and ledger.

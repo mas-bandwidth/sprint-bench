@@ -133,3 +133,23 @@ record, 91 for two or more lines that are each a complete `ok …`/`refuse …` 
 malformed reply, and let `score.py` read 90/91 from this launch as it does from `line_bridge.py`
 (the bridge is trusted and runs in the case wall). Receipts: `zig/strings-and-bytes` and
 `odin/strings-and-bytes` `control-duplicate-reply-twice` once a green tree for either exists.
+
+## F6. lobster2 packet-arrays and packet-structs-and-unions: no record is a red, not a hold (open; outside the perfection files)
+
+**What happens.** The bridged lobster2 runner (`scoring/tools/trial_other.py` `_LOBSTER2_RUNNER`) is
+`out=$(lobster driver.lobster -- "$@") || exit 1; printf '%s\n' "$out" | grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: '`.
+The trusted drivers `scoring/lobster2/driver_p07.lobster` and `driver_p08.lobster` make Lobster print
+a compile warning on stdout on every run (`driver.lobster(97): warning: use \`let\` to declare \`values\``
+for p07). When the candidate prints nothing and exits 0, `$out` is only that warning line, `grep -v`
+selects no line and exits 1, so the runner, and with it `line_bridge.py`, exits 1: the case is
+**red** (`case exited nonzero`) where panel 3 says a case with no record is a **hold**
+(`missing-output`). On the other eight lobster2 cards the same control holds as it should.
+
+**Receipts.** `lobster2/packet-arrays/control-missing-silent.json`,
+`lobster2/packet-structs-and-unions/control-missing-silent.json` (21 and 16 cases `exit=1`).
+Reproduced by hand: the p07 driver with the slot's top-level `return from program` prints only
+the warning line and exits 0.
+
+**Fix (scorer, not made here).** End the runner with `... | grep -v ... || true` (or filter with a
+command whose status does not depend on a match), and/or remove the warning from the two trusted
+drivers (`let values`); then re-prove those two cards.

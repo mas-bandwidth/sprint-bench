@@ -296,7 +296,9 @@ class TransformTest(unittest.TestCase):
                     self.assertIn(f"perfection control ({action})", got)
         self.assertIn("return null", transforms.inject("gdscript", samples["gdscript"], "exit0"))
         self.assertIn("\t\treturn null", transforms.inject("gdscript", samples["gdscript"], "exit0"))
-        self.assertIn("_ProveTwice", transforms.inject("python2", samples["python2"], "twice"))
+        self.assertIn("_prove_os.fork()", transforms.inject("python2", samples["python2"], "twice"))
+        self.assertIn('error("stop", 0)', transforms.inject("moo2", "local M = {}\nreturn M\n", "exit0", "p03-ranged-int"))
+        self.assertIn("\\{", transforms.inject("lobster2", "def f(): return 1\n", "twice", "p03-ranged-int"))
         samples["kotlin"] = "package trial\n\nobject X {\n    fun f() = 1\n}\n"
         samples["scala"] = "package trial\n\nobject X:\n  def f(): Int = 1\n"
         for lang, text in samples.items():
@@ -313,7 +315,7 @@ class TransformTest(unittest.TestCase):
         self.assertIn("prove_write(l, l)", transforms.inject("lua2", samples["lua2"], "twice"))
         # the token-slot moo runtime is repeated exactly; elsewhere a language that cannot repeat the
         # driver's record prints one extra complete record of the slot's kind
-        moo = "local M = {}\nfunction M.run(t) return 'ok 1' end\nreturn M\n"
+        moo = "function Moo2.slot_p01_const_enum_flags(t)\n\treturn 'ok 1'\nend\n"
         self.assertIn("print(r) return r", transforms.inject("moo2", moo, "twice", "p01-const-enum-flags"))
         self.assertIn('print("refuse wire")', transforms.inject("moo2", moo, "twice", "p02-int-bits"))
         self.assertIn("prove-extra", transforms.inject("goose2", samples["goose2"], "twice", "p03-ranged-int"))

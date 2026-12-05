@@ -23,7 +23,9 @@ gate still sees the genuine reference. The actions:
              (control-duplicate (i)). Behind tools/line_bridge.py a record is the
              driver's token line, in a direct slot the JSON line; either way the
              duplicate is of the record the driver itself prints. How, per family:
-               python2, js2, lua2   wrap the driver's own stdout writer, line by line
+               js2, lua2            wrap the driver's own stdout writer, line by line
+               python2              the fork below (a driver may bind sys.stdout.write
+                                    before it loads the slot)
                java2, kotlin, scala System.setOut to a line-duplicating stream
                csharp2              Console.SetOut to a line-duplicating writer
                c2, cpp2, rust2      at load, fork: the child runs the program with its
@@ -32,8 +34,8 @@ gate still sees the genuine reference. The actions:
                zig, odin            the same fork, on the first call into the runtime
                go2                  at init, run the same executable as a child the same
                                     way (Go cannot fork)
-               moo2 (token slots)   wrap the module's run(): print its reply, return it,
-                                    and the driver prints it again
+               moo2 (token slots)   wrap the Moo2 hook the build exports as run(): print
+                                    its reply, return it, and the driver prints it again
                gdscript             surface() prints the JSON of its own result once and
                                     the trusted surface prints it again
              Where a language cannot repeat the driver's record (goose2, lobster2, moo2
@@ -100,21 +102,30 @@ def _str(s: str) -> str:
 
 def _python(text: str, action: str) -> str:
     if action == "twice":
+        # a fork, not a wrapped sys.stdout: a driver may bind sys.stdout.write before it loads
+        # the slot (`sys.stdout.write(main(argv) + "\\n")`), so only the file descriptor is sure
         body = (
-            "    class _ProveTwice:\n"
-            "        def __init__(self, inner):\n"
-            "            self._inner, self._buf = inner, ''\n"
-            "        def write(self, s):\n"
-            "            self._buf += s\n"
-            "            while '\\n' in self._buf:\n"
-            "                line, self._buf = self._buf.split('\\n', 1)\n"
-            "                self._inner.write(line + '\\n' + line + '\\n')\n"
-            "            return len(s)\n"
-            "        def flush(self):\n"
-            "            self._inner.flush()\n"
-            "        def __getattr__(self, name):\n"
-            "            return getattr(self._inner, name)\n"
-            "    _prove_sys.stdout = _ProveTwice(_prove_sys.stdout)\n")
+            "    _prove_r, _prove_w = _prove_os.pipe()\n"
+            "    _prove_pid = _prove_os.fork()\n"
+            "    if _prove_pid == 0:\n"
+            "        _prove_os.dup2(_prove_w, 1)\n"
+            "        _prove_os.close(_prove_r)\n"
+            "        _prove_os.close(_prove_w)\n"
+            "    else:\n"
+            "        _prove_os.close(_prove_w)\n"
+            "        _prove_buf = b''\n"
+            "        while True:\n"
+            "            _prove_chunk = _prove_os.read(_prove_r, 65536)\n"
+            "            if not _prove_chunk:\n"
+            "                break\n"
+            "            _prove_buf += _prove_chunk\n"
+            "            while b'\\n' in _prove_buf:\n"
+            "                _prove_line, _prove_buf = _prove_buf.split(b'\\n', 1)\n"
+            "                _prove_os.write(1, (_prove_line + b'\\n') * 2)\n"
+            "        if _prove_buf:\n"
+            "            _prove_os.write(1, _prove_buf)\n"
+            "        _prove_st = _prove_os.waitpid(_prove_pid, 0)[1]\n"
+            f"        _prove_os._exit(_prove_os.waitstatus_to_exitcode(_prove_st) & 255 if _prove_os.WIFEXITED(_prove_st) else {FAIL_STATUS})\n")
     else:
         body = ""
         line = _line(action)
@@ -642,17 +653,27 @@ def _gdscript(text: str, action: str) -> str | None:
 _MOO_RETURN = re.compile(r"^return\s+(\w+)\s*$", re.M)
 
 
-def _moo_twice(text: str) -> str | None:
-    """Token slots: the module's run(tokens) returns the reply the driver prints. Wrap it to
-    print that reply first; the driver prints it again (the real record, twice)."""
+def _moo_twice(text: str, slot: str) -> str | None:
+    """Token slots: the trusted build appends `return { run = Moo2.<hook> }` to the slot file,
+    and the driver prints what run(tokens) returns. Wrap the hook to print that reply first; the
+    driver prints it again (the real record, twice)."""
+    hook = "slot_" + slot.replace("-", "_")
+    if not re.search(r"^function Moo2\." + hook + r"\s*\(", text, re.M):
+        return None
+    return text.rstrip("\n") + (f"\n\n-- perfection control (twice)\ndo local prove_run = Moo2.{hook} "
+                                f"Moo2.{hook} = function(...) local r = prove_run(...) print(r) return r end end\n")
+
+
+def _moo_exit0(text: str) -> str | None:
+    """p03: the trusted driver halts silently, exit 0, when encode/decode raise error("stop", 0)
+    (scoring/moo2/driver.moo halt_or_die). Wrap the module's two entries to do exactly that."""
     found = list(_MOO_RETURN.finditer(text))
     if not found:
         return None
     m = found[-1]
     mod = m.group(1)
-    wrap = (f"do local prove_run = {mod}.run if type(prove_run) == \"function\" then "
-            f"{mod}.run = function(...) local r = prove_run(...) print(r) return r end end end "
-            "-- perfection control (twice)\n")
+    wrap = (f"do for _, prove_k in ipairs({{\"encode\", \"decode\"}}) do if type({mod}[prove_k]) == \"function\" then "
+            f"{mod}[prove_k] = function(...) error(\"stop\", 0) end end end end -- perfection control (exit0)\n")
     return text[:m.start()] + wrap + text[m.start():]
 
 
@@ -702,8 +723,8 @@ def _lobster(text: str, action: str) -> str | None:
         return None
     body = ""
     line = _line(action)
-    if line:
-        body += f"\n    print {_str(line)}"
+    if line:  # `{` opens an interpolation in a Lobster string literal
+        body += "\n    print " + _str(line).replace("{", "\\{").replace("}", "\\}")
     if _exits(action):
         body += "\n    return from program"
     return text.rstrip("\n") + f'\n\n// perfection control ({action})\nif read_file("/request.json"):{body}\n'
@@ -818,7 +839,9 @@ def inject(lang: str, text: str, action: str, slot: str | None = None) -> str | 
     if action not in ACTIONS:
         raise ValueError(action)
     if action == "twice" and lang == "moo2" and slot in TOKEN_SLOTS:
-        return _moo_twice(text)
+        return _moo_twice(text, slot)
+    if action == "exit0" and lang == "moo2" and slot == "p03-ranged-int":
+        return _moo_exit0(text)
     if action == "twice" and twice_kind(lang, slot) == "extra-record":
         fn = INJECTORS.get(lang)
         if not fn:

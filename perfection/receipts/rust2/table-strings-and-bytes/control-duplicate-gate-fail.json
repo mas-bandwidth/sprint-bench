@@ -1,0 +1,53 @@
+{
+  "receipt": "control-duplicate-gate-fail",
+  "card": "rust2/table-strings-and-bytes",
+  "slot": "t04-table-strings-bytes",
+  "revision": 2,
+  "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+  "brief_sha256": "f8efda55ffebc2f1d460552205a72853373aaa2ef1607988ef3a7b9784a22e18",
+  "cases_sha256": "b3010742074c1544bcafda643d455d6a1cc960431af7291c7cbd52415eb852c1",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "reference_sha256": "9db8793df3a5351c1e84028cea9ec633e614d988690b5445502cb9b2b14a6f7d",
+  "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc",
+  "panel_name": "sprint-bench-panel-3",
+  "host": "spacegame.losangeles",
+  "utc": "2026-12-05T04:59:15Z",
+  "checkout": "be0f475d6fa0f51679dfc0f7d201fd9d3905d685",
+  "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
+  "reference_source": "agent-dsflash reference, rust2_t04-table-strings-bytes",
+  "submitted": {
+    "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
+    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "89df23eaf1c95b3d5647d228b49965e596bd8c59db10c014da02006794c8aa59",
+    "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
+    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "09a32c673884d39b6ae7e46c3a71a8c62846155a1394d072d27d2ab4a11731f7"
+  },
+  "control": "gate-dup-fail",
+  "applied_to": "the reference",
+  "edited_file": "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go",
+  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Rust2_T04TableStringsBytes has 2 terminal results",
+  "bar_asks": "hold (terminal results)",
+  "matches_bar": true,
+  "exit": 1,
+  "seconds": 42.9,
+  "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 0,
+    "gate": "hold",
+    "referee": "green",
+    "cases": 60,
+    "verdict": "hold",
+    "cause": "TestSlot_Rust2_T04TableStringsBytes has 2 terminal results",
+    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
+  },
+  "referee_cases": {
+    "cases": [],
+    "named_cases": 0,
+    "build": null
+  },
+  "red_kind": "not-red",
+  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n--- FAIL: TestSlot_Rust2_T04TableStringsBytes (0.00s)\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.17s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.19s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.196s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 60, \"verdict\": \"hold\", \"cause\": \"TestSlot_Rust2_T04TableStringsBytes has 2 terminal results\", \"panel\": \"6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc\"}\n",
+  "stderr_tail": ""
+}

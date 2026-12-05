@@ -23,13 +23,7 @@ zero minimum, a prefix of another width, a byte-aligned prefix or an array longe
   `[Min..N]T` with Min ≥ N do not compile, so no case uses them).
 - Front matter: `revision: 2`, `cases_sha256` of the new ledger.
 
-**Not changed, and why.** The line bridge reports the three packet-end refusals (`past_end`,
-`trailing_data`, `nonzero_padding`) to the judge as one reason, so a solution that returns the
-wrong one of the three is still accepted. Telling them apart needs a change to
-`scoring/tools/line_bridge.py`, which is scorer logic shared by every language of the slot and
-outside a single card's fix. The public gate the brief specifies does check each name. The new
-cases cover each of the three situations under the new bounds, so a ledger that names them
-apart can reuse the same requests.
+(The packet-end refusal names, left open in revision 2, are checked from revision 3: see below.)
 
 **Voids.** Every result for cpp2/packet-arrays on revision 1 (brief
 `64fe275a92eb6de609b1475f551ddf6e96151ee317865beba79b976569c33ef9`, cases
@@ -43,3 +37,41 @@ unmodified BASE is fail (gate fail, referee red), the reference is pass (gate pa
 mutant (a decimal parser that rejects a leading `0` digit, so a zero minimum is refused) was
 green at the referee on revision 1. A second mutant that fixes the count width at three bits
 passes all 21 slot-wide cases and is red on eleven of the new ones, first at `case-0037`.
+
+## cpp2/packet-arrays, revision 3
+
+**Root cause.** The brief names three distinct refusals for a packet that ends wrongly
+(`past_end`, `trailing_data`, `nonzero_padding`). The line bridge reports all three to the judge
+as one reason, and the token driver passed the header's reply through, so a solution that
+returned the wrong one of the three, or one name for all three, was accepted on every such case.
+
+**Fix.**
+
+- cpp2 p07 has its own driver, `scoring/cpp2/driver_p07.cpp` (selected by one adapter entry in
+  `scoring/tools/trial_other.py`). It is the token driver plus one check: from its own copy of the
+  request it computes which packet-end refusal the brief assigns (bounds, count code, packet
+  length; `docs/PACKET-WIRE-ALGORITHM.md` §3 `END` at BASE), and when the header returns another
+  of the three it passes on a token the bridge does not know, which fails the case. Accepted
+  packets, write refusals and `value_out_of_range` are untouched. The bridge and the slot-wide
+  ledger are unchanged, so no other language is affected.
+- The ledger grows from 56 to 68 cases (the first 56 unchanged, same order). The 12 new cases
+  take one valid `[1..8]` packet and refuse it each way in turn: cut by a byte, a set padding
+  bit, the top padding bit, a whole extra zero byte, a set padding bit together with an extra
+  byte (the whole-byte rule is checked first), and a count that asks for one more element than
+  the packet holds. The same is done for a fixed array (cut, extra byte), a byte-wide count
+  (cut element, extra byte after an empty array) and a ten-bit count (set padding and an extra
+  byte after an empty array). With the 10 earlier wire cases that is 9 `past_end`, 7
+  `trailing_data` and 6 `nonzero_padding` cases, each satisfied only by its own token.
+- The brief says the whole-byte check comes first and that exactly one refusal fits each
+  refused packet and is checked.
+- Front matter: `revision: 3`, `cases_sha256` of the new ledger.
+
+**Voids.** Every result for cpp2/packet-arrays on revisions 1 and 2.
+
+**Proof.** The refusal name of every refused read was derived twice (the independent bit-level
+computation, and the reference implementation's own reply through the plain token driver: 68 of
+68 agree) and a third time by the new driver. Receipts in `perfection/receipts/cpp2/packet-arrays/`:
+BASE is fail, the reference is pass on 68 cases, and `mutants-by-hand.json` records four
+swapped-refusal mutants of the reference, each fail with a named case and each green under the
+old token driver: `trailing_data` and `nonzero_padding` swapped, `past_end` and `trailing_data`
+swapped, `past_end` and `nonzero_padding` swapped, and `past_end` returned for all three.

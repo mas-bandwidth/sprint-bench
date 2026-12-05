@@ -1,8 +1,8 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+ "digest": "6de9c4dae843f9228f72f477a5eccafa812fbb4c1f9205b86aff4387b0a640af",
  "version": "3",
- "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+ "scoring_sha256": "a3088117a8871f2dfeca2a8775588215fd573bf9deee76238c4835233f0aa3ee",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -120,9 +120,9 @@
    "card": "cpp2/packet-arrays",
    "slot": "p07-packet-arrays",
    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-   "revision": 1,
-   "brief_sha256": "64fe275a92eb6de609b1475f551ddf6e96151ee317865beba79b976569c33ef9",
-   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc"
+   "revision": 3,
+   "brief_sha256": "7195f3f31ca33dedefc822fb57c312e9969a6ea09dd7d77e605af2e945b0b7d0",
+   "cases_sha256": "8e96d6e60e8e804e53e75d3e0de3ece5ea55f4a0a81f55c8eaa9ae8d93be17af"
   },
   {
    "card": "cpp2/packet-structs-and-unions",

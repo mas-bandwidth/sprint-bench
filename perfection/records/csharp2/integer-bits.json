@@ -67,6 +67,7 @@
      "evidence": "perfection/runs/agent-dsflash.tsv:126"
     }
    ],
+   "fails": [],
    "wrong_answers": [],
    "suspect": false
   },

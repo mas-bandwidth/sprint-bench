@@ -13,7 +13,6 @@ class FailKind(unittest.TestCase):
         self.assertEqual(check.fail_kind("referee red: malformed-reply at case-0002"), "malformed-reply")
         self.assertEqual(check.fail_kind("gate build error: the candidate does not compile"), "build-error")
         self.assertEqual(check.fail_kind("referee red: case exited 7"), "case-exit")
-        self.assertEqual(check.fail_kind("stock harness: the reply is not JSON"), "harness-reply")
         self.assertEqual(check.fail_kind(""), "unnamed")
 
 

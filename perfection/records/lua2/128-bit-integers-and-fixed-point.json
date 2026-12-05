@@ -58,6 +58,12 @@
      "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/086-lua2-p05-int128-fixed/reference-23337881711d3f0e.json"
     }
    ],
+   "fails": [
+    {
+     "kind": "build-error",
+     "evidence": "perfection/runs/stock-dsflash.tsv:190"
+    }
+   ],
    "wrong_answers": [],
    "suspect": false
   },

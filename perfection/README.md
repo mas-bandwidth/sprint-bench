@@ -24,8 +24,9 @@ one changes neither the panel digest nor the scorer digest.
    wanted. A card that models repeatedly get WRONG is suspect and is checked for a flaw. A FAIL is
    an attempt that finished on its own and was red, always named by kind: `mismatch`,
    `build-error`, `case-exit` or `malformed-reply`; all four are fails in model results. Two wrong
-   outputs (`mismatch` or `malformed-reply`) mark the card suspect. Holds and timeouts are never
-   fails and never evidence against a card. Only a witnessed `mismatch` is a card-proof witness
+   outputs (`mismatch` or `malformed-reply`) mark the card suspect. Holds (including `harness-reply`: the harness
+   never handed code to the scorer, e.g. a reply that is not JSON) and timeouts are never fails and
+   never evidence against a card. Only a witnessed `mismatch` is a card-proof witness
    (item 1's mutant-red); the other fail kinds never prove a card.
 4. **independent_review** — every awake AI (stella, johnny, rowan; emma when hers land, never
    blocking) reads the card cold (brief, gate, the scored cases and driver, the BASE tree, a

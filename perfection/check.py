@@ -125,8 +125,6 @@ def fail_kind(cause: str) -> str:
         return "build-error"
     if "exit" in c:
         return "case-exit"
-    if "stock harness" in c:
-        return "harness-reply"  # the model's completion was not parseable by the harness: a model fail, no scorer verdict
     return "unnamed"
 
 
@@ -258,9 +256,9 @@ def derive(ev: dict, card: str) -> dict:
                            "evidence": part["_pointer"]})
     # Counting (Glenn, 2026-12-05): a fail is an attempt that finished on its own and was red, always with its
     # named kind: mismatch, build-error, case-exit or malformed-reply (all four are fails in model results).
-    # Holds and timeouts are never fails. A wrong OUTPUT (mismatch, malformed-reply) twice marks the card
+    # Holds (incl. harness-reply: no code graded) and timeouts are never fails. A wrong OUTPUT (mismatch, malformed-reply) twice marks the card
     # suspect. Only a witnessed mismatch is a card-proof witness (the mutant-red item above), never the others.
-    fails = [{"kind": fail_kind(r.get("cause") or ""), "evidence": r["_pointer"]} for r in mine if r.get("verdict") == "fail"]
+    fails = [{"kind": fail_kind(r.get("cause") or ""), "evidence": r["_pointer"]} for r in mine if r.get("verdict") == "fail" and r.get("reached_scorer", "yes") != "no"]
     wrong = [f["evidence"] for f in fails if f["kind"] in ("mismatch", "malformed-reply")]
     completable = {"status": "pass" if solves else "open", "solves": solves[:6], "fails": fails[:12],
                    "wrong_answers": wrong, "suspect": len(wrong) >= 2}

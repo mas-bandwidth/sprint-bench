@@ -42,7 +42,8 @@ class TabulateTest(unittest.TestCase):
         a = self.write("arm", [fmt])
         col = {c: i for i, c in enumerate(tb.COLUMNS)}
         out = tb.rows("arm", "h", "m", "hn", [a], self.root, self.keep)
-        self.assertEqual((out[0][col["verdict"]], out[0][col["reached_scorer"]]), ("fail", "no"))
+        self.assertEqual((out[0][col["verdict"]], out[0][col["reached_scorer"]]), ("hold", "no"))
+        self.assertTrue(out[0][col["cause"]].startswith("harness-reply: "))
         cs = dict(self.entry("fail"), card="csharp2/x", gate_output="dotnet [build Prog.csproj -v q] failed: signal: killed")
         self.assertTrue(tb.f4_dotnet_hang("agent", cs))
         self.assertFalse(tb.f4_dotnet_hang("agent", dict(cs, card="c2/x")))

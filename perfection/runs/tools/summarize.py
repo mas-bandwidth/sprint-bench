@@ -6,8 +6,8 @@
 A row stands unless a later row follows it up: a re-run after a hold, timeout or void replaces it (the replaced hold
 is counted in the "re-run holds" column, never as a verdict), and a re-score replaces the verdict of the attempt it
 re-scored. A second attempt after a pass or fail stands beside the first and is counted on its own line (attempt 2).
-Columns are kept apart: pass, fail (scored: gate or referee red with a named cause), format (a fail of the one-shot
-harness that never reached the scorer, e.g. "reply is not JSON"), void (a scorer defect, not a fail), hold, timeout.
+Columns are kept apart: pass, fail (scored: gate or referee red with a named cause), format (a hold of kind
+harness-reply: the one-shot harness never reached the scorer, e.g. "reply is not JSON"; never a fail), void (a scorer defect, not a fail), hold, timeout.
 """
 import csv, json, sys
 from collections import OrderedDict, defaultdict
@@ -19,7 +19,9 @@ CATS = ["pass", "fail", "format", "void", "hold", "timeout"]
 def category(r):
     v = r["verdict"]
     if v == "fail":
-        return "fail" if r["reached_scorer"] == "yes" else "format"
+        return "fail" if r["reached_scorer"] == "yes" else "format"  # older rows; tabulate now writes these as holds
+    if v == "hold" and r.get("cause", "").startswith("harness-reply"):
+        return "format"
     if v.startswith("void"):
         return "void"
     return v if v in CATS else "hold"

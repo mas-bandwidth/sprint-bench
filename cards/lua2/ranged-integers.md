@@ -4,6 +4,8 @@ feature: ranged integers
 slot: p03-ranged-int
 base: e44817ab4e08228cb2e42533e71db74a309d5bb7
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: 440efe6cdad495bc9f98572c3a4bb5edc1a713209d92ee36cc0f4a4be3cda58c
 canary: sprint-cards-2cd88957-e612-40f5-9692-c0cb904018b3
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -25,7 +27,7 @@ What is at base, and what it means for this card:
 - `internal/codegen/lua2/runtime/slot_p03-ranged-int.lua` is used in two ways, and must work in both:
   1. `buildRuntime()` (`internal/codegen/lua2/runtime.go`) splices it verbatim into the generated `schema_lua2_runtime.lua`, just before that module's final `return M`. There `M` is the runtime module table, and `M.refuse(reason)`, `M.invalid(reason)`, `M.BitWriter` and `M.BitReader` are in scope (see `runtimeLua` in runtime.go). Use `w:putValue(v, n)` and `r:getValue(n)` (n in 1..64, low 32 bits first), `r.bits_read`, `w.bits_written`, `w:flush()`, `w:bytes()` and `r:finish()`.
   2. The trial driver loads the same file on its own (see the contract below), where none of those runtime locals exist.
-  So the file must be self-contained at top level: it may define runtime helpers only inside `if M ~= nil then ... end`, and it must not break the spliced runtime. The foundation suite (`go test -tags schema_leg_lua2 -skip TestSlot_ ./internal/codegen/lua2/`) must stay green.
+  So the file must be self-contained at top level: it may define runtime helpers only inside `if M ~= nil then ... end`, and it must not break the spliced runtime. Inside that block define the two runtime helpers named in the contract below, `M.putRanged` and `M.getRanged`. The foundation suite (`go test -tags schema_leg_lua2 -skip TestSlot_ ./internal/codegen/lua2/`) must stay green.
 - `compiler/carries_lua2_p03-ranged-int.go` stays as it is. No carry key in `compiler/carries.go` covers a packet ranged int (the only range key, `one-sided-range`, is a table rule).
 - `internal/codegen/lua2/foundation_test.go` (same package and build tag) already provides `lua2run(t, dir)` (runs `lua driver.lua` in `dir` and fails the test on any Lua error), `repoPath(t, rel)`, `readHexFile(t, rel)` (lowercase hex of a repository file) and `readBitsFile(t, rel)`. `runtimeStubs` (runtime.go) embeds `runtime/*.lua`. In Lua, `rt.hex(s)` and `rt.toHex(b)` convert between hex and byte strings.
 
@@ -64,15 +66,20 @@ Reading the golden field by field with those ranges (LSB-first, declaration orde
 Tests, in `internal/codegen/lua2/slot_p03-ranged-int_test.go` (each writes the generated runtime from `Generate(&ir.Unit{Package: "p03"})`, the slot file and a `driver.lua` into `t.TempDir()`, then calls `lua2run`):
 
 - `TestSlot_Lua2_P03RangedInt`:
-  - Decode `testdata/wire/bench_ints.bin` field by field with your ranged read over `M.BitReader`, and assert the ten values and that `bits_read` equals the `.bits` count. Write the values back and require the same bytes and bit count.
+  - Decode `testdata/wire/bench_ints.bin` field by field with `M.getRanged` over `M.BitReader`, and assert the ten values and that `bits_read` equals the `.bits` count. Write the values back with `M.putRanged` over `M.BitWriter` and require the same bytes and bit count.
   - Through the standalone `encode`/`decode` below, cover a shifted range, a range crossing zero with a span above 2^31, the full span `[math.mininteger, math.maxinteger]` and a singleton.
   - Refusals: an all-ones offset above the span (for example the byte `ff` for `[-100, 100]`), offsets 6 and 7 for `[0, 5]`, nonzero padding bits, a byte string that is too short or too long, `hi < lo`, and an encode value outside the range.
 - `TestSlot_Lua2_P03RangedIntNegativeControl`: copy `bench_ints.bin` into `t.TempDir()`, set its first byte to `0xff` (f0's offset becomes 255, above its span of 200), and require the read of that copy to refuse. Removing the offset check must turn this test red.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC LUA CALL SURFACE).
-- The referee copies `internal/codegen/lua2/runtime/slot_p03-ranged-int.lua` alone into an empty directory. It loads the file with `loadfile(path, "t", env)` under `lua-5.4.8`, where `env` falls back to `_G`, runs the chunk, and calls `env.encode` and `env.decode`. Define them as global chunk functions (`function encode(...)`, not `local`); no other file is present.
+- The referee uses `internal/codegen/lua2/runtime/slot_p03-ranged-int.lua` in both of the ways above, under `lua-5.4.8`.
+- On its own: it loads the file with `loadfile(path, "t", env)`, where `env` falls back to `_G`, runs the chunk, and calls `env.encode` and `env.decode`. Define them as global chunk functions (`function encode(...)`, not `local`); no runtime module is present.
   - `encode(lo, hi, value)` (64-bit Lua integers) returns `"ok", lowercase_hex_str, bits_int` on success, or `"range"` when `hi < lo`, `value < lo` or `value > hi`.
   - `decode(lo, hi, raw)` (`raw` is a binary Lua string) returns `"ok", decoded_int, bits_int` on success, or `"wire"` when `hi < lo`, `#raw ~= (bits_required + 7) // 8` (so a singleton needs `raw == ""`), unused high bits of the final byte are set, or the unsigned offset is above the span. LSB-first, never clamped.
+- Assembled: it splices the file into the base `runtimeLua` just before the final `return M`, as `buildRuntime()` does, loads the result as one chunk and calls these two functions of the returned module on packets of one or more ranged fields (other ranges and values than the corpus file):
+  - `M.putRanged(w, lo, hi, value)` writes one field to the `M.BitWriter` `w` (nothing for a singleton). It calls `M.invalid(reason)` and writes nothing when `hi < lo`, `value < lo` or `value > hi`. The referee writes the fields in order, then reads `w.bits_written`, calls `w:flush()` and takes `w:bytes()`.
+  - `M.getRanged(r, lo, hi)` reads one field from the `M.BitReader` `r` and returns its value as a Lua integer (`lo` for a singleton, reading nothing). It calls `M.refuse(reason)` when `hi < lo` or the unsigned offset is above the span. The referee reads the fields in order, reads `r.bits_read`, then calls `r:finish()`.
+  Only errors raised through `M.refuse` and `M.invalid` count as refusals; any other error is a failure.
 
 ## PUBLIC TEXT
 

@@ -1,8 +1,8 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
+ "digest": "499f473b99148ec31c4909aaa0ba81f9c00f2d3c2cf8de532c27debb0cedb7b4",
  "version": "3",
- "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+ "scoring_sha256": "b15d4c6c02fb817d7459ebccfecc142bf3717afd7a4257610b1ff913b652a66a",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -712,9 +712,9 @@
    "card": "kotlin/table-fixed-and-counted-arrays",
    "slot": "t07-table-fixed-counted-arrays",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
-   "brief_sha256": "54398d71586b1d2d64687c3926850fdadaf6b6fd3b5e6d880ada712dbdc7f358",
-   "cases_sha256": "393a516e81b38bed0d9d9ed5619ddbd2acb2a9a76c4986cb6beb4b29cef3ea6f"
+   "revision": 2,
+   "brief_sha256": "138467f0aac85232c9d3b99cc31eeadb985fe152c8f663129b190d610a30cb7e",
+   "cases_sha256": "ed733eb0472f94f80447d06f1b07d0691252055aa74020df8550e5fd2e39554f"
   },
   {
    "card": "kotlin/table-pointer-lists",

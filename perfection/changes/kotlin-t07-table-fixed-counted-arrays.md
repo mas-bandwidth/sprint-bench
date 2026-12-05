@@ -25,27 +25,32 @@ on one value, so a table of three fixed answers passed the part of the suite tha
   schema and one public vector (a value, its file, and the same file with one element, refused).
   The trial contract names the Basket unit only, says what a decoded value holds (all three
   fields, birth values for absent fields, a short fixed array padded with defaults) and says when
-  `count_over_bound` and `wire_damaged` apply, on decode and on encode.
+  `count_over_bound` and `wire_damaged` apply on decode, that an unknown field is skipped on decode
+  (SPEC-TABLES §4), and that encode refuses a value outside its field's domain (an array length
+  outside the declared shape, an element or scalar outside its integer type) with `invalid_value`
+  (§22.2).
 - Driver: the Kotlin trial for this slot generates and compiles the Basket unit alone
   (`scoring/tools/trial_jvm.py`, `recipe`). Nothing else under `scoring/` changes.
-- Ledger: the card has its own, `scoring/cases/kotlin/t07-table-fixed-counted-arrays.jsonl`, 32
+- Ledger: the card has its own, `scoring/cases/kotlin/t07-table-fixed-counted-arrays.jsonl`, 37
   cases on the Basket unit. Eight values are decoded and encoded: counts at the minimum, between
   and at the maximum, 32- and 16-bit extremes, the birth state (every field elided), a label of 0
-  against its default of 1, and default elements at a count above the minimum. Two lawful files no
+  against its default of 1, and default elements at a count above the minimum. Four lawful files no
   canonical writer produces are decoded (fields stored at their birth values; a fixed array short
-  of its extent). Four decode refusals are counts (below the minimum, zero, above the maximum, a
+  of its extent; an unknown scalar field and an unknown array field, both skipped). Four decode refusals are counts (below the minimum, zero, above the maximum, a
   fixed array above its extent) in otherwise well-formed files, six are damage (a truncated file,
   a count its body cannot cover, a fixed array one element short of its count, a length past the
-  body, a byte after the root terminator, a non-minimal count) and four are encode inputs whose
-  array length is outside the declared shape. The shared ledger is unchanged.
+  body, a byte after the root terminator, a non-minimal count) and seven are encode inputs refused
+  `invalid_value`: four whose array length is outside the declared shape and three with an element
+  or the scalar outside its integer type. The shared ledger is unchanged.
 
 **What it voids.** Every result for kotlin/table-fixed-and-counted-arrays on revision 1: the brief,
 the trial units and the cases all changed.
 
-**Proof.** Every expected value was derived twice and the two agree on all 32 cases: by a codec
+**Proof.** Every expected value was derived twice and the two agree on all 37 cases: by a codec
 written for this card from SPEC-TABLES at BASE (§3, §4, §16.2, §22), and by the format's reference
 implementation at the head of the schema repository reading and writing the same inputs. Through
 the scorer: BASE is fail (gate fail, referee red); a reference implementation is pass; mutants of
 it are fail with a named case among the added rows (a fixed array required to carry exactly its
 extent; a scalar elided at zero in place of its declared default; the encode count check
-removed). Receipts: `perfection/receipts/kotlin/table-fixed-and-counted-arrays/`.
+removed; the encode count refusal named `count_over_bound` in place of `invalid_value`; an unknown
+field refused in place of skipped). Receipts: `perfection/receipts/kotlin/table-fixed-and-counted-arrays/`.

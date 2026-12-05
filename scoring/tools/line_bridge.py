@@ -191,6 +191,9 @@ def p07_answer(req, line):
     parts = line.split(" ")
     decode = req["op"] == "decode"
     if len(parts) == 2 and parts[0] == "refuse":
+        if decode and req["params"].get("surface") == "template" and parts[1] in {
+                "wrong_cursor_on_spare_count", "reader_live_after_spare_count", "inconsistent_read_error"}:
+            return {"ok": False, "reason": parts[1]}
         if not decode and req["params"].get("surface") == "template" and parts[1] in {
                 "writer_modified_on_refusal", "inconsistent_write_error", "unexpected_write_error"}:
             return {"ok": False, "reason": parts[1]}

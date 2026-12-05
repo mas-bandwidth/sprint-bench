@@ -17,6 +17,7 @@ package main
 
 import (
 	"encoding/hex"
+	"math/bits"
 	"os"
 	"strconv"
 	"strings"
@@ -38,6 +39,29 @@ func trialDecimal(s string) uint64 {
 		trialDie()
 	}
 	return v
+}
+
+// trialCheckSpare observes the helper through the BASE reader's public methods.
+func trialCheckSpare(reader *BitReader, start, width int64) {
+	if reader.BitsRead() != start+width {
+		trialSay("refuse wrong_cursor_on_spare_count")
+	}
+	if _, readable := reader.GetBits(1); readable {
+		trialSay("refuse reader_live_after_spare_count")
+	}
+}
+
+// trialPrefixedReader positions the same packet after a three-bit field.
+func trialPrefixedReader(data []byte) *BitReader {
+	wire := make([]byte, len(data)+1)
+	wire[0] = 5
+	for i, b := range data {
+		wire[i] |= b << 3
+		wire[i+1] = b >> 5
+	}
+	reader := NewBitReader(wire)
+	_, _ = reader.GetBits(3)
+	return reader
 }
 
 func main() {
@@ -107,6 +131,7 @@ func main() {
 			data = b
 		}
 		reader := NewBitReader(data)
+		start := reader.BitsRead()
 		var values []uint64
 		var err error
 		if args[1] == "fixed" {
@@ -116,6 +141,17 @@ func main() {
 		}
 		if err != nil {
 			if r, ok := err.(*Refused); ok && (r.Reason == "value_out_of_range" || r.Reason == "past_end") {
+				if args[1] == "counted" && r.Reason == "value_out_of_range" {
+					countBits := int64(bits.Len64(hi - lo))
+					trialCheckSpare(reader, start, countBits)
+					prefixed := trialPrefixedReader(data)
+					prefixStart := prefixed.BitsRead()
+					_, e := p07ReadCountedU16(prefixed, int(lo), int(hi))
+					if repeated, ok := e.(*Refused); !ok || repeated.Reason != r.Reason {
+						trialSay("refuse inconsistent_read_error")
+					}
+					trialCheckSpare(prefixed, prefixStart, countBits)
+				}
 				trialSay("refuse " + r.Reason)
 			}
 			trialSay("refuse other_error")

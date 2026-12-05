@@ -172,7 +172,11 @@ def main():
                 folder = work / str(index)
                 src = folder / "unit"
                 src.mkdir(parents=True)
-                if unit_text:
+                if isinstance(files, dict):
+                    # A referee-supplied unit: file name -> schema text.
+                    for name, text in files.items():
+                        (src / name).write_text(text, encoding="utf-8")
+                elif unit_text:
                     filename = Path(files[0]).name if slot == "t06-table-by-value-pointers" else "Trial.schema"
                     (src / filename).write_text(unit_text, encoding="utf-8")
                 else:
@@ -224,6 +228,11 @@ def recipe(lang, slot, root):
     if lang not in ("kotlin", "scala") or slot not in SLOTS:
         raise ValueError(f"unsupported JVM trial: {lang}/{slot}")
     units = _TABLE_UNITS.get(slot, {"": ()})
+    if lang == "kotlin" and slot == "t09-table-pointer-lists":
+        # The Kotlin card's generator is also run on a second unit the
+        # referee supplies, so the emitted codec must come from the IR.
+        gallery = Path(root) / "jvm/t09/Gallery.schema"
+        units = {**units, "gallery": {gallery.name: gallery.read_text(encoding="utf-8")}}
     if slot == "p06-strings-bytes":
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")

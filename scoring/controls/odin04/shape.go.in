@@ -1,0 +1,24 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"strconv"
+
+	"github.com/mas-bandwidth/schema/v3/internal/codegen/odin"
+	"github.com/mas-bandwidth/schema/v3/ir"
+)
+
+func main() {
+	var req struct { Params map[string]string }
+	if err := json.NewDecoder(os.Stdin).Decode(&req); err != nil { panic(err) }
+	get := func(name string) float64 {
+		v, err := strconv.ParseFloat(req.Params[name], 64)
+		if err != nil { panic(err) }
+		return v
+	}
+	field := &ir.Field{HasFloatRange: true, FMin: get("min"), FMax: get("max"), Resolution: get("resolution")}
+	steps, width := odin.P04WireShape(field)
+	fmt.Printf("{\"ok\":true,\"value\":{\"steps\":\"%d\",\"bits\":%d}}\n", steps, width)
+}

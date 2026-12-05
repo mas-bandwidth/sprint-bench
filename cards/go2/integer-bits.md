@@ -7,6 +7,7 @@ revision: 3
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-24ea4b40-2b5a-4de7-8b83-b425884b255b
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+cases_sha256: 1e095edf8590a01159c5263b9a4e1248a152659601eadb41028f1a2a4f050e1e
 ---
 tier: pro
 BASE: 62c698bc9e6abc31ea0cc1cc9caa978d88577beb

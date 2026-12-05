@@ -76,14 +76,16 @@ class State:
                     continue
                 self.listed += r.get("listed", 0); self.upper += r.get("upper", 0); self.calls += 1
 
-    def record(self, label, path, status, u, seconds):
+    def record(self, label, path, status, u, seconds, model=None):
         row = {"t": round(time.time(), 1), "label": label, "path": path, "status": status, "seconds": round(seconds, 1)}
+        if model:
+            row["model"] = model
         with self.lock:
             self.in_flight -= 1
             if u:
                 row["prompt"], row["cached"], row["completion"] = u
                 row["listed"], row["upper"] = cost(*u)
-            elif status == 200 and path.endswith("/chat/completions"):
+            elif status == 200 and "/chat/completions" in path:
                 # a completed call with no usage record is charged the reserve, so an unmetered call can never hide spend
                 row["listed"] = row["upper"] = RESERVE_PER_CALL
                 row["unmetered"] = True
@@ -123,6 +125,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         label = self.auth()
         if label is None:
             return self.answer(401, {"error": "trial token required"})
+        if self.path != "/v1/models":
+            return self.answer(404, {"error": {"message": "unknown path"}})
+        with s.lock:
+            s.in_flight += 1
         self.forward("GET", label, None)
 
     def do_POST(self):
@@ -131,26 +137,32 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self.answer(401, {"error": "trial token required"})
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         s = self.state
-        with s.lock:
-            ok = may_start(s.upper, s.in_flight, s.a.ceiling, s.a.margin)
-            if not ok:
-                s.refused += 1
-        if not ok:
-            return self.answer(402, {"error": {"message": "trial spend ceiling reached; no further calls", "type": "bc_ceiling"}})
+        if self.path.split("?")[0] not in ("/v1/chat/completions", "/chat/completions"):
+            return self.answer(404, {"error": {"message": "the trial proxy forwards chat completions only"}})
         try:
             req = json.loads(body)
-            if req.get("stream"):
-                req.setdefault("stream_options", {})["include_usage"] = True
-                body = json.dumps(req).encode()
         except ValueError:
-            pass
+            return self.answer(400, {"error": {"message": "the request is not JSON"}})
+        if req.get("model") != s.a.model:  # the prices are this model's: no other is forwarded
+            return self.answer(400, {"error": {"message": f"the trial proxy forwards only {s.a.model}"}})
+        if req.get("stream"):
+            req.setdefault("stream_options", {})["include_usage"] = True
+        body = json.dumps(req).encode()
+        with s.lock:  # the stop rule and the count of calls in flight change together
+            ok = may_start(s.upper, s.in_flight, s.a.ceiling, s.a.margin)
+            if ok:
+                s.in_flight += 1
+            else:
+                s.refused += 1
+        if not ok:
+            with open(s.a.ledger, "a") as f:
+                f.write(json.dumps({"t": round(time.time(), 1), "label": label, "path": self.path, "status": 402}) + "\n")
+            return self.answer(402, {"error": {"message": "trial spend ceiling reached; no further calls", "type": "bc_ceiling"}})
         self.forward("POST", label, body)
 
     def forward(self, method, label, body):
         s = self.state
-        with s.lock:
-            s.in_flight += 1
-        t0, status, u = time.time(), 0, None
+        t0, status, u, model = time.time(), 0, None, None
         try:
             up = urllib.parse.urlsplit(s.a.upstream)
             conn = http.client.HTTPSConnection(up.netloc)  # no read timeout: a call is never cut short here
@@ -173,6 +185,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         break
                     if b'"usage"' in line:
                         tail.append(line)
+                    if model is None and b'"model"' in line:
+                        try:
+                            model = json.loads(line.strip()[5:].strip()).get("model")
+                        except ValueError:
+                            pass
                     self.wfile.write(b"%x\r\n%s\r\n" % (len(line), line)); self.wfile.flush()
                 self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
                 u = stream_usage(tail)
@@ -180,7 +197,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 data = resp.read()
                 self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
                 try:
-                    u = usage_of(json.loads(data))
+                    obj = json.loads(data)
+                    u, model = usage_of(obj), obj.get("model") if isinstance(obj, dict) and method == "POST" else None
                 except ValueError:
                     u = None
             conn.close()
@@ -192,7 +210,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     pass
                 status = 502
         finally:
-            s.record(label, self.path, status, u, time.time() - t0)
+            s.record(label, self.path, status, u, time.time() - t0, model)
 
 
 def main():
@@ -201,10 +219,24 @@ def main():
     ap.add_argument("--ledger", required=True); ap.add_argument("--ceiling", type=float, default=75.0)
     ap.add_argument("--margin", type=float, default=5.0); ap.add_argument("--upstream", default="https://api.deepseek.com")
     ap.add_argument("--key-env", default="DEEPSEEK_API_KEY"); ap.add_argument("--detach", action="store_true")
+    ap.add_argument("--model", default="deepseek-flash"); ap.add_argument("--key-stdin", action="store_true")
     a = ap.parse_args()
-    key = os.environ.get(a.key_env, "")
+    if a.key_stdin:
+        key = sys.stdin.readline().strip()
+    else:
+        # The key arrives in the environment (nova-secrets exec). A process's first environment stays readable to its
+        # own login for its whole life, so the proxy proper is a second process started with the key variable removed
+        # and the key handed to it on a pipe: it is then in that process's memory only.
+        key = os.environ.get(a.key_env, "")
+        if not key:
+            print("keyproxy: the key variable is unset", file=sys.stderr); return 2
+        import subprocess
+        env = {k: v for k, v in os.environ.items() if k != a.key_env}
+        child = subprocess.Popen([sys.executable, os.path.abspath(__file__), *sys.argv[1:], "--key-stdin"], env=env, stdin=subprocess.PIPE)
+        child.stdin.write((key + "\n").encode()); child.stdin.close()
+        return child.wait()
     if not key:
-        print("keyproxy: the key variable is unset", file=sys.stderr); return 2
+        print("keyproxy: no key on stdin", file=sys.stderr); return 2
     Handler.state = State(a, key)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     server.daemon_threads = True
@@ -217,7 +249,6 @@ def main():
         null = os.open(os.devnull, os.O_RDWR)
         for fd in (0, 1, 2):
             os.dup2(null, fd)
-        os.environ.pop(a.key_env, None)
     server.serve_forever()
 
 

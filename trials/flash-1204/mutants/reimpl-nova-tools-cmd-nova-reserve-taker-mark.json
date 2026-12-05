@@ -1,0 +1,5 @@
+{
+ "class": "swap !=: the why field is written only when empty",
+ "old": "if t.o.why != \"\" {\n\t\tf = append(f, \"why=\"+esc(t.o.why))",
+ "new": "if t.o.why == \"\" {\n\t\tf = append(f, \"why=\"+esc(t.o.why))"
+}

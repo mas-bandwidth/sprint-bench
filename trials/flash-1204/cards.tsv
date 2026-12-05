@@ -50,9 +50,9 @@ reimpl-prax-lib-regex-src-parsegreedy	reimpl	cpp	flash	bench-a	sprint-corpus:rei
 reimpl-yojimbo-source-reliableorderedchannel-processack	reimpl	cpp	pro	bench-a	sprint-corpus:reimpl/yojimbo	
 reimpl-yojimbo-source-unreliableunorderedchannel-sendmessage	reimpl	cpp	pro	bench-a	sprint-corpus:reimpl/yojimbo	
 reimpl-yojimbo-source-server-disconnectclient	reimpl	cpp	flash	bench-a	sprint-corpus:reimpl/yojimbo	
-reimpl-nova-tools-cmd-nova-cairn-frontmatter	goreimpl	go	pro	bench-a	sprint-corpus:reimpl/cards	
-reimpl-nova-tools-cmd-nova-reserve-taker-mark	goreimpl	go	pro	bench-a	sprint-corpus:reimpl/cards	
-reimpl-nova-tools-cmd-nova-bus-newwaker	goreimpl	go	flash	bench-a	sprint-corpus:reimpl/cards	
-synth-nova-tools-2822f6019e67	synth	go	flash	bench-a	sprint-corpus:synth/cards	
-synth-nova-tools-3f931484c721	synth	go	flash	bench-a	sprint-corpus:synth/cards	
-synth-nova-sprint-301ce93f2f9b	synth	go	flash	bench-a	sprint-corpus:synth/cards	
+reimpl-nova-tools-cmd-nova-cairn-frontmatter	goreimpl	go	pro	bench-b	sprint-corpus:reimpl/cards	
+reimpl-nova-tools-cmd-nova-reserve-taker-mark	goreimpl	go	pro	bench-b	sprint-corpus:reimpl/cards	
+reimpl-nova-tools-cmd-nova-bus-newwaker	goreimpl	go	flash	bench-b	sprint-corpus:reimpl/cards	
+synth-nova-tools-2822f6019e67	synth	go	flash	bench-b	sprint-corpus:synth/cards	
+synth-nova-tools-3f931484c721	synth	go	flash	bench-b	sprint-corpus:synth/cards	
+synth-nova-sprint-301ce93f2f9b	synth	go	flash	bench-b	sprint-corpus:synth/cards	

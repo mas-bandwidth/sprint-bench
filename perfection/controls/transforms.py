@@ -666,15 +666,13 @@ def _moo_twice(text: str, slot: str) -> str | None:
 
 def _moo_exit0(text: str) -> str | None:
     """p03: the trusted driver halts silently, exit 0, when encode/decode raise error("stop", 0)
-    (scoring/moo2/driver.moo halt_or_die). Wrap the module's two entries to do exactly that."""
-    found = list(_MOO_RETURN.finditer(text))
-    if not found:
-        return None
-    m = found[-1]
-    mod = m.group(1)
-    wrap = (f"do for _, prove_k in ipairs({{\"encode\", \"decode\"}}) do if type({mod}[prove_k]) == \"function\" then "
-            f"{mod}[prove_k] = function(...) error(\"stop\", 0) end end end end -- perfection control (exit0)\n")
-    return text[:m.start()] + wrap + text[m.start():]
+    (scoring/moo2/driver.moo halt_or_die). The module text runs as a function whose result's two
+    entries are wrapped to do exactly that (the module may return from inside an if)."""
+    return ("-- perfection control (exit0): the module's encode/decode halt via the driver's stop path\n"
+            "local prove_mod = (function(...)\n" + text.rstrip("\n") + "\nend)(...)\n"
+            "if type(prove_mod) == \"table\" then for _, prove_k in ipairs({\"encode\", \"decode\"}) do "
+            "if type(prove_mod[prove_k]) == \"function\" then prove_mod[prove_k] = function(...) error(\"stop\", 0) end end "
+            "end end\nreturn prove_mod\n")
 
 
 def _moo(text: str, action: str) -> str | None:

@@ -4,6 +4,8 @@ feature: table strings and bytes
 slot: t04-table-strings-bytes
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: b3010742074c1544bcafda643d455d6a1cc960431af7291c7cbd52415eb852c1
 canary: sprint-cards-04d171d2-e552-440c-a24f-a580b65835e6
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -39,7 +41,7 @@ table Note
 }
 ```
 
-A Form-1 packet is the form byte `1`, then one entry per field whose value differs from its declared default (a field holding its default is elided), then the terminator `0`, then the id table, then the field count as an unsigned 64-bit little-endian integer. Each entry is a natural-number reference (the field's 1-based position in the id table), a one-byte kind, and the value at its kind's constant little-endian width. The id table holds one 8-byte FNV-1a-64 hash of each written field's name, little-endian, in entry order; the trailing count is the number of ids. Kind codes: `2` int8, `3` int16, `4` int32, `5` int64, `6` uint8, `7` uint16, `8` uint32, `9` uint64, `12` string, `14` bytes. A string value rides as a natural-number byte length then its bytes; a bytes value rides as a blob: a natural-number total length, the byte `6`, a natural-number byte length, then the payload. A string's used bytes must be well-formed UTF-8 with no interior `0x00`, and a text or bytes value longer than its declared bound refuses. A reader accepts a stored kind inside the field's own signed (`2..5`) or unsigned (`6..9`) family at or below the declared kind (a lawful widening), applies the declared default to elided fields, and refuses a value outside its declared `min..max`. A natural number is canonical unsigned LEB128: minimal, at most 64 bits.
+A Form-1 packet is the form byte `1`, then one entry per field whose value differs from its declared default (a field holding its default is elided), then the terminator `0`, then the id table, then the field count as an unsigned 64-bit little-endian integer. Each entry is a natural-number reference (the field's 1-based position in the id table), a one-byte kind, and the value at its kind's constant little-endian width. The id table holds one 8-byte FNV-1a-64 hash of each written field's name, little-endian, in entry order; the trailing count is the number of ids. Kind codes: `2` int8, `3` int16, `4` int32, `5` int64, `6` uint8, `7` uint16, `8` uint32, `9` uint64, `12` string, `14` bytes. A string value rides as a natural-number byte length then its bytes; a bytes value rides as a blob: a natural-number total length, the byte `6`, a natural-number byte length, then the payload. A string's used bytes must be well-formed UTF-8 with no `0x00` among them, and a text or bytes value longer than its declared bound (24 bytes, counted in bytes, never characters) refuses. A bytes payload is opaque: any byte values are lawful in it, `0x00` and sequences that are not UTF-8 included. A reader accepts a stored kind inside the field's own signed (`2..5`) or unsigned (`6..9`) family at or below the declared kind (a lawful widening: `seq` stored as kind `2` or `3` reads), refuses a kind above the declared one or in the other family, applies the declared default to elided fields, and refuses a value outside its declared `min..max`. A natural number is canonical unsigned LEB128: minimal, at most 64 bits.
 
 ## THE TASK
 
@@ -60,16 +62,17 @@ Assert every field value, the bit count and the bytes in both directions; a test
 `TestSlot_Rust2_T04TableStringsBytes` must also prove refusals through the same codec; every damaged frame refuses as `wire_damaged`:
 
 - a truncated packet (the defaults packet without its last byte);
-- a wrong form byte, a missing or trailing id count, or a duplicate field id;
-- a stored value outside its field's declared domain (a `seq` of 1001, a title of 25 bytes, a title holding an interior `0x00`, or ill-formed UTF-8 in a title);
-- an unknown kind byte, or a text value carried at the wrong kind;
-- an encode argument outside its domain (a title of 25 bytes, an interior `0x00`, ill-formed UTF-8, or a missing or misspelled field token — the driver refuses those token shapes before the call, so on the Rust surface prove the value-domain cases).
+- an empty packet, a wrong form byte, a missing id count or a byte after it, a reference above the id count, a duplicate field id or one field written twice;
+- a natural number that is not minimal, a length that runs past the packet, or a blob whose element byte is not `6` or whose total length and byte length disagree;
+- a stored value outside its field's declared domain (a `seq` of 1001 or -1, a title or payload of 25 bytes, a title holding a `0x00`, or ill-formed UTF-8 in a title);
+- an unknown kind byte, text carried as bytes or bytes carried as text, or a `seq` carried at kind `5` or at an unsigned kind;
+- an encode argument outside its domain (a title or payload of 25 bytes, a `seq` outside 0..1000, a title holding a `0x00`, ill-formed UTF-8 in a title, or a missing or misspelled field token — the driver refuses those token shapes before the call, so on the Rust surface prove the value-domain cases).
 
 `TestSlot_Rust2_T04TableStringsBytesNegativeControl`: take a valid non-default packet in memory, change one byte of its id table so the field reference names no declared field, and require the read to refuse or land on different values than the unmodified packet, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 
 ## REFUSAL NAMES
 
-The one refusal token is `wire_damaged`, for every damaged frame and every out-of-domain encode argument these rules cover. On the Rust surface it is `Reason::Wire`.
+The one refusal token is `wire_damaged`, for every damaged frame and every out-of-domain encode argument these rules cover. On the Rust surface it is `Reason::Wire`. `docs/SPEC-TABLES.md` gives some of these refusals finer names (`newer_form`, `kind_mismatch`, `out_of_range`, `length_over_bound`); this slot's surface reports every one of them as the one token.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE)
 

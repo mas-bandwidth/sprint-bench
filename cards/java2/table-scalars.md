@@ -4,7 +4,7 @@ feature: table scalars
 slot: t01-table-scalars
 base: 70fdd43492804abd52db2d1023b802ead400d023
 schema: https://github.com/mas-bandwidth/schema
-revision: 2
+revision: 3
 canary: sprint-cards-4d856da3-17c2-4785-a726-7f9f181d2dfd
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -37,6 +37,8 @@ table Pilot
 ```
 
 A Form-1 packet is the form byte `1`, then one entry per field whose value differs from its declared default (a field holding its default is elided), then the terminator `0`, then the id table, then the field count as an unsigned 64-bit little-endian integer. Each entry is a natural-number reference (the field's 1-based position in the id table), a one-byte kind, and the value at its kind's constant little-endian width. The id table holds one 8-byte FNV-1a-64 hash of each written field's name, little-endian, in entry order; the trailing count is the number of ids. Kind codes: `2` int8, `3` int16, `4` int32, `5` int64, `6` uint8, `7` uint16, `8` uint32, `9` uint64. A reader accepts a stored kind inside the field's own signed (`2..5`) or unsigned (`6..9`) family at or below the declared kind (a lawful widening), applies the declared default to elided fields, and refuses a value outside its declared `min..max`. A natural number is canonical unsigned LEB128: minimal, at most 64 bits.
+
+On a read, resolve each reference through its id-table entry. Materialize omitted fields at their declared defaults, including when there are no entries. A field's position among the written entries does not identify it. References to this flat record's fields must be in first-use order as required by §3 of the wire standard. A reference beyond the id count, a repeated reference, or a non-first-use ordering refuses as `wire_damaged`. The writer emits the present fields in schema declaration order.
 
 ## WHAT THIS BASE CAN AND CANNOT DO
 

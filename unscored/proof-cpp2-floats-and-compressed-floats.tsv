@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+cpp2/floats-and-compressed-floats	fix	fail	pass	fail	936f3a0739ca9fb699e30b6c335e6a94ac7b7a4bd509d270578c9321b1d1e7d9		TestSlot_Cpp2_P04FloatsCompressed			missing and duplicate were not run								

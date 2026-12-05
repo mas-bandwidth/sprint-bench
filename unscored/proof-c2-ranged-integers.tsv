@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+c2/ranged-integers	fix	fail	pass	fail	9e77cd5c927f885274f61ca88cc3bec9725cc180cff954311d47a79b54ad0760		case-0000			missing and duplicate were not run								

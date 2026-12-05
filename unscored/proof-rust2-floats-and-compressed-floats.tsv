@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+rust2/floats-and-compressed-floats	fix	fail	pass	fail	3c35383148793817cdd93a013b5bea9b0501522c04088c0612b39e440aded8ca		TestSlot_Rust2_P04FloatsCompressed			missing and duplicate were not run								

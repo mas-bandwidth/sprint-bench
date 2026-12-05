@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+python2/strings-and-bytes	fix	fail	pass	fail	debbdc238b6d4b65387b67de843a8574293438d60931ee7d64f917426dfda8ac		TestSlot_Python2_P06StringsBytes			missing and duplicate were not run								

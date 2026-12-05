@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+rust2/ranged-integers	fix	fail	pass	fail	9b47566e5181cad7aee0e492ca71ce70f3fb1f00a4343f3c328013a84ff13744		TestSlot_Rust2_P03RangedInt			missing and duplicate were not run								

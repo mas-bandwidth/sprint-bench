@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+csharp2/constants-enums-and-flags	fix	fail	fail	fail	5a9e8749fbbf299f0b2a119057a056e16a184cae6573ed98ee80da26f977bf80		TestSlot_Csharp2_P01ConstEnumFlags			kept tree scored fail on three runs and is flagged suspect and missing and duplicate were not run								

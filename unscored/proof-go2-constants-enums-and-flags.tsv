@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+go2/constants-enums-and-flags	fix	fail	pass	fail	be78692abf4d1779a61acb374b8685bef84b346ca72c7ff59c542461d88601f6		TestSlot_Go2_P01ConstEnumFlags			missing and duplicate were not run								

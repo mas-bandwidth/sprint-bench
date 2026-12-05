@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+rust2/integer-bits	fix	fail	pass	pass	4131a413f34accdc84228d92080989f0698fe88e39cb66904ad603c2c4df6c57					one-token mutant still scored pass so the gate looks weak and missing and duplicate were not run								

@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+cpp2/table-strings-and-bytes	fix	fail	pass	fail	bb43f66505597bda3ddbeebfaa70a35cac239339c96753aa008fd709c3968398		TestSlot_Cpp2_T04TableStringsBytes			missing and duplicate were not run								

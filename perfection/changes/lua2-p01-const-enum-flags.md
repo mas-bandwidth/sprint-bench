@@ -21,4 +21,4 @@ Every expected value was derived twice: by an independent bit-level model of the
 
 **Voids.** Every result recorded on lua2/constants-enums-and-flags before revision 2, for every model and harness.
 
-**Proof.** `perfection/receipts/lua2/constants-enums-and-flags/`: `base-red`, `reference-green` (26 cases), the controls, and `mutant-new-rows.json`: three hand mutants of the reference (trailing zero byte accepted; ordinal 5 admitted on read; mask 32 admitted on write) each pass all 16 slot-wide rows and are red on the new row that names the fault (case-0016, case-0017, case-0023).
+**Proof.** `perfection/receipts/lua2/constants-enums-and-flags/`: `base-red` (gate `fail`; the referee holds every case, because the BASE stub has no entry point and the driver exits 1 with no record), `reference-green` (26 cases), the controls, and `mutant-new-rows.json`: three hand mutants of the reference (trailing zero byte accepted; ordinal 5 admitted on read; mask 32 admitted on write) each pass all 16 slot-wide rows and are red on the new row that names the fault (case-0016, case-0017, case-0023).

@@ -6,4 +6,4 @@
 
 **Voids.** Every result recorded on c2/table-scalars before revision 4: a build failure there may have been this include order.
 
-**Proof.** `perfection/receipts/c2/table-scalars/`: the unmodified BASE is `fail` and the reference is `pass` with the new driver.
+**Proof.** `perfection/receipts/c2/table-scalars/`: the unmodified BASE is `fail` and the reference is `pass` with the new driver. On this branch the card's pinned `cases_sha256` (05a18b2a…) is not the digest of `scoring/cases/c2/t01-table-scalars.jsonl` (261d271b…), so the scorer holds the card; that pin is left to the card's own revision. With the pin set to the present ledger in a scratch copy only, BASE is `fail` and the reference is `pass` with the new driver.

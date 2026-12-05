@@ -24,3 +24,5 @@ Every expected value was derived twice: by an independent bit-level model of the
 **Voids.** Every result recorded on c2/constants-enums-and-flags before revision 2, for every model and harness.
 
 **Proof.** `perfection/receipts/c2/constants-enums-and-flags/`: `base-red`, `reference-green` (26 cases), the controls, and `mutant-new-rows.json`: three hand mutants of the reference (trailing zero byte accepted; ordinal 5 admitted on read; mask 32 admitted on write) each pass all 16 slot-wide rows and are red on the new row that names the fault (case-0016, case-0017, case-0023).
+
+The include order, shown on the reference with two file-scope typedefs added that use `c2_status` and `uint8_t`, relying on `c2_runtime.h` the way a generated unit provides it: with the revision 1 driver the referee is red at the build (`build-error`); with this driver it is green on all 26 cases.

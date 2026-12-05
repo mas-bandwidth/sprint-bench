@@ -47,6 +47,12 @@ class TabulateTest(unittest.TestCase):
         self.assertTrue(tb.f4_dotnet_hang("agent", cs))
         self.assertFalse(tb.f4_dotnet_hang("agent", dict(cs, card="c2/x")))
 
+    def test_referee_case_timeout_is_a_timeout_not_a_fail(self):
+        a = self.write("arm", [dict(self.entry("fail"), cause="referee: case-0000: exit=timeout case exited nonzero")])
+        col = {c: i for i, c in enumerate(tb.COLUMNS)}
+        out = tb.rows("arm", "h", "m", "hn", [a], self.root, self.keep)
+        self.assertEqual(out[0][col["verdict"]], "timeout")
+
     def test_rescore_is_the_same_attempt(self):
         a = self.write("arm", [self.entry("fail")])
         rs = Path(self.td.name) / "rescore.jsonl"

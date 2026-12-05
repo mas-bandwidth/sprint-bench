@@ -73,6 +73,38 @@ def table(runs_dir: Path, spend=None):
     return "\n".join(lines)
 
 
+BEGIN, END = "<!-- results:begin -->", "<!-- results:end -->"
+
+
+def readme_block(runs_dir: Path, spend=None, stamp=""):
+    head = [BEGIN, "", f"## Results ({stamp})" if stamp else "## Results", ""]
+    if spend:
+        head.append(f"Spend: ${spend['listed']:.2f} at registry prices of the $45 ceiling for all arms together "
+                    f"({spend['calls']} calls; proxy refusals at the cap: {spend['refused']}).")
+        head.append("")
+    head += ["Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its",
+             "re-run and counted under \"re-run holds\"; a re-score replaces the verdict of the attempt it scored again.",
+             "**fail** reached the scorer and was red with a named cause; **format** is the one-shot stock harness's",
+             "reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused",
+             "by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case",
+             "time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.", ""]
+    return "\n".join(head) + table(runs_dir, spend) + "\n" + END
+
+
 if __name__ == "__main__":
-    spend = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else None
-    print(table(Path(sys.argv[1]), spend))
+    args = sys.argv[1:]
+    readme = None
+    if "--readme" in args:
+        k = args.index("--readme"); readme = Path(args[k + 1]); del args[k:k + 2]
+    spend = json.load(open(args[1])) if len(args) > 1 else None
+    if readme is None:
+        print(table(Path(args[0]), spend))
+    else:
+        import time
+        block = readme_block(Path(args[0]), spend, time.strftime("%Y-%m-%d %H:%MZ", time.gmtime()))
+        text = readme.read_text()
+        if BEGIN in text:
+            text = text[:text.index(BEGIN)] + block + text[text.index(END) + len(END):]
+        else:
+            text = text.rstrip("\n") + "\n\n" + block + "\n"
+        readme.write_text(text)

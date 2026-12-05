@@ -4,6 +4,8 @@ feature: integer bits
 slot: p02-int-bits
 base: 3096874ffc05f4fdf71ba0d43c465a8165e17b71
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: 5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05
 canary: sprint-cards-ba724158-507a-4497-8965-c696a077dc39
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -75,6 +77,7 @@ The referee runs `node driver.mjs <path to slot_p02-int-bits.mjs> ...` (Node v26
 - `export function p02Encode(widths, values)` — `widths` an `Array` of integer `Number`s, each in `[1, 64]`; `values` an `Array` of `BigInt`s of the same length, each in `[0, 2^64 - 1]`. Returns `["ok", lowercaseHexString, bitsNumber]` (the whole packet and the total bit count, a JS integer `Number`), or `["value_out_of_range"]` if any value does not fit its width.
 - `export function p02Decode(widths, bytes)` — `widths` as above; `bytes` a `Uint8Array`, the whole packet. Returns `["ok", valuesArray, bitsNumber]` (one unsigned value per width, each a `BigInt` or a safe-integer `Number`; `bitsNumber` the sum of the widths), or `["past_end"]` if `bytes.length < Math.ceil(sum / 8)`, `["trailing_data"]` if `bytes.length > Math.ceil(sum / 8)`, `["nonzero_padding"]` if the length is exact but the final byte's unused high bits are not zero.
 Never throw: an exception or any other return shape is a failed case. LSB-first, low 32 bits first above 32, never masked or clamped.
+The referee calls both functions with width lists other than the two public vectors (one field or many, any widths in `[1, 64]`), and for a refused packet it requires exactly the one token the rule above assigns to it: a different refusal token is a failed case.
 
 ## PUBLIC TEXT
 

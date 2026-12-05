@@ -546,3 +546,7 @@ Go integer bits revision 3 corrects the explanation of a negative signed value a
 ### Goose packet structs and unions revision 3
 
 The brief specifies active versus inactive argument widths and preservation of caller-owned storage. The native driver reports both the returned status and the resulting output array. Revision 2 receipts do not qualify revision 3.
+
+### Goose packet structs and unions revision 4
+
+The referee checks empty input and terminal padding with caller-owned output already present. The contract and native driver are unchanged. Grades on revision 3 remain associated with revision 3.

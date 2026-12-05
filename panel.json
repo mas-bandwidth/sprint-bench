@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-3",
- "digest": "a863d375ed95e0524eb9f435e848e7038fe09df0abc17ca004ac2c34f910d230",
+ "digest": "26e6e90fd73fbda7c55484474a0c6e10b9763635c6272c6ab09378c3877a9770",
  "version": "3",
  "scoring_sha256": "b15d4c6c02fb817d7459ebccfecc142bf3717afd7a4257610b1ff913b652a66a",
  "cards": [
@@ -714,7 +714,7 @@
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
    "revision": 2,
    "brief_sha256": "60f80295a02914c9c4c7f3c6dbd4bceb8b80a349c2210aed20e646bca4da44cd",
-   "cases_sha256": "ed733eb0472f94f80447d06f1b07d0691252055aa74020df8550e5fd2e39554f"
+   "cases_sha256": "393a516e81b38bed0d9d9ed5619ddbd2acb2a9a76c4986cb6beb4b29cef3ea6f"
   },
   {
    "card": "kotlin/table-pointer-lists",

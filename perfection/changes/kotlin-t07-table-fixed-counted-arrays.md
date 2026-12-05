@@ -31,8 +31,8 @@ on one value, so a table of three fixed answers passed the part of the suite tha
   (§22.2).
 - Driver: the Kotlin trial for this slot generates and compiles the Basket unit alone
   (`scoring/tools/trial_jvm.py`, `recipe`). Nothing else under `scoring/` changes.
-- Ledger: the card has its own, `scoring/cases/kotlin/t07-table-fixed-counted-arrays.jsonl`, 37
-  cases on the Basket unit. Eight values are decoded and encoded: counts at the minimum, between
+- Ledger: the card has its own ledger, kept with the private referee and pinned by the card's
+  `cases_sha256`: 37 cases on the Basket unit. Eight values are decoded and encoded: counts at the minimum, between
   and at the maximum, 32- and 16-bit extremes, the birth state (every field elided), a label of 0
   against its default of 1, and default elements at a count above the minimum. Four lawful files no
   canonical writer produces are decoded (fields stored at their birth values; a fixed array short
@@ -50,7 +50,8 @@ the trial units and the cases all changed.
 written for this card from SPEC-TABLES at BASE (§3, §4, §16.2, §22), and by the format's reference
 implementation at the head of the schema repository reading and writing the same inputs. Through
 the scorer: BASE is fail (gate fail, referee red); a reference implementation is pass; mutants of
-it are fail with a named case among the added rows (a fixed array required to carry exactly its
-extent; a scalar elided at zero in place of its declared default; the encode count check
-removed; the encode count refusal named `count_over_bound` in place of `invalid_value`; an unknown
-field refused in place of skipped). Receipts: `perfection/receipts/kotlin/table-fixed-and-counted-arrays/`.
+it are fail: with a named case among the added rows for a fixed array required to carry exactly
+its extent, a scalar elided at zero in place of its declared default, an unknown field refused in
+place of skipped, and the decode refusals swapped; at the public gate for the encode count check
+removed and the encode count refusal named `count_over_bound` in place of `invalid_value`. The
+receipts are kept with the private referee.

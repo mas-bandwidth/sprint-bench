@@ -1,8 +1,8 @@
 {
- "panel": "sprint-bench-panel-next-pin-public-ledgers-development-source",
- "digest": "4c854dc6a37fe85143aeb89fbce0743e5bb92235d706724b6dc8acb3da9aa2e2",
- "version": "next-pin-public-ledgers-development-source",
- "scoring_sha256": "8dc33ad5b42ae9ef10106adc9fc7cc45659140b1de644af06380d4c5b4247674",
+ "panel": "sprint-bench-panel-3",
+ "digest": "ebf08b2dada34e8c9891f3a16c6fc14f4c97303b9ab80012ed7b1d4cb704b9bf",
+ "version": "3",
+ "scoring_sha256": "d895c679edbea2cd15dae2836d2911a1fbb800856ae03db55ddad6b9f6972a95",
  "cards": [
   {
    "card": "c2/128-bit-integers-and-fixed-point",
@@ -809,10 +809,10 @@
    "card": "kotlin/table-pointer-lists",
    "slot": "t09-table-pointer-lists",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
-   "brief_sha256": "1bd51ce2a5d9b3e30db3ca30bfda44d33d8e20680167f9ea1810c0fa285649b5",
+   "revision": 2,
+   "brief_sha256": "ee9e5bd871906794f4546fb43239a4242010b9d8a628c8703974fb2716e8c630",
    "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
-   "pinned_cases_sha256": ""
+   "pinned_cases_sha256": "f18c4f19d189209d41031b15fe933337982f4e349060585b8aebb43009d56153"
   },
   {
    "card": "kotlin/table-scalars",
@@ -1833,7 +1833,7 @@
   }
  ],
  "replaces": {
-  "panel": "sprint-bench-panel-next-pin-freeze-development-source",
-  "digest": "84e0dd21438d5a0f42e5928f912c29eba6dd27cfa5f0d3ab0b277173a0c7b3e6"
+  "panel": "sprint-bench-panel-next-pin-public-ledgers-development-source",
+  "digest": "4c854dc6a37fe85143aeb89fbce0743e5bb92235d706724b6dc8acb3da9aa2e2"
  }
 }

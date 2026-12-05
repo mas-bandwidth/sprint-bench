@@ -491,12 +491,22 @@ class PerfectionCheckTest(unittest.TestCase):
 
     def test_a_verdict_on_other_bytes_is_not_counted(self):
         ev = dict(self.ev, verdicts=[{"reviewer": w, "card": self.card, "verdict": "pass", "bound_brief_sha256": "0" * 64,
-                                     "bound_cases_sha256": "", "source": "x"} for w in self.check.REQUIRED_REVIEWERS])
+                                     "bound_cases_sha256": "", "source": "x [adversarial-v2]"} for w in self.check.REQUIRED_REVIEWERS])
         record = self.check.derive(ev, self.card)
         self.assertEqual(record["bar"]["independent_review"]["status"], "open")
         self.assertFalse(record["approved"])
         ev["verdicts"] = [dict(v, bound_brief_sha256=record["brief_sha256"]) for v in ev["verdicts"]]
         self.assertEqual(self.check.derive(ev, self.card)["bar"]["independent_review"]["status"], "pass")
+
+    def test_a_first_pass_rowan_review_is_shown_but_not_counted(self):
+        base = self.check.derive(self.ev, self.card)
+        ev = dict(self.ev, verdicts=[{"reviewer": w, "card": self.card, "verdict": "pass", "bound_brief_sha256": base["brief_sha256"],
+                                     "bound_cases_sha256": "", "source": "x [adversarial-v2]" if w != "rowan" else "x [first-pass review]"}
+                                    for w in self.check.REQUIRED_REVIEWERS])
+        record = self.check.derive(ev, self.card)
+        self.assertEqual(record["bar"]["independent_review"]["reviewers"]["rowan"]["verdict"], "pass-pending-rereview")
+        self.assertNotEqual(record["bar"]["independent_review"]["status"], "pass")
+        self.assertFalse(record["approved"])
 
 if __name__ == "__main__":
     unittest.main()

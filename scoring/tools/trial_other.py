@@ -87,8 +87,13 @@ goose check driver.goose
 
 # lobster2: lobster hands a program its own arguments only after "--", and it prints
 # compile warnings on stdout, so the runner drops those lines from the one-line reply.
-_LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\") || exit 1; "
-                    "printf '%s\\n' \"$out\" | grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: '; }; lobster2_reply")
+# The runner ends with lobster's own exit status, never the filter's: a driver whose every
+# line was a warning printed no record (the bridge's missing-output), not a failure, and a
+# nonzero exit, a missing tool (127) or a signal reach the bridge as they happened.
+_LOBSTER2_RUNNER = ("lobster2_reply() { out=$(lobster driver.lobster -- \"$@\"); status=$?; "
+                    "if [ -n \"$out\" ]; then printf '%s\\n' \"$out\" | "
+                    "grep -v -E '^[^ ]+[.]lobster[(][0-9]+[)]: warning: ' || :; fi; "
+                    "exit \"$status\"; }; lobster2_reply")
 _BRIDGED_OVERRIDES["lobster2"] = {s: (_RECIPES["lobster2"][2], _LOBSTER2_RUNNER, "driver.lobster") for s in BRIDGED}
 
 # These assets are public protocol adapters and compiler inputs, selected here

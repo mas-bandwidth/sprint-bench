@@ -1,7 +1,7 @@
 ---
 language: c2
-revision: 3
-cases_sha256: 05a18b2a58aee5815d2ff8cf2da2dc61039f9bfd4bc8326b4277a41342340638
+revision: 4
+cases_sha256: fbf7ba3822ee14fb7d2b5d797b97b5be96fdbcdb3f03d479f2ace0e1b5fa5776
 feature: table scalars
 slot: t01-table-scalars
 base: c8552ba62114ae951e3d9f789f5c688995c6f3bc
@@ -48,7 +48,7 @@ The default call `encode Pilot alpha=-7 beta=12345 gamma=0 delta=400` returns `o
 
 This exercise uses one fixed schema revision. Both sides know the four field identities, their declared wire kinds, and their declared ranges. Files from another revision that introduce unknown field identities or use an older or newer storage kind are outside the grading contract. The cited specification supplies the wire format and range rules for the four declared kinds. No schema migration, type widening, unknown-field skipping, or cross-revision conversion is required.
 
-A writer emits fields in Pilot declaration order. A reader also accepts a different body order when the references and trailer entries follow first use in that order. On every accepted input, the reply still lists the four declared fields in Pilot order. A numeric value outside its declared interval returns `refuse out_of_range` on encode or decode. The endpoints are inclusive. A non-minimal LEB128 encoding of a field reference or of the terminating zero returns `refuse wire_damaged`.
+A writer emits fields in Pilot declaration order. A reader also accepts a different body order when the references and trailer entries follow first use in that order. On every accepted input, the reply still lists the four declared fields in Pilot order. Both endpoints belong to each field's interval. For a numeric value outside that interval, the C11 trial entry returns `refuse invalid_value` on encode (§22.2) and `refuse out_of_range` on decode (§4). This trial checks the writer's refusal through the native return pointer and reply length with assertions enabled. A non-minimal LEB128 encoding of a field reference or of the terminating zero returns `refuse wire_damaged`.
 
 The same field can have different reference numbers in two valid files. Removing a defaulted field compacts the references for the remaining fields. Equal file lengths do not imply valid trailers: reject duplicate field identities even when the trailer count and body length are consistent.
 

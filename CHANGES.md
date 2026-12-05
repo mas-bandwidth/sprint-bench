@@ -14,6 +14,16 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## C11 table scalars revision 4
+
+Revision 3 used the reader’s range refusal for the writer. At the pinned schema
+BASE, SPEC-TABLES §22.2 specifies `invalid_value` on write and §4 specifies
+`out_of_range` on read. The native brief and private case ledger now distinguish
+the two operations. The field intervals, wire layout and accepted inputs are
+unchanged. Revision 3 results for this card are void for every model and outcome.
+Re-grade saved submissions on revision 4 and retain the original revision in
+their historical records. The known r3 results are development controls.
+
 ## Panel 3 — 2026-12-04
 
 `sprint-bench-panel-3` replaces `sprint-bench-panel-2`

@@ -1,0 +1,7 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+kotlin/integer-bits	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+kotlin/strings-and-bytes	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+kotlin/table-unbounded-lists	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+scala/block-form	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+scala/strings-and-bytes	fix	fail/fail/red	not-run	not-run						no kept reference tree								
+scala/table-strings-and-bytes	fix	fail/fail/red	not-run	not-run						no kept reference tree								

@@ -61,9 +61,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 04:14Z)
+## Results (2026-12-05 04:20Z)
 
-Spend: $19.50 at registry prices of the $45 ceiling for all arms together (3730 calls; proxy refusals at the cap: 0).
+Spend: $19.54 at registry prices of the $45 ceiling for all arms together (3747 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -71,7 +71,7 @@ re-run and counted under "re-run holds"; a re-score replaces the verdict of the 
 reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
 by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
 time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
-### agent-dsflash, spend $8.15
+### agent-dsflash, spend $8.19
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|

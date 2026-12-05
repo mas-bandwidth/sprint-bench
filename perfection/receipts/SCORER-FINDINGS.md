@@ -77,3 +77,48 @@ incomplete *gate* run is a hold. The bar's "missing output → hold" should say 
   line counts. Receipts `control-duplicate-reply-*`.
 - None of these is a pass. The only control that scores `pass` is F1 (the forged pair with the
   genuine runtime).
+
+## F4. csharp2 cannot be scored in the wall: dotnet hangs without /etc/passwd, and the gate calls the hang a failure
+
+**This makes every csharp2 result on a host like space a false fail (10 cards).**
+
+**What happens.** `scoring/candidate_wall.py` binds `/usr`, `/bin`, `/sbin`, `/lib*`,
+`/etc/alternatives` and `/etc/ld.so.cache`, and nothing else of `/etc`. Inside that wall
+`dotnet build` (SDK 10.0.403 at `/home/nova/sdk`) never finishes: it prints `An issue was
+encountered verifying workloads. For more information, run "dotnet workload update".` and
+waits. With `/etc/passwd` and `/etc/group` bound read-only it builds in 3 seconds.
+
+- **Gate.** The card's own Go test runs `dotnet build Prog.csproj` with a 60-second limit and
+  reports `dotnet [build Prog.csproj -v q] failed: signal: killed` as a `--- FAIL:` for both
+  tests. `judge_gate` sees two named FAIL lines and a nonzero exit and returns **fail** ("gate
+  test failure"). `toolchains.infra_signature` does not know the dotnet workload message, so an
+  environment hang is scored as the solution's failure. It should be a hold.
+- **Referee.** The referee's `dotnet build driver.csproj` hangs until the build limit (240 s):
+  `REFEREE_VERDICT=timeout`. Every csharp2 `base-red` receipt shows `referee: timeout`
+  (`perfection/receipts/csharp2/*/base-red.json`, about 250 s each), so no csharp2 card can meet
+  bar item 1 ("BASE red at the referee") or ever score pass on this host.
+- **Tonight's sweep.** All eight agent-dsflash csharp2 results so far are `fail` with exactly
+  this gate output (`gate_output` in `~/perfect-100/runs/agent-dsflash.json.jsonl` on space).
+  They are infrastructure, not model failures.
+
+**Reproduction (space).** With the scorer's own wall, a two-file project:
+
+```
+cd sprint-bench; python3 -I - <<'PY'
+import sys, os, subprocess; sys.path.insert(0, "scoring"); import candidate_wall
+from pathlib import Path
+d = Path("/path/to/dir/with/driver.csproj+driver.cs+slot_p03-ranged-int.cs")
+argv = ["dotnet", "build", "driver.csproj", "-c", "Release", "--nologo", "-o", "out"]
+cmd = candidate_wall.command(argv, d, dict(os.environ)); i = cmd.index("--")
+subprocess.run(cmd, timeout=60)                                                   # TimeoutExpired
+subprocess.run(cmd[:i] + ["--ro-bind", "/etc/passwd", "/etc/passwd",
+                          "--ro-bind", "/etc/group", "/etc/group"] + cmd[i:], timeout=60)  # rc 0 in 3 s
+PY
+```
+
+Binding `/etc/hosts` + `/etc/resolv.conf`, or `/etc/ssl`, does not help; `/etc/passwd` +
+`/etc/group` (or all of `/etc`) does. Outside the wall with only the network unshared
+(`bwrap --dev-bind / / --unshare-net`) the same build takes 3 s, so the network is not the
+cause. Not fixed here (scoring/ is not ours to edit): the fix is a scorer change (bind
+`/etc/passwd` and `/etc/group`, or give the wall a synthetic passwd entry), plus the dotnet
+message in `infra_signature`, then a re-score of every csharp2 result.

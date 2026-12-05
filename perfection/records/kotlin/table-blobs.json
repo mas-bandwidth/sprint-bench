@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "f03f70534c9c14847177783febd8bc08249852bfd881d626d7432e76f49c87e1",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-kotlin.tsv",
+     "source": "johnny/unscored-78@6a79005a:reviews/johnny-kotlin.tsv",
      "blockers": ""
     },
     "rowan": {

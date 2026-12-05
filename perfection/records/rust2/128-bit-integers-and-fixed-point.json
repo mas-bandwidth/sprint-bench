@@ -72,10 +72,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "pass",
-     "bound_brief_sha256": "b3b06136b4d4f4c5ebf9856c67b2ae622131b4eaca52fd7d7e4808da3aa85a77",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-rust2.tsv",
-     "blockers": ""
+     "verdict": "none",
+     "bound_brief_sha256": "",
+     "source": "",
+     "note": "1 verdict(s) on other bytes: not counted"
     },
     "rowan": {
      "verdict": "pass-pending-rereview",
@@ -103,9 +103,7 @@
    "evidence": []
   }
  },
- "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
- ],
+ "flags": [],
  "approved": false,
  "perfected": false
 }

@@ -75,10 +75,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": "2 verdict(s) on other bytes: not counted"
+     "verdict": "pass",
+     "bound_brief_sha256": "ef197e37d2763407fea24a66cca7897f809e7a390093b415a41be482f53dbdae",
+     "source": "johnny/unscored-78@6a79005a:reviews/rereview-goose.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

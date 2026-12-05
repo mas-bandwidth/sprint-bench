@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "5130318f515f0a66f8e16d6a88f372e5ff83b1f96be83ccb1b9a8b6e3be4a57d",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-lobster2.tsv",
+     "source": "johnny/unscored-78@6a79005a:reviews/johnny-lobster2.tsv",
      "blockers": "E: strings-and-bytes.md requires embedded_nul and value_out_of_range, but the referee scores interior_null and length_out_of_range."
     },
     "rowan": {

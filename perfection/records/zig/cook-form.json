@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "99f6df99ec0aecdc82ff41a073f0e3ba26e07ba72f940709c807e909238b7597",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-zig.tsv",
+     "source": "johnny/unscored-78@6a79005a:reviews/johnny-zig.tsv",
      "blockers": "F: cook-form.md specifies a Form-5 image, a single order byte, and a RootConfig layout digest, contradicting cited SPEC-TABLES 7.1 (SCHMCOOK header, a u64 byte_order word, and build_version)."
     },
     "rowan": {

@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "c1212744d612c71abca984c40a956f28e89706ce7b4b9314f6b01568aae4c857",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-gdscript.tsv",
+     "source": "johnny/unscored-78@6a79005a:reviews/johnny-gdscript.tsv",
      "blockers": "D: Shared.schema []*Photo and *Photo add table:table-by-value routed to t06, so table-pointer-lists.md cannot Generate an independent projection."
     },
     "rowan": {

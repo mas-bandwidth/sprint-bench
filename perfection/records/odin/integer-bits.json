@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "61f2e9fd52f838670eb60a116db7018816c3890fe338b21bbdf1dcc16062cedc",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-odin.tsv",
+     "source": "johnny/unscored-78@6a79005a:reviews/johnny-odin.tsv",
      "blockers": "A: integer-bits.md transport reasons wire and range replace conformance tokens past_end and value_out_of_range; Packet_Error in runtime/packet.odin is Exhausted, Refused, and Out_Of_Range."
     },
     "rowan": {

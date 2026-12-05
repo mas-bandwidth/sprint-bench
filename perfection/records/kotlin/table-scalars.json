@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "054b743934b19f59b9542e2cffe14ac66a7d8409cc4a3be7fbaba6d4a15b5f4e",
-     "source": "johnny/unscored-78@6f1d91af:reviews/johnny-kotlin.tsv",
+     "source": "johnny/unscored-78@6a79005a:reviews/johnny-kotlin.tsv",
      "blockers": "A: table-scalars.md says to mark ir.Table in feature.Output.Complete, but package ir has no Table type; a table is *ir.Struct with IsTable."
     },
     "rowan": {

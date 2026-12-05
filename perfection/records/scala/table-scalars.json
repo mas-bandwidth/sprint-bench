@@ -75,10 +75,10 @@
      "blockers": ""
     },
     "johnny": {
-     "verdict": "none",
-     "bound_brief_sha256": "",
-     "source": "",
-     "note": "2 verdict(s) on other bytes: not counted"
+     "verdict": "pass",
+     "bound_brief_sha256": "ef9a689353aafc58021557d82f747adb378859b04dc14bc134cb7980d730b787",
+     "source": "johnny/unscored-78@6a79005a:reviews/rereview-scala-t01.tsv",
+     "blockers": ""
     },
     "rowan": {
      "verdict": "none",

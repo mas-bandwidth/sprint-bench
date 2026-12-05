@@ -64,8 +64,19 @@
    }
   },
   "completable": {
-   "status": "open",
-   "solves": [],
+   "status": "pass",
+   "solves": [
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/031-scala-integer-bits/reference-210a07e121f10484.json"
+    },
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/031-scala-p02-int-bits/reference-b78d6ab445089717.json"
+    }
+   ],
    "wrong_answers": [],
    "suspect": false
   },

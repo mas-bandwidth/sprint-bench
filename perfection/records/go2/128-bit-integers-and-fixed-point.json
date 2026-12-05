@@ -29,26 +29,14 @@
    "reference_model": "deepseek-flash (DeepSeek-V4.1-Flash)"
   },
   "judge_isolation": {
-   "status": "open",
-   "source": "prove.py",
-   "evidence": {},
-   "missing": [
-    "control-good",
-    "control-wrong",
-    "control-missing-silent",
-    "control-duplicate-reply-twice"
-   ],
-   "other": {
-    "status": "open",
-    "source": "stella-w24",
-    "evidence": {
-     "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/056-go2-128-bit-integers-and-fixed-point/reference-fb295cf216a3a1dc.json",
-     "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/056-go2-128-bit-integers-and-fixed-point/wrong-295301461961b4df.json"
-    },
-    "missing": [
-     "control-missing-silent",
-     "control-duplicate-reply-twice"
-    ]
+   "status": "pass",
+   "source": "stella-w24 deployed route",
+   "missing": [],
+   "evidence": {
+    "control-good": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/056-go2-p05-int128-fixed/reference-da5782e5ff4b459a.json",
+    "control-wrong": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/056-go2-p05-int128-fixed/wrong-da5782e5ff4b459a.json",
+    "control-missing-silent": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/056-go2-p05-int128-fixed/missing-da5782e5ff4b459a.json",
+    "control-duplicate-reply-twice": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/056-go2-p05-int128-fixed/duplicate-da5782e5ff4b459a.json"
    }
   },
   "completable": {
@@ -58,6 +46,16 @@
      "model": "deepseek-flash",
      "harness": "p100-harness v1 (opencode 1.18.20)",
      "evidence": "perfection/runs/agent-dsflash.tsv:30"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/056-go2-128-bit-integers-and-fixed-point/reference-fb295cf216a3a1dc.json"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/056-go2-p05-int128-fixed/reference-da5782e5ff4b459a.json"
     }
    ],
    "wrong_answers": [],

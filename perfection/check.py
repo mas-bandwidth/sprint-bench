@@ -202,6 +202,7 @@ def derive(ev: dict, card: str) -> dict:
     briefs = {row["brief_sha256"], served.get("served_brief_sha256", "")} - {""}
     chosen = ev.get("selection", {}).get(card) or {}
     ext = external_proof(ev, card, briefs)
+    deployed = deployed_controls(ev, card, briefs)
 
     def from_external(part, names):
         got_ext = {n: ext[part].get(n) for n in names}
@@ -219,7 +220,6 @@ def derive(ev: dict, card: str) -> dict:
     met, evidence, missing = item(CONTROLS)
     own_iso = {"status": "pass" if not missing and one else "open", "source": "prove.py", "evidence": evidence, "missing": missing}
     their_iso = from_external("controls", CONTROLS)
-    deployed = deployed_controls(ev, card, briefs)
     if all(deployed[n] is not None for n in CONTROLS):
         their_iso = {"status": "pass", "source": "stella-w24 deployed route", "missing": [],
                      "evidence": {n: deployed[n]["_pointer"] for n in CONTROLS}}
@@ -235,6 +235,11 @@ def derive(ev: dict, card: str) -> dict:
     mine = [r for r in ev["runs"] if r.get("card") == card and r.get("brief_sha256") in briefs]
     solves = [{"model": r.get("model", ""), "harness": r.get("harness", ""), "evidence": r["_pointer"]}
               for r in mine if r.get("verdict") == "pass"]
+    # a retained model submission that the frozen scorer passed is a solve on record too
+    for part in (ext["proved"].get("reference-green"), deployed.get("control-good")):
+        if part and part.get("reference_model") and not any(x["evidence"] == part["_pointer"] for x in solves):
+            solves.append({"model": part["reference_model"], "harness": part.get("reference_source") or "",
+                           "evidence": part["_pointer"]})
     wrong = [r["_pointer"] for r in mine if r.get("verdict") == "fail" and "mismatch" in (r.get("cause") or "")]
     completable = {"status": "pass" if solves else "open", "solves": solves[:6], "wrong_answers": wrong,
                    "suspect": len(wrong) >= 2}

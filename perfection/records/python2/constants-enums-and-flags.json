@@ -46,6 +46,16 @@
      "model": "deepseek-flash",
      "harness": "p100-harness v1 (opencode 1.18.20)",
      "evidence": "perfection/runs/agent-dsflash.tsv:100"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/026-python2-constants-enums-and-flags/reference-a79531d9f9444d89.json"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/026-python2-p01-const-enum-flags/reference-e2b8a1c563382651.json"
     }
    ],
    "wrong_answers": [],

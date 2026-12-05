@@ -71,6 +71,16 @@
      "model": "deepseek-flash",
      "harness": "p100-harness v1 (opencode 1.18.20)",
      "evidence": "perfection/runs/agent-dsflash.tsv:39"
+    },
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/020-goose2-constants-enums-and-flags/reference-58e481f03e3f5743.json"
+    },
+    {
+     "model": "gpt-6.1-terra",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/020-goose2-p01-const-enum-flags/reference-975dceed21cf35d5.json"
     }
    ],
    "wrong_answers": [],

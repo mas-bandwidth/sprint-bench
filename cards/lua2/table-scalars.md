@@ -3,8 +3,8 @@ language: lua2
 feature: table scalars
 slot: t01-table-scalars
 base: e44817ab4e08228cb2e42533e71db74a309d5bb7
-revision: 4
-cases_sha256: b1c3079a6c67b344729b808ae077a59b2879d72821fc1a4d87d0a3f7e7f30c2d
+revision: 5
+cases_sha256: 5cdd89b7e6c7568bbd2902dd3d3b9feb884e8dbfe899f174054a78e8ed501680
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-9d9bd8f8-1496-42c3-96d4-a9b80e353f40
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
@@ -23,7 +23,7 @@ Implement the t01-table-scalars codec in `internal/codegen/lua2/runtime/slot_t01
 
 Lua 5.4.8 loads this file by itself with `loadfile(path, "t", env)`, where `env` inherits standard globals and has no `M`. Assign the callable `run(tokens)` in that environment. The foundation also splices the file into its runtime chunk with the local module table `M` in scope. Put helpers inside a `do ... end` block, use one slot-local implementation and export it as `M.slot_t01_table_scalars` in the foundation, or `run` when standalone. This keeps other slots' entry points independent. The standalone implementation has the Lua standard library available. The referee calls each export independently with the same wire contract, including default elision and directory errors.
 
-The trial covers Pilot's four known integer fields. Encode uses the declared storage kind. On decode, a narrower integer of the same signedness is read at its wire width, sign-extended if signed, then checked against the destination field bounds (§4). Signed kinds 2, 3, 4, 5 and unsigned kinds 6, 7, 8, 9 denote 1, 2, 4, 8 bytes respectively. Refuse a wider or differently signed kind as `kind_mismatch`, even when its value fits. On encode, a value outside a declared bound gives `refuse invalid_value` (§22.2). On decode, a wire value outside the reader's bound gives `refuse out_of_range` (§4). Both endpoints are inclusive. No schema generation or additional field families are required.
+The trial covers Pilot's four known integer fields. Encode uses the declared storage kind. On decode, a narrower integer of the same signedness is read at its wire width, sign-extended if signed, then checked against the destination field bounds (§4). Signed kinds 2, 3, 4, 5 and unsigned kinds 6, 7, 8, 9 denote 1, 2, 4, 8 bytes respectively. First check the field's wire kind against the closed set in §3. An unrecognized or reserved kind gives `wire_damaged` for either a named or an unnamed field. A recognized integer kind that is wider or differently signed gives `kind_mismatch` for a named field, even when the value fits. On encode, a value outside a declared bound gives `refuse invalid_value` (§22.2). On decode, a wire value outside the reader's bound gives `refuse out_of_range` (§4). Both endpoints are inclusive. No schema generation or additional field families are required.
 
 Inspect the first byte before the body or trailer (§3). Form 1 selects this codec. Form 2 gives `message_form_as_file`; every other present form gives `newer_form`. This applies even if the entire input is one byte. At this slot's ASCII interface an empty image or an incomplete form-1 directory gives `wire_damaged`.
 

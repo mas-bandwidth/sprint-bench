@@ -238,3 +238,7 @@ The referee checks standalone and assembled exports, every field-elision pattern
 ## Lua scalar table r3
 
 The brief now specifies integer widening within Pilot's four fields and named form-byte refusals before trailer validation. Re-prove r2 results against the expanded revision.
+
+## Lua table-scalars revision 5
+
+The native reference now checks the closed set of field kinds before it compares a named field with the reader's type. The pinned private ledger checks this classification through both exports. The field-type and wire rules come from §3 of the pinned BASE. Revision 4 results retain their original audit record and are void for revision 5.

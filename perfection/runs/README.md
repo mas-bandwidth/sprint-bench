@@ -40,9 +40,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 02:56Z)
+## Results (2026-12-05 03:02Z)
 
-Spend: $17.00 at registry prices of the $45 ceiling for all arms together (3247 calls; proxy refusals at the cap: 0).
+Spend: $17.91 at registry prices of the $45 ceiling for all arms together (3322 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -50,7 +50,7 @@ re-run and counted under "re-run holds"; a re-score replaces the verdict of the 
 reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
 by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
 time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
-### agent-dsflash, spend $7.10
+### agent-dsflash, spend $7.18
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
@@ -69,7 +69,7 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | rust2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 1 |
 | **all** | 1 | **120** | **1** | **0** | **0** | **0** | **1** | **1** |
 
-### stock-dsflash, spend $9.12
+### stock-dsflash, spend $9.51
 
 | language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
 |---|---|---|---|---|---|---|---|---|
@@ -82,13 +82,13 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | java2 | 1 | 4 | 2 | 4 | 0 | 0 | 0 | 10 |
 | js2 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 11 |
 | kotlin | 1 | 0 | 1 | 8 | 0 | 1 | 0 | 2 |
-| lobster2 | 1 | 0 | 4 | 5 | 0 | 1 | 0 | 9 |
-| lua2 | 1 | 2 | 1 | 6 | 0 | 1 | 0 | 4 |
+| lobster2 | 1 | 0 | 5 | 5 | 0 | 0 | 0 | 10 |
+| lua2 | 1 | 2 | 2 | 6 | 0 | 0 | 0 | 5 |
 | moo2 | 1 | 1 | 4 | 5 | 0 | 0 | 0 | 4 |
 | odin | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | python2 | 1 | 0 | 2 | 8 | 0 | 0 | 0 | 0 |
 | rust2 | 1 | 0 | 0 | 8 | 0 | 2 | 0 | 0 |
-| scala | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| **all** | 1 | **15** | **24** | **90** | **0** | **11** | **1** | **85** |
+| scala | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| **all** | 1 | **15** | **26** | **90** | **0** | **9** | **1** | **91** |
 
 <!-- results:end -->

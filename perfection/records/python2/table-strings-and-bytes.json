@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "2f7ec0ff6b4dcf48416cd1911310b80279a13f6616ae2fab57271f7b626d9406",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-python2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-python2.tsv",
      "blockers": "A: slot_t04-table-strings-bytes.go brief says register Slot Name t01-table-scalars but BASE registers t04-table-strings-bytes"
     },
     "rowan": {

@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "7462a0d54e622d269db94fbe8c4a4334a182be9a2f780fc59051edf962bee077",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-lobster2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-lobster2.tsv",
      "blockers": "E: floats-and-compressed-floats.md requires value_out_of_range on decode and invalid_value on encode for a compressed index above steps, but the referee scores compressed_above_steps."
     },
     "rowan": {

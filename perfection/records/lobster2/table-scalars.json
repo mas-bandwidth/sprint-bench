@@ -88,7 +88,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "f152e48c50fdca4faca048dc5071c352a5d3676b97003e5ebb419b9c6616a2bd",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-lobster2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-lobster2.tsv",
      "blockers": "B: table-scalars.md cites tools/line_bridge.py, which is absent at BASE."
     },
     "rowan": {

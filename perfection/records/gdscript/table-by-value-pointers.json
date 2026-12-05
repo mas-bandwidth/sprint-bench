@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "d4cb6bd9c31a1533556ca1371e7ae2036f52637b0b9b7545ac6ae5fa1df13040",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-gdscript.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-gdscript.tsv",
      "blockers": "D: Graph.schema Scene needs unlanded keys (strings, ranged ints, defaults, counted arrays) and the brief does not keep that support local."
     },
     "rowan": {

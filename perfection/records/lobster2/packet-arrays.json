@@ -88,7 +88,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "8a1af75afe1487474074fd09c260a31ecf3a80e932f291ef0ec6039868672ab7",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-lobster2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-lobster2.tsv",
      "blockers": "B: packet-arrays.md cites tools/line_bridge.py, which is absent at BASE."
     },
     "rowan": {

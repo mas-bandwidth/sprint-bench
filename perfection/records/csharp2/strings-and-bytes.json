@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "431c109d43c2d2cb9e771e84495dde293ec89a35b84baf0ef142bf391806fa45",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-csharp2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-csharp2.tsv",
      "blockers": "strings-and-bytes.md pairs a scored bytes request with its packet spelling and pairs the scored interior-null packets with the refusal"
     },
     "rowan": {

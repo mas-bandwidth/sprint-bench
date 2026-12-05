@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "655e8f5695663dbaa365c9e21fb16a97e214fe18dbda02e284754b268fc5bbe0",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-moo2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-moo2.tsv",
      "blockers": ""
     },
     "rowan": {

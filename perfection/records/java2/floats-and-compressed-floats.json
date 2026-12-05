@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "0930ce920adb5694b32da84adba390d08c32ea1c7a278bc5bcd84bb864a31bde",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-java2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-java2.tsv",
      "blockers": "F: floats-and-compressed-floats.md PUBLIC VECTORS says decodeCompressed accepts the compressed_float.txt non_finite record and only dequantize returns 3, while COMPRESSED DECODE THAT ROUNDS TO INFINIT"
     },
     "rowan": {

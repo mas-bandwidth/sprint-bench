@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "338c77f75b5cf72bc670a1aa0f33025d1fbb8fca3bf8d99c668888e4442a6e80",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-odin.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-odin.tsv",
      "blockers": "A: strings-and-bytes.md uses interior_null and length_out_of_range, but string.txt names embedded_nul and value_out_of_range, and wire is not past_end or nonzero_padding."
     },
     "rowan": {

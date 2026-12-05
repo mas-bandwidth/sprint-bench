@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "d1074093b3b3dbafdf1706634f8188c800a906d4b29162f821c1dd414c55cfc3",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-lobster2.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-lobster2.tsv",
      "blockers": "A: constants-enums-and-flags.md names the refusal token wire for malformed reads, a ledger-private name in place of the conformance corpus tokens."
     },
     "rowan": {

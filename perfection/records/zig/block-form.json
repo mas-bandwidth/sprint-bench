@@ -82,7 +82,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "2295583d52813dcc922dfa159553c902e0d4119cb78a314b0a95d2619ceb2659",
-     "source": "johnny/unscored-78@6a79005a:reviews/johnny-zig.tsv",
+     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-zig.tsv",
      "blockers": "F: block-form.md requires a Form-4 layout digest and bad_layout for every violation, contradicting cited SPEC-TABLES 19.1-19.2 (SCHMABLK magic, build_version, truncated when the buffer is short of the"
     },
     "rowan": {

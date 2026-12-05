@@ -56,8 +56,8 @@
     },
     "johnny": {
      "verdict": "pass",
-     "bound_brief_sha256": "a3fc6bcafbe6ff5c2633754731268a08cb0617e35c2055fdceaf7804c5deca11",
-     "source": "relayed by coordinator 2026-12-04 (not yet in his table)",
+     "bound_brief_sha256": "1bd51ce2a5d9b3e30db3ca30bfda44d33d8e20680167f9ea1810c0fa285649b5",
+     "source": "johnny/unscored-78@e021d370:reviews/johnny-kotlin.tsv",
      "blockers": ""
     },
     "rowan": {
@@ -84,8 +84,7 @@
   }
  },
  "flags": [
-  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted",
-  "johnny's pass is relayed, not yet in that reviewer's own record"
+  "approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted"
  ],
  "approved": false,
  "perfected": false

@@ -11,7 +11,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | card | rank | rev | proved | isolation | completable | stella | johnny | rowan | emma | defects | approved | perfected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | c2/128-bit-integers-and-fixed-point [batch 1: admit] | 75 | 1 | pass | open | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
-| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | open | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted; johnny's pass is relayed, not yet in that reviewer's own record |  |
+| c2/constants-enums-and-flags [batch 1: admit] | 11 | 1 | pass | open | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | c2/floats-and-compressed-floats | 55 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/integer-bits | 39 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
 | c2/packet-arrays | 29 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
@@ -96,10 +96,10 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | kotlin/integer-bits |  | 1 | open | open | open | none | pass | none | none |  |  |  |
 | kotlin/ranged-integers | 64 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |
 | kotlin/strings-and-bytes |  | 1 | open | open | open | none | pass | none | none |  |  |  |
-| kotlin/table-blobs | 15 | 1 | open | open | open | pass | fix | fix | none | 2 |  |  |
-| kotlin/table-by-value-pointers | 41 | 1 | open | open | open | pass | fix | fix | none | 2 |  |  |
+| kotlin/table-blobs | 15 | 1 | open | open | open | pass | pass | fix | none | 1 |  |  |
+| kotlin/table-by-value-pointers | 41 | 1 | open | open | open | pass | pass | fix | none | 1 |  |  |
 | kotlin/table-fixed-and-counted-arrays | 51 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |
-| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | pass | open | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted; johnny's pass is relayed, not yet in that reviewer's own record |  |
+| kotlin/table-pointer-lists [batch 1: admit] | 74 | 1 | pass | pass | open | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | kotlin/table-scalars | 33 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |
 | kotlin/table-strings-and-bytes | 12 | 3 | open | open | open | fix | none | none | none | 1 |  |  |
 | kotlin/table-unbounded-lists |  | 1 | open | open | open | none | fix | none | none | 1 |  |  |
@@ -169,8 +169,8 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | scala/integer-bits [batch 1: admit] | 31 | 1 | pass | open | open | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | scala/ranged-integers | 54 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |
 | scala/strings-and-bytes |  | 1 | open | open | open | none | pass | none | none |  |  |  |
-| scala/table-blobs | 44 | 1 | open | open | open | pass | fix | fix | none | 2 |  |  |
-| scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass-pending-rereview | none |  | ; johnny's pass is relayed, not yet in that reviewer's own record |  |
+| scala/table-blobs | 44 | 1 | open | open | open | pass | pass | fix | none | 1 |  |  |
+| scala/table-pointer-lists | 69 | 1 | open | open | open | pass | pass | pass-pending-rereview | none |  |  |  |
 | scala/table-scalars | 2 | 2 | open | open | open | fix | none | none | none | 1 |  |  |
 | scala/table-strings-and-bytes |  | 1 | open | open | open | none | fix | none | none | 1 |  |  |
 | scala/table-unbounded-lists | 92 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |

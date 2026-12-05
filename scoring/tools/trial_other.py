@@ -122,6 +122,8 @@ def recipe(lang, slot, root):
         if lang == "lua2" and slot == "t01-table-scalars":
             driver = root / lang / "driver_t01.lua"
             compiler += '\npython3 -I assemble_t01.py "$runtime"'
+        if lang == "go2" and slot == "p07-packet-arrays":
+            driver = root / lang / "driver_p07.go"  # the token driver, plus the packet-end token check
         if lang == "moo2" and slot in TOKEN_SLOTS:
             driver = root / lang / "driver_tokens.moo"
             # At BASE the foundation and slots share one lexical Moo2 table.

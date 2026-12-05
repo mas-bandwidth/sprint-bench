@@ -6,6 +6,8 @@ base: 9c9067e00273ecbff7c62822594b9cd88437d872
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-3911f60d-5e41-479e-b0cc-3e1a7d618514
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+revision: 2
+cases_sha256: 75abcb381736902b041a0bef93af49a03cf2bee34c3d944533cd96a2c10d3e06
 ---
 tier: pro
 BASE: 9c9067e00273ecbff7c62822594b9cd88437d872
@@ -33,8 +35,10 @@ THE TASK (p04-floats-compressed: floats compressed).
   - Refusal cases (`TestSlot_GDScript_P04FloatsCompressed`): NaN bits;+Inf bits;compressed integer steps+1;off-range finite write.
   - NegativeControl (`TestSlot_GDScript_P04FloatsCompressedNegativeControl`): Write integer steps+1 into a compressed field copy; read must refuse. Run in a `t.TempDir()` copy and require failure.
 
+The referee also invokes the generated packet API on one-field declarations of float32, float64 and float32 with compiler-checked min, max and resolution. On read it compares the actual floating member by IEEE bits. On write it sets the member to the input floating value and checks both emitted bytes and logical bit count. The referee supplies the schema and calls the generated New, Read and Write methods. Follow the BASE reader's named refusals for non-finite values, invalid compressed integers, truncation, padding and trailing data. A rejected generated write is observed as invalid_value. The existing integer-code transport below is still exercised. The referee performs these generated-API observations itself. Keep the `trial_observe` interface to the two operations documented below.
+
 TRIAL DRIVER CONTRACT (TRUSTED GODOT RUNTIME SURFACE).
-- In `internal/codegen/gdscript/runtime/slot_p04-floats-compressed.gd`, implement `static func surface(name: String, args: Array) -> Variant` alongside the standard slot hooks (`status()`, `vector_ops()`, `load_field`, `save_field`).
+- In `internal/codegen/gdscript/runtime/slot_p04-floats-compressed.gd`, implement `static func surface(name: String, args: Array) -> Variant` alongside `status()` and `vector_ops()`. The unrelated table hooks may retain their BASE definitions.
 - When `name == "trial_observe"`, `args[0]` is the parsed request `Dictionary` (`{"v":1,"slot":"p04-floats-compressed","op":"decode"|"encode","params":...,"input":...}`). Return the response `Dictionary` directly (`JSON.stringify` is called by the outer SceneTree harness; use GDScript `int` for `bits` so it serializes without `.0`).
 - Contract for `p04-floats-compressed`: `params` is `{"layout":"float32"}`, `{"layout":"float64"}`, or `{"layout":"compressed_float","min":"0","max":"10","resolution":"0.1"}`. For `float32`/`float64`, `decode` takes `input.bytes` (little-endian wire hex) and returns `{"ok":true,"value":{"bits":"<lowercase 8- or 16-hex IEEE-754 big-endian bit pattern>"}}` (preserving `-0.0` and subnormals); `encode` takes `input.bits` and returns `{"ok":true,"value":{"bytes":"<wire hex>","bits":32|64}}`; NaN/Inf on decode or encode returns `{"ok":false,"reason":"non_finite_float"}`; bad length returns `{"ok":false,"reason":"wire"}`. For `compressed_float`, `decode` returns `{"ok":true,"value":{"integer":"<dec step>","bits":<int>}}` and `encode` takes `input.integer` and returns `{"ok":true,"value":{"bytes":"<wire hex>","bits":<int>}}`; step above steps on decode or encode returns `{"ok":false,"reason":"compressed_above_steps"}`.
 

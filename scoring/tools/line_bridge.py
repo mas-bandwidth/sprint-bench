@@ -129,6 +129,9 @@ def flat_value(kind, token):
 def table_tokens(slot, req):
     unit, root, fields = FLAT_TABLES[slot]
     params = req["params"]
+    if slot == "t04-table-strings-bytes" and params.get("goose_load") == "module":
+        native = dict(req, params={k: v for k, v in params.items() if k != "goose_load"})
+        return ["@module", *table_tokens(slot, native)]
     if slot == "t01-table-scalars" and params.get("lua_load") == "module":
         native = dict(req, params={k: v for k, v in params.items() if k != "lua_load"})
         return ["@module", *table_tokens(slot, native)]

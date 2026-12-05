@@ -154,6 +154,9 @@ CGO_ENABLED=0 GOTOOLCHAIN=local GOPROXY=off go build -o driver driver.go trial_t
 """
     if lang == "goose2" and slot in {"t01-table-scalars", "t04-table-strings-bytes"}:
         assets.append(("table_transport.goose", root / "goose2/table_transport.goose"))
+    if lang == "goose2" and slot == "t04-table-strings-bytes":
+        assets.append(("emit_t04.go", root / lang / "emit_t04.go"))
+        compiler = 'go run -tags schema_leg_goose2 emit_t04.go\n' + compiler
     if lang == "c2" and slot in TOKEN_SLOTS:
         assets.append(("materialize_runtime.py", root / "c2/materialize_runtime.py"))
     if lang == "csharp2":

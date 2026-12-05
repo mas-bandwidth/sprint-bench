@@ -1,0 +1,5 @@
+{
+ "class": "swap ==: the name is taken only when one was already found",
+ "old": "if v, ok := strings.CutPrefix(l, \"name:\"); ok && name == \"\" {",
+ "new": "if v, ok := strings.CutPrefix(l, \"name:\"); ok && name != \"\" {"
+}

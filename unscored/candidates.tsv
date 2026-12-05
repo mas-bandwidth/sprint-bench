@@ -1,0 +1,3 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+scala/fixed-form-core	drop									void in VOID.tsv at panel revision 1								
+scala/floats-and-compressed-floats	drop									void in VOID.tsv at panel revision 1								

@@ -10,3 +10,4 @@ c2/strings-and-bytes	johnny	pass	yes	no	no	no	yes
 c2/table-scalars	johnny	pass	yes	no	no	no	yes			
 c2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			
 c2/integer-bits	johnny	pass	yes	no	no	no	yes		2	323a10c0fdfe3b692e921d052af9e7ac9b1c6a06efc5e26493c929453dea20ac
+c2/table-strings-bytes	johnny	fix	yes	no	yes	no	yes	F: element kind 7 on a bytes field is scored wire_damaged, but the brief never names that case and the table spec calls a listed element kind other than 6 kind_mismatch.	2	c9d5f1725e8cf3197365b367cf0d80e894fcea3997c655b6719d7f8b12f4ffa9

@@ -11,3 +11,4 @@ gdscript/table-scalars	johnny	fix	yes	no	no	no	no	D: Pilot.schema defaults add t
 gdscript/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			
 gdscript/table-unbounded-lists	johnny	fix	yes	no	yes	no	no	D: Wides.schema []uint128 needs t03 table:wide and *WideTail needs t06, and tables/lists needs further unlanded slots, none kept local.		
 gdscript/integer-bits	johnny	pass	yes	no	no	no	yes		2	5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8
+gdscript/strings-bytes	johnny	fix	yes	no	no	yes	yes	A: the trial names interior_null, length_out_of_range and wire, absent at BASE; the corpus and runtime use embedded_nul, value_out_of_range, past_end, nonzero_padding and trailing_data.	2	2b0391e79d8d8d7d5f880bfcb5e4e98c5a7b14b0013b57c475ba1b5a78615c3b

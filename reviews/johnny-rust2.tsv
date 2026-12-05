@@ -10,3 +10,4 @@ rust2/strings-and-bytes	johnny	pass	yes	no	no	no	yes
 rust2/table-scalars	johnny	pass	yes	no	no	no	yes			
 rust2/table-strings-and-bytes	johnny	pass	yes	no	no	no	yes			
 rust2/integer-bits	johnny	pass	yes	no	no	no	yes		2	612bb7ab5cd7aed42d32b96cfe3cacc084cf510a5a7fbc038714eefbd1f605f0
+rust2/table-strings-bytes	johnny	fix	yes	no	no	yes	yes	A: a blob element byte other than 6 is wire_damaged in the brief and the scored row, but the table spec calls that element kind kind_mismatch.	2	6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826

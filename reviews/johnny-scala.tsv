@@ -10,3 +10,4 @@ scala/table-strings-and-bytes	johnny	fix	yes	no	no	yes	yes	A: table-strings-and-
 scala/table-unbounded-lists	johnny	fix	yes	no	no	yes	yes	A: table-unbounded-lists.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables.		
 scala/table-scalars	johnny	pass	yes	no	no	no	yes		4	4bfc57444a0bd07cf64044a30776fc61e662fd32f694aa49d287e1230bfadba0
 scala/integer-bits	johnny	pass	yes	no	no	no	yes		2	ff5f460f455f0e83dd6012dccbfa60420e2bb1320c2dd5ffad1fce703f45782d
+scala/table-scalars	johnny	pass	yes	no	no	no	yes		6	bd34d8ac5b94864ee7e46812efc890faca3cd0e362663abffb89a5c794788c6c

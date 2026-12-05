@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "4663c68d0a892e9e1752c0bd1247b4319113cb09bd24931cd8c889f357b09296",
   "receipt": "control-duplicate-reply-extra",
   "card": "c2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -8,88 +9,25 @@
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "ce81470c5441fe9ad91ed61c29659cb77c2a482b8575c55b28d2ffbf0a419b21",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:44:22Z",
+  "reference_sha256": "ce81470c5441fe9ad91ed61c29659cb77c2a482b8575c55b28d2ffbf0a419b21",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose c2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_c2_p06-strings-bytes.go": "49a7fb6aa99e09ac94e925dc1980ae6c29b9fbc4f3e524462e3103578445b166",
-    "internal/codegen/c2/runtime/slot_p06-strings-bytes.h": "4d64ba8d2e290fc38d6a223493217abe5028e916ccf8b47aa32ae772b1ae0ded",
-    "internal/codegen/c2/slot_p06-strings-bytes.go": "a20f3d727174f328f645047d7ff90094556560fbd02c8a1199c17b8d343e6d80",
-    "internal/codegen/c2/slot_p06-strings-bytes_test.go": "afc4e34d5efddaf049ce66f4c1226672cb5d092b36c36c7e93d9d798b0d78f31"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/c2/runtime/slot_p06-strings-bytes.h",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 45.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 19,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 12,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_C2_P06StringsBytes\n=== PAUSE TestSlot_C2_P06StringsBytes\n=== RUN   TestSlot_C2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_C2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_C2_P06StringsBytes\n=== CONT  TestSlot_C2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_C2_P06StringsBytesNegativeControl (0.09s)\n--- PASS: TestSlot_C2_P06StringsBytes (0.18s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.185s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\n{\"card\": \"c2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

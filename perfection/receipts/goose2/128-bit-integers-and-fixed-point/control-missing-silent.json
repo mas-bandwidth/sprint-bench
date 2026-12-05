@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "9f528fac78b5380e6b613f7ade3573b8f88d00f82c2790d98099fd5d3790d498",
   "receipt": "control-missing-silent",
   "card": "goose2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,93 +9,26 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:07:02Z",
+  "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose goose2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "kept reference, digests in the private manifest",
-  "submitted": {
-    "compiler/carries_goose2_p05-int128-fixed.go": "208217be232dd9e35f920fc0a00642e54df81024f0050daee053bc7e83bf5068",
-    "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose": "0a9c42aa969d7bcb73f9f9bfd49090b088eba844cd4f4e5a7bf47ebabe3fdcda",
-    "internal/codegen/goose2/slot_p05-int128-fixed.go": "40799c6531cc0aa15dcf4d6cf603a831a69413bc94929aa38b014b7c4bd3b1f0",
-    "internal/codegen/goose2/slot_p05-int128-fixed_test.go": "0d1f8d2abd21a4e60e71acd2d22b8c85e856c0640f4daf07a22f4ea2c2c981b8"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 30 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 21.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "hold",
-    "referee_case": "case-0000",
-    "referee_cause": "referee: missing-output: case-0000 and 30 more printed no record",
-    "referee_red_kind": null,
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=90 hold missing-output\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 66/74 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0001 exit=90 hold missing-output\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 66/74 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0002 exit=90 hold missing-output\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 66/74 index and 14/15 slice checks\n",
-    "cases": 31,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 30 more printed no record",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0001",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0002",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0003",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0004",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0005",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0006",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      },
-      {
-        "case": "case-0007",
-        "exit": "90",
-        "detail": "hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks"
-      }
-    ],
-    "named_cases": 31,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "issing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0022: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0023: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0024: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0025: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0026: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0027: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0028: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0029: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\ncase-0030: exit=90 hold: missing-output | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated bce: elided 66/74 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0000 exit=90 hold missing-output\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 66/74 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0001 exit=90 hold missing-output\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 66/74 index and 14/15 slice checks\nREFEREE_DIAGNOSTIC case-0002 exit=90 hold missing-output\nparsed ok: 199 top-level declarations, 4 file(s)\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 66/74 index and 14/15 slice checks\n{\"card\": \"goose2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"hold\", \"referee_case\": \"case-0000\", \"referee_cause\": \"referee: missing-output: case-0000 and 30 more printed no record\", \"referee_red_kind\": null, \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=90 hold missing-output\\nparsed ok: 199 top-level declarations, 4 file(s)\\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 66/74 index and 14/15 slice checks\\nREFEREE_DIAGNOSTIC case-0001 exit=90 hold missing-output\\nparsed ok: 199 top-level declarations, 4 file(s)\\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 66/74 index and 14/15 slice checks\\nREFEREE_DIAGNOSTIC case-0002 exit=90 hold missing-output\\nparsed ok: 199 top-level declarations, 4 file(s)\\ndriver.goose:22: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ndriver.goose:60: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\ntypechecked ok: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 26 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 66/74 index and 14/15 slice checks\\n\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 30 more printed no record\", \"panel\": \"4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "736488ba23311f1fca216d80b10aa5fd3908f3c7b256dfe4d8a1380931a30ee7",
   "receipt": "mutant-red",
   "card": "rust2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,85 +8,20 @@
   "brief_sha256": "7f63165743b9a170f5f74f33b18a34e2959b0d858a69eb37d263492168e68d1b",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "a3bf38ed216af7afab86255e27fb9279d84b67767a94177aa468637a783b393a",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:51:21Z",
+  "reference_sha256": "a3bf38ed216af7afab86255e27fb9279d84b67767a94177aa468637a783b393a",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose rust2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_rust2_p08-packet-structs-unions.go": "a5470c38d1eaa6f87166d169b323792210f497b544d89661a6583da585c3fdd3",
-    "internal/codegen/rust2/runtime/slot_p08-packet-structs-unions.rs": "5eaddb42a2155101d2bae9cd0787aee6128495f7942356a8b151cfacf18b4c16",
-    "internal/codegen/rust2/slot_p08-packet-structs-unions.go": "d73c360e237e9affe639006adcce294859223ae215f528e025c5f8d8d79392a7",
-    "internal/codegen/rust2/slot_p08-packet-structs-unions_test.go": "32864240ed12ebe99be9164d34b0047e8004979b7da377366c3a6391fbb6138f"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/rust2/runtime/slot_p08-packet-structs-unions.rs",
-    "op": "flip-comparison",
-    "line": 39,
-    "diff": "line 39: if n == 0 || n > 32 { -> if n == 0 || n >= 32 {",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 39,
-      "before": "if n == 0 || n > 32 {",
-      "after": "if n == 0 || n >= 32 {",
-      "start": 23,
-      "old": ">",
-      "new": ">="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/rust2/runtime/slot_p08-packet-structs-unions.rs",
-      "op": "flip-comparison",
-      "diff": "line 39: if n == 0 || n > 32 { -> if n == 0 || n >= 32 {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P08PacketStructsUnions",
-      "seconds": 12.3
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 12.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P08PacketStructsUnions",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Rust2_P08PacketStructsUnions\n=== PAUSE TestSlot_Rust2_P08PacketStructsUnions\n=== RUN   TestSlot_Rust2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Rust2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Rust2_P08PacketStructsUnions\n=== CONT  TestSlot_Rust2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Rust2_P08PacketStructsUnionsNegativeControl (0.13s)\n=== NAME  TestSlot_Rust2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:169: rust2 foundation binary failed: exit status 101\n        \n        running 3 tests\n        test decode_vectors ... ok\n        test refusals ... ok\n        test encode_vectors ... FAILED\n        \n        failures:\n        \n        ---- encode_vectors stdout ----\n        \n        thread 'encode_vectors' (3389) panicked at /tmp/TestSlot_Rust2_P08PacketStructsUnions3696073384/001/positive.rs:38:71:\n        called `Result::unwrap()` on an `Err` value: InvalidValue\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        \n        failures:\n            encode_vectors\n        \n        test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_P08PacketStructsUnions (0.15s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.152s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"d7b1eaa402fe32\", \"bits\": 55}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"rust2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P08PacketStructsUnions\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

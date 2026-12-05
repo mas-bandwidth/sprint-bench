@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "c4cc00cbd7fcb3b3d873d4033cb9344aea3baf7fb3d9ffbb30dc7ca538e76770",
   "receipt": "reference-green",
   "card": "go2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,45 +9,15 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "4adeff4ded1e1b6145ec45e7b8fad74465b10252a48af6afd19719333884f85e",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:41:42Z",
+  "reference_sha256": "4adeff4ded1e1b6145ec45e7b8fad74465b10252a48af6afd19719333884f85e",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose go2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "/home/nova/perfect-100/keep/agent-dsflash/go2_p05-int128-fixed",
-  "submitted": {
-    "compiler/carries_go2_p05-int128-fixed.go": "46d575f079647154c1795870c202928f53f01c996d7514cb196c7bb8afbbf2d1",
-    "internal/codegen/go2/runtime/slot_p05-int128-fixed.go": "a96370da88f46cf390a5a1973f9c19c2d7dbd1e5561a2ef8e40188f3d6cf8a78",
-    "internal/codegen/go2/runtime/slot_p05-int128-fixed.go.tmpl": "5fa214520f9afd49dbdf6daab2fec16786791313c570401fb29273103cf5a207",
-    "internal/codegen/go2/slot_p05-int128-fixed.go": "c7fd703b836c96a18cf3251705ef02755ca1088083e8212ccf4449475201a2bf",
-    "internal/codegen/go2/slot_p05-int128-fixed_test.go": "38e971adbe634ec24a6ada59ef3679e043c65762222c8370e3e961bb34c8ab44"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 87.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "go2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 1,
-    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 31,
     "verdict": "pass",
-    "cause": "",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P05Int128Fixed\n=== PAUSE TestSlot_Go2_P05Int128Fixed\n=== RUN   TestSlot_Go2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Go2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Go2_P05Int128Fixed\n=== CONT  TestSlot_Go2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Go2_P05Int128FixedNegativeControl (1.41s)\n--- PASS: TestSlot_Go2_P05Int128Fixed (3.22s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t3.236s\nREFEREE_VERDICT=green\n{\"card\": \"go2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

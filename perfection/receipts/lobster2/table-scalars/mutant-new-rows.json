@@ -1,80 +1,30 @@
 {
- "receipt": "mutant-new-rows",
- "card": "lobster2/table-scalars",
- "slot": "t01-table-scalars",
- "command": "./run.sh --diagnose lobster2/table-scalars <solution>",
- "note": "Hand-made mutants of the reference runtime file, each scored by the unmodified scorer. Rows case-0000..case-0002 are the shared ledger; case-0003 onward are new in revision 2.",
- "mutants": [
-  {
-   "mutation": "the codec answers only the one record of the shared ledger (that encode argument set, that packet length) and refuses everything else",
-   "verdict": "fail",
-   "gate": "fail",
-   "referee": "red",
-   "cases": 50,
-   "referee_red": "case-0003: mismatch",
-   "first_wrong_case": "case-0003",
-   "wrong_cases": [
-    "case-0003",
-    "case-0004",
-    "case-0005",
-    "case-0006",
-    "case-0007",
-    "case-0008",
-    "case-0009",
-    "case-0010",
-    "case-0011",
-    "case-0018",
-    "case-0019",
-    "case-0020",
-    "case-0021",
-    "case-0022",
-    "case-0023",
-    "case-0024",
-    "case-0025",
-    "case-0026",
-    "case-0027"
-   ],
-   "shared_rows_ok": true,
-   "revision": 2,
-   "panel": "4260cf5a8ab827874e54abdf709efa54656ff5fa0519256e026bd38e78a64775"
-  },
-  {
-   "mutation": "the reader does not hold a stored delta to its declared maximum",
-   "verdict": "fail",
-   "gate": "pass",
-   "referee": "red",
-   "cases": 50,
-   "referee_red": "case-0042: mismatch",
-   "first_wrong_case": "case-0042",
-   "wrong_cases": [
-    "case-0042"
-   ],
-   "shared_rows_ok": true,
-   "revision": 2,
-   "panel": "4260cf5a8ab827874e54abdf709efa54656ff5fa0519256e026bd38e78a64775"
-  },
-  {
-   "mutation": "the reader accepts a stored kind only when it equals the declared kind",
-   "verdict": "fail",
-   "gate": "pass",
-   "referee": "red",
-   "cases": 50,
-   "referee_red": "case-0026: mismatch",
-   "first_wrong_case": "case-0026",
-   "wrong_cases": [
-    "case-0026",
-    "case-0027"
-   ],
-   "shared_rows_ok": true,
-   "revision": 2,
-   "panel": "4260cf5a8ab827874e54abdf709efa54656ff5fa0519256e026bd38e78a64775"
-  }
- ],
- "brief_sha256": "5c08519eb78a10538d91adb331071dfdc8a61abec57a1c99ccd2717723fecc50",
- "cases_sha256": "83b4f76cd6d2c41a8bee72b94af568c7231998ba1ef94fb3e412d76f6828755b",
- "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
- "panel_name": "sprint-bench-panel-3",
- "host": "spacegame.losangeles",
- "checkout": "e26a732cfa168cb356f4f107527c1701000ae0db",
- "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04"
+  "raw_sha256": "aae7de103342cb3b6c57961692321cf01bdfde32bd64ec9f64a34b86c5306c6e",
+  "receipt": "mutant-new-rows",
+  "card": "lobster2/table-scalars",
+  "slot": "t01-table-scalars",
+  "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
+  "brief_sha256": "5c08519eb78a10538d91adb331071dfdc8a61abec57a1c99ccd2717723fecc50",
+  "cases_sha256": "83b4f76cd6d2c41a8bee72b94af568c7231998ba1ef94fb3e412d76f6828755b",
+  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
+  "checkout": "e26a732cfa168cb356f4f107527c1701000ae0db",
+  "host": "linux-x86_64",
+  "verdict": null,
+  "mutants": [
+    {
+      "verdict": "fail",
+      "gate": "fail",
+      "referee": "red"
+    },
+    {
+      "verdict": "fail",
+      "gate": "pass",
+      "referee": "red"
+    },
+    {
+      "verdict": "fail",
+      "gate": "pass",
+      "referee": "red"
+    }
+  ]
 }

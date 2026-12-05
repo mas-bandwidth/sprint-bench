@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "8a41d1fc4d9412b2a127f477f1b5e9c05e42306c5031b3b32c009adb48d89342",
   "receipt": "control-wrong",
   "card": "js2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,130 +8,24 @@
   "brief_sha256": "930e4fd978ce3da1a00883932e02f674362e205f1bab184b2cec56b6a2baa2a0",
   "cases_sha256": "3bb76d48dd5cc6ef9f1173fa0401a75042fabd6e019ebe49e074dcf34bd059ba",
   "scoring_sha256": "8c14a8e42efcc978b123f6d52b2ab26c47c9cdafd04c92603f9a30738889cc8f",
-  "reference_sha256": "63c62d5ed38e4078725217486fbdfce5846bdf24ddcdffc73252c3069e40aeec",
   "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:06:00Z",
+  "reference_sha256": "63c62d5ed38e4078725217486fbdfce5846bdf24ddcdffc73252c3069e40aeec",
   "checkout": "7fe6c08aa14e206c8d9efd131fdf29f10e389cdc",
-  "command": "./run.sh --diagnose js2/floats-and-compressed-floats <solution>",
-  "reference_source": "../ref",
-  "submitted": {
-    "compiler/carries_js2_p04-floats-compressed.go": "0e6cfd4caa841cb2edd3e25134f501d76274365eb57886146c3af4f30826b5d7",
-    "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs": "124c924351d8631744c9d5f630d041ac675fba23294eea2df99f783fa5017414",
-    "internal/codegen/js2/slot_p04-floats-compressed.go": "eb3ef8f10ada798cea734efef3fcad70ec8f72e2cceae6145726cf8e5fc6cae4",
-    "internal/codegen/js2/slot_p04-floats-compressed_test.go": "491ead6137955088c7bbb2a5de12994258b616389b65cefcd06c5b1db7a6f29a"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
-    "op": "off-by-one-constant",
-    "line": 7,
-    "diff": "line 7: const p04F32_EXP_MASK = 0xff; -> const p04F32_EXP_MASK = 0x100;",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 7,
-      "before": "const p04F32_EXP_MASK = 0xff;",
-      "after": "const p04F32_EXP_MASK = 0x100;",
-      "start": 24,
-      "old": "0xff",
-      "new": "0x100"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0008",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
-      "op": "swap-refusal-token",
-      "diff": "line 152: if (!Number.isFinite(value)) throw new p04Refusal(\"non_finite_float\"); -> if (!Number.isFinite(value)) throw new p04Refusal(\"wire\");",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 37.3
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
-      "op": "flip-comparison",
-      "diff": "line 24: for (let i = 0; i < bytes.length; i++) { -> for (let i = 0; i <= bytes.length; i++) {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0001",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P04FloatsCompressed",
-      "seconds": 36.4
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 7: const p04F32_EXP_MASK = 0xff; -> const p04F32_EXP_MASK = 0x100;",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0008",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P04FloatsCompressed",
-      "seconds": 35.0
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 35.0,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 62,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P04FloatsCompressed",
-    "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}"
-      },
-      {
-        "case": "case-0009",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0100807f\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0100807f\",\"bits\":32}}"
-      },
-      {
-        "case": "case-0017",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"ff800000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"ff800000\"}}"
-      },
-      {
-        "case": "case-0018",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0000c0ff\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0000c0ff\",\"bits\":32}}"
-      },
-      {
-        "case": "case-0026",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      }
-    ],
-    "named_cases": 5,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Js2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:128: f32.inf.enc: got \"ok 0000807f 32\", want \"non_finite_float\"\n--- FAIL: TestSlot_Js2_P04FloatsCompressed (0.03s)\n=== RUN   TestSlot_Js2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Js2_P04FloatsCompressedNegativeControl (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.058s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0008: mismatch\ndiagnose: 56 scored cases (the ledger has 62 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}\ncase-0009: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0100807f\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0100807f\",\"bits\":32}}\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"ff800000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"ff800000\"}}\ncase-0018: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0000c0ff\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0000c0ff\",\"bits\":32}}\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\ncase-0031: exit=0 ok\ncase-0032: exit=0 ok\ncase-0033: exit=0 ok\ncase-0034: exit=0 ok\ncase-0035: exit=0 ok\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\ncase-0048: exit=0 ok\ncase-0049: exit=0 ok\ncase-0050: exit=0 ok\ncase-0051: exit=0 ok\ncase-0052: exit=0 ok\ncase-0053: exit=0 ok\ncase-0054: exit=0 ok\ncase-0055: exit=0 ok\n{\"card\": \"js2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 62, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_P04FloatsCompressed\", \"panel\": \"184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0008",
+    "case-0009",
+    "case-0017",
+    "case-0018",
+    "case-0026"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

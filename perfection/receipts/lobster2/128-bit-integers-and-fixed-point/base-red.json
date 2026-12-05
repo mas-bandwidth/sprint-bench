@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "e0cb888cae0f2d55f4ec0f59e7c263378503762b423ba361d23160dc881af52d",
   "receipt": "base-red",
   "card": "lobster2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,85 +9,26 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "empty",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:05:30Z",
+  "reference_sha256": "empty",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose lobster2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
-  "meets_bar": true,
-  "base_kind": "red",
-  "exit": 1,
-  "seconds": 7.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed, TestSlot_Lobster2_P05Int128FixedNegativeControl",
-    "referee": "red",
-    "referee_case": "build: build-error (the candidate does not build against the driver)",
-    "referee_cause": "referee: build: build-error (the candidate does not build against the driver)",
-    "referee_red_kind": "build-error",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC build exit=1 build-error\ndriver.lobster(78): error: unknown field/function reference `p05_encode_uint128`\ndriver.lobster(84): error: unknown field/function reference `p05_decode_uint128`\ndriver.lobster(93): error: unknown field/function reference `p05_encode_int128`\ndriver.lobster(99): error: unknown field/function reference `p05_decode_int128`\ndriver.lobster(116): error: unknown field/function reference `p05_encode_fixed`\ndriver.lobster(118): error: unknown field/function reference `p05_encode_ufixed`\ndriver.lobster(128): error: unknown field/function reference `p05_decode_fixed`\ndriver.lobster(130): error: unknown field/function reference `p05_decode_ufixed`\n\n",
-    "cases": 31,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed, TestSlot_Lobster2_P05Int128FixedNegativeControl",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 31,
-    "build": "1"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P05Int128Fixed\n=== PAUSE TestSlot_Lobster2_P05Int128Fixed\n=== RUN   TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Lobster2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:9: unimplemented: lobster2-p05-int128-fixed\n--- FAIL: TestSlot_Lobster2_P05Int128Fixed (0.00s)\n=== CONT  TestSlot_Lobster2_P05Int128FixedNegativeControl\n    slot_p05-int128-fixed_test.go:14: unimplemented: lobster2-p05-int128-fixed\n--- FAIL: TestSlot_Lobster2_P05Int128FixedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.012s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=build: build-error (the candidate does not build against the driver)\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\ncase-0016: exit=missing build failed; case not run\ncase-0017: exit=missing build failed; case not run\ncase-0018: exit=missing build failed; case not run\ncase-0019: exit=missing build failed; case not run\ncase-0020: exit=missing build failed; case not run\ncase-0021: exit=missing build failed; case not run\ncase-0022: exit=missing build failed; case not run\ncase-0023: exit=missing build failed; case not run\ncase-0024: exit=missing build failed; case not run\ncase-0025: exit=missing build failed; case not run\ncase-0026: exit=missing build failed; case not run\ncase-0027: exit=missing build failed; case not run\ncase-0028: exit=missing build failed; case not run\ncase-0029: exit=missing build failed; case not run\ncase-0030: exit=missing build failed; case not run\nREFEREE_DIAGNOSTIC build exit=1 build-error\ndriver.lobster(78): error: unknown field/function reference `p05_encode_uint128`\ndriver.lobster(84): error: unknown field/function reference `p05_decode_uint128`\ndriver.lobster(93): error: unknown field/function reference `p05_encode_int128`\ndriver.lobster(99): error: unknown field/function reference `p05_decode_int128`\ndriver.lobster(116): error: unknown field/function reference `p05_encode_fixed`\ndriver.lobster(118): error: unknown field/function reference `p05_encode_ufixed`\ndriver.lobster(128): error: unknown field/function reference `p05_decode_fixed`\ndriver.lobster(130): error: unknown field/function reference `p05_decode_ufixed`\n\n{\"card\": \"lobster2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed, TestSlot_Lobster2_P05Int128FixedNegativeControl\", \"referee\": \"red\", \"referee_case\": \"build: build-error (the candidate does not build against the driver)\", \"referee_cause\": \"referee: build: build-error (the candidate does not build against the driver)\", \"referee_red_kind\": \"build-error\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC build exit=1 build-error\\ndriver.lobster(78): error: unknown field/function reference `p05_encode_uint128`\\ndriver.lobster(84): error: unknown field/function reference `p05_decode_uint128`\\ndriver.lobster(93): error: unknown field/function reference `p05_encode_int128`\\ndriver.lobster(99): error: unknown field/function reference `p05_decode_int128`\\ndriver.lobster(116): error: unknown field/function reference `p05_encode_fixed`\\ndriver.lobster(118): error: unknown field/function reference `p05_encode_ufixed`\\ndriver.lobster(128): error: unknown field/function reference `p05_decode_fixed`\\ndriver.lobster(130): error: unknown field/function reference `p05_decode_ufixed`\\n\\n\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P05Int128Fixed, TestSlot_Lobster2_P05Int128FixedNegativeControl\", \"panel\": \"4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "base_kind": "red",
+  "meets_bar": true
 }

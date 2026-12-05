@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "88b5ae11721bcbe94a5836ff284fddb8e43c2a444ef7856f65964adc414f1a3e",
   "receipt": "control-duplicate-reply-extra",
   "card": "js2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,88 +8,26 @@
   "brief_sha256": "0581c0e1a9fc7b007c5a22b91ddbbb3a87fa5f58068c0d6481c84a5ba3493132",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "302943285984b8b7c073ba047bc70a63628def7a0a46aefda656c3ab37d3d9ee",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:28:26Z",
+  "reference_sha256": "302943285984b8b7c073ba047bc70a63628def7a0a46aefda656c3ab37d3d9ee",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_js2_p03-ranged-int.go": "db232d6d2a46da9c1100ae6c803dfbdab35131ed3b6b1468747f0eb1b7502044",
-    "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs": "bc39cacf11bd6d6977bb9af5a602b3e27b7902f0ed42d6d4c1f94d056f242a0f",
-    "internal/codegen/js2/slot_p03-ranged-int.go": "b136a57a06b745359a243a107e5faab5342063deecde2d476ac2691b3e6c6037",
-    "internal/codegen/js2/slot_p03-ranged-int_test.go": "e05f76b4d4a2a44e12fa0f5f1de3552f6bfbb2affd338268a9b2e94055cab8ca"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 9 more printed more than one record",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 9.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 14,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 9 more printed more than one record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}"
-      },
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}"
-      },
-      {
-        "case": "case-0007",
-        "exit": "0",
-        "detail": "duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}"
-      }
-    ],
-    "named_cases": 10,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P03RangedInt\n=== PAUSE TestSlot_Js2_P03RangedInt\n=== RUN   TestSlot_Js2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Js2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Js2_P03RangedInt\n=== CONT  TestSlot_Js2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Js2_P03RangedIntNegativeControl (0.02s)\n--- PASS: TestSlot_Js2_P03RangedInt (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.030s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 9 more printed more than one record\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"100\",\"bits\":8}}\ncase-0001: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"0\",\"bits\":8}}\ncase-0002: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"999999\",\"bits\":20}}\ncase-0003: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"integer\":\"-1\",\"bits\":42}}\ncase-0004: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"00\",\"bits\":8}}\ncase-0005: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"c8\",\"bits\":8}}\ncase-0006: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"3f420f\",\"bits\":20}}\ncase-0007: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":true,\"value\":{\"bytes\":\"ffffffffff00\",\"bits\":42}}\ncase-0008: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"range\"}\ncase-0009: exit=0 duplicate-result: stdout holds more than one record, got b'{\"ok\":true,\"value\":\"prove-extra\"}\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...{\"ok\":true,\"value\":\"prove-extra\"} {\"ok\":false,\"reason\":\"wire\"}\n{\"card\": \"js2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 9 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

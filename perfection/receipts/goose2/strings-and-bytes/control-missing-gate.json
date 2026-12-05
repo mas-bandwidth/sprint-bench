@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "7631515f8c0f762e1782342cbeb76adbbe7e98bb7eb6fa8f127c19d02a18f5a2",
   "receipt": "control-missing-gate",
   "card": "goose2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,47 +8,16 @@
   "brief_sha256": "2ff67ec867c3ac7a4d4eee1c58e29070655b61d6ecf062365547c21a8c406243",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "f583feea81bc67ff0c3abe9f0aa1f9b920876b2e988ad22ce841bf16d89d2cd8",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:16:04Z",
+  "reference_sha256": "f583feea81bc67ff0c3abe9f0aa1f9b920876b2e988ad22ce841bf16d89d2cd8",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose goose2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_goose2_p06-strings-bytes.go": "5d7dd69152b4746af75ddb46dd922c163a091502a1096361f1d861f57c19bf30",
-    "internal/codegen/goose2/runtime/slot_p06-strings-bytes.goose": "e782d6e92fef9018b5ed2c2009f7acfc3140d34a2b98a94ae30388b3f9bfa1d9",
-    "internal/codegen/goose2/slot_p06-strings-bytes.go": "3f75088036e4dcdae0944f425557d6b925f764679478a1ff766691537dfbe516",
-    "internal/codegen/goose2/slot_p06-strings-bytes_test.go": "af8bb930c2f41120bdba7ed8b86ae9d869ea8dd2194dd6604f9b3432bf207f8b"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/goose2/slot_p06-strings-bytes_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P06StringsBytesNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 11.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 19,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P06StringsBytesNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Goose2_P06StringsBytes\n=== PAUSE TestSlot_Goose2_P06StringsBytes\n=== CONT  TestSlot_Goose2_P06StringsBytes\n--- PASS: TestSlot_Goose2_P06StringsBytes (0.05s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.054s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Goose2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "12611e09a116693f681e2ccc1eb635e38f79c8d6ab4a9f38c46f4a88ddcf210b",
   "receipt": "reference-green",
   "card": "rust2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -8,44 +9,15 @@
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "a8ea433186e75689d7bb6452cd884a6ff656a644a54d6e58ffe7ede38ddad105",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:40:17Z",
+  "reference_sha256": "a8ea433186e75689d7bb6452cd884a6ff656a644a54d6e58ffe7ede38ddad105",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose rust2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash-rerun1.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_rust2_p06-strings-bytes.go": "6d140cba32d7b446f52d8b8130c2099477ed6c29dc3047fc612f42eb963acc64",
-    "internal/codegen/rust2/runtime/slot_p06-strings-bytes.rs": "1e187d242ce94fa7691e99529752533cd5ce4f2d478cef8d757d6d35573510b0",
-    "internal/codegen/rust2/slot_p06-strings-bytes.go": "6cb6cac69de1d25a52ac50635e4675d2acb49208754bd412f1219f5033cf7509",
-    "internal/codegen/rust2/slot_p06-strings-bytes_test.go": "bf3ac9b9530b88fe92364f1bf107b88648a63fe6d40a65750fc63ada95791ed1"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 53.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 19,
     "verdict": "pass",
-    "cause": "",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_P06StringsBytes\n=== PAUSE TestSlot_Rust2_P06StringsBytes\n=== RUN   TestSlot_Rust2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_P06StringsBytes\n=== CONT  TestSlot_Rust2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_P06StringsBytesNegativeControl (0.86s)\n--- PASS: TestSlot_Rust2_P06StringsBytes (1.24s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t1.259s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

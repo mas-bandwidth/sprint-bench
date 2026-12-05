@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "909e2dd3e43ba858496c4cc2162e7ac2d6eb3ff6da52f8b034e1f9bb82449f43",
   "receipt": "control-duplicate-reply-twice",
   "card": "c2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -8,88 +9,26 @@
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "666cf250a606f8a4221e96bd11d027e54c42cd881afd8d63562d65cef93915fb",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:46:44Z",
+  "reference_sha256": "666cf250a606f8a4221e96bd11d027e54c42cd881afd8d63562d65cef93915fb",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose c2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_c2_p04-floats-compressed.go": "222f1dbc9dc6be806c9259b00ae5abc367d159506f741826f61ae288639c310c",
-    "internal/codegen/c2/runtime/slot_p04-floats-compressed.h": "d3a81c07027de987c7f9c6930429c7b44c1b5e33d39249a82bd740f827bef57b",
-    "internal/codegen/c2/slot_p04-floats-compressed.go": "d9dc0727311abc6c5d18a5740b2bbbe5ec7ba8aa24546a703b8709c0adbfcfdb",
-    "internal/codegen/c2/slot_p04-floats-compressed_test.go": "16eda65e384f74f5b4f5161acf44c7535559c7dadf7795a20b1d9edf2ea6bef9"
-  },
-  "control": "twice",
-  "transform": "twice: the driver's own complete record written twice",
-  "edited_file": "internal/codegen/c2/runtime/slot_p04-floats-compressed.h",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 13 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 53.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 20,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 13 more printed more than one record",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      }
-    ],
-    "named_cases": 14,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_C2_P04FloatsCompressed\n=== PAUSE TestSlot_C2_P04FloatsCompressed\n=== RUN   TestSlot_C2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_C2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_C2_P04FloatsCompressed\n=== CONT  TestSlot_C2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_C2_P04FloatsCompressedNegativeControl (0.06s)\n--- PASS: TestSlot_C2_P04FloatsCompressed (1.17s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t1.193s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 13 more printed more than one record\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 hold: duplicate-result\ncase-0001: exit=91 hold: duplicate-result\ncase-0002: exit=91 hold: duplicate-result\ncase-0003: exit=91 hold: duplicate-result\ncase-0004: exit=91 hold: duplicate-result\ncase-0005: exit=91 hold: duplicate-result\ncase-0006: exit=91 hold: duplicate-result\ncase-0007: exit=91 hold: duplicate-result\ncase-0008: exit=91 hold: duplicate-result\ncase-0009: exit=91 hold: duplicate-result\ncase-0010: exit=91 hold: duplicate-result\ncase-0011: exit=91 hold: duplicate-result\ncase-0012: exit=91 hold: duplicate-result\ncase-0013: exit=91 hold: duplicate-result\n{\"card\": \"c2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 13 more printed more than one record\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

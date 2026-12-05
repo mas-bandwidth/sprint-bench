@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "93e2b9419999d9c73861c72ebf2e26b16f6bb23e9346f90798c87ad79fad26db",
   "receipt": "control-duplicate-reply-verdict",
   "card": "python2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,63 +8,20 @@
   "brief_sha256": "884d5ca42b1121fc0c6d164da8bea3f5ab396a9c62c9e413d9a4181dc6b1af71",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "1c7f26b80313452d627811f6337a5d382d3d6625b790ae700ad7c3d755a264fc",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:50:29Z",
+  "reference_sha256": "1c7f26b80313452d627811f6337a5d382d3d6625b790ae700ad7c3d755a264fc",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose python2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_python2_t01-table-scalars.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_t01-table-scalars.py": "fabbf718b9adc3a119110d691ed045173dcd96f4aa0f21a61c2a085d63c7d451",
-    "internal/codegen/python2/slot_t01-table-scalars.go": "af19c8b3167887ca655482e02dd00c892770b063b4f2f8ced50a556a3e571fe4",
-    "internal/codegen/python2/slot_t01-table-scalars_test.go": "bcefac307c9746dbc2b28911ec18f789db1dd2b023bfbc417410a20924ae6528"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/python2/runtime/slot_t01-table-scalars.py",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 7.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 3,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 3,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Python2_T01TableScalars\n=== PAUSE TestSlot_Python2_T01TableScalars\n=== RUN   TestSlot_Python2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Python2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Python2_T01TableScalars\n=== CONT  TestSlot_Python2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Python2_T01TableScalarsNegativeControl (0.02s)\n--- PASS: TestSlot_Python2_T01TableScalars (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.020s\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\n{\"card\": \"python2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002"
+  ],
+  "matches_bar": true
 }

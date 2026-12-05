@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "8f1a3fd65fcbee7aa7565fd5518ccec0295ca3cc7f8b660605bc797289d13dbc",
   "receipt": "control-duplicate-reply-verdict-only",
   "card": "cpp2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,88 +8,25 @@
   "brief_sha256": "30b3c4e68582c5c91e4f447025378cc884403365749479018e68b54f1ade72be",
   "cases_sha256": "3cb509f1a2632ccc903a6779bba1e063287e3c8e11e714de977e6b22e0cc5aee",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "c2135e2ceb83a73482b050c6239bce363277542486ce785c1a108ccbdc609f23",
   "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:01:48Z",
+  "reference_sha256": "c2135e2ceb83a73482b050c6239bce363277542486ce785c1a108ccbdc609f23",
   "checkout": "dc01b5474b48386b60b1dd71324d9e99a7597524",
-  "command": "./run.sh --diagnose cpp2/table-scalars <solution>",
-  "reference_source": "kept reference, revision-1 solve (private)",
-  "submitted": {
-    "compiler/carries_cpp2_t01-table-scalars.go": "0c23a83bdcab5581b1f705f1591fccad5945f0665f672a7a116996e7e8a0b06c",
-    "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp": "e0ebcbb36683ed8316a944bfd02465b550a82b84e7b3fc9da745a55c14123078",
-    "internal/codegen/cpp2/slot_t01-table-scalars.go": "03543347406417f265d43cfdf576f51bb0551f7c09c78eee8d13423b333253fd",
-    "internal/codegen/cpp2/slot_t01-table-scalars_test.go": "de8a8d4ecb2a2a698a8a5755606165f1ca18e0ad5397f109ff127df242f0428b"
-  },
-  "control": "verdict0",
-  "transform": "verdict0",
-  "edited_file": "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 33.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 2,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 49,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 49,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== RUN   TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Cpp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Cpp2_T01TableScalars\n=== CONT  TestSlot_Cpp2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Cpp2_T01TableScalarsNegativeControl (0.77s)\n--- PASS: TestSlot_Cpp2_T01TableScalars (0.82s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.824s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 49 scored cases (the ledger has 49 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\ncase-0031: exit=1 case exited nonzero\ncase-0032: exit=1 case exited nonzero\ncase-0033: exit=1 case exited nonzero\ncase-0034: exit=1 case exited nonzero\ncase-0035: exit=1 case exited nonzero\ncase-0036: exit=1 case exited nonzero\ncase-0037: exit=1 case exited nonzero\ncase-0038: exit=1 case exited nonzero\ncase-0039: exit=1 case exited nonzero\ncase-0040: exit=1 case exited nonzero\ncase-0041: exit=1 case exited nonzero\ncase-0042: exit=1 case exited nonzero\ncase-0043: exit=1 case exited nonzero\ncase-0044: exit=1 case exited nonzero\ncase-0045: exit=1 case exited nonzero\ncase-0046: exit=1 case exited nonzero\ncase-0047: exit=1 case exited nonzero\ncase-0048: exit=1 case exited nonzero\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 49, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

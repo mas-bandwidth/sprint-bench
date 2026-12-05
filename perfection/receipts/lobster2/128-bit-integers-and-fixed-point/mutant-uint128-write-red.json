@@ -1,4 +1,6 @@
 {
+  "raw_sha256": "4c1456fe0da0c1dc8ced91f64f65493e2195cd08d57e959f5540a77d49d46e32",
+  "receipt": "mutant-uint128-write-red",
   "card": "lobster2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
   "revision": 2,
@@ -6,51 +8,12 @@
   "brief_sha256": "8845dd4b24cf6a35f96529cd22ea2e31b341b004d2e5f5a73ca266bfdacd7e3a",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
+  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose lobster2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "kept reference, digests in the private manifest",
-  "receipt": "mutant-uint128-write-red",
-  "utc": "2026-12-05T05:05:22Z",
-  "submitted": {
-    "compiler/carries_lobster2_p05-int128-fixed.go": "7310b8b37984a33895222953b50d1b452f2c9dabd034a9d120c1f4bc53e3370f",
-    "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster": "155905fd09839f9a027abc7446098967944e480e9f3133d7a07414ab9870b5a1",
-    "internal/codegen/lobster2/slot_p05-int128-fixed.go": "6f62b7498b2e9bd0daa17a91847d99766880b40f9dbc73bd05149ec8068452b2",
-    "internal/codegen/lobster2/slot_p05-int128-fixed_test.go": "4d08978a0e980f173986518ac54eae7f163a157bc6ef85b0caca44650221fdde"
-  },
-  "mutation": {
-    "file": "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster",
-    "op": "drop-uint128-write-domain-check",
-    "line": 288,
-    "diff": "line 288: if not ok: -> if not ok and length(value) < 0:"
-  },
+  "host": "linux-x86_64",
   "verdict": "fail",
   "gate": "pass",
   "referee": "red",
-  "red_kind": "mismatch",
-  "gate_caught_mutant": false,
-  "named_cases": [
-    "case-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"00000000000000000000000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"bytes\":\"00000000000000000000000000000000\"}}",
-    "case-0007: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"00000000000000000000000000000000\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":128,\"bytes\":\"00000000000000000000000000000000\"}}"
-  ],
-  "result": {
-    "card": "lobster2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0006: mismatch",
-    "referee_cause": "referee: case-0006: mismatch",
-    "referee_red_kind": "mismatch",
-    "cases": 31,
-    "verdict": "fail",
-    "cause": "referee: case-0006: mismatch",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  }
+  "gate_caught_mutant": false
 }

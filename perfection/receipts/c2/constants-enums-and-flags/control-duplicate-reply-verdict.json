@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "a39a059f0eb1b43266c992d75869737b8c6a0285e247f7f1f6351fb4397879c2",
   "receipt": "control-duplicate-reply-verdict",
   "card": "c2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -8,88 +9,25 @@
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "facfe111f9991c39e8e8c758429ee9d63b0ae8e71ede44f6de814a86e24f57e3",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:44:25Z",
+  "reference_sha256": "facfe111f9991c39e8e8c758429ee9d63b0ae8e71ede44f6de814a86e24f57e3",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose c2/constants-enums-and-flags <solution>",
-  "reference_source": "/home/nova/perfect-100/keep/agent-dsflash/c2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_c2_p01-const-enum-flags.go": "bf3d346a1ae7a86f798a999969e44bd72f64ce11e7f1dbacf1dd207a4aceb276",
-    "internal/codegen/c2/runtime/slot_p01-const-enum-flags.h": "9e088638305f36f741ab46b324bb17f7668c0cd92cf3c7fb00b7f2d86ae7b197",
-    "internal/codegen/c2/slot_p01-const-enum-flags.go": "72f95bc85c580db15ffe5726cc600e9cadf045448ba65d515620e27145b63385",
-    "internal/codegen/c2/slot_p01-const-enum-flags_test.go": "aecc17703be42c6df3047f61d23e1924ea144d4e2d5d624c84052451e66807ed"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/c2/runtime/slot_p01-const-enum-flags.h",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 50.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_C2_P01ConstEnumFlags\n=== PAUSE TestSlot_C2_P01ConstEnumFlags\n=== RUN   TestSlot_C2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_C2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_C2_P01ConstEnumFlags\n=== CONT  TestSlot_C2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_C2_P01ConstEnumFlagsNegativeControl (0.17s)\n--- PASS: TestSlot_C2_P01ConstEnumFlags (0.52s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.531s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"c2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

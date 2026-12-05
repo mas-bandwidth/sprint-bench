@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "25b8629a7c5102f57951ccfce61597fc6a29bd8890081125b36b12e6a947212d",
   "receipt": "control-good",
   "card": "csharp2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,45 +8,15 @@
   "brief_sha256": "73f7cc3ec95f95cfa2ca8145038b9558e9ab675796f4e2aeed5718a8fe03dbf5",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "8909bb17168c545cbc53ce92458257855bab047fa9df4c0190aced2977e2b14c",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:57:06Z",
+  "reference_sha256": "8909bb17168c545cbc53ce92458257855bab047fa9df4c0190aced2977e2b14c",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_csharp2_p04-floats-compressed.go": "39fb09e59541111dc09ed771c93517ca5268e8d22fed9079ee4f6effc6ce1a38",
-    "internal/codegen/csharp2/runtime/slot_p04-floats-compressed.cs": "200fd1178a1b86c072ad901563685a27d76f329d056c9ee81d648abe74a39bb6",
-    "internal/codegen/csharp2/slot_p04-floats-compressed.go": "5406179e268a182e8aa1e3e3cbc3c97be1a6d50c8f33b56691a4616bfc1a92f4",
-    "internal/codegen/csharp2/slot_p04-floats-compressed_test.go": "abf75c9dcf8cd5bde19578516625b2e3aa31a8290172d8f352764d1f008d5ca6"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 20.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 20,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "e-refuse-past-end-empty-stream\n        PASS double-finite-high-half-snan-shaped\n        PASS double-finite-high-half-snan-shaped-low-half-zero\n        PASS double-finite-low-half-snan-shaped\n        PASS double-finite-both-halves-snan-shaped\n        PASS double-finite-negative-both-halves-snan-shaped\n        PASS compressed-float-zero-integer-over-0-10\n        PASS compressed-float-on-quantum-anchor-over-0-10\n        PASS compressed-float-integer-one-over-0-10\n        PASS compressed-float-accepts-max-integer-value-over-0-10\n        PASS compressed-float-top-integer-decodes-above-max-by-delta-rounding\n        PASS compressed-float-refuse-integer-one-past-max-integer-value\n        PASS compressed-float-refuse-integer-all-ten-bits\n        PASS compressed-float-nonzero-min-integer-zero\n        PASS compressed-float-nonzero-min-midpoint\n        PASS compressed-float-nonzero-min-fused-decode-differs-by-one-ulp\n        PASS compressed-float-nonzero-min-off-quantum\n        PASS compressed-float-nonzero-min-accepts-max-integer-value\n        PASS compressed-float-nonzero-min-refuse-integer-one-past-max-integer-value\n        PASS compressed-float-nonzero-min-refuse-integer-all-fifteen-bits\n        PASS compressed-float-clamp-band-accepts-max-integer-value\n        PASS compressed-float-clamp-band-fusion-witness-value\n        PASS compressed-float-clamp-band-refuse-integer-one-past-max-integer-value\n        PASS compressed-float-clamp-band-refuse-integer-all-twenty-four-bits\n        PASS compressed-float-clamp-band-integer-zero\n        PASS compressed-float-wire-divergence-band-accepts-max-integer-value\n        PASS compressed-float-wire-divergence-band-fusion-witness-value\n        PASS compressed-float-wire-divergence-band-integer-zero\n        PASS compressed-float-values-clamped-at-the-high-end\n        PASS compressed-float-values-clamped-integer-zero\n        PASS compressed-float-values-clamped-refuse-integer-one-past-max-integer-value\n        PASS compressed-float-values-clamped-refuse-integer-all-thirty-two-bits\n        PASS compressed-float-values-clamped-at-the-low-end-zero\n        PASS compressed-float-values-clamped-at-the-low-end-one\n        PASS compressed-float-refuse-past-end-8-of-10\n        PASS compressed-float-refuse-past-end-empty-stream\n        PASS compressed-float-writer-input-0p005-over-0-10\n        PASS compressed-float-writer-input-0p005-over-0-10-writer\n        PASS compressed-float-writer-input-0p025-over-0-10\n        PASS compressed-float-writer-input-0p025-over-0-10-writer\n        PASS compressed-float-writer-input-0p105-over-0-10\n        PASS compressed-float-writer-input-0p105-over-0-10-writer\n        PASS compressed-float-writer-input-9p995-over-0-10\n        PASS compressed-float-writer-input-9p995-over-0-10-writer\n        PASS compressed-float-writer-input-fusion-witness-2p23\n        PASS compressed-float-writer-input-fusion-witness-2p23-writer\n        PASS compressed-float-refuse-decode-rounding-to-infinity\n        PASS compressed-float-accept-finite-decode-below-the-top\n        PASS explicit-float32-nan-7fc00000\n        PASS explicit-float32-nan-7f800001\n        PASS explicit-float32-inf-7f800000\n        PASS explicit-float64-inf\n        PASS explicit-float32-short\n        PASS explicit-float32-long\n        PASS explicit-compressed-steps-plus-one\n        PASS explicit-compressed-nonzero-padding\n        PASS explicit-quantize-off-range-high\n        PASS explicit-quantize-off-range-low\n        PASS explicit-quantize-nan\n        PASS compressed-probe\n        checks 103 failures 0\n        all checks passed\n--- PASS: TestSlot_Csharp2_P04FloatsCompressed (3.04s)\n=== RUN   TestSlot_Csharp2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:567: csharp2run output:\n        PASS negative-control\n        checks 1 failures 0\n        all checks passed\n--- PASS: TestSlot_Csharp2_P04FloatsCompressedNegativeControl (2.33s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t5.378s\nREFEREE_VERDICT=green\n{\"card\": \"csharp2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

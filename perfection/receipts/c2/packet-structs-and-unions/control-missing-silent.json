@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "17874e6c0e5e60390f9f9a3dc753bda8266edd2a47c6ab3a5043b69cc3fe2cfc",
   "receipt": "control-missing-silent",
   "card": "c2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -8,88 +9,26 @@
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "89fcf1e9cc56f9d8fc30dd4274a0734d3ea072c31e51f8f58d3e77afe07b5ad5",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:45:42Z",
+  "reference_sha256": "89fcf1e9cc56f9d8fc30dd4274a0734d3ea072c31e51f8f58d3e77afe07b5ad5",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose c2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_c2_p08-packet-structs-unions.go": "b0fb6d1d6636c68ec7e0ef926031eb3becc564a6960fbbc7be5a7f8a7ff497cf",
-    "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h": "28876589c06d1c914b1c659acc5012e552bf80b14cd321d1c6f1a1cfebf93f54",
-    "internal/codegen/c2/slot_p08-packet-structs-unions.go": "27014dff85a5f56f206fee40585d56a1006a70ce9ea58c70f7a0a15dc255d704",
-    "internal/codegen/c2/slot_p08-packet-structs-unions_test.go": "d22bdc98cc290deabf024dc76fdefb14f1b46aa028f799394f1e0db264c70288"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/c2/runtime/slot_p08-packet-structs-unions.h",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 15 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 44.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 15 more printed no record",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0001",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0002",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0003",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0004",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0005",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0006",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0007",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_C2_P08PacketStructsUnions\n=== PAUSE TestSlot_C2_P08PacketStructsUnions\n=== RUN   TestSlot_C2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_C2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_C2_P08PacketStructsUnions\n=== CONT  TestSlot_C2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_C2_P08PacketStructsUnionsNegativeControl (0.12s)\n--- PASS: TestSlot_C2_P08PacketStructsUnions (0.83s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.828s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 15 more printed no record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 hold: missing-output\ncase-0001: exit=90 hold: missing-output\ncase-0002: exit=90 hold: missing-output\ncase-0003: exit=90 hold: missing-output\ncase-0004: exit=90 hold: missing-output\ncase-0005: exit=90 hold: missing-output\ncase-0006: exit=90 hold: missing-output\ncase-0007: exit=90 hold: missing-output\ncase-0008: exit=90 hold: missing-output\ncase-0009: exit=90 hold: missing-output\ncase-0010: exit=90 hold: missing-output\ncase-0011: exit=90 hold: missing-output\ncase-0012: exit=90 hold: missing-output\ncase-0013: exit=90 hold: missing-output\ncase-0014: exit=90 hold: missing-output\ncase-0015: exit=90 hold: missing-output\n{\"card\": \"c2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 15 more printed no record\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

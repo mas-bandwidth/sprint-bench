@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "72ccd2cd923ff56f87cb7ffdcdb62c864ade923b8427b7d1c1454b0d7feb70dc",
   "receipt": "control-duplicate-reply-verdict",
   "card": "lobster2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,93 +9,25 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:07:15Z",
+  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose lobster2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "kept reference, digests in the private manifest",
-  "submitted": {
-    "compiler/carries_lobster2_p05-int128-fixed.go": "7310b8b37984a33895222953b50d1b452f2c9dabd034a9d120c1f4bc53e3370f",
-    "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster": "9fbe4757426dd0b661709bda3478e9e15cf4ea54852c220b92f313065f0f2d7e",
-    "internal/codegen/lobster2/slot_p05-int128-fixed.go": "6f62b7498b2e9bd0daa17a91847d99766880b40f9dbc73bd05149ec8068452b2",
-    "internal/codegen/lobster2/slot_p05-int128-fixed_test.go": "4d08978a0e980f173986518ac54eae7f163a157bc6ef85b0caca44650221fdde"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exited 1",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 21.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0000: exited 1",
-    "referee_cause": "referee: case-0000: exited 1",
-    "referee_red_kind": "case-exit",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=1 wrong exited 1\nREFEREE_DIAGNOSTIC case-0001 exit=1 wrong exited 1\nREFEREE_DIAGNOSTIC case-0002 exit=1 wrong exited 1\n",
-    "cases": 31,
     "verdict": "fail",
-    "cause": "referee: case-0000: exited 1",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 31,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P05Int128Fixed\n=== PAUSE TestSlot_Lobster2_P05Int128Fixed\n=== RUN   TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Lobster2_P05Int128Fixed\n=== CONT  TestSlot_Lobster2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Lobster2_P05Int128FixedNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P05Int128Fixed (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.028s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\nREFEREE_DIAGNOSTIC case-0000 exit=1 wrong exited 1\nREFEREE_DIAGNOSTIC case-0001 exit=1 wrong exited 1\nREFEREE_DIAGNOSTIC case-0002 exit=1 wrong exited 1\n{\"card\": \"lobster2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"red\", \"referee_case\": \"case-0000: exited 1\", \"referee_cause\": \"referee: case-0000: exited 1\", \"referee_red_kind\": \"case-exit\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=1 wrong exited 1\\nREFEREE_DIAGNOSTIC case-0001 exit=1 wrong exited 1\\nREFEREE_DIAGNOSTIC case-0002 exit=1 wrong exited 1\\n\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exited 1\", \"panel\": \"4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b1e039a13b344b5e86d517b54b7b518a6e779218ef219db85afe9b397839ed7b",
   "receipt": "base-red",
   "card": "goose2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,54 +8,20 @@
   "brief_sha256": "a7fb9ec009e1fa52bf4363b11da97c5c4945b944bc663c6b63e3f7efce54a253",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:19:11Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose goose2/table-scalars <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 6.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 3,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Goose2_T01TableScalars, TestSlot_Goose2_T01TableScalarsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 3,
-    "build": "1 | stderr: ...  in fn main() instantiated from driver.goose:4"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Goose2_T01TableScalars\n=== PAUSE TestSlot_Goose2_T01TableScalars\n=== RUN   TestSlot_Goose2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Goose2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Goose2_T01TableScalars\n=== CONT  TestSlot_Goose2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:14: unimplemented: goose2-t01-table-scalars\n--- FAIL: TestSlot_Goose2_T01TableScalarsNegativeControl (0.00s)\n=== NAME  TestSlot_Goose2_T01TableScalars\n    slot_t01-table-scalars_test.go:9: unimplemented: goose2-t01-table-scalars\n--- FAIL: TestSlot_Goose2_T01TableScalars (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.007s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...  in fn main() instantiated from driver.goose:4\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\nparsed ok: 0 top-level declarations, 1 file(s)\ntypechecked ok: 0 specialization(s), 0 struct/0 enum instance(s); optimized -O1: 0 inlined, 0 base case(s), 0 folded, 0 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 0/0 index and 0/0 slice checks\nparsed ok: 159 top-level declarations, 5 file(s)\ndriver.goose:9: error: unknown function: t01_run\n    let ok = t01_run(tokens[..], reply);\n  in fn main() instantiated from driver.goose:4\n\n{\"card\": \"goose2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_T01TableScalars, TestSlot_Goose2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002"
+  ],
+  "meets_bar": true
 }

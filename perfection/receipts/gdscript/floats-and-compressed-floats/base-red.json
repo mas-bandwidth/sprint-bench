@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "a6c99f5b9d812bbd9d15ced7405ba75c074d28b68a0186fb83469b6984dcb91f",
   "receipt": "base-red",
   "card": "gdscript/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,79 +8,25 @@
   "brief_sha256": "5ff569e43e8e35e1b6e118449a17f56719550bdb7dc2ebb592d2413a046e27ef",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
-  "reference_sha256": "empty",
   "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
-  "host": "hulk",
-  "utc": "2026-12-05T02:07:30Z",
+  "reference_sha256": "empty",
   "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
-  "command": "./run.sh --diagnose gdscript/floats-and-compressed-floats <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 1033.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "gdscript/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 20,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_GDScript_P04FloatsCompressed, TestSlot_GDScript_P04FloatsCompressedNegativeControl",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000c03f\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0002",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0007",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 14,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_GDScript_P04FloatsCompressed\n=== PAUSE TestSlot_GDScript_P04FloatsCompressed\n=== RUN   TestSlot_GDScript_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_GDScript_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_GDScript_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:13: unimplemented: p04-floats-compressed (docs/PORT-GDSCRIPT.md, THE SLOTS)\n--- FAIL: TestSlot_GDScript_P04FloatsCompressed (0.00s)\n=== CONT  TestSlot_GDScript_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:22: unimplemented: p04-floats-compressed (docs/PORT-GDSCRIPT.md, THE SLOTS)\n--- FAIL: TestSlot_GDScript_P04FloatsCompressedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/gdscript\t0.191s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000c03f\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0002: exit=timeout case exited nonzero\ncase-0003: exit=timeout case exited nonzero\ncase-0004: exit=timeout case exited nonzero\ncase-0005: exit=timeout case exited nonzero\ncase-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0007: exit=timeout case exited nonzero\ncase-0008: exit=timeout case exited nonzero\ncase-0009: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0010: exit=timeout case exited nonzero\ncase-0011: exit=timeout case exited nonzero\ncase-0012: exit=timeout case exited nonzero\ncase-0013: exit=timeout case exited nonzero\n{\"card\": \"gdscript/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"9c9067e00273ecbff7c62822594b9cd88437d872\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_GDScript_P04FloatsCompressed, TestSlot_GDScript_P04FloatsCompressedNegativeControl\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

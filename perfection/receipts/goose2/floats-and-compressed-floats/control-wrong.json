@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "dde5466d1495f9686d6d0ee5ff8428e7a7682321bf1b21ea78f1f3c552f4112e",
   "receipt": "control-wrong",
   "card": "goose2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,96 +8,22 @@
   "brief_sha256": "a30f2e6b15e8203fdd41560698fc828a67a909394bd3c4d05d6a3d311373ce33",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "28bc0a6b2bb68a65f10c5d9635889d2fbb92e96ed88dc0086079c5379b2a395b",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:13:31Z",
+  "reference_sha256": "28bc0a6b2bb68a65f10c5d9635889d2fbb92e96ed88dc0086079c5379b2a395b",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose goose2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_goose2_p04-floats-compressed.go": "96b577530a718986af26677bc987954b9f5816aede3e0b2966cbd2d5f683d452",
-    "internal/codegen/goose2/runtime/slot_p04-floats-compressed.goose": "4c755eb6dcb0292c6a8d352e1b8e1fd15a3644e9214da45295241a2dfb938605",
-    "internal/codegen/goose2/slot_p04-floats-compressed.go": "f7b9a75464aac1032ee2f583c5dd61962f632fd90fd752e0069d5f9b89ee440c",
-    "internal/codegen/goose2/slot_p04-floats-compressed_test.go": "1cc88c077c2e103b3170df9ebddd6140f437039901c37d7aa7845336794ba4bb"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/goose2/runtime/slot_p04-floats-compressed.goose",
-    "op": "flip-comparison",
-    "line": 47,
-    "diff": "line 47: if raw.len < 4 { return 1, 0; } -> if raw.len <= 4 { return 1, 0; }",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 47,
-      "before": "if raw.len < 4 { return 1, 0; }",
-      "after": "if raw.len <= 4 { return 1, 0; }",
-      "start": 15,
-      "old": "<",
-      "new": "<="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/goose2/runtime/slot_p04-floats-compressed.goose",
-      "op": "flip-comparison",
-      "diff": "line 47: if raw.len < 4 { return 1, 0; } -> if raw.len <= 4 { return 1, 0; }",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P04FloatsCompressed",
-      "seconds": 12.8
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 12.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 20,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P04FloatsCompressed",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks"
-      },
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks"
-      },
-      {
-        "case": "case-0010",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"00000001\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks"
-      }
-    ],
-    "named_cases": 3,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "feb 53 0 4\n        cfeb 53 1 0\n        cfeb 53 2 0\n        cfeb 53 3 1\n        cfd 54 4\n        cfq 54 4\n        cfe 54 4 0\n        cfd 55 4\n        cfq 55 4\n        cfe 55 4 0\n        cfd 56 0 0 15\n        cfq 56 0 3267887104\n        cfb 56 15\n        cfe 56 0 15 2\n        cfeb 56 0 0\n        cfeb 56 1 0\n        cfd 57 0 10000 15\n        cfq 57 0 0\n        cfb 57 15\n        cfe 57 0 15 2\n        cfeb 57 0 16\n        cfeb 57 1 39\n        cfd 58 0 384 15\n        cfq 58 0 3267383788\n        cfb 58 15\n        cfe 58 0 15 2\n        cfeb 58 0 128\n        cfeb 58 1 1\n        cfd 59 0 5743 15\n        cfq 59 0 3257550766\n        cfb 59 15\n        cfe 59 0 15 2\n        cfeb 59 0 111\n        cfeb 59 1 22\n        cfd 60 0 20000 15\n        cfq 60 0 1120403456\n        cfb 60 15\n        cfe 60 0 15 2\n        cfeb 60 0 32\n        cfeb 60 1 78\n        cfd 61 4\n        cfq 61 4\n        cfe 61 4 0\n        cfd 62 4\n        cfq 62 4\n        cfe 62 4 0\n        cfd 63 0 8388609 24\n        cfq 63 0 1258291201\n        cfb 63 24\n        cfe 63 0 24 3\n        cfeb 63 0 1\n        cfeb 63 1 0\n        cfeb 63 2 128\n        cfd 64 0 8388608 24\n        cfq 64 0 1258291200\n        cfb 64 24\n        cfe 64 0 24 3\n        cfeb 64 0 0\n        cfeb 64 1 0\n        cfeb 64 2 128\n        cfd 65 4\n        cfq 65 4\n        cfe 65 4 0\n        cfd 66 4\n        cfq 66 4\n        cfe 66 4 0\n        cfd 67 0 0 24\n        cfq 67 0 0\n        cfb 67 24\n        cfe 67 0 24 3\n        cfeb 67 0 0\n        cfeb 67 1 0\n        cfeb 67 2 0\n        cfd 68 0 16777215 24\n        cfq 68 0 1266679807\n        cfb 68 24\n        cfe 68 0 24 3\n        cfeb 68 0 255\n        cfeb 68 1 255\n        cfeb 68 2 255\n        cfd 69 0 8388608 24\n        cfq 69 0 1258291200\n        cfb 69 24\n        cfe 69 0 24 3\n        cfeb 69 0 0\n        cfeb 69 1 0\n        cfeb 69 2 128\n        cfd 70 0 0 24\n        cfq 70 0 0\n        cfb 70 24\n        cfe 70 0 24 3\n        cfeb 70 0 0\n        cfeb 70 1 0\n        cfeb 70 2 0\n        cfd 71 0 4294967040 32\n        cfq 71 0 1342177280\n        cfb 71 32\n        cfe 71 0 32 4\n        cfeb 71 0 0\n        cfeb 71 1 255\n        cfeb 71 2 255\n        cfeb 71 3 255\n        cfd 72 0 0 32\n        cfq 72 0 0\n        cfb 72 32\n        cfe 72 0 32 4\n        cfeb 72 0 0\n        cfeb 72 1 0\n        cfeb 72 2 0\n        cfeb 72 3 0\n        cfd 73 4\n        cfq 73 4\n        cfe 73 4 0\n        cfd 74 4\n        cfq 74 4\n        cfe 74 4 0\n        cfd 75 0 0 1\n        cfq 75 0 0\n        cfb 75 1\n        cfe 75 0 1 1\n        cfeb 75 0 0\n        cfd 76 0 1 1\n        cfq 76 0 1065353216\n        cfb 76 1\n        cfe 76 0 1 1\n        cfeb 76 0 1\n        cfd 77 1\n        cfd 78 1\n        cfd 79 0 1 10\n        cfq 79 0 1008981771\n        cfb 79 10\n        cfw 79 0 1\n        cfe 79 0 10 2\n        cfeb 79 0 1\n        cfeb 79 1 0\n        cfd 80 0 3 10\n        cfq 80 0 1022739088\n        cfb 80 10\n        cfw 80 0 3\n        cfe 80 0 10 2\n        cfeb 80 0 3\n        cfeb 80 1 0\n        cfd 81 0 11 10\n        cfq 81 0 1038174126\n        cfb 81 10\n        cfw 81 0 11\n        cfe 81 0 10 2\n        cfeb 81 0 11\n        cfeb 81 1 0\n        cfd 82 0 1000 10\n        cfq 82 0 1092616192\n        cfb 82 10\n        cfw 82 0 1000\n        cfe 82 0 10 2\n        cfeb 82 0 232\n        cfeb 82 1 3\n        cfd 83 0 8388608 24\n        cfq 83 0 1258291200\n        cfb 83 24\n        cfw 83 0 8388608\n        cfe 83 0 24 3\n        cfeb 83 0 0\n        cfeb 83 1 0\n        cfeb 83 2 128\n        cfd 84 5\n        cfq 84 5\n        cfd 85 0 16777213 24\n        cfq 85 0 2139095038\n        cfb 85 24\n        cfe 85 0 24 3\n        cfeb 85 0 253\n        cfeb 85 1 255\n        cfeb 85 2 255\n        x32nan 1\n        x32inf 1\n        e32nan 5 0\n        e32inf 5 0\n        x64inf 5\n        e64inf 5 0\n        cover 4 1001 10\n        coverq 4\n        covere 4 0\n        cqoff 4\n        cqnan 5\n        cqinf 5\n--- FAIL: TestSlot_Goose2_P04FloatsCompressed (0.08s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.084s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"00000001\"}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...k: 116 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 33 inlined, 0 base case(s), 2 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 42/64 index and 11/12 slice checks\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\n{\"card\": \"goose2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P04FloatsCompressed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0008",
+    "case-0010"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

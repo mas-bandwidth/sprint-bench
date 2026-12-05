@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "cc019d7df8dda15ca42f69e836ee44563e51d5cae02d9a23c54256ab70dcbccb",
   "receipt": "control-duplicate-gate-pass",
   "card": "cpp2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,47 +8,16 @@
   "brief_sha256": "814442019fe328b6e07b4e084a7fd085bef54ce93c933c6b33f2abb95506d7d0",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "fea63929a2fefcd4bfe2abee4a9cf9d6a1585999fa45498469965b22476048ea",
   "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:36:08Z",
+  "reference_sha256": "fea63929a2fefcd4bfe2abee4a9cf9d6a1585999fa45498469965b22476048ea",
   "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
-  "command": "./run.sh --diagnose cpp2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_cpp2_p03-ranged-int.go": "52bcdbc830c6905ac126da6b611822afe513af6b593844313399553a4e34162b",
-    "internal/codegen/cpp2/runtime/slot_p03-ranged-int.hpp": "404372b602566ba9b163cb19d25c7aa12f0d0eeb129b63544ba001f6f6d22c99",
-    "internal/codegen/cpp2/slot_p03-ranged-int.go": "76068b7916023b638a6d7ddd38210aa5c2cc32fd1f5f4f7de7d46b5b659d755c",
-    "internal/codegen/cpp2/slot_p03-ranged-int_test.go": "9661fe0e9ed326a2182f4fcba851db8b8c4b6ff5b56e9ca99c46eefe0c330945"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/cpp2/slot_p03-ranged-int_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Cpp2_P03RangedInt has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 28.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 14,
     "verdict": "hold",
-    "cause": "TestSlot_Cpp2_P03RangedInt has 2 terminal results",
-    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P03RangedInt\n--- PASS: TestSlot_Cpp2_P03RangedInt (0.00s)\n=== PAUSE TestSlot_Cpp2_P03RangedInt\n=== RUN   TestSlot_Cpp2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Cpp2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Cpp2_P03RangedInt\n=== CONT  TestSlot_Cpp2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Cpp2_P03RangedIntNegativeControl (0.83s)\n--- PASS: TestSlot_Cpp2_P03RangedInt (0.86s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.897s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P03RangedInt has 2 terminal results\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

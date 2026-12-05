@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "fba2fff9d94e2b71b9fb995165ad74386aaf50747705f3f7a6f540b57f1836fb",
   "receipt": "mutant-red",
   "card": "lua2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,97 +8,20 @@
   "brief_sha256": "9deabec7d75e354567ea0558a525a17b666b15bad12508261cdec66578921966",
   "cases_sha256": "e6649a08327db9b5e84e0078bda434f4f11165232eaed350d129138640667cbe",
   "scoring_sha256": "4ad6271829efd0a4f44af4387c2d71dee0afbc8ba7127fa7a4e92a15030f2a42",
-  "reference_sha256": "12a5e4112c3310bc8a74900b082da14db1280c89ac49daa05da3c275c18d93de",
   "panel": "42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:04:12Z",
+  "reference_sha256": "12a5e4112c3310bc8a74900b082da14db1280c89ac49daa05da3c275c18d93de",
   "checkout": "cc3354194f710fadccc18490150b1ce48e220f58",
-  "command": "./run.sh --diagnose lua2/ranged-integers <solution>",
-  "reference_source": "../ref",
-  "submitted": {
-    "compiler/carries_lua2_p03-ranged-int.go": "496c0c4f083ba37a6214f07bacee8c00ffb396fe12fff55ef08b211094c16ea6",
-    "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua": "0e688a2f0f3021b73fa02c02a586c8600759f0004d160052fde35233bc36c11f",
-    "internal/codegen/lua2/slot_p03-ranged-int.go": "029030fc214b0c24bfb3d7d0234e20406590680ff4628c0858875c0151d5eb02",
-    "internal/codegen/lua2/slot_p03-ranged-int_test.go": "612bcdf5d7d58229e8794571256a28a26fda87e3682797302fcbce3ba0811820"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua",
-    "op": "flip-comparison",
-    "line": 35,
-    "diff": "line 35: if hi < lo then return \"range\" end -> if hi <= lo then return \"range\" end",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 35,
-      "before": "if hi < lo then return \"range\" end",
-      "after": "if hi <= lo then return \"range\" end",
-      "start": 8,
-      "old": "<",
-      "new": "<="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0013",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua",
-      "op": "swap-refusal-token",
-      "diff": "line 35: if hi < lo then return \"range\" end -> if hi < lo then return \"wire\" end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0039",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt",
-      "seconds": 28.3
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua",
-      "op": "flip-comparison",
-      "diff": "line 35: if hi < lo then return \"range\" end -> if hi <= lo then return \"range\" end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0013",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt",
-      "seconds": 26.6
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 26.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 2,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 59,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt",
-    "panel": "42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0013",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lua2_P03RangedInt\n=== PAUSE TestSlot_Lua2_P03RangedInt\n=== RUN   TestSlot_Lua2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Lua2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Lua2_P03RangedInt\n=== CONT  TestSlot_Lua2_P03RangedIntNegativeControl\n=== NAME  TestSlot_Lua2_P03RangedInt\n    slot_p03-ranged-int_test.go:175: lua2run failed: exit status 1\n        lua: driver.lua:74: ASSERT FAILED: singleton encode\n        stack traceback:\n        \t[C]: in function 'error'\n        \tdriver.lua:6: in local 'ok'\n        \tdriver.lua:74: in main chunk\n        \t[C]: in ?\n--- FAIL: TestSlot_Lua2_P03RangedInt (0.00s)\n--- PASS: TestSlot_Lua2_P03RangedIntNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.005s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0013: mismatch\ndiagnose: 59 scored cases (the ledger has 59 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\ncase-0031: exit=0 ok\ncase-0032: exit=0 ok\ncase-0033: exit=0 ok\ncase-0034: exit=0 ok\ncase-0035: exit=0 ok\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\ncase-0048: exit=0 ok\ncase-0049: exit=0 ok\ncase-0050: exit=0 ok\ncase-0051: exit=0 ok\ncase-0052: exit=0 ok\ncase-0053: exit=0 ok\ncase-0054: exit=0 ok\ncase-0055: exit=0 ok\ncase-0056: exit=0 ok\ncase-0057: exit=0 ok\ncase-0058: exit=0 ok\n{\"card\": \"lua2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 2, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 59, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P03RangedInt\", \"panel\": \"42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0013"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

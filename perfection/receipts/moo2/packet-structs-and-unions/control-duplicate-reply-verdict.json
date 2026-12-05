@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "fbf8960a58ba2a7766fe30a4f99cf1ad8b8d37f6595ed1ee4a43cf9a393703b3",
   "receipt": "control-duplicate-reply-verdict",
   "card": "moo2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,88 +8,25 @@
   "brief_sha256": "697bf43d96ab867b720e13c752f7d9686e0d32bda0f1ce58146db46da0448a6d",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "0423cbb0c7ace39b38ffde9b480835efce24565e128ae5d97177880dd7741b04",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:40:59Z",
+  "reference_sha256": "0423cbb0c7ace39b38ffde9b480835efce24565e128ae5d97177880dd7741b04",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_moo2_p08-packet-structs-unions.go": "6faf0d0b0a671709a9764ea399b9f5c2ecb33e602b321f1920597105ad09a4b1",
-    "internal/codegen/moo2/runtime/slot_p08-packet-structs-unions.moo": "ee9793a3347156cf7ed0fd5aad1dc1ff4d9f050939773a9e190659bd09cfa493",
-    "internal/codegen/moo2/slot_p08-packet-structs-unions.go": "b8a0a97ddaed3fad428f9ac512b7692e46f5c3cd284bbe20fd2399ac619ab4df",
-    "internal/codegen/moo2/slot_p08-packet-structs-unions_test.go": "da0970d81cf9cf39673f8f594dee6c18220be08cf9ecbc4bbfa84474194271d5"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/moo2/runtime/slot_p08-packet-structs-unions.moo",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 11.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Moo2_P08PacketStructsUnions\n=== PAUSE TestSlot_Moo2_P08PacketStructsUnions\n=== RUN   TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Moo2_P08PacketStructsUnions\n=== CONT  TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Moo2_P08PacketStructsUnions (0.00s)\n--- PASS: TestSlot_Moo2_P08PacketStructsUnionsNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.006s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"moo2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

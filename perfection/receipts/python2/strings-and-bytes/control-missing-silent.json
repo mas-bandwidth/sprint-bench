@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "0ac42c9907078812f7612e44fc232c244f5add52a7c4e18eddb96b28f40a8b9d",
   "receipt": "control-missing-silent",
   "card": "python2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,88 +8,26 @@
   "brief_sha256": "3b4a65407d25caba4c9b8b59915c0b04474f6e7d55c393f0124dee035dcab9ee",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "1d10307c2f1e6be50d4b45b513d680df8bd40bea1144aade22d489f2da8ff42b",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:48:50Z",
+  "reference_sha256": "1d10307c2f1e6be50d4b45b513d680df8bd40bea1144aade22d489f2da8ff42b",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose python2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_python2_p06-strings-bytes.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_p06-strings-bytes.py": "9fb5f9aab29184ec15421eab7c7b18968acf832754992264d337b634e453b2ed",
-    "internal/codegen/python2/slot_p06-strings-bytes.go": "32cfdd975c90e254f79312453ceaeff5bc929403ce120a3a0d3d82928b924b72",
-    "internal/codegen/python2/slot_p06-strings-bytes_test.go": "2ea4b18286b56a528cf422674e83ffd8974a5a219f3bad7dc586ec9b1a14f8a3"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/python2/runtime/slot_p06-strings-bytes.py",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 11 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 10.0,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 19,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 11 more printed no record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0001",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0002",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0003",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0004",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0005",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0006",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0007",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      }
-    ],
-    "named_cases": 12,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Python2_P06StringsBytes\n=== PAUSE TestSlot_Python2_P06StringsBytes\n=== RUN   TestSlot_Python2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Python2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Python2_P06StringsBytes\n=== CONT  TestSlot_Python2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Python2_P06StringsBytes (0.01s)\n--- PASS: TestSlot_Python2_P06StringsBytesNegativeControl (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.017s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 11 more printed no record\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"python2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 11 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

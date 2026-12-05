@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "0c3f6ad75c74cf31ebc26406b05f6b07db973ee384f6ebe4047f740e344382cf",
   "receipt": "reference-green",
   "card": "java2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,44 +8,15 @@
   "brief_sha256": "8151c4901a1f7a7cdf1cefeb0fb28c263aa3d71c77a4308501b33dab31a9b4c6",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "facb2a9ba830ab92364f6dfb563a49d5a97d496728b86850f3c267880b857bfc",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:16:36Z",
+  "reference_sha256": "facb2a9ba830ab92364f6dfb563a49d5a97d496728b86850f3c267880b857bfc",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose java2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_java2_p02-int-bits.go": "f076625ed44818d30b306514c0ec2afdeef2220086d922513a0bb9bc7dddd64a",
-    "internal/codegen/java2/runtime/slot_p02-int-bits.java": "330e2fafdbf93b0748fa99a000631a58807587ce9fcdf6065f63d86966b22383",
-    "internal/codegen/java2/slot_p02-int-bits.go": "3a367b29c85920e93f69f4c7dc2916e0c60c62aeffe65e882140a9e1cdc525aa",
-    "internal/codegen/java2/slot_p02-int-bits_test.go": "4cb682976c13ea176caf22d1578c3d6d0d566d685480c7b63ebabeb6d872ed12"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 13.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "java2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 6,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Java2_P02IntBits\n=== PAUSE TestSlot_Java2_P02IntBits\n=== RUN   TestSlot_Java2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Java2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Java2_P02IntBits\n=== CONT  TestSlot_Java2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Java2_P02IntBitsNegativeControl (1.10s)\n--- PASS: TestSlot_Java2_P02IntBits (4.99s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t4.997s\nREFEREE_VERDICT=green\n{\"card\": \"java2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

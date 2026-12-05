@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "aa5d40fbcc5f4188c6da6751925e4147802cc179506b7ddee0a11d1e2fbab9d1",
   "receipt": "control-duplicate-reply-extra",
   "card": "csharp2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,88 +8,25 @@
   "brief_sha256": "e16538679f5a9aa1c173d59bed6d8e742b4bc26e7e129cb0bad953150d638217",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2bc795d306dd46ece0439b4dad544624a58a80db99b8be04f8df8566ddef9c88",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:55:29Z",
+  "reference_sha256": "2bc795d306dd46ece0439b4dad544624a58a80db99b8be04f8df8566ddef9c88",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p07-packet-arrays",
-  "submitted": {
-    "compiler/carries_csharp2_p07-packet-arrays.go": "04621dd5df787b034116289e83ed2d407b0cd4dd7a0ac960f7b402b4b2147e3f",
-    "internal/codegen/csharp2/runtime/slot_p07-packet-arrays.cs": "bb62f3064bdf707635c17c98c6394cd234bdff5fb143071e4244af81948f5c4b",
-    "internal/codegen/csharp2/slot_p07-packet-arrays.go": "7983e74909b0a03c908829e0c1de2a6ce8ed78a34193e417e4201fd079f83470",
-    "internal/codegen/csharp2/slot_p07-packet-arrays_test.go": "21b89f13f9393321cd69d6276b75292d5ac15c6cd6ca74cfd10689d7950b7ea5"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/csharp2/runtime/slot_p07-packet-arrays.cs",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 19.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 21,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 21,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P07PacketArrays\n=== PAUSE TestSlot_Csharp2_P07PacketArrays\n=== RUN   TestSlot_Csharp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Csharp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Csharp2_P07PacketArrays\n=== CONT  TestSlot_Csharp2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Csharp2_P07PacketArraysNegativeControl (2.62s)\n--- PASS: TestSlot_Csharp2_P07PacketArrays (2.66s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.663s\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\n{\"card\": \"csharp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

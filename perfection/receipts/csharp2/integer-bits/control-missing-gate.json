@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "66ab68c402cca8a0259b5ce02fdffb9ebd7362f84905742c655a188a1caaadaa",
   "receipt": "control-missing-gate",
   "card": "csharp2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,47 +8,16 @@
   "brief_sha256": "aeb5d7b864bc9b8e5f1eb4754ed2811e27762bf61cd19e6174960c8faeee70b4",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "e4c6211f68b34b5ae6b62eae99cea03fd4b845d23c6e59761444afd7332aada2",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:55:12Z",
+  "reference_sha256": "e4c6211f68b34b5ae6b62eae99cea03fd4b845d23c6e59761444afd7332aada2",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_csharp2_p02-int-bits.go": "f74b32ec9770b389eae6b5f9eb4eb397f01dad51151e8e5db628df82ab59f3f3",
-    "internal/codegen/csharp2/runtime/slot_p02-int-bits.cs": "ed8c46566aec4f52881b3ca6c7f63bab23e02dbeddb9c6f75c2da4484008ef7a",
-    "internal/codegen/csharp2/slot_p02-int-bits.go": "42d41097e1407147f25e8303e0aedcef0a99fa191c2b1f3374e53d6a4658e3f7",
-    "internal/codegen/csharp2/slot_p02-int-bits_test.go": "846aec4540159ccc9a3642b55819a775a28d71ec90900fdec1d8e0b9782769e3"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/csharp2/slot_p02-int-bits_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Csharp2_P02IntBitsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 12.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 6,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Csharp2_P02IntBitsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P02IntBits\n=== PAUSE TestSlot_Csharp2_P02IntBits\n=== CONT  TestSlot_Csharp2_P02IntBits\n    slot_p02-int-bits_test.go:362: csharp2run output:\n        RESULT probebits bits=202 values=511,8589934591,18364758544493064720,4294967295,18446744073709551615 written=26 bytes=ff ff ff ff ff 43 c8 50 d9 61 ea 72 fb ff ff ff ff ff ff ff ff ff ff ff ff 03\n        RESULT bench-bits bits=156 values=97,5000,1234567,5,3735928559,1024,333333,280223976814164 written=20 bytes=61 c4 79 68 2d e9 bb 6f ab 37 00 2b 2c 4a 65 87 a9 cb ed 0f\n        RESULT bits-1-zero bits=1 values=0 written=1 bytes=00\n        RESULT bits-1-one bits=1 values=1 written=1 bytes=01\n        RESULT bits-1-reader-ignores-trailing-bits code=2\n        RESULT bits-8-alias-uint8 bits=8 values=127 written=1 bytes=7f\n        RESULT bits-8-max bits=8 values=255 written=1 bytes=ff\n        RESULT bits-16-alias-uint16 bits=16 values=4660 written=2 bytes=34 12\n        RESULT bits-24 bits=24 values=11259375 written=3 bytes=ef cd ab\n        RESULT bits-32-alias-uint32 bits=32 values=3735928559 written=4 bytes=ef be ad de\n        RESULT bits-32-max bits=32 values=4294967295 written=4 bytes=ff ff ff ff\n        RESULT bits-33-low-group-precedes-high-group bits=33 values=4294967296 written=5 bytes=00 00 00 00 01\n        RESULT bits-33-max bits=33 values=8589934591 written=5 bytes=ff ff ff ff 01\n        RESULT bits-64-alias-uint64 bits=64 values=1311768467463790320 written=8 bytes=f0 de bc 9a 78 56 34 12\n        RESULT bits-64-high-half-only bits=64 values=18446744069414584320 written=8 bytes=00 00 00 00 ff ff ff ff\n        RESULT bits-64-low-half-only bits=64 values=4294967295 written=8 bytes=ff ff ff ff 00 00 00 00\n        RESULT bits-64-max bits=64 values=18446744073709551615 written=8 bytes=ff ff ff ff ff ff ff ff\n        RESULT bits-refuse-past-end-empty-stream code=1\n        RESULT bits-refuse-past-end-16-of-8 code=1\n        RESULT bits-accept-16-of-16 bits=16 values=65535 written=2 bytes=ff ff\n        RESULT bits-refuse-past-end-33-of-32 code=1\n        RESULT bits-refuse-past-end-64-of-56 code=1\n        RESULT bits-64-exact-2p53-minus-1 bits=64 values=9007199254740991 written=8 bytes=ff ff ff ff ff ff 1f 00\n        RESULT bits-64-exact-2p53 bits=64 values=9007199254740992 written=8 bytes=00 00 00 00 00 00 20 00\n        RESULT bits-64-exact-2p53-plus-1 bits=64 values=9007199254740993 written=8 bytes=01 00 00 00 00 00 20 00\n        RESULT bits-64-exact-2p63-minus-1 bits=64 values=9223372036854775807 written=8 bytes=ff ff ff ff ff ff ff 7f\n        RESULT bits-64-exact-2p63 bits=64 values=9223372036854775808 written=8 bytes=00 00 00 00 00 00 00 80\n        RESULT bits-64-exact-2p64-minus-1 bits=64 values=18446744073709551615 written=8 bytes=ff ff ff ff ff ff ff ff\n        RESULT probebits-truncated code=1\n        RESULT probebits-trailing code=3\n        RESULT bench-nonzero-padding code=2\n        RESULT write-invalid-9 code=5 written=0 bits=0 bytes=\n        RESULT write-invalid-33 code=5 written=0 bits=0 bytes=\n        RESULT write-invalid-32 code=5 written=0 bits=0 bytes=\n        RESULT write-max-9 code=0 written=2 bits=9 bytes=ff 01\n        RESULT write-max-33 code=0 written=5 bits=33 bytes=ff ff ff ff 01\n        RESULT write-max-32 code=0 written=4 bits=32 bytes=ff ff ff ff\n        ALL PASS\n--- PASS: TestSlot_Csharp2_P02IntBits (2.37s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.379s\nREFEREE_VERDICT=green\n{\"card\": \"csharp2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Csharp2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "1676f3d1a626e4db925357ad1a63b552a8e49b0b8227ea625048f5f5f6b9bb9a",
   "receipt": "base-red",
   "card": "lua2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,69 +8,23 @@
   "brief_sha256": "ea0159abbd3f006714e95a187ccf7ecefa7d70d112905fdd8ab49320fbae2b4b",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:34:13Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/integer-bits <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 8.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P02IntBits, TestSlot_Lua2_P02IntBitsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Lua2_P02IntBits\n=== PAUSE TestSlot_Lua2_P02IntBits\n=== RUN   TestSlot_Lua2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Lua2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Lua2_P02IntBits\n    slot_p02-int-bits_test.go:9: unimplemented: lua2-p02-int-bits\n--- FAIL: TestSlot_Lua2_P02IntBits (0.00s)\n=== CONT  TestSlot_Lua2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:14: unimplemented: lua2-p02-int-bits\n--- FAIL: TestSlot_Lua2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\n{\"card\": \"lua2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P02IntBits, TestSlot_Lua2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "meets_bar": true
 }

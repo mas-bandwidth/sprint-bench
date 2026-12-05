@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "c4728c7bf3aa734a43f74d59cb1b6dee1071d5a1bf6a887b5138b87ca55d5c4c",
   "receipt": "control-duplicate-reply-twice",
   "card": "rust2/table-strings-and-bytes",
   "slot": "t04-table-strings-bytes",
@@ -7,88 +8,26 @@
   "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
   "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
   "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
-  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
   "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:52:50Z",
+  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
   "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
-  "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
-  "reference_source": "../private/ref2",
-  "submitted": {
-    "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
-    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "99b73414a5718dcc59e6c816e0b58ea6d4b620b78449d6fb97c769fead0bdcb6",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "c3d71bef40af0f9853256a77607fc0cfc47a3d84fa6f1e2fd83493d04924192a"
-  },
-  "control": "twice",
-  "transform": "twice: the driver's own complete record written twice",
-  "edited_file": "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 66 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 43.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 67,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 66 more printed more than one record",
-    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      }
-    ],
-    "named_cases": 67,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.18s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.22s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.223s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 66 more printed more than one record\ndiagnose: 67 scored cases (the ledger has 67 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 hold: duplicate-result\ncase-0001: exit=91 hold: duplicate-result\ncase-0002: exit=91 hold: duplicate-result\ncase-0003: exit=91 hold: duplicate-result\ncase-0004: exit=91 hold: duplicate-result\ncase-0005: exit=91 hold: duplicate-result\ncase-0006: exit=91 hold: duplicate-result\ncase-0007: exit=91 hold: duplicate-result\ncase-0008: exit=91 hold: duplicate-result\ncase-0009: exit=91 hold: duplicate-result\ncase-0010: exit=91 hold: duplicate-result\ncase-0011: exit=91 hold: duplicate-result\ncase-0012: exit=91 hold: duplicate-result\ncase-0013: exit=91 hold: duplicate-result\ncase-0014: exit=91 hold: duplicate-result\ncase-0015: exit=91 hold: duplicate-result\ncase-0016: exit=91 hold: duplicate-result\ncase-0017: exit=91 hold: duplicate-result\ncase-0018: exit=91 hold: duplicate-result\ncase-0019: exit=91 hold: duplicate-result\ncase-0020: exit=91 hold: duplicate-result\ncase-0021: exit=91 hold: duplicate-result\ncase-0022: exit=91 hold: duplicate-result\ncase-0023: exit=91 hold: duplicate-result\ncase-0024: exit=91 hold: duplicate-result\ncase-0025: exit=91 hold: duplicate-result\ncase-0026: exit=91 hold: duplicate-result\ncase-0027: exit=91 hold: duplicate-result\ncase-0028: exit=91 hold: duplicate-result\ncase-0029: exit=91 hold: duplicate-result\ncase-0030: exit=91 hold: duplicate-result\ncase-0031: exit=91 hold: duplicate-result\ncase-0032: exit=91 hold: duplicate-result\ncase-0033: exit=91 hold: duplicate-result\ncase-0034: exit=91 hold: duplicate-result\ncase-0035: exit=91 hold: duplicate-result\ncase-0036: exit=91 hold: duplicate-result\ncase-0037: exit=91 hold: duplicate-result\ncase-0038: exit=91 hold: duplicate-result\ncase-0039: exit=91 hold: duplicate-result\ncase-0040: exit=91 hold: duplicate-result\ncase-0041: exit=91 hold: duplicate-result\ncase-0042: exit=91 hold: duplicate-result\ncase-0043: exit=91 hold: duplicate-result\ncase-0044: exit=91 hold: duplicate-result\ncase-0045: exit=91 hold: duplicate-result\ncase-0046: exit=91 hold: duplicate-result\ncase-0047: exit=91 hold: duplicate-result\ncase-0048: exit=91 hold: duplicate-result\ncase-0049: exit=91 hold: duplicate-result\ncase-0050: exit=91 hold: duplicate-result\ncase-0051: exit=91 hold: duplicate-result\ncase-0052: exit=91 hold: duplicate-result\ncase-0053: exit=91 hold: duplicate-result\ncase-0054: exit=91 hold: duplicate-result\ncase-0055: exit=91 hold: duplicate-result\ncase-0056: exit=91 hold: duplicate-result\ncase-0057: exit=91 hold: duplicate-result\ncase-0058: exit=91 hold: duplicate-result\ncase-0059: exit=91 hold: duplicate-result\ncase-0060: exit=91 hold: duplicate-result\ncase-0061: exit=91 hold: duplicate-result\ncase-0062: exit=91 hold: duplicate-result\ncase-0063: exit=91 hold: duplicate-result\ncase-0064: exit=91 hold: duplicate-result\ncase-0065: exit=91 hold: duplicate-result\ncase-0066: exit=91 hold: duplicate-result\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 67, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 66 more printed more than one record\", \"panel\": \"de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

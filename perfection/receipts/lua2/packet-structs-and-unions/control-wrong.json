@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "24ca2685ea596e0e94500ea75ddf806c064fb8eee0271191fab616529078ee7c",
   "receipt": "control-wrong",
   "card": "lua2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,86 +8,20 @@
   "brief_sha256": "ce466152427d00133ba871bc5bb539514fd1a01d3ba1165612bcd2c5170f1ed0",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "7a443917dab753b0d291b0b0dfdc2e7b6928792d8f5c4b761bb36fc784d4c90f",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:36:25Z",
+  "reference_sha256": "7a443917dab753b0d291b0b0dfdc2e7b6928792d8f5c4b761bb36fc784d4c90f",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_lua2_p08-packet-structs-unions.go": "fb315fdba2057734cfc02e8a775061f6905eb44f833696d8263d3243cf0ceafa",
-    "internal/codegen/lua2/runtime/slot_p08-packet-structs-unions.lua": "96252c962ebb2285c7bcb2002678c1487fd96163746fd1f599e070cf5f5bd0ca",
-    "internal/codegen/lua2/slot_p08-packet-structs-unions.go": "8bf4b45c3e3969815b61083985045cf01d90813a6a1b086248733592c8063495",
-    "internal/codegen/lua2/slot_p08-packet-structs-unions_test.go": "dffa38111ecc6bba0147b411d320087a4c340efb014f52e01357893a74bc2f30"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lua2/runtime/slot_p08-packet-structs-unions.lua",
-    "op": "swap-refusal-token",
-    "line": 108,
-    "diff": "line 108: if remaining >= 8 then return \"trailing_data\" end -> if remaining >= 8 then return \"value_out_of_range\" end",
-    "edit": {
-      "op": "swap-refusal-token",
-      "line": 108,
-      "before": "if remaining >= 8 then return \"trailing_data\" end",
-      "after": "if remaining >= 8 then return \"value_out_of_range\" end",
-      "start": 35,
-      "old": "trailing_data",
-      "new": "value_out_of_range"
-    }
-  },
-  "gate_caught_mutant": false,
-  "named_case": {
-    "case": "case-0014",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"trailing_data\"} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p08-packet-structs-unions.lua",
-      "op": "swap-refusal-token",
-      "diff": "line 108: if remaining >= 8 then return \"trailing_data\" end -> if remaining >= 8 then return \"value_out_of_range\" end",
-      "verdict": "fail",
-      "gate": "pass",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0014",
-      "cause": "referee: case-0014: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"trailing_data\"} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}",
-      "seconds": 11.8
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 11.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "referee: case-0014: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"trailing_data\"} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0014",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"trailing_data\"} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lua2_P08PacketStructsUnions\n=== PAUSE TestSlot_Lua2_P08PacketStructsUnions\n=== RUN   TestSlot_Lua2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Lua2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Lua2_P08PacketStructsUnions\n=== CONT  TestSlot_Lua2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Lua2_P08PacketStructsUnionsNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P08PacketStructsUnions (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.006s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"trailing_data\"} got {\"ok\": false, \"reason\": \"value_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"value_out_of_range\"}\ncase-0015: exit=0 ok\n{\"card\": \"lua2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0014: exit=0 mismatch: expected {\\\"ok\\\": false, \\\"reason\\\": \\\"trailing_data\\\"} got {\\\"ok\\\": false, \\\"reason\\\": \\\"value_out_of_range\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"value_out_of_range\\\"}\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0014"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": false
 }

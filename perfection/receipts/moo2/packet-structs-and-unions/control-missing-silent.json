@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "010e285f3f7acfc21bffb37d21603f6bc22c13cab5a2f1fb7ea1d1d7ebfd0232",
   "receipt": "control-missing-silent",
   "card": "moo2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,22 +8,9 @@
   "brief_sha256": "697bf43d96ab867b720e13c752f7d9686e0d32bda0f1ce58146db46da0448a6d",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "0423cbb0c7ace39b38ffde9b480835efce24565e128ae5d97177880dd7741b04",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:40:35Z",
+  "reference_sha256": "0423cbb0c7ace39b38ffde9b480835efce24565e128ae5d97177880dd7741b04",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_moo2_p08-packet-structs-unions.go": "6faf0d0b0a671709a9764ea399b9f5c2ecb33e602b321f1920597105ad09a4b1",
-    "internal/codegen/moo2/runtime/slot_p08-packet-structs-unions.moo": "b0a024128682d95e8b7a583032f9cd041688664e95afe9618ea0391bc5b8ea4c",
-    "internal/codegen/moo2/slot_p08-packet-structs-unions.go": "b8a0a97ddaed3fad428f9ac512b7692e46f5c3cd284bbe20fd2399ac619ab4df",
-    "internal/codegen/moo2/slot_p08-packet-structs-unions_test.go": "da0970d81cf9cf39673f8f594dee6c18220be08cf9ecbc4bbfa84474194271d5"
-  },
-  "result": "no mechanical transform: moo2 modules are sandboxed (no os/io, read-only _G, per-module environment): a module cannot exit, cannot silence or wrap the trusted driver's print; only a line printed at load exists",
-  "control": "exit0",
-  "family_receipt_needed": true,
+  "host": "linux-x86_64",
   "verdict": null
 }

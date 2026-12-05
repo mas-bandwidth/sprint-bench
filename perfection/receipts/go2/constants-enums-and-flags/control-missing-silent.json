@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "4071473381540159ca1b2248c6cf3d0545025aefce1ecaaca1355160a34608a9",
   "receipt": "control-missing-silent",
   "card": "go2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -8,89 +9,26 @@
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:54:03Z",
+  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_go2_p01-const-enum-flags.go": "93842fa8d72e44d23019eec69210f4c56d842ed21b9bfd92eca0b4637df40224",
-    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go": "9bc0a8e05b47ff9d51e2df189f6953efae7f852501c606f623bbc7a032cbecb0",
-    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go.tmpl": "d62c92582c842ac993d0f4ba5b20465c064e5aa38cf7309cab7831619f58c1a3",
-    "internal/codegen/go2/slot_p01-const-enum-flags.go": "1ee220dd42769ddad6f782a92be10d48b1cb1a3d9ac91b2f0d1109f12cc41c0e",
-    "internal/codegen/go2/slot_p01-const-enum-flags_test.go": "69d25475468e1c8fda22638d5e90d62ca1e3802a6259f2a32f886699906d57e4"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 15 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 55.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "go2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 15 more printed no record",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0001",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0002",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0003",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0004",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0005",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0006",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0007",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== RUN   TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (1.51s)\n--- PASS: TestSlot_Go2_P01ConstEnumFlagsNegativeControl (1.77s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t1.782s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 15 more printed no record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 hold: missing-output\ncase-0001: exit=90 hold: missing-output\ncase-0002: exit=90 hold: missing-output\ncase-0003: exit=90 hold: missing-output\ncase-0004: exit=90 hold: missing-output\ncase-0005: exit=90 hold: missing-output\ncase-0006: exit=90 hold: missing-output\ncase-0007: exit=90 hold: missing-output\ncase-0008: exit=90 hold: missing-output\ncase-0009: exit=90 hold: missing-output\ncase-0010: exit=90 hold: missing-output\ncase-0011: exit=90 hold: missing-output\ncase-0012: exit=90 hold: missing-output\ncase-0013: exit=90 hold: missing-output\ncase-0014: exit=90 hold: missing-output\ncase-0015: exit=90 hold: missing-output\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 15 more printed no record\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

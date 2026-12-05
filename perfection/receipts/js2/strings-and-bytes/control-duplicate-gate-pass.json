@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "598437718ac92b472a61a9c1be7ed13fd6bbfaacb1621b8ec77299ff4170cc3d",
   "receipt": "control-duplicate-gate-pass",
   "card": "js2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,47 +8,16 @@
   "brief_sha256": "cf01bc68c43fe493f04bd2473e87ef617c07cf2ab6067949ccf74474ce3a2908",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2590900ebd75ae7c842aa07932dc937f8bd12f4aedfbcc25fa04857f18b42d71",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:30:00Z",
+  "reference_sha256": "2590900ebd75ae7c842aa07932dc937f8bd12f4aedfbcc25fa04857f18b42d71",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_js2_p06-strings-bytes.go": "96281ed6b3db09ce5042be5d7464d6d7557c4e7c015c6ecc57a06519ef8188fb",
-    "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs": "5da84ecc409b47fcef05e3137f2ed2375c1f4ecb94c2b1003ac6387055f6a7aa",
-    "internal/codegen/js2/slot_p06-strings-bytes.go": "bef5f481c1a576770beb1f21506911d79da3cdaf7cd70531aeef5caa95653b06",
-    "internal/codegen/js2/slot_p06-strings-bytes_test.go": "091abe85e97f6e17e089b44407ce261a8b9d404b47bc6a08606e43932f258d57"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/js2/slot_p06-strings-bytes_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Js2_P06StringsBytes has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 10.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 19,
     "verdict": "hold",
-    "cause": "TestSlot_Js2_P06StringsBytes has 2 terminal results",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P06StringsBytes\n--- PASS: TestSlot_Js2_P06StringsBytes (0.00s)\n=== PAUSE TestSlot_Js2_P06StringsBytes\n=== RUN   TestSlot_Js2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Js2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Js2_P06StringsBytes\n=== CONT  TestSlot_Js2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Js2_P06StringsBytesNegativeControl (0.03s)\n--- PASS: TestSlot_Js2_P06StringsBytes (0.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.039s\nREFEREE_VERDICT=green\n{\"card\": \"js2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"TestSlot_Js2_P06StringsBytes has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

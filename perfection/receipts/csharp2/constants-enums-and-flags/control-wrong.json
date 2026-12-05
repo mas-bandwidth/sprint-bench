@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "9db50e702e74e1e5d22ba9c64f73c8931e69ded1db80c7be25ce07f62f97daeb",
   "receipt": "control-wrong",
   "card": "csharp2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,101 +8,23 @@
   "brief_sha256": "2249cd467881e8563587797dbffbb66747668de4b6b38096b0e700ac8de2a658",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2a44fc574506e2fd6aef0ff98551d6b6a695128272db808c2c653095ff72fb1d",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:54:01Z",
+  "reference_sha256": "2a44fc574506e2fd6aef0ff98551d6b6a695128272db808c2c653095ff72fb1d",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_csharp2_p01-const-enum-flags.go": "c23aaec792fd51e2f2bdddd8598d79859d38beadc9dbe072668d7be2e42640ec",
-    "internal/codegen/csharp2/runtime/slot_p01-const-enum-flags.cs": "7d583a14f22474f3da38024b00b2b0814c9e5e9b787c8c3ff480c1fd42960c04",
-    "internal/codegen/csharp2/slot_p01-const-enum-flags.go": "892332974205d56418cfe9c518bb7269b51995d6be696369ae7f451e29980a18",
-    "internal/codegen/csharp2/slot_p01-const-enum-flags_test.go": "d4ace96869675b9ba458d108b5d0caa351d3ef84d713d49f67293c7802b6ff39"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/csharp2/runtime/slot_p01-const-enum-flags.cs",
-    "op": "flip-comparison",
-    "line": 48,
-    "diff": "line 48: if (tokens.Length < 4) -> if (tokens.Length <= 4)",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 48,
-      "before": "if (tokens.Length < 4)",
-      "after": "if (tokens.Length <= 4)",
-      "start": 30,
-      "old": "<",
-      "new": "<="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/csharp2/runtime/slot_p01-const-enum-flags.cs",
-      "op": "flip-comparison",
-      "diff": "line 48: if (tokens.Length < 4) -> if (tokens.Length <= 4)",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P01ConstEnumFlags",
-      "seconds": 17.4
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 17.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P01ConstEnumFlags",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 4,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": " got \"refuse invalid_value\", want \"ok 13 651e\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 3 31]: got \"refuse invalid_value\", want \"ok 13 651f\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 0]: got \"refuse invalid_value\", want \"ok 13 8500\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 1]: got \"refuse invalid_value\", want \"ok 13 8501\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 2]: got \"refuse invalid_value\", want \"ok 13 8502\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 3]: got \"refuse invalid_value\", want \"ok 13 8503\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 4]: got \"refuse invalid_value\", want \"ok 13 8504\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 5]: got \"refuse invalid_value\", want \"ok 13 8505\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 6]: got \"refuse invalid_value\", want \"ok 13 8506\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 7]: got \"refuse invalid_value\", want \"ok 13 8507\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 8]: got \"refuse invalid_value\", want \"ok 13 8508\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 9]: got \"refuse invalid_value\", want \"ok 13 8509\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 10]: got \"refuse invalid_value\", want \"ok 13 850a\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 11]: got \"refuse invalid_value\", want \"ok 13 850b\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 12]: got \"refuse invalid_value\", want \"ok 13 850c\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 13]: got \"refuse invalid_value\", want \"ok 13 850d\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 14]: got \"refuse invalid_value\", want \"ok 13 850e\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 15]: got \"refuse invalid_value\", want \"ok 13 850f\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 16]: got \"refuse invalid_value\", want \"ok 13 8510\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 17]: got \"refuse invalid_value\", want \"ok 13 8511\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 18]: got \"refuse invalid_value\", want \"ok 13 8512\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 19]: got \"refuse invalid_value\", want \"ok 13 8513\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 20]: got \"refuse invalid_value\", want \"ok 13 8514\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 21]: got \"refuse invalid_value\", want \"ok 13 8515\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 22]: got \"refuse invalid_value\", want \"ok 13 8516\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 23]: got \"refuse invalid_value\", want \"ok 13 8517\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 24]: got \"refuse invalid_value\", want \"ok 13 8518\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 25]: got \"refuse invalid_value\", want \"ok 13 8519\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 26]: got \"refuse invalid_value\", want \"ok 13 851a\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 27]: got \"refuse invalid_value\", want \"ok 13 851b\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 28]: got \"refuse invalid_value\", want \"ok 13 851c\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 29]: got \"refuse invalid_value\", want \"ok 13 851d\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 30]: got \"refuse invalid_value\", want \"ok 13 851e\"\n    slot_p01-const-enum-flags_test.go:107: case [encode Sample 4 31]: got \"refuse invalid_value\", want \"ok 13 851f\"\n--- FAIL: TestSlot_Csharp2_P01ConstEnumFlags (2.63s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.630s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"csharp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P01ConstEnumFlags\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0002",
+    "case-0004",
+    "case-0006"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

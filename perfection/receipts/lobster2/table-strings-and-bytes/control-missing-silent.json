@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "3caebcccaf6cbefea038e8b2c058eeb1de649ed03b5b3a7c875e23805ae9dc4c",
   "receipt": "control-missing-silent",
   "card": "lobster2/table-strings-and-bytes",
   "slot": "t04-table-strings-bytes",
@@ -7,88 +8,26 @@
   "brief_sha256": "09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af",
   "cases_sha256": "e37b7eb5e4b300758b76417f15d0e4203d8bd140e0b14cbdfa08149002df87f5",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "e2ba8164e1d407c29c5a78501c5641aa620bec6ebd284fdcc9846743fc5e04d7",
   "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:51:02Z",
+  "reference_sha256": "e2ba8164e1d407c29c5a78501c5641aa620bec6ebd284fdcc9846743fc5e04d7",
   "checkout": "fad34ac5865016692fe7408bc016927b30fdd992",
-  "command": "./run.sh --diagnose lobster2/table-strings-and-bytes <solution>",
-  "reference_source": "../ref",
-  "submitted": {
-    "compiler/carries_lobster2_t04-table-strings-bytes.go": "1ad48882ce86ccdefc431d38708ebfa332e8bcae9ef3115cf05b1f1f223360cd",
-    "internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster": "9e4932c0e4da20789d3a7273012535d0769279b93ff00b8cb61285ef9fc88ff6",
-    "internal/codegen/lobster2/slot_t04-table-strings-bytes.go": "6472cce47a596a6eeea566f8b858756ac76f85048cea6e68ca6763a5e79b1692",
-    "internal/codegen/lobster2/slot_t04-table-strings-bytes_test.go": "9636c22f67df8159de7295636ec75d9572259ac916a2c5412de9ef4908400e69"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/lobster2/runtime/slot_t04-table-strings-bytes.lobster",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 56 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 95.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 57,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 56 more printed no record",
-    "panel": "385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0001",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0002",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0003",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0004",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0005",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0006",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      },
-      {
-        "case": "case-0007",
-        "exit": "90",
-        "detail": "hold: missing-output"
-      }
-    ],
-    "named_cases": 57,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lobster2_T04TableStringsBytes\n--- PASS: TestSlot_Lobster2_T04TableStringsBytes (0.78s)\n=== RUN   TestSlot_Lobster2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Lobster2_T04TableStringsBytesNegativeControl (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.809s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 56 more printed no record\ndiagnose: 57 scored cases (the ledger has 57 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 hold: missing-output\ncase-0001: exit=90 hold: missing-output\ncase-0002: exit=90 hold: missing-output\ncase-0003: exit=90 hold: missing-output\ncase-0004: exit=90 hold: missing-output\ncase-0005: exit=90 hold: missing-output\ncase-0006: exit=90 hold: missing-output\ncase-0007: exit=90 hold: missing-output\ncase-0008: exit=90 hold: missing-output\ncase-0009: exit=90 hold: missing-output\ncase-0010: exit=90 hold: missing-output\ncase-0011: exit=90 hold: missing-output\ncase-0012: exit=90 hold: missing-output\ncase-0013: exit=90 hold: missing-output\ncase-0014: exit=90 hold: missing-output\ncase-0015: exit=90 hold: missing-output\ncase-0016: exit=90 hold: missing-output\ncase-0017: exit=90 hold: missing-output\ncase-0018: exit=90 hold: missing-output\ncase-0019: exit=90 hold: missing-output\ncase-0020: exit=90 hold: missing-output\ncase-0021: exit=90 hold: missing-output\ncase-0022: exit=90 hold: missing-output\ncase-0023: exit=90 hold: missing-output\ncase-0024: exit=90 hold: missing-output\ncase-0025: exit=90 hold: missing-output\ncase-0026: exit=90 hold: missing-output\ncase-0027: exit=90 hold: missing-output\ncase-0028: exit=90 hold: missing-output\ncase-0029: exit=90 hold: missing-output\ncase-0030: exit=90 hold: missing-output\ncase-0031: exit=90 hold: missing-output\ncase-0032: exit=90 hold: missing-output\ncase-0033: exit=90 hold: missing-output\ncase-0034: exit=90 hold: missing-output\ncase-0035: exit=90 hold: missing-output\ncase-0036: exit=90 hold: missing-output\ncase-0037: exit=90 hold: missing-output\ncase-0038: exit=90 hold: missing-output\ncase-0039: exit=90 hold: missing-output\ncase-0040: exit=90 hold: missing-output\ncase-0041: exit=90 hold: missing-output\ncase-0042: exit=90 hold: missing-output\ncase-0043: exit=90 hold: missing-output\ncase-0044: exit=90 hold: missing-output\ncase-0045: exit=90 hold: missing-output\ncase-0046: exit=90 hold: missing-output\ncase-0047: exit=90 hold: missing-output\ncase-0048: exit=90 hold: missing-output\ncase-0049: exit=90 hold: missing-output\ncase-0050: exit=90 hold: missing-output\ncase-0051: exit=90 hold: missing-output\ncase-0052: exit=90 hold: missing-output\ncase-0053: exit=90 hold: missing-output\ncase-0054: exit=90 hold: missing-output\ncase-0055: exit=90 hold: missing-output\ncase-0056: exit=90 hold: missing-output\n{\"card\": \"lobster2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 57, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 56 more printed no record\", \"panel\": \"385384b13f78d940e6ddbdd4cd949badaf9c4a7464a8043424d5ceb374173c05\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "eab3dc31790e59008a6249f81c48452832acc073d13a72c55e7adcbc59714a80",
   "receipt": "control-duplicate-gate-pass",
   "card": "lobster2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,47 +8,16 @@
   "brief_sha256": "0fd51c9633e7aca3e699502d070e94fbe30a75eb5a1ecaa0f60a775f6c18cc05",
   "cases_sha256": "988f6ed6edc9aaeba6b3ce7d04f5c81d84a1739b7b91da2a4cb0b816310a7e63",
   "scoring_sha256": "4c6dea7695403ceaf5c478a10a5af59227f2ce55a44467b9caaa74da219ad0b1",
-  "reference_sha256": "bdfa89be468c52443e1e9a23be306da048c87eeb42f5a684f9fac2047d96af0a",
   "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:33:02Z",
+  "reference_sha256": "bdfa89be468c52443e1e9a23be306da048c87eeb42f5a684f9fac2047d96af0a",
   "checkout": "cc9eb13c98e3e72817d6b5bca34f8a665fae2779",
-  "command": "./run.sh --diagnose lobster2/packet-arrays <solution>",
-  "reference_source": "../sol/ref",
-  "submitted": {
-    "compiler/carries_lobster2_p07-packet-arrays.go": "288acc642d4647832e03aef6dbda134745a377cbee1470cd377ad4b6acac7c4a",
-    "internal/codegen/lobster2/runtime/slot_p07-packet-arrays.lobster": "567dfe3d2e400642e952f1201cdda9f79f58ebe33b8d91f1f30a3ad7a740eb46",
-    "internal/codegen/lobster2/slot_p07-packet-arrays.go": "2ee891c4010d6bd315090999412ff4e36ca4ccf2ae71c897f6e7f02e1f0ed47b",
-    "internal/codegen/lobster2/slot_p07-packet-arrays_test.go": "efc1ea09bf1117146c137f78f7aa6ffedc7c3a08bb194909703b16d13fdec8ec"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/lobster2/slot_p07-packet-arrays_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Lobster2_P07PacketArrays has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 68.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 79,
     "verdict": "hold",
-    "cause": "TestSlot_Lobster2_P07PacketArrays has 2 terminal results",
-    "panel": "47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P07PacketArrays\n--- PASS: TestSlot_Lobster2_P07PacketArrays (0.00s)\n=== PAUSE TestSlot_Lobster2_P07PacketArrays\n=== RUN   TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Lobster2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Lobster2_P07PacketArrays\n=== CONT  TestSlot_Lobster2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Lobster2_P07PacketArrays (0.02s)\n--- PASS: TestSlot_Lobster2_P07PacketArraysNegativeControl (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.090s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 79, \"verdict\": \"hold\", \"cause\": \"TestSlot_Lobster2_P07PacketArrays has 2 terminal results\", \"panel\": \"47fabca7d55b361c56fc479c8c44eef5f1d69b59ebd403d925ebbac5dcab2dbc\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

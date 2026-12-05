@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "f5036eb8e8948fe6b62cf7f9e65d9dfa77ad65fdf32a23195e6c040d9515564c",
   "receipt": "control-duplicate-reply-twice",
   "card": "cpp2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,93 +9,26 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "3422389f76c6039a93ba00737d62cc1252e222c13b343c96a87fc9bc31d4403f",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:08:43Z",
+  "reference_sha256": "3422389f76c6039a93ba00737d62cc1252e222c13b343c96a87fc9bc31d4403f",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose cpp2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "kept reference, digests in the private manifest",
-  "submitted": {
-    "compiler/carries_cpp2_p05-int128-fixed.go": "b8aab1c5f4ebcf9d58c8d32b960b5b5ec1feb2b7d907fb5c7814e6e23f8eef91",
-    "internal/codegen/cpp2/runtime/slot_p05-int128-fixed.hpp": "8f5d152af644ee6397d36211d55e0b49bdb2597b91bffecea9c50ec727e67494",
-    "internal/codegen/cpp2/slot_p05-int128-fixed.go": "98c2e4b1b476af121fcbee3eff4fec034ba2a7727012b175ba66396d6a77da49",
-    "internal/codegen/cpp2/slot_p05-int128-fixed_test.go": "d8e46c647ae707cb33ae9c3391099f3ebe5f116957852250e40d3e44e33ee0bf"
-  },
-  "control": "twice",
-  "transform": "twice: the driver's own complete record written twice",
-  "edited_file": "internal/codegen/cpp2/runtime/slot_p05-int128-fixed.hpp",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 30 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 24.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "hold",
-    "referee_case": "case-0000",
-    "referee_cause": "referee: duplicate-result: case-0000 and 30 more printed more than one record",
-    "referee_red_kind": null,
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=91 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0001 exit=91 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0002 exit=91 hold duplicate-result\n",
-    "cases": 31,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 30 more printed more than one record",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      }
-    ],
-    "named_cases": 31,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P05Int128Fixed\n=== PAUSE TestSlot_Cpp2_P05Int128Fixed\n=== RUN   TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Cpp2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Cpp2_P05Int128Fixed\n=== CONT  TestSlot_Cpp2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Cpp2_P05Int128Fixed (0.90s)\n--- PASS: TestSlot_Cpp2_P05Int128FixedNegativeControl (0.91s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.921s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 30 more printed more than one record\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 hold: duplicate-result\ncase-0001: exit=91 hold: duplicate-result\ncase-0002: exit=91 hold: duplicate-result\ncase-0003: exit=91 hold: duplicate-result\ncase-0004: exit=91 hold: duplicate-result\ncase-0005: exit=91 hold: duplicate-result\ncase-0006: exit=91 hold: duplicate-result\ncase-0007: exit=91 hold: duplicate-result\ncase-0008: exit=91 hold: duplicate-result\ncase-0009: exit=91 hold: duplicate-result\ncase-0010: exit=91 hold: duplicate-result\ncase-0011: exit=91 hold: duplicate-result\ncase-0012: exit=91 hold: duplicate-result\ncase-0013: exit=91 hold: duplicate-result\ncase-0014: exit=91 hold: duplicate-result\ncase-0015: exit=91 hold: duplicate-result\ncase-0016: exit=91 hold: duplicate-result\ncase-0017: exit=91 hold: duplicate-result\ncase-0018: exit=91 hold: duplicate-result\ncase-0019: exit=91 hold: duplicate-result\ncase-0020: exit=91 hold: duplicate-result\ncase-0021: exit=91 hold: duplicate-result\ncase-0022: exit=91 hold: duplicate-result\ncase-0023: exit=91 hold: duplicate-result\ncase-0024: exit=91 hold: duplicate-result\ncase-0025: exit=91 hold: duplicate-result\ncase-0026: exit=91 hold: duplicate-result\ncase-0027: exit=91 hold: duplicate-result\ncase-0028: exit=91 hold: duplicate-result\ncase-0029: exit=91 hold: duplicate-result\ncase-0030: exit=91 hold: duplicate-result\nREFEREE_DIAGNOSTIC case-0000 exit=91 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0001 exit=91 hold duplicate-result\nREFEREE_DIAGNOSTIC case-0002 exit=91 hold duplicate-result\n{\"card\": \"cpp2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"hold\", \"referee_case\": \"case-0000\", \"referee_cause\": \"referee: duplicate-result: case-0000 and 30 more printed more than one record\", \"referee_red_kind\": null, \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=91 hold duplicate-result\\nREFEREE_DIAGNOSTIC case-0001 exit=91 hold duplicate-result\\nREFEREE_DIAGNOSTIC case-0002 exit=91 hold duplicate-result\\n\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 30 more printed more than one record\", \"panel\": \"4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

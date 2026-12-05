@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b40a7ed17d69f615c57eae6403ff280e9fb35ca499b827e5d559025a1281179c",
   "receipt": "control-duplicate-gate-pass",
   "card": "java2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,47 +8,16 @@
   "brief_sha256": "e12453e4c245794b73f28af2a1486c19bb94b6a0af1c9c5da06ebc4c9fdf244d",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "c11be0d9d325da3b03354e67dfc6bf9799ccf98616b0a9936d2cf516d3c0b807",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:25:38Z",
+  "reference_sha256": "c11be0d9d325da3b03354e67dfc6bf9799ccf98616b0a9936d2cf516d3c0b807",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose java2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_java2_p06-strings-bytes.go": "1fa49528e46a38fbb520efd1211f3240b6b92e656e1cf6a0eb9505d860237ad2",
-    "internal/codegen/java2/runtime/slot_p06-strings-bytes.java": "b6c9560d4367b557db589dd87e5ff65648fe30011fdb64191bd58cdf5d73be90",
-    "internal/codegen/java2/slot_p06-strings-bytes.go": "a7d3436c7acb7ced08899557ac1f57acbb8afbfaccef3c43921f518d22740891",
-    "internal/codegen/java2/slot_p06-strings-bytes_test.go": "b840777eba750bfc4247edc2224d58bed5c8dc07c0ef99eb37173202896156fb"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/java2/slot_p06-strings-bytes_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Java2_P06StringsBytes has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 10.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "java2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 19,
     "verdict": "hold",
-    "cause": "TestSlot_Java2_P06StringsBytes has 2 terminal results",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Java2_P06StringsBytes\n--- PASS: TestSlot_Java2_P06StringsBytes (0.00s)\n=== PAUSE TestSlot_Java2_P06StringsBytes\n=== RUN   TestSlot_Java2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Java2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Java2_P06StringsBytes\n=== CONT  TestSlot_Java2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Java2_P06StringsBytesNegativeControl (0.53s)\n--- PASS: TestSlot_Java2_P06StringsBytes (0.57s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.569s\nREFEREE_VERDICT=green\n{\"card\": \"java2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"TestSlot_Java2_P06StringsBytes has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

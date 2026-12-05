@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "21304866884b9b468a0c013d3c9da5e6096c384cfdf363fa07815f2604aecdd3",
   "receipt": "base-red",
   "card": "c2/integer-bits",
   "slot": "p02-int-bits",
@@ -8,75 +9,24 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "empty",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:55:04Z",
+  "reference_sha256": "empty",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose c2/integer-bits <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
-  "meets_bar": true,
-  "base_kind": "red",
-  "exit": 1,
-  "seconds": 48.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_C2_P02IntBits, TestSlot_C2_P02IntBitsNegativeControl",
-    "referee": "red",
-    "referee_case": "build: build-error (the candidate does not build against the driver)",
-    "referee_cause": "referee: build: build-error (the candidate does not build against the driver)",
-    "referee_red_kind": "build-error",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC build exit=1 build-error\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccHEvZlt.o: in function `main':\ndriver.c:(.text+0x2af): undefined reference to `p02_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x465): undefined reference to `p02_decode'\ncollect2: error: ld returned 1 exit status\n\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_C2_P02IntBits, TestSlot_C2_P02IntBitsNegativeControl",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 6,
-    "build": "1 | stderr: ...collect2: error: ld returned 1 exit status"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_C2_P02IntBits\n=== PAUSE TestSlot_C2_P02IntBits\n=== RUN   TestSlot_C2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_C2_P02IntBitsNegativeControl\n=== CONT  TestSlot_C2_P02IntBits\n=== CONT  TestSlot_C2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:17: unimplemented: c2-p02-int-bits\n--- FAIL: TestSlot_C2_P02IntBitsNegativeControl (0.00s)\n=== NAME  TestSlot_C2_P02IntBits\n    slot_p02-int-bits_test.go:12: unimplemented: c2-p02-int-bits\n--- FAIL: TestSlot_C2_P02IntBits (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.005s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=build: build-error (the candidate does not build against the driver)\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\nREFEREE_DIAGNOSTIC build exit=1 build-error\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccHEvZlt.o: in function `main':\ndriver.c:(.text+0x2af): undefined reference to `p02_encode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x465): undefined reference to `p02_decode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"c2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_C2_P02IntBits, TestSlot_C2_P02IntBitsNegativeControl\", \"referee\": \"red\", \"referee_case\": \"build: build-error (the candidate does not build against the driver)\", \"referee_cause\": \"referee: build: build-error (the candidate does not build against the driver)\", \"referee_red_kind\": \"build-error\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC build exit=1 build-error\\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccHEvZlt.o: in function `main':\\ndriver.c:(.text+0x2af): undefined reference to `p02_encode'\\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0x465): undefined reference to `p02_decode'\\ncollect2: error: ld returned 1 exit status\\n\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P02IntBits, TestSlot_C2_P02IntBitsNegativeControl\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "base_kind": "red",
+  "meets_bar": true
 }

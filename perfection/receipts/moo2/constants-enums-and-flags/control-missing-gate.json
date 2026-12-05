@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "72893c97d2505acf5f9f889003d03d688d7374a42af7c3642d0a252b38c49caa",
   "receipt": "control-missing-gate",
   "card": "moo2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,47 +8,16 @@
   "brief_sha256": "655e8f5695663dbaa365c9e21fb16a97e214fe18dbda02e284754b268fc5bbe0",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "c6cad3ab3cccdf0200631c4b7706b0bc4852fe30279dc4c3dd8a993218aad99a",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:39:52Z",
+  "reference_sha256": "c6cad3ab3cccdf0200631c4b7706b0bc4852fe30279dc4c3dd8a993218aad99a",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_moo2_p01-const-enum-flags.go": "2107f568f2c31af114dee738fe11a1cb9a5af019ab632fd01afa408a5a34efe2",
-    "internal/codegen/moo2/runtime/slot_p01-const-enum-flags.moo": "d29e45de69704f6ceb1162bd5b812ccdcf4b5cb5750d10c8fbe290119e50667e",
-    "internal/codegen/moo2/slot_p01-const-enum-flags.go": "96f2a70b61a18887fc29416b62b7cefff687bdb17a636ff7128d5e4640b9110d",
-    "internal/codegen/moo2/slot_p01-const-enum-flags_test.go": "4ccd4ddebbf1bb131e4f27ae6b5474dc9a2abedd74b736f77ae1e6a4484905b2"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/moo2/slot_p01-const-enum-flags_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Moo2_P01ConstEnumFlagsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 13.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Moo2_P01ConstEnumFlagsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Moo2_P01ConstEnumFlags\n=== PAUSE TestSlot_Moo2_P01ConstEnumFlags\n=== CONT  TestSlot_Moo2_P01ConstEnumFlags\n--- PASS: TestSlot_Moo2_P01ConstEnumFlags (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.007s\nREFEREE_VERDICT=green\n{\"card\": \"moo2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Moo2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

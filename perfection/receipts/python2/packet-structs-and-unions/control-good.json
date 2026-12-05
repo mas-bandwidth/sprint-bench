@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "db1ab2f37c655504a98f86d01ad17d952ad4b2a84caa0045eff05b2fa44968d3",
   "receipt": "control-good",
   "card": "python2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,45 +8,15 @@
   "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
   "cases_sha256": "e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "abd081247edcb9e4fade480b147abc9e13f3cc72f7f2942e304909d27ed8fc60",
   "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:45:23Z",
+  "reference_sha256": "abd081247edcb9e4fade480b147abc9e13f3cc72f7f2942e304909d27ed8fc60",
   "checkout": "fe3b94e718f4bb64bf2a7b2a118bedbefe2a7aff",
-  "command": "./run.sh --diagnose python2/packet-structs-and-unions <solution>",
-  "reference_source": "reference laid over BASE (PATHS files)",
-  "submitted": {
-    "compiler/carries_python2_p08-packet-structs-unions.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py": "2f5e4435665674514b307ca3fdd5fc683a68c6194364bda5b87e446ba6587a71",
-    "internal/codegen/python2/slot_p08-packet-structs-unions.go": "c6def33571d1b6a89fb4e2fe57680437834d49f0fbf2ec81ef3016964b83715c",
-    "internal/codegen/python2/slot_p08-packet-structs-unions_test.go": "b8e7c0836f044b2ae46223d2931e820b29f0474cdb4e7ffe1ff2129a606aa7a5"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 124.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 2,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 50,
     "verdict": "pass",
-    "cause": "",
-    "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Python2_P08PacketStructsUnions\n=== PAUSE TestSlot_Python2_P08PacketStructsUnions\n=== RUN   TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Python2_P08PacketStructsUnions\n=== CONT  TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Python2_P08PacketStructsUnionsNegativeControl (0.01s)\n--- PASS: TestSlot_Python2_P08PacketStructsUnions (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.017s\nREFEREE_VERDICT=green\n{\"card\": \"python2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 50, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

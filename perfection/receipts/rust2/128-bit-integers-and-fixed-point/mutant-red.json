@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "56a9400586e1f05d50343075113fba1cf78f0752eb53250953bc7b6651859681",
   "receipt": "mutant-red",
   "card": "rust2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,95 +9,21 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "09458f805eb07b34f5766eb2642cfe8fb4d218f3bffad1925be14eb85e5ffcaf",
   "panel": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:20:05Z",
+  "reference_sha256": "09458f805eb07b34f5766eb2642cfe8fb4d218f3bffad1925be14eb85e5ffcaf",
   "checkout": "6fa151b0071466d406057509adbf7a27d6d12dd7",
-  "command": "./run.sh --diagnose rust2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "/home/nova/perfect-100/fix-citation/refs/rust2/128-bit-integers-and-fixed-point",
-  "submitted": {
-    "compiler/carries_rust2_p05-int128-fixed.go": "5391ce6a2d5c00fd3b3fec1c2193bb2e9a5e59ec0fe0705f06dcd9859d9ed3be",
-    "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs": "ff765c61067fff3e505d08999234821950337212a79cea9409a89eb88c975222",
-    "internal/codegen/rust2/slot_p05-int128-fixed.go": "1658a9f98d95f9bfa139218b996f393b6aa29ad6588cc16d0095a182073412ff",
-    "internal/codegen/rust2/slot_p05-int128-fixed_test.go": "cde9f771f342c7d0a8bd5d020f8937401e46afaff392210fe64408ced4ca1f09"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs",
-    "op": "flip-comparison",
-    "line": 26,
-    "diff": "line 26: if n >= 128 { -> if n > 128 {",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 26,
-      "before": "if n >= 128 {",
-      "after": "if n > 128 {",
-      "start": 9,
-      "old": ">=",
-      "new": ">"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0004",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"6ab3014d23faaf8d98dc205a6b7e49e3\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/rust2/runtime/slot_p05-int128-fixed.rs",
-      "op": "flip-comparison",
-      "diff": "line 26: if n >= 128 { -> if n > 128 {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0004",
-      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P05Int128Fixed",
-      "seconds": 21.5
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 21.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_Rust2_P05Int128Fixed",
-    "referee": "red",
-    "referee_case": "case-0004: mismatch",
-    "referee_cause": "referee: case-0004: mismatch",
-    "referee_red_kind": "mismatch",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0004 exit=0 wrong mismatch\nREFEREE_DIAGNOSTIC case-0008 exit=0 wrong mismatch\n",
-    "cases": 31,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P05Int128Fixed",
-    "panel": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"6ab3014d23faaf8d98dc205a6b7e49e3\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}"
-      },
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"26fc5df49a5803000000000000000020\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}"
-      }
-    ],
-    "named_cases": 2,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Rust2_P05Int128Fixed\n=== PAUSE TestSlot_Rust2_P05Int128Fixed\n=== RUN   TestSlot_Rust2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Rust2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Rust2_P05Int128Fixed\n=== CONT  TestSlot_Rust2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Rust2_P05Int128FixedNegativeControl (0.12s)\n=== NAME  TestSlot_Rust2_P05Int128Fixed\n    slot_p05-int128-fixed_test.go:302: rust2 foundation binary failed: exit status 101\n        \n        running 4 tests\n        test corpus_fixed ... ok\n        test corpus_int128 ... FAILED\n        test corpus_uint128 ... FAILED\n        test refusals_and_writes ... ok\n        \n        failures:\n        \n        ---- corpus_int128 stdout ----\n        \n        thread 'corpus_int128' (2377) panicked at /tmp/TestSlot_Rust2_P05Int128Fixed1123383711/001/slot_p05-int128-fixed.rs:29:9:\n        attempt to shift right with overflow\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        ---- corpus_uint128 stdout ----\n        \n        thread 'corpus_uint128' (2378) panicked at /tmp/TestSlot_Rust2_P05Int128Fixed1123383711/001/slot_p05-int128-fixed.rs:29:9:\n        attempt to shift right with overflow\n        \n        \n        failures:\n            corpus_int128\n            corpus_uint128\n        \n        test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_P05Int128Fixed (0.19s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.199s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\ndiagnose: 31 scored cases (the ledger has 31 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"6ab3014d23faaf8d98dc205a6b7e49e3\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"26fc5df49a5803000000000000000020\"}} got {\"ok\": false, \"reason\": \"invalid_value\"} | stdout: ...{\"ok\":false,\"reason\":\"invalid_value\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\nREFEREE_DIAGNOSTIC case-0004 exit=0 wrong mismatch\nREFEREE_DIAGNOSTIC case-0008 exit=0 wrong mismatch\n{\"card\": \"rust2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P05Int128Fixed\", \"referee\": \"red\", \"referee_case\": \"case-0004: mismatch\", \"referee_cause\": \"referee: case-0004: mismatch\", \"referee_red_kind\": \"mismatch\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0004 exit=0 wrong mismatch\\nREFEREE_DIAGNOSTIC case-0008 exit=0 wrong mismatch\\n\", \"cases\": 31, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P05Int128Fixed\", \"panel\": \"c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0004",
+    "case-0008"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

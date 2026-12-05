@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "af035d744421f47ae17cf7c3e084d5d69314286118d06ca1ef5fcf4e052bd157",
   "receipt": "control-good",
   "card": "csharp2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -7,45 +8,15 @@
   "brief_sha256": "8b9a73103903cf94a64063509312465dc0c089e6068d6dc22530dcc73f4c175e",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "bb8a79d487084ac9941553f0aeb12b254f17f07bd50036d31d8410912a595a82",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:53:54Z",
+  "reference_sha256": "bb8a79d487084ac9941553f0aeb12b254f17f07bd50036d31d8410912a595a82",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p05-int128-fixed",
-  "submitted": {
-    "compiler/carries_csharp2_p05-int128-fixed.go": "92227fa2be23b5f6854ce5d80ce2fad06221cbdb4f96842d3b8e7930732a8f84",
-    "internal/codegen/csharp2/runtime/slot_p05-int128-fixed.cs": "f6a2f782185cb9359502d3b4e9d5064432730c607b5a6f8259de97be5f4d8afa",
-    "internal/codegen/csharp2/slot_p05-int128-fixed.go": "0e338abb6d55ee82f01470ee1ec9022410a687144a06b84f64c565ca0dbae521",
-    "internal/codegen/csharp2/slot_p05-int128-fixed_test.go": "e91aeb8c5c4906ae3bc1b8b7c30aa76d8cef04736a943ae8b693aac4db67f283"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 23.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 31,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P05Int128Fixed\n=== PAUSE TestSlot_Csharp2_P05Int128Fixed\n=== RUN   TestSlot_Csharp2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Csharp2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Csharp2_P05Int128Fixed\n=== CONT  TestSlot_Csharp2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Csharp2_P05Int128Fixed (2.38s)\n--- PASS: TestSlot_Csharp2_P05Int128FixedNegativeControl (2.40s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.401s\nREFEREE_VERDICT=green\n{\"card\": \"csharp2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

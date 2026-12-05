@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "d018ca025ecf4abee562f34b79448220c36c45ad8e63c6ca19a6f748025975ea",
   "receipt": "control-duplicate-reply-extra",
   "card": "java2/table-strings-and-bytes",
   "slot": "t04-table-strings-bytes",
@@ -7,73 +8,22 @@
   "brief_sha256": "f174d10d5cd1f084615e4f01a3bde2650e1e3fe3fcd98f14f94f53fd831f1555",
   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "d2af94e04f0725eb39af9e6676879e921d1b40c9b89007b693d037dceb404781",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:28:33Z",
+  "reference_sha256": "d2af94e04f0725eb39af9e6676879e921d1b40c9b89007b693d037dceb404781",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose java2/table-strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_t04-table-strings-bytes",
-  "submitted": {
-    "compiler/carries_java2_t04-table-strings-bytes.go": "b6b4e70fe8c27ed610b2ce14d58793027412ca23bffb97ddab262acc5111cc6b",
-    "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java": "4591b3fb80f18c1c998c23efca34894054a226006cc89bc5410729bc38061648",
-    "internal/codegen/java2/slot_t04-table-strings-bytes.go": "02ab7adf89897690d56cf0cce1f1c92f7b4c62af6a814f51a56c1d14a6ef9850",
-    "internal/codegen/java2/slot_t04-table-strings-bytes_test.go": "2f6df4f3c052ccd387cc3060e226b16f7c21df7569f0140264609ef3fa3e9638"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/java2/runtime/slot_t04-table-strings-bytes.java",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 24.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "java2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 5,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 5,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Java2_T04TableStringsBytes\n--- PASS: TestSlot_Java2_T04TableStringsBytes (14.56s)\n=== RUN   TestSlot_Java2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Java2_T04TableStringsBytesNegativeControl (1.63s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t16.185s\nREFEREE_VERDICT=red\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\n{\"card\": \"java2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004"
+  ],
+  "matches_bar": true
 }

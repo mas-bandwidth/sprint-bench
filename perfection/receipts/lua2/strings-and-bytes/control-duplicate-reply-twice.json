@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "6608bb3f595c3ce054ed0d1fa640081bd8ad22d1a1e6a30a20e812b42f93fd97",
   "receipt": "control-duplicate-reply-twice",
   "card": "lua2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,88 +8,26 @@
   "brief_sha256": "edb29761b9c9ff6611e0b2c8dc7ccda817a8719f38806e513bab1609b9e43677",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "04dea184239e9c564226a5493b41596cadd9d848bf89df212bbedc3cac2a7027",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:38:17Z",
+  "reference_sha256": "04dea184239e9c564226a5493b41596cadd9d848bf89df212bbedc3cac2a7027",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_lua2_p06-strings-bytes.go": "cdeb407ea24b3d95551c917e2db8f9407d290623c348a29832d10f306b4e3eca",
-    "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua": "de2fcb208035e938b211abb275722a4534b5a9146d3d0bcfa8bda17742e965d5",
-    "internal/codegen/lua2/slot_p06-strings-bytes.go": "7ae0f70e2bd289791309dfa16304b0826aa1d23c8c48f827d2e922a31ffd8da0",
-    "internal/codegen/lua2/slot_p06-strings-bytes_test.go": "dd773999100c6aeda71b74ce78c116e2d2ffcb34943e34c5c34b50d716426987"
-  },
-  "control": "twice",
-  "transform": "twice: the driver's own complete record written twice",
-  "edited_file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 11 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 10.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 19,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 11 more printed more than one record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      }
-    ],
-    "named_cases": 12,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lua2_P06StringsBytes\n=== PAUSE TestSlot_Lua2_P06StringsBytes\n=== RUN   TestSlot_Lua2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Lua2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Lua2_P06StringsBytes\n=== CONT  TestSlot_Lua2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Lua2_P06StringsBytesNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P06StringsBytes (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.008s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 11 more printed more than one record\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"lua2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 11 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

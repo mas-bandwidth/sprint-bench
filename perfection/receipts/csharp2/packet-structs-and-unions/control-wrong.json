@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "1027bcf53c7a2e2fd8787f6f94e9a6b522e8c78a5bc87bae9e5e7c32c81ac64e",
   "receipt": "control-wrong",
   "card": "csharp2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,96 +8,22 @@
   "brief_sha256": "1daf4fb0f20eedaa230f6c9a569d3d970c0f47df304de91a94b86c5f12072fa8",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "eda0bd24da5ed742be9908e09efd2a8aa508a50fc9c6260d28138b28a03c2954",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:59:10Z",
+  "reference_sha256": "eda0bd24da5ed742be9908e09efd2a8aa508a50fc9c6260d28138b28a03c2954",
   "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
-  "command": "./run.sh --diagnose csharp2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_csharp2_p08-packet-structs-unions.go": "68357a0a651d73d7b234b840616295778627ecb3de19db009bb7886f98acb6f6",
-    "internal/codegen/csharp2/runtime/slot_p08-packet-structs-unions.cs": "31c26787d4ec9065c78783f4467f617fb9bef51a3c5e15a63ff8d7563b440bd7",
-    "internal/codegen/csharp2/slot_p08-packet-structs-unions.go": "8a166e74138fb77b22a75201d4df46913f9b880fdb25af49e64043de784c0fb3",
-    "internal/codegen/csharp2/slot_p08-packet-structs-unions_test.go": "0b40b405391550242b4003b6eab005bc837cbe640d99ffbc87d9fdd62613080e"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/csharp2/runtime/slot_p08-packet-structs-unions.cs",
-    "op": "swap-refusal-token",
-    "line": 91,
-    "diff": "line 91: throw new RefusalException(\"past_end\"); -> throw new RefusalException(\"trailing_data\");",
-    "edit": {
-      "op": "swap-refusal-token",
-      "line": 91,
-      "before": "throw new RefusalException(\"past_end\");",
-      "after": "throw new RefusalException(\"trailing_data\");",
-      "start": 48,
-      "old": "past_end",
-      "new": "trailing_data"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0011",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/csharp2/runtime/slot_p08-packet-structs-unions.cs",
-      "op": "swap-refusal-token",
-      "diff": "line 91: throw new RefusalException(\"past_end\"); -> throw new RefusalException(\"trailing_data\");",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0011",
-      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P08PacketStructsUnions, TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl",
-      "seconds": 20.7
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 20.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P08PacketStructsUnions, TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0011",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
-      },
-      {
-        "case": "case-0012",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
-      },
-      {
-        "case": "case-0015",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}"
-      }
-    ],
-    "named_cases": 3,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:120: csharp2run output:\n        ok 16 55c7\n        ok 16 21 0 0 5 99\n        ok 24 b534c7\n        ok 24 21 1 1234 0 99\n        ok 18 15ee02\n        ok 18 21 0 0 1500\n        ok 21 b57217\n        ok 21 21 1 5 1500\n        ok 55 550a8d4c5fce5d\n        ok 55 21 2 123456789012 1500\n        refuse value_out_of_range\n        refuse trailing_data\n        refuse trailing_data\n        refuse nonzero_padding\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n    slot_p08-packet-structs-unions_test.go:121: request \"decode HoldsUneven 550a8d4c5fce\": got \"refuse trailing_data\", want \"refuse past_end\"\n        full output:\n        ok 16 55c7\n        ok 16 21 0 0 5 99\n        ok 24 b534c7\n        ok 24 21 1 1234 0 99\n        ok 18 15ee02\n        ok 18 21 0 0 1500\n        ok 21 b57217\n        ok 21 21 1 5 1500\n        ok 55 550a8d4c5fce5d\n        ok 55 21 2 123456789012 1500\n        refuse value_out_of_range\n        refuse trailing_data\n        refuse trailing_data\n        refuse nonzero_padding\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n--- FAIL: TestSlot_Csharp2_P08PacketStructsUnions (2.47s)\n=== RUN   TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl\n    slot_p08-packet-structs-unions_test.go:155: csharp2run output:\n        ok 55 21 2 123456789012 1500\n        refuse trailing_data\n    slot_p08-packet-structs-unions_test.go:156: request \"decode HoldsUneven 550a8d4c5fce (last byte dropped)\": got \"refuse trailing_data\", want \"refuse past_end\"\n        full output:\n        ok 55 21 2 123456789012 1500\n        refuse trailing_data\n--- FAIL: TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl (2.71s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t5.176s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\ncase-0012: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"past_end\"} got {\"ok\": false, \"reason\": \"trailing_data\"} | stdout: ...{\"ok\":false,\"reason\":\"trailing_data\"}\n{\"card\": \"csharp2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P08PacketStructsUnions, TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0011",
+    "case-0012",
+    "case-0015"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

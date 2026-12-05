@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "529917643e9591011d3f86a7a06d5ceb5b122cbb10e8cd85ebaea172fd497d20",
   "receipt": "control-wrong",
   "card": "kotlin/table-pointer-lists",
   "slot": "t09-table-pointer-lists",
@@ -8,143 +9,21 @@
   "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:10:42Z",
+  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose kotlin/table-pointer-lists <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt": "3a0e33ff77d1bddb10f74399fa900d62a6cd6ec69e3edd4f4374987ba877996d",
-    "internal/codegen/kotlin/slot_t09-table-pointer-lists.go": "ea2f12b6fc45d6c5a93dd69399465bef5d61ece4a6f91a5ed3086bc86eb2fc20",
-    "internal/codegen/kotlin/slot_t09-table-pointer-lists_test.go": "a65ca6d449043cdec2caf1af0cd377c1f8dacc6722adeb418e5a4e10a0fde7e8"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-    "op": "swap-refusal-token",
-    "line": 1307,
-    "diff": "line 1307: throw TableRefusal(if (e.reason == \"blob_shared\") \"blob_shared\" else \"wire_damaged\", e.message ?: \"\") -> throw TableRefusal(if (e.reason == \"blob_shared\") \"blob_shared\" else \"wire_damaged_mutant\", e.message ?: \"\")",
-    "edit": {
-      "op": "swap-refusal-token",
-      "line": 1307,
-      "before": "throw TableRefusal(if (e.reason == \"blob_shared\") \"blob_shared\" else \"wire_damaged\", e.message ?: \"\")",
-      "after": "throw TableRefusal(if (e.reason == \"blob_shared\") \"blob_shared\" else \"wire_damaged_mutant\", e.message ?: \"\")",
-      "start": 94,
-      "old": "wire_damaged",
-      "new": "wire_damaged_mutant"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0004",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-      "op": "swap-refusal-token",
-      "diff": "line 23: private fun damaged(detail: String): Nothing = throw TableRefusal(\"wire_damaged\", detail) -> private fun damaged(detail: String): Nothing = throw TableRefusal(\"wire_damaged_mutant\", detail)",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists",
-      "seconds": 42.6
-    },
-    {
-      "file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-      "op": "flip-comparison",
-      "diff": "line 62: if (to >= 0) { -> if (to > 0) {",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 46.8
-    },
-    {
-      "file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-      "op": "flip-equality",
-      "diff": "line 50: fun arrayElement(kind: Int): Boolean = kind in 1..13 || kind == UNION || kind == POINTER || kind in 18..30 -> fun arrayElement(kind: Int): Boolean = kind in 1..13 || kind != UNION || kind == POINTER || kind in 18..30",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 34.8
-    },
-    {
-      "file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-      "op": "off-by-one-constant",
-      "diff": "line 29: const val BOOL = 1 -> const val BOOL = 2",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 34.1
-    },
-    {
-      "file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-      "op": "swap-refusal-token",
-      "diff": "line 1307: throw TableRefusal(if (e.reason == \"blob_shared\") \"blob_shared\" else \"wire_damaged\", e.message ?: \"\") -> throw TableRefusal(if (e.reason == \"blob_shared\") \"blob_shared\" else \"wire_damaged_mutant\", e.message ?: \"\")",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0004",
-      "cause": "gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists",
-      "seconds": 33.7
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 33.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "kotlin/table-pointer-lists",
-    "slot": "t09-table-pointer-lists",
-    "revision": 1,
-    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists",
-    "referee": "red",
-    "referee_case": "case-0004: mismatch",
-    "referee_cause": "referee: case-0004: mismatch",
-    "referee_red_kind": "mismatch",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0004 exit=0 wrong mismatch\nREFEREE_DIAGNOSTIC case-0005 exit=0 wrong mismatch\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}"
-      }
-    ],
-    "named_cases": 2,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Kotlin_T09TablePointerLists\n    slot_t09-table-pointer-lists_test.go:106: java failed: exit status 1\n        \n        Thanks for using JUnit! Support its development at https://junit.org/sponsoring\n        \n        \u001b[36m\u2577\u001b[0m\n        \u001b[36m\u251c\u2500\u001b[0m \u001b[36mJUnit Platform Suite\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u251c\u2500\u001b[0m \u001b[36mJUnit Jupiter\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u2502  \u2514\u2500\u001b[0m \u001b[36mSlotSuite\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u2502     \u251c\u2500\u001b[0m \u001b[31mindexBeyondTheNodeTableIsRefused()\u001b[0m \u001b[31m\u2718\u001b[0m \u001b[31mExpected <{\"ok\":false,\"reason\":\"wire_damaged\"}>, actual <{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}>.\u001b[0m\n        \u001b[36m\u2502     \u251c\u2500\u001b[0m \u001b[34mbuiltAlbumWritesThePinnedWalkOrder()\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u2502     \u251c\u2500\u001b[0m \u001b[34mlistBeforePointerNumbersTheListFirst()\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u2502     \u251c\u2500\u001b[0m \u001b[34mlistSharedKeepsIdentityAndWritesItsOwnBytes()\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u2502     \u2514\u2500\u001b[0m \u001b[34mrequestLinesDecodeAndEncode()\u001b[0m \u001b[32m\u2714\u001b[0m\n        \u001b[36m\u2514\u2500\u001b[0m \u001b[36mJUnit Vintage\u001b[0m \u001b[32m\u2714\u001b[0m\n        \n        Failures (1):\n          JUnit Jupiter:SlotSuite:indexBeyondTheNodeTableIsRefused()\n            MethodSource [className = 'sprint.SlotSuite', methodName = 'indexBeyondTheNodeTableIsRefused', methodParameterTypes = '']\n            => java.lang.AssertionError: Expected <{\"ok\":false,\"reason\":\"wire_damaged\"}>, actual <{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}>.\n               kotlin.test.DefaultAsserter.fail(DefaultAsserter.kt:16)\n               kotlin.test.Asserter.assertTrue(Assertions.kt:1545)\n               kotlin.test.DefaultAsserter.assertTrue(DefaultAsserter.kt:11)\n               kotlin.test.Asserter.assertEquals(Assertions.kt:1564)\n               kotlin.test.DefaultAsserter.assertEquals(DefaultAsserter.kt:11)\n               kotlin.test.AssertionsKt__AssertionsKt.assertEquals(Assertions.kt:83)\n               kotlin.test.AssertionsKt.assertEquals(Unknown Source)\n               kotlin.test.AssertionsKt__AssertionsKt.assertEquals$default(Assertions.kt:82)\n               kotlin.test.AssertionsKt.assertEquals$default(Unknown Source)\n               sprint.SlotSuite.indexBeyondTheNodeTableIsRefused(SlotSuite.kt:107)\n        \n        Test run finished after 214 ms\n        [         4 containers found      ]\n        [         0 containers skipped    ]\n        [         4 containers started    ]\n        [         0 containers aborted    ]\n        [         4 containers successful ]\n        [         0 containers failed     ]\n        [         5 tests found           ]\n        [         0 tests skipped         ]\n        [         5 tests started         ]\n        [         0 tests aborted         ]\n        [         4 tests successful      ]\n        [         1 tests failed          ]\n        \n--- FAIL: TestSlot_Kotlin_T09TablePointerLists (8.18s)\n=== RUN   TestSlot_Kotlin_T09TablePointerListsNegativeControl\n--- PASS: TestSlot_Kotlin_T09TablePointerListsNegativeControl (8.41s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/kotlin\t16.601s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}\ncase-0005: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}\nREFEREE_DIAGNOSTIC case-0004 exit=0 wrong mismatch\nREFEREE_DIAGNOSTIC case-0005 exit=0 wrong mismatch\n{\"card\": \"kotlin/table-pointer-lists\", \"slot\": \"t09-table-pointer-lists\", \"revision\": 1, \"base\": \"6fdf1beabd6d540e61db226adebfa034dd6805fd\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists\", \"referee\": \"red\", \"referee_case\": \"case-0004: mismatch\", \"referee_cause\": \"referee: case-0004: mismatch\", \"referee_red_kind\": \"mismatch\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0004 exit=0 wrong mismatch\\nREFEREE_DIAGNOSTIC case-0005 exit=0 wrong mismatch\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0004",
+    "case-0005"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

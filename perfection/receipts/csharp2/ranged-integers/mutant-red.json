@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "d9e2b394d2fdc8c4d385b1049517ebc992f0a1a98058cc704a85fcaece0a49e6",
   "receipt": "mutant-red",
   "card": "csharp2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,112 +8,23 @@
   "brief_sha256": "5f38bbf9cf0cf0505eddc8e66e2255d8645a76a563bda84b817b2cafb6b98fd5",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "463269c247ae7013cc0c8862f76afe31832ef458e137ed323d8e7cc5caa6ad2f",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:56:15Z",
+  "reference_sha256": "463269c247ae7013cc0c8862f76afe31832ef458e137ed323d8e7cc5caa6ad2f",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_csharp2_p03-ranged-int.go": "25044747e329737bb8849f0c8f88bad718ae6f1efb4c0ff15e46fb9e841493cb",
-    "internal/codegen/csharp2/runtime/slot_p03-ranged-int.cs": "f3201c4029bf316a2af6076fe53689e0c933fa002533c7572927f9c1f2ca67a5",
-    "internal/codegen/csharp2/slot_p03-ranged-int.go": "7d6e510452290cc52e833ad91268a4937c761b4f20523836e34111a7562c22c9",
-    "internal/codegen/csharp2/slot_p03-ranged-int_test.go": "ea4377db07df7fc6211994295e347dd211c50fa4a7d21bd6a9a397cfb9459378"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/csharp2/runtime/slot_p03-ranged-int.cs",
-    "op": "flip-equality",
-    "line": 12,
-    "diff": "line 12: if (destination == null || written == null || bits == null) -> if (destination != null || written == null || bits == null)",
-    "edit": {
-      "op": "flip-equality",
-      "line": 12,
-      "before": "if (destination == null || written == null || bits == null)",
-      "after": "if (destination != null || written == null || bits == null)",
-      "start": 28,
-      "old": "==",
-      "new": "!="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0004",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/csharp2/runtime/slot_p03-ranged-int.cs",
-      "op": "flip-comparison",
-      "diff": "line 10: if (hi < lo || value < lo || value > hi) -> if (hi <= lo || value < lo || value > hi)",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P03RangedInt",
-      "seconds": 14.0
-    },
-    {
-      "file": "internal/codegen/csharp2/runtime/slot_p03-ranged-int.cs",
-      "op": "flip-equality",
-      "diff": "line 12: if (destination == null || written == null || bits == null) -> if (destination != null || written == null || bits == null)",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0004",
-      "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P03RangedInt",
-      "seconds": 13.9
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 13.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 14,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_P03RangedInt",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0007",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 4,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P03RangedInt\n=== PAUSE TestSlot_Csharp2_P03RangedInt\n=== RUN   TestSlot_Csharp2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Csharp2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Csharp2_P03RangedInt\n=== CONT  TestSlot_Csharp2_P03RangedIntNegativeControl\n=== NAME  TestSlot_Csharp2_P03RangedInt\n    slot_p03-ranged-int_test.go:67: csharp2run output:\n        golden-values=-37,12345,987654,2,-15,777,-2048,200,-543210,99\n        golden-bits=110\n        golden-fieldbits=8,16,21,2,5,10,12,8,21,7\n        golden-end=0\n        golden-writebits=110\n        golden-bytes=3f393046545e903000205b778331\n        example=1000,1003,1002;2;0;;1;0;2\n        example=-9,-2,-2;2;0;;1;0;3\n        example=-3000000000,3000000000,123;2;0;;1;0;33\n        example=-9223372036854775808,9223372036854775807,0;2;0;;1;0;64\n        example=-9223372036854775808,9223372036854775807,-1;2;0;;1;0;64\n        example=42,42,42;2;0;;0;42;0\n        offset-in-span=0,1003,2\n        offset-above-span=1\n        f0-byte-ff=1\n        truncated=9\n        padding=-1,1\n        trailing=-1,1\n        singleton-empty=0,42,0\n        singleton-nonempty=1\n        singleton-encode=2,0,0\n        write-outside=2,2\n    slot_p03-ranged-int_test.go:113: example 0 = \"1000,1003,1002;2;0;;1;0;2\", want \"1000,1003,1002;0;2;02;0;1002;2\"\n--- FAIL: TestSlot_Csharp2_P03RangedInt (2.32s)\n=== NAME  TestSlot_Csharp2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:172: csharp2run output:\n        neg-golden=-1,-37\n        neg-mutated=0\n--- PASS: TestSlot_Csharp2_P03RangedIntNegativeControl (2.34s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.346s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"csharp2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_P03RangedInt\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "e18d77e69887f8d9da59f8b6bfbc2de1d5fd27049117c7462f655bb347eb1cb5",
   "receipt": "control-duplicate-gate-pass",
   "card": "python2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,47 +8,16 @@
   "brief_sha256": "884d5ca42b1121fc0c6d164da8bea3f5ab396a9c62c9e413d9a4181dc6b1af71",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "1c7f26b80313452d627811f6337a5d382d3d6625b790ae700ad7c3d755a264fc",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:50:50Z",
+  "reference_sha256": "1c7f26b80313452d627811f6337a5d382d3d6625b790ae700ad7c3d755a264fc",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose python2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_python2_t01-table-scalars.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_t01-table-scalars.py": "67f295b8269c9db3fd065fce3e2bb50e81e6bcfd6b7578956ba7dba97070e20f",
-    "internal/codegen/python2/slot_t01-table-scalars.go": "af19c8b3167887ca655482e02dd00c892770b063b4f2f8ced50a556a3e571fe4",
-    "internal/codegen/python2/slot_t01-table-scalars_test.go": "7739036b5f689cc802cf9f791afb505eec65dc47b0891a9e6178a5d2935fcb5c"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/python2/slot_t01-table-scalars_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Python2_T01TableScalars has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 6.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 3,
     "verdict": "hold",
-    "cause": "TestSlot_Python2_T01TableScalars has 2 terminal results",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Python2_T01TableScalars\n--- PASS: TestSlot_Python2_T01TableScalars (0.00s)\n=== PAUSE TestSlot_Python2_T01TableScalars\n=== RUN   TestSlot_Python2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Python2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Python2_T01TableScalars\n=== CONT  TestSlot_Python2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Python2_T01TableScalars (0.02s)\n--- PASS: TestSlot_Python2_T01TableScalarsNegativeControl (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.018s\nREFEREE_VERDICT=green\n{\"card\": \"python2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"TestSlot_Python2_T01TableScalars has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

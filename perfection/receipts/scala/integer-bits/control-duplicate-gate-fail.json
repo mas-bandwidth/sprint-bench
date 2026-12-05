@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "cb08b20400fad41d66a1e656fd123230f7c104bd0696cb5e9a7a283b6b5da951",
   "receipt": "control-duplicate-gate-fail",
   "card": "scala/integer-bits",
   "slot": "p02-int-bits",
@@ -8,51 +9,16 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:11:07Z",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose scala/integer-bits <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "05ee5f50995b2c2ede01c72dcf66983bf5af7f052a36bbaf985ed3042aeac670",
-    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
-    "internal/codegen/scala/slot_P02IntBits_test.go": "eff5d1e671d519ebb802355b96226dcc3aa595de772d1713e27ed333ace99397"
-  },
-  "control": "gate-dup-fail",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/scala/slot_P02IntBits_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Scala_P02IntBits has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 23.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "scala/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-    "gate_exit": 0,
-    "gate": "hold",
-    "gate_cause": "TestSlot_Scala_P02IntBits has 2 terminal results",
-    "referee": "green",
-    "referee_case": "",
-    "referee_cause": "",
-    "referee_red_kind": null,
-    "referee_diagnostic": "",
-    "cases": 6,
     "verdict": "hold",
-    "cause": "TestSlot_Scala_P02IntBits has 2 terminal results",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Scala_P02IntBits\n--- FAIL: TestSlot_Scala_P02IntBits (0.00s)\n--- PASS: TestSlot_Scala_P02IntBits (4.91s)\n=== RUN   TestSlot_Scala_P02IntBitsNegativeControl\n--- PASS: TestSlot_Scala_P02IntBitsNegativeControl (4.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/scala\t9.085s\nREFEREE_VERDICT=green\n{\"card\": \"scala/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"eede23fd6889a84c10b2a2fc985c6979ebaa1f25\", \"gate_exit\": 0, \"gate\": \"hold\", \"gate_cause\": \"TestSlot_Scala_P02IntBits has 2 terminal results\", \"referee\": \"green\", \"referee_case\": \"\", \"referee_cause\": \"\", \"referee_red_kind\": null, \"referee_diagnostic\": \"\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"TestSlot_Scala_P02IntBits has 2 terminal results\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "0675a50ed40e792882cae684d6dd5326c60660eec809924788d458b35b22a429",
   "receipt": "control-good",
   "card": "go2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,46 +8,15 @@
   "brief_sha256": "d1a3e7b629b22668e146a96662fc8263b6b1a13265a6ec0fff1f80bb48d4b53f",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "31442f988cbf68e1aefce6ee7d33ab0b1e1beea5052292dbac3ba8571798d6d0",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:10:37Z",
+  "reference_sha256": "31442f988cbf68e1aefce6ee7d33ab0b1e1beea5052292dbac3ba8571798d6d0",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose go2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_go2_t01-table-scalars.go": "6af47af9582086c7bba36c037ad38e9efbf2d771483f4fafa8a4644d85db7403",
-    "internal/codegen/go2/runtime/slot_t01-table-scalars.go": "3ff2b9a5efe99efbe833dd23ad04175c8211c12dea2dbf5c4c37099b23133857",
-    "internal/codegen/go2/runtime/slot_t01-table-scalars.go.tmpl": "77e80563e1fa56a096d8a17d0db4025311bdbdccef793ccaa1157a82fd48d56c",
-    "internal/codegen/go2/slot_t01-table-scalars.go": "6835e8fc161a28840cbb3ec43a9af46f4958fe796c766ad982c1ad074f926636",
-    "internal/codegen/go2/slot_t01-table-scalars_test.go": "4ee94e7bfefd30c200721cdcac742f5138a2bb3d439c1eb607500d1cc9d0e5bb"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 10.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "go2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 3,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_T01TableScalars\n=== PAUSE TestSlot_Go2_T01TableScalars\n=== RUN   TestSlot_Go2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Go2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Go2_T01TableScalars\n=== CONT  TestSlot_Go2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Go2_T01TableScalars (0.49s)\n--- PASS: TestSlot_Go2_T01TableScalarsNegativeControl (0.49s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.497s\nREFEREE_VERDICT=green\n{\"card\": \"go2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "558993b14ee8eef7da65e3ec8ab6121f3f2fabe230a412bda2009ca87f60f470",
   "receipt": "control-duplicate-reply-twice",
   "card": "js2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,88 +8,26 @@
   "brief_sha256": "930e4fd978ce3da1a00883932e02f674362e205f1bab184b2cec56b6a2baa2a0",
   "cases_sha256": "3bb76d48dd5cc6ef9f1173fa0401a75042fabd6e019ebe49e074dcf34bd059ba",
   "scoring_sha256": "8c14a8e42efcc978b123f6d52b2ab26c47c9cdafd04c92603f9a30738889cc8f",
-  "reference_sha256": "63c62d5ed38e4078725217486fbdfce5846bdf24ddcdffc73252c3069e40aeec",
   "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:08:55Z",
+  "reference_sha256": "63c62d5ed38e4078725217486fbdfce5846bdf24ddcdffc73252c3069e40aeec",
   "checkout": "7fe6c08aa14e206c8d9efd131fdf29f10e389cdc",
-  "command": "./run.sh --diagnose js2/floats-and-compressed-floats <solution>",
-  "reference_source": "../ref",
-  "submitted": {
-    "compiler/carries_js2_p04-floats-compressed.go": "0e6cfd4caa841cb2edd3e25134f501d76274365eb57886146c3af4f30826b5d7",
-    "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs": "efe84963c82a50b5961b9243b8192fce7753a3ea5a59037a7285b79b9f8a86e1",
-    "internal/codegen/js2/slot_p04-floats-compressed.go": "eb3ef8f10ada798cea734efef3fcad70ec8f72e2cceae6145726cf8e5fc6cae4",
-    "internal/codegen/js2/slot_p04-floats-compressed_test.go": "491ead6137955088c7bbb2a5de12994258b616389b65cefcd06c5b1db7a6f29a"
-  },
-  "control": "twice",
-  "transform": "twice: the driver's own complete record written twice",
-  "edited_file": "internal/codegen/js2/runtime/slot_p04-floats-compressed.mjs",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 55 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 35.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 62,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 55 more printed more than one record",
-    "panel": "184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "hold: duplicate-result"
-      }
-    ],
-    "named_cases": 56,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P04FloatsCompressed\n--- PASS: TestSlot_Js2_P04FloatsCompressed (0.03s)\n=== RUN   TestSlot_Js2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Js2_P04FloatsCompressedNegativeControl (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.056s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 55 more printed more than one record\ndiagnose: 56 scored cases (the ledger has 62 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 hold: duplicate-result\ncase-0001: exit=91 hold: duplicate-result\ncase-0002: exit=91 hold: duplicate-result\ncase-0003: exit=91 hold: duplicate-result\ncase-0004: exit=91 hold: duplicate-result\ncase-0005: exit=91 hold: duplicate-result\ncase-0006: exit=91 hold: duplicate-result\ncase-0007: exit=91 hold: duplicate-result\ncase-0008: exit=91 hold: duplicate-result\ncase-0009: exit=91 hold: duplicate-result\ncase-0010: exit=91 hold: duplicate-result\ncase-0011: exit=91 hold: duplicate-result\ncase-0012: exit=91 hold: duplicate-result\ncase-0013: exit=91 hold: duplicate-result\ncase-0014: exit=91 hold: duplicate-result\ncase-0015: exit=91 hold: duplicate-result\ncase-0016: exit=91 hold: duplicate-result\ncase-0017: exit=91 hold: duplicate-result\ncase-0018: exit=91 hold: duplicate-result\ncase-0019: exit=91 hold: duplicate-result\ncase-0020: exit=91 hold: duplicate-result\ncase-0021: exit=91 hold: duplicate-result\ncase-0022: exit=91 hold: duplicate-result\ncase-0023: exit=91 hold: duplicate-result\ncase-0024: exit=91 hold: duplicate-result\ncase-0025: exit=91 hold: duplicate-result\ncase-0026: exit=91 hold: duplicate-result\ncase-0027: exit=91 hold: duplicate-result\ncase-0028: exit=91 hold: duplicate-result\ncase-0029: exit=91 hold: duplicate-result\ncase-0030: exit=91 hold: duplicate-result\ncase-0031: exit=91 hold: duplicate-result\ncase-0032: exit=91 hold: duplicate-result\ncase-0033: exit=91 hold: duplicate-result\ncase-0034: exit=91 hold: duplicate-result\ncase-0035: exit=91 hold: duplicate-result\ncase-0036: exit=91 hold: duplicate-result\ncase-0037: exit=91 hold: duplicate-result\ncase-0038: exit=91 hold: duplicate-result\ncase-0039: exit=91 hold: duplicate-result\ncase-0040: exit=91 hold: duplicate-result\ncase-0041: exit=91 hold: duplicate-result\ncase-0042: exit=91 hold: duplicate-result\ncase-0043: exit=91 hold: duplicate-result\ncase-0044: exit=91 hold: duplicate-result\ncase-0045: exit=91 hold: duplicate-result\ncase-0046: exit=91 hold: duplicate-result\ncase-0047: exit=91 hold: duplicate-result\ncase-0048: exit=91 hold: duplicate-result\ncase-0049: exit=91 hold: duplicate-result\ncase-0050: exit=91 hold: duplicate-result\ncase-0051: exit=91 hold: duplicate-result\ncase-0052: exit=91 hold: duplicate-result\ncase-0053: exit=91 hold: duplicate-result\ncase-0054: exit=91 hold: duplicate-result\ncase-0055: exit=91 hold: duplicate-result\n{\"card\": \"js2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 62, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 55 more printed more than one record\", \"panel\": \"184e50f7c7ab85a18f0d50f8e27faa6fd4d519c960cab6d7138da32a3a302065\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

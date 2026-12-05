@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "00ed1510ebca96fd2b37b17058b43c605579bc3e440dd35f52285ca4fb378af5",
   "receipt": "reference-green",
   "card": "lobster2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -8,49 +9,15 @@
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:05:50Z",
+  "reference_sha256": "de957f1eeef35b6012de972b5789119860d0985d899512070222804d2d7f5166",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose lobster2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "kept reference, digests in the private manifest",
-  "submitted": {
-    "compiler/carries_lobster2_p05-int128-fixed.go": "7310b8b37984a33895222953b50d1b452f2c9dabd034a9d120c1f4bc53e3370f",
-    "internal/codegen/lobster2/runtime/slot_p05-int128-fixed.lobster": "38c0ed3e69ea28d2fe00a2a65017e69abd6c6613d1694241a796540cad8f126b",
-    "internal/codegen/lobster2/slot_p05-int128-fixed.go": "6f62b7498b2e9bd0daa17a91847d99766880b40f9dbc73bd05149ec8068452b2",
-    "internal/codegen/lobster2/slot_p05-int128-fixed_test.go": "4d08978a0e980f173986518ac54eae7f163a157bc6ef85b0caca44650221fdde"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 20.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "green",
-    "referee_case": "",
-    "referee_cause": "",
-    "referee_red_kind": null,
-    "referee_diagnostic": "",
-    "cases": 31,
     "verdict": "pass",
-    "cause": "",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P05Int128Fixed\n=== PAUSE TestSlot_Lobster2_P05Int128Fixed\n=== RUN   TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== PAUSE TestSlot_Lobster2_P05Int128FixedNegativeControl\n=== CONT  TestSlot_Lobster2_P05Int128Fixed\n=== CONT  TestSlot_Lobster2_P05Int128FixedNegativeControl\n--- PASS: TestSlot_Lobster2_P05Int128FixedNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P05Int128Fixed (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.039s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"green\", \"referee_case\": \"\", \"referee_cause\": \"\", \"referee_red_kind\": null, \"referee_diagnostic\": \"\", \"cases\": 31, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

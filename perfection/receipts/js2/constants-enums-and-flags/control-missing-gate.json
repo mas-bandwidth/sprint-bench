@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "2fbf260a87679183b3f4ca3204cb9b9c97dc5edfb0df394ffa7ac6c328ec6d17",
   "receipt": "control-missing-gate",
   "card": "js2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,47 +8,16 @@
   "brief_sha256": "009fc0223c9093e656b97f8858a29221016127ac6447f5052b619b6a9fe7de97",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "12c7ca28b2f96cc6a774e11a8f6dcae66740022c915bbe8a633b13863d34ee32",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:21:41Z",
+  "reference_sha256": "12c7ca28b2f96cc6a774e11a8f6dcae66740022c915bbe8a633b13863d34ee32",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_js2_p01-const-enum-flags.go": "7a01d08090c4267626ec0baab7a38a14f78113d733453f625f2b78ca4dcc8943",
-    "internal/codegen/js2/runtime/slot_p01-const-enum-flags.mjs": "588808ef8d7e135afc6ef33e0f31b3d8ac8cd32e35ae3edb87c66273a4b054a8",
-    "internal/codegen/js2/slot_p01-const-enum-flags.go": "f2d2881b48ffd9e73719f272aff4ad41803816a5dd8319b1ce4311551646c692",
-    "internal/codegen/js2/slot_p01-const-enum-flags_test.go": "8c0e2bcded0eef34405de34b8af458a6cf4753a255c1a73ff4b3383b7fad0a99"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/js2/slot_p01-const-enum-flags_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Js2_P01ConstEnumFlagsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 12.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Js2_P01ConstEnumFlagsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P01ConstEnumFlags\n=== PAUSE TestSlot_Js2_P01ConstEnumFlags\n=== CONT  TestSlot_Js2_P01ConstEnumFlags\n--- PASS: TestSlot_Js2_P01ConstEnumFlags (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.034s\nREFEREE_VERDICT=green\n{\"card\": \"js2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Js2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

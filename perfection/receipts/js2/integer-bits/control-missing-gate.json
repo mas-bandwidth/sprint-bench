@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "810d72f7b9ca1de3bf4436100f440ea925cd0cc4a8a0fae3df748c29b9412cb6",
   "receipt": "control-missing-gate",
   "card": "js2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,47 +8,16 @@
   "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
   "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
   "scoring_sha256": "2af044bcc6ed94e040bb623a03e81de5707228dfd7ce52bb6e8ed2db50e75e9c",
-  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
   "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:01:13Z",
+  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
   "checkout": "0aea6327b7456cbebd8f8e08169ebbab6f243ca6",
-  "command": "./run.sh --diagnose js2/integer-bits <solution>",
-  "reference_source": "../sol/ref",
-  "submitted": {
-    "compiler/carries_js2_p02-int-bits.go": "909192fcdb874b96c55ea7595435068f3d39a89ba73695dbe2452f1562ae84c2",
-    "internal/codegen/js2/runtime/slot_p02-int-bits.mjs": "66a72a4d43afafb83eb6a8c7ec7ff19f8c37e8097ec97cc9f3582fab47f7c950",
-    "internal/codegen/js2/slot_p02-int-bits.go": "43206cc4fc4ab9fa530e4e0650044b086e431d85999c7b38de9544ddfacd0a90",
-    "internal/codegen/js2/slot_p02-int-bits_test.go": "02455a818b5e19b92eb09e2f8edc0afe2919fa4152240b2e68d14036cbb1f456"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/js2/slot_p02-int-bits_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Js2_P02IntBitsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 32.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 48,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Js2_P02IntBitsNegativeControl",
-    "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P02IntBits\n=== PAUSE TestSlot_Js2_P02IntBits\n=== CONT  TestSlot_Js2_P02IntBits\n--- PASS: TestSlot_Js2_P02IntBits (0.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.039s\nREFEREE_VERDICT=green\n{\"card\": \"js2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 48, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Js2_P02IntBitsNegativeControl\", \"panel\": \"cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

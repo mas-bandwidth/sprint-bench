@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "8b0b6afe2ce584c9712f408695f1cdd581046eebb4719979b346af58e9a87729",
   "receipt": "mutant-red",
   "card": "js2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,222 +8,21 @@
   "brief_sha256": "cf01bc68c43fe493f04bd2473e87ef617c07cf2ab6067949ccf74474ce3a2908",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2590900ebd75ae7c842aa07932dc937f8bd12f4aedfbcc25fa04857f18b42d71",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:28:56Z",
+  "reference_sha256": "2590900ebd75ae7c842aa07932dc937f8bd12f4aedfbcc25fa04857f18b42d71",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_js2_p06-strings-bytes.go": "96281ed6b3db09ce5042be5d7464d6d7557c4e7c015c6ecc57a06519ef8188fb",
-    "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs": "9f5f6e3d23aa6f02f43563994c1441df507828be27d25e298bd45bfd9afcb0e9",
-    "internal/codegen/js2/slot_p06-strings-bytes.go": "bef5f481c1a576770beb1f21506911d79da3cdaf7cd70531aeef5caa95653b06",
-    "internal/codegen/js2/slot_p06-strings-bytes_test.go": "fb8bb63c21a9bcc64a7db24ab6e563b1e44ca5430712d683755b2245dc3b9395"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-    "op": "off-by-one-constant",
-    "line": 84,
-    "diff": "line 84: if (this.bitCount === 8) { -> if (this.bitCount === 9) {",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 84,
-      "before": "if (this.bitCount === 8) {",
-      "after": "if (this.bitCount === 9) {",
-      "start": 26,
-      "old": "8",
-      "new": "9"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0001",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f05\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f05\",\"bits\":48}}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "swap-refusal-token",
-      "diff": "line 175: if (!p06WellFormedUtf8(payload, 0, length)) throw new p06Refused(\"invalid_utf8\"); -> if (!p06WellFormedUtf8(payload, 0, length)) throw new p06Refused(\"length_out_of_range\");",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0011",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes",
-      "seconds": 10.1
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "flip-comparison",
-      "diff": "line 16: while (v > 0) { -> while (v >= 0) {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "timeout",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes, TestSlot_Js2_P06StringsBytesNegativeControl",
-      "seconds": 189.4
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 13: if (max === 0) return 0; -> if (max === 1) return 0;",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.4
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "swap-refusal-token",
-      "diff": "line 193: if (!p06WellFormedUtf8(data, 0, length)) return [\"invalid_utf8\"]; -> if (!p06WellFormedUtf8(data, 0, length)) return [\"length_out_of_range\"];",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0010",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes",
-      "seconds": 10.2
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "flip-comparison",
-      "diff": "line 39: if (b0 < 0x80) { -> if (b0 <= 0x80) {",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.5
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 45: if (b0 >= 0xc2 && b0 <= 0xdf) { -> if (b0 >= 0xc2 && b0 <= 0xe0) {",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.5
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "flip-comparison",
-      "diff": "line 48: } else if (b0 >= 0xe0 && b0 <= 0xef) { -> } else if (b0 >= 0xe0 && b0 < 0xef) {",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.4
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 53: need = 3; -> need = 4;",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.5
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "flip-comparison",
-      "diff": "line 57: if (i + need >= end) return false; -> if (i + need > end) return false;",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.2
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 65: if (cp > 0x10ffff) return false; -> if (cp > 0x110000) return false;",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes",
-      "seconds": 10.7
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "flip-comparison",
-      "diff": "line 64: if (need === 3 && cp < 0x10000) return false; -> if (need === 3 && cp <= 0x10000) return false;",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.5
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p06-strings-bytes.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 84: if (this.bitCount === 8) { -> if (this.bitCount === 9) {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0001",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes",
-      "seconds": 10.2
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 10.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 19,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f05\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f05\",\"bits\":48}}"
-      },
-      {
-        "case": "case-0007",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0300ff10\", \"bits\": 32}} got {\"ok\": true, \"value\": {\"bytes\": \"00ff1003\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00ff1003\",\"bits\":32}}"
-      }
-    ],
-    "named_cases": 2,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Js2_P06StringsBytes\n=== PAUSE TestSlot_Js2_P06StringsBytes\n=== RUN   TestSlot_Js2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Js2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Js2_P06StringsBytes\n=== CONT  TestSlot_Js2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Js2_P06StringsBytesNegativeControl (0.03s)\n=== NAME  TestSlot_Js2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:142: line 9: got \"E string 15 676f6c64656e OK 676f6c64656e06 56\", want \"E string 15 676f6c64656e OK 06676f6c64656e 56\"\n        full output:\n        D string 15 06676f6c64656e OK 676f6c64656e 56\n        D string 15 00 OK - 8\n        D string 7 0474657374 OK 74657374 40\n        D string 15 02c280 OK c280 24\n        D bytes 255 0200ff OK 00ff 24\n        D bytes 2000 010000 OK 00 24\n        D string 0 - OK - 0\n        D bytes 0 - OK - 0\n        D string 256 0b007769726520706172697479 OK 7769726520706172697479 104\n        E string 15 676f6c64656e OK 676f6c64656e06 56\n        E string 15 - OK 00 8\n        E string 7 74657374 OK 7465737404 40\n        E string 15 c280 OK c28002 24\n        E bytes 255 00ff OK 00ff02 24\n        E bytes 2000 00 OK 010000 24\n        E string 0 - OK - 0\n        E bytes 0 - OK - 0\n        E string 256 7769726520706172697479 OK 0b776972652070617269747900 104\n        D string 9 0a REFUSE value_out_of_range\n        D string 15 03610062 REFUSE embedded_nul\n        D string 15 02c1af REFUSE invalid_utf8\n        D string 15 04f4908080 REFUSE invalid_utf8\n        D bytes 15 03610062 OK 610062 32\n        D string 15 f141 REFUSE nonzero_padding\n        D string 15 06676f6c REFUSE past_end\n        D string 15 - REFUSE past_end\n        D string 15 06676f6c64656e00 REFUSE trailing_data\n        E string 9 31323334353637383930 REFUSE value_out_of_range\n        E bytes 9 31323334353637383930 REFUSE value_out_of_range\n        E string 15 610062 REFUSE embedded_nul\n        E string 15 c1af REFUSE invalid_utf8\n        E string 0 61 REFUSE value_out_of_range\n        E bytes 0 61 REFUSE value_out_of_range\n--- FAIL: TestSlot_Js2_P06StringsBytes (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.031s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f05\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"68656c6c6f05\",\"bits\":48}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0300ff10\", \"bits\": 32}} got {\"ok\": true, \"value\": {\"bytes\": \"00ff1003\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"00ff1003\",\"bits\":32}}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\n{\"card\": \"js2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_P06StringsBytes\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0001",
+    "case-0007"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

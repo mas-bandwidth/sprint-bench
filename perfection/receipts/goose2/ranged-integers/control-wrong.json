@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "ced8ac39b30268f221ef47ac2f7d4317b924ce907059ceea8588f66e1ae73ca4",
   "receipt": "control-wrong",
   "card": "goose2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,133 +8,27 @@
   "brief_sha256": "a1fd74cb67f312e0aee6ffd82defdbc942b0e9cb565191a8f82cfc416536f10b",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "36fce0c9c8bd46c49b4d69bf184b8ad8b21a03cbd3a85147ab70061110343a02",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:13:22Z",
+  "reference_sha256": "36fce0c9c8bd46c49b4d69bf184b8ad8b21a03cbd3a85147ab70061110343a02",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose goose2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_goose2_p03-ranged-int.go": "86f3e05c71a5ebf5e36095257e4063ca05f3ff142036ff07dd77a5204d2ada82",
-    "internal/codegen/goose2/runtime/slot_p03-ranged-int.goose": "8660e8d4a1806bc43b9f23d4576506d8bf4705eda86ae59b53f6c887391201a4",
-    "internal/codegen/goose2/slot_p03-ranged-int.go": "8727af2d77ee003c93d527775d96512f951ae0b1aa5d03f760b565bddd4e88a1",
-    "internal/codegen/goose2/slot_p03-ranged-int_test.go": "4a8c6ea16e472c8372f13b1661afedcd40bada4e4d4b932b0a05760b64e12a92"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/goose2/runtime/slot_p03-ranged-int.goose",
-    "op": "flip-equality",
-    "line": 12,
-    "diff": "line 12: while v != 0 { -> while v == 0 {",
-    "edit": {
-      "op": "flip-equality",
-      "line": 12,
-      "before": "while v != 0 {",
-      "after": "while v == 0 {",
-      "start": 12,
-      "old": "!=",
-      "new": "=="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/goose2/runtime/slot_p03-ranged-int.goose",
-      "op": "flip-comparison",
-      "diff": "line 29: if hi < lo { return false, 0; } -> if hi <= lo { return false, 0; }",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 11.6
-    },
-    {
-      "file": "internal/codegen/goose2/runtime/slot_p03-ranged-int.goose",
-      "op": "flip-equality",
-      "diff": "line 12: while v != 0 { -> while v == 0 {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P03RangedInt, TestSlot_Goose2_P03RangedIntNegativeControl",
-      "seconds": 10.7
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 10.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 14,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Goose2_P03RangedInt, TestSlot_Goose2_P03RangedIntNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"0\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"-1\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      },
-      {
-        "case": "case-0007",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks"
-      }
-    ],
-    "named_cases": 8,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Goose2_P03RangedInt\n=== PAUSE TestSlot_Goose2_P03RangedInt\n=== RUN   TestSlot_Goose2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Goose2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Goose2_P03RangedInt\n=== CONT  TestSlot_Goose2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:240: output missing \"f0 false 0 255\":\n        f0 true -100 0\n--- FAIL: TestSlot_Goose2_P03RangedIntNegativeControl (0.01s)\n=== NAME  TestSlot_Goose2_P03RangedInt\n    slot_p03-ranged-int_test.go:180: output missing \"f0 true -37\":\n        f0 true -100\n        f1 true 0\n        f2 true -1000000\n        f3 true 0\n        f4 true -15\n        f5 true 0\n        f6 true -2048\n        f7 true 0\n        f8 true -600000\n        f9 true 0\n        read 0 false\n        written 0\n        roundtrip false\n        hex \n--- FAIL: TestSlot_Goose2_P03RangedInt (0.02s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.026s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"100\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"0\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"999999\", \"bits\": 20}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0003: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"-1\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"wire\"} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"\", \"bits\": 0}} | stderr: ...ok: 110 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 61 inlined, 0 base case(s), 4 folded, 8 propagated, 0 tail loop(s), 0 reassociated bce: elided 13/27 index and 0/1 slice checks\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"goose2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Goose2_P03RangedInt, TestSlot_Goose2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

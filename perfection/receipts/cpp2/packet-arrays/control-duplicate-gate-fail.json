@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "a73b858ef0f6d76f1e51d6d63c56dacef560069946caf0e7b230cd72bf0fa8eb",
   "receipt": "control-duplicate-gate-fail",
   "card": "cpp2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,47 +8,16 @@
   "brief_sha256": "91197752a4c583e8dc81af787eec8676eccea23887760a950cf8e3d609125360",
   "cases_sha256": "be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "b75c95578302847cf83b5ab2f3df4f85462518d586888eb44ff75c4a4a4d2bc6",
   "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:57:52Z",
+  "reference_sha256": "b75c95578302847cf83b5ab2f3df4f85462518d586888eb44ff75c4a4a4d2bc6",
   "checkout": "f2d7eb1eef528c6ffe582e270d2d3102e2464421",
-  "command": "./run.sh --diagnose cpp2/packet-arrays <solution>",
-  "reference_source": "kept reference tree (agent-dsflash, cpp2_p07-packet-arrays)",
-  "submitted": {
-    "compiler/carries_cpp2_p07-packet-arrays.go": "83c32d234cec48e414c685e01f99cddce5251ef271a2b4a93a628c1265497335",
-    "internal/codegen/cpp2/runtime/slot_p07-packet-arrays.hpp": "c1977fb0a1b5c184b668147335e2d4b0657605bfdd3f7da66d846eeedd3a0a4f",
-    "internal/codegen/cpp2/slot_p07-packet-arrays.go": "6c6033ec7bfcab6f3ce47108bac030d6b0abc43db5768da9c5ce9eae173ccbe6",
-    "internal/codegen/cpp2/slot_p07-packet-arrays_test.go": "f874a2d8f8fe4c625386fba05a321d98bd714a3225e192b8676f149c6cd6fea0"
-  },
-  "control": "gate-dup-fail",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/cpp2/slot_p07-packet-arrays_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Cpp2_P07PacketArrays has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 45.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 56,
     "verdict": "hold",
-    "cause": "TestSlot_Cpp2_P07PacketArrays has 2 terminal results",
-    "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P07PacketArrays\n--- FAIL: TestSlot_Cpp2_P07PacketArrays (0.00s)\n=== PAUSE TestSlot_Cpp2_P07PacketArrays\n=== RUN   TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Cpp2_P07PacketArrays\n=== CONT  TestSlot_Cpp2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Cpp2_P07PacketArrays (1.20s)\n--- PASS: TestSlot_Cpp2_P07PacketArraysNegativeControl (1.44s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.493s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 56, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P07PacketArrays has 2 terminal results\", \"panel\": \"591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

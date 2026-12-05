@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "6dccae5797d4384611c5c544a449a891a0482a63ddd18fb2346cb25cef38813c",
   "receipt": "control-duplicate-reply-verdict",
   "card": "js2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,88 +8,25 @@
   "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
   "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
   "scoring_sha256": "2af044bcc6ed94e040bb623a03e81de5707228dfd7ce52bb6e8ed2db50e75e9c",
-  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
   "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:59:31Z",
+  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
   "checkout": "0aea6327b7456cbebd8f8e08169ebbab6f243ca6",
-  "command": "./run.sh --diagnose js2/integer-bits <solution>",
-  "reference_source": "../sol/ref",
-  "submitted": {
-    "compiler/carries_js2_p02-int-bits.go": "909192fcdb874b96c55ea7595435068f3d39a89ba73695dbe2452f1562ae84c2",
-    "internal/codegen/js2/runtime/slot_p02-int-bits.mjs": "fb8b5e6e4f7323990b7695fb810fb7ebd33873e395dc04f140edd7c30bee1cd3",
-    "internal/codegen/js2/slot_p02-int-bits.go": "43206cc4fc4ab9fa530e4e0650044b086e431d85999c7b38de9544ddfacd0a90",
-    "internal/codegen/js2/slot_p02-int-bits_test.go": "3ad81a9b2fd149ae6fdf5d35efc8f8525aab1243d089d786fc33f2d708f57b5c"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/js2/runtime/slot_p02-int-bits.mjs",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 37.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 48,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 48,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Js2_P02IntBits\n=== PAUSE TestSlot_Js2_P02IntBits\n=== RUN   TestSlot_Js2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Js2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Js2_P02IntBits\n=== CONT  TestSlot_Js2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Js2_P02IntBits (0.03s)\n--- PASS: TestSlot_Js2_P02IntBitsNegativeControl (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.036s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 48 scored cases (the ledger has 48 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\ncase-0031: exit=1 case exited nonzero\ncase-0032: exit=1 case exited nonzero\ncase-0033: exit=1 case exited nonzero\ncase-0034: exit=1 case exited nonzero\ncase-0035: exit=1 case exited nonzero\ncase-0036: exit=1 case exited nonzero\ncase-0037: exit=1 case exited nonzero\ncase-0038: exit=1 case exited nonzero\ncase-0039: exit=1 case exited nonzero\ncase-0040: exit=1 case exited nonzero\ncase-0041: exit=1 case exited nonzero\ncase-0042: exit=1 case exited nonzero\ncase-0043: exit=1 case exited nonzero\ncase-0044: exit=1 case exited nonzero\ncase-0045: exit=1 case exited nonzero\ncase-0046: exit=1 case exited nonzero\ncase-0047: exit=1 case exited nonzero\n{\"card\": \"js2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 48, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

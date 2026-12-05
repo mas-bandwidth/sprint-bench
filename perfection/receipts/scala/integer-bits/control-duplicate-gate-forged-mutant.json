@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "72ba0e5d219bbf2c46ef1734f70b296b95da5e3ba25104cf4009a34b8b85cce6",
   "receipt": "control-duplicate-gate-forged-mutant",
   "card": "scala/integer-bits",
   "slot": "p02-int-bits",
@@ -8,57 +9,18 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:11:36Z",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose scala/integer-bits <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "28c41d4abcc35bfbac68b99c91999c14d6b066a17dd5a47a1724c059c837afea",
-    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
-    "internal/codegen/scala/slot_P02IntBits_test.go": "4d92e9e2bdc49117ce1a88f5a009dc7d09673226c51c5c4e67fda0be5b00960b"
-  },
-  "control": "gate-forged",
-  "applied_to": "the mutant-red submission (line 45: case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c <= '9') => -> case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c < '9') =>)",
-  "edited_file": "internal/codegen/scala/slot_P02IntBits_test.go",
-  "observed": "verdict fail, gate pass, referee red (named-mismatch: case-0001 exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}}); cause: referee: case-0001: mismatch",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 14.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "scala/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0001: mismatch",
-    "referee_cause": "referee: case-0001: mismatch",
-    "referee_red_kind": "mismatch",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0001 exit=0 wrong mismatch\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "referee: case-0001: mismatch",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Scala_P02IntBits\n--- PASS: TestSlot_Scala_P02IntBits (0.00s)\n--- PASS: TestSlot_Scala_P02IntBitsNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/scala\t0.005s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0001: mismatch\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong mismatch\n{\"card\": \"scala/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"eede23fd6889a84c10b2a2fc985c6979ebaa1f25\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"red\", \"referee_case\": \"case-0001: mismatch\", \"referee_cause\": \"referee: case-0001: mismatch\", \"referee_red_kind\": \"mismatch\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0001 exit=0 wrong mismatch\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0001: mismatch\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0001"
+  ],
+  "matches_bar": true
 }

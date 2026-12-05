@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "cccc17bc85161d5b5d37545c2eb7e0adfdf55de3c139eeda378a3233e9d3996c",
   "receipt": "control-missing-gate",
   "card": "go2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,48 +8,16 @@
   "brief_sha256": "718bdcdd231e8e8d49eb96886fb3e5da33b2535023757ca09c0cf7c4ded0b67b",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:06:51Z",
+  "reference_sha256": "f94f1eb89eb58692b4b07bed52405ed67cdb3ed8c634b649da04d4a067e71a30",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose go2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_go2_p01-const-enum-flags.go": "93842fa8d72e44d23019eec69210f4c56d842ed21b9bfd92eca0b4637df40224",
-    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go": "aabbc6ea911078c0cf6512e3415b9a0a377a5317c1a89819c87a3c7ebbc894af",
-    "internal/codegen/go2/runtime/slot_p01-const-enum-flags.go.tmpl": "d62c92582c842ac993d0f4ba5b20465c064e5aa38cf7309cab7831619f58c1a3",
-    "internal/codegen/go2/slot_p01-const-enum-flags.go": "1ee220dd42769ddad6f782a92be10d48b1cb1a3d9ac91b2f0d1109f12cc41c0e",
-    "internal/codegen/go2/slot_p01-const-enum-flags_test.go": "c97704a3c580ab4d418104cdbd8f648d5b12120720d30924dd2c8e78b68bb621"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/go2/slot_p01-const-enum-flags_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Go2_P01ConstEnumFlagsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 15.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "go2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Go2_P01ConstEnumFlagsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P01ConstEnumFlags\n=== PAUSE TestSlot_Go2_P01ConstEnumFlags\n=== CONT  TestSlot_Go2_P01ConstEnumFlags\n--- PASS: TestSlot_Go2_P01ConstEnumFlags (0.41s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.416s\nREFEREE_VERDICT=green\n{\"card\": \"go2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Go2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b05c41ae3dc174727030f05a4616a31876960b4633b42850cd0b904159dce896",
   "receipt": "control-wrong",
   "card": "gdscript/integer-bits",
   "slot": "p02-int-bits",
@@ -7,134 +8,25 @@
   "brief_sha256": "5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2a83926fdc100e5af9beeeff1f18ef47288e74eb43bb155f106084ad33f39078",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "hulk",
-  "utc": "2026-12-05T03:50:04Z",
+  "reference_sha256": "2a83926fdc100e5af9beeeff1f18ef47288e74eb43bb155f106084ad33f39078",
   "checkout": "eb746fbae2f296272a973397d8268e60fb2c693a",
-  "command": "./run.sh --diagnose gdscript/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/gdscript_p02-int-bits",
-  "submitted": {
-    "internal/codegen/gdscript/runtime/slot_p02-int-bits.gd": "f58837fe1c00bbf2308f9de55f780bcc00b519ad2cdb550f26485c58f7ec1056",
-    "internal/codegen/gdscript/slot_p02-int-bits.go": "bb6f842542fa5196ff714ff1ec331e2189319a2d8384e1ff964e33babbaa7f89",
-    "internal/codegen/gdscript/slot_p02-int-bits_test.go": "861b7fc5354ca229404148683ffe705affe04a752bbda246f0e8c658e7cc8f2b"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/gdscript/runtime/slot_p02-int-bits.gd",
-    "op": "flip-equality",
-    "line": 44,
-    "diff": "line 44: if name != \"trial_observe\": -> if name == \"trial_observe\":",
-    "edit": {
-      "op": "flip-equality",
-      "line": 44,
-      "before": "if name != \"trial_observe\":",
-      "after": "if name == \"trial_observe\":",
-      "start": 9,
-      "old": "!=",
-      "new": "=="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/gdscript/runtime/slot_p02-int-bits.gd",
-      "op": "swap-refusal-token",
-      "diff": "line 47: return {\"ok\": false, \"reason\": \"range\"} -> return {\"ok\": false, \"reason\": \"wire\"}",
-      "verdict": "timeout",
-      "gate": "pass",
-      "referee": "timeout",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 548.7
-    },
-    {
-      "file": "internal/codegen/gdscript/runtime/slot_p02-int-bits.gd",
-      "op": "flip-comparison",
-      "diff": "line 92: if width < 1 or width > 64: -> if width <= 1 or width > 64:",
-      "verdict": "timeout",
-      "gate": "pass",
-      "referee": "timeout",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 504.3
-    },
-    {
-      "file": "internal/codegen/gdscript/runtime/slot_p02-int-bits.gd",
-      "op": "flip-equality",
-      "diff": "line 44: if name != \"trial_observe\": -> if name == \"trial_observe\":",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_GDScript_P02IntBits, TestSlot_GDScript_P02IntBitsNegativeControl",
-      "seconds": 538.1
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 538.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "gdscript/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_GDScript_P02IntBits, TestSlot_GDScript_P02IntBitsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)"
-      },
-      {
-        "case": "case-0004",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "timeout",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_GDScript_P02IntBits\n=== PAUSE TestSlot_GDScript_P02IntBits\n=== RUN   TestSlot_GDScript_P02IntBitsNegativeControl\n=== PAUSE TestSlot_GDScript_P02IntBitsNegativeControl\n=== CONT  TestSlot_GDScript_P02IntBits\n=== CONT  TestSlot_GDScript_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:280: gdscriptrun: godot main.gd: exit status 1\n        stdout:\n        FAIL truncated accepted: refused: unknown surface: trial_observe\n        \n        stderr:\n        Fontconfig error: Cannot load default config file: No such file: (null)\n--- FAIL: TestSlot_GDScript_P02IntBitsNegativeControl (13.05s)\n=== NAME  TestSlot_GDScript_P02IntBits\n    slot_p02-int-bits_test.go:245: gdscriptrun: godot main.gd: exit status 1\n        stdout:\n        PASS status-ok\n        FAIL surface-bench-decode refused: unknown surface: trial_observe\n        FAIL surface-bench-b7 \n        FAIL surface-bench-b13 \n        FAIL surface-bench-b23 \n        FAIL surface-bench-b3 \n        FAIL surface-bench-b32 \n        FAIL surface-bench-b11 \n        FAIL surface-bench-b19 \n        FAIL surface-bench-b48 \n        FAIL surface-bench-encode refused: unknown surface: trial_observe\n        FAIL surface-bench-reencode {  }\n        FAIL surface-bench-bits {  }\n        FAIL surface-probe-decode refused: unknown surface: trial_observe\n        FAIL surface-probe-encode refused: unknown surface: trial_observe\n        FAIL surface-probe-reencode {  }\n        FAIL surface-probe-bits {  }\n        FAIL surface-u64-decode refused: unknown surface: trial_observe\n        FAIL surface-u64-bits \n        FAIL surface-u64-uint \n        FAIL surface-u64-encode refused: unknown surface: trial_observe\n        FAIL surface-u64-reencode {  }\n        FAIL surface-refuse-truncated refused: unknown surface: trial_observe\n        FAIL surface-refuse-overflow refused: unknown surface: trial_observe\n        FAIL surface-refuse-overflow48 refused: unknown surface: trial_observe\n        PASS gen-bench-decode\n        PASS gen-bench-b7\n        PASS gen-bench-b13\n        PASS gen-bench-b23\n        PASS gen-bench-b3\n        PASS gen-bench-b32\n        PASS gen-bench-b11\n        PASS gen-bench-b19\n        PASS gen-bench-b48\n        PASS gen-bench-reencode\n        PASS gen-intbits-decode\n        PASS gen-intbits-s8\n        PASS gen-intbits-s16\n        PASS gen-intbits-s32\n        PASS gen-intbits-s64\n        PASS gen-intbits-u8\n        PASS gen-intbits-u16\n        PASS gen-intbits-u32\n        PASS gen-intbits-u64\n        PASS gen-intbits-raw64\n        PASS gen-intbits-reencode\n        PASS gen-intbits-encode\n        PASS gen-refuse-s8-high\n        PASS gen-refuse-s8-low\n        PASS gen-refuse-b7\n        PASS gen-refuse-truncated\n        SUMMARY tests=51 fails=24\n        \n        stderr:\n        Fontconfig error: Cannot load default config file: No such file: (null)\n--- FAIL: TestSlot_GDScript_P02IntBits (15.97s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/gdscript\t16.489s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"unimplemented\"} | stderr: ...Fontconfig error: Cannot load default config file: No such file: (null)\ncase-0004: exit=timeout case exited nonzero\ncase-0005: exit=timeout case exited nonzero\n{\"card\": \"gdscript/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"9c9067e00273ecbff7c62822594b9cd88437d872\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_GDScript_P02IntBits, TestSlot_GDScript_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

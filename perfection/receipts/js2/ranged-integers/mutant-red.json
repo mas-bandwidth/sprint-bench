@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "4cc15e953a3932b1bace5a9bc66aa987fbce85707acd5d16b4aae8029f274ae1",
   "receipt": "mutant-red",
   "card": "js2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,155 +8,22 @@
   "brief_sha256": "0581c0e1a9fc7b007c5a22b91ddbbb3a87fa5f58068c0d6481c84a5ba3493132",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "302943285984b8b7c073ba047bc70a63628def7a0a46aefda656c3ab37d3d9ee",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:28:07Z",
+  "reference_sha256": "302943285984b8b7c073ba047bc70a63628def7a0a46aefda656c3ab37d3d9ee",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_js2_p03-ranged-int.go": "db232d6d2a46da9c1100ae6c803dfbdab35131ed3b6b1468747f0eb1b7502044",
-    "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs": "f225986277f2c9f824e21604700d1f922fbea9711a2cc8cdcc5b2fc5c3708326",
-    "internal/codegen/js2/slot_p03-ranged-int.go": "b136a57a06b745359a243a107e5faab5342063deecde2d476ac2691b3e6c6037",
-    "internal/codegen/js2/slot_p03-ranged-int_test.go": "e05f76b4d4a2a44e12fa0f5f1de3552f6bfbb2affd338268a9b2e94055cab8ca"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-    "op": "off-by-one-constant",
-    "line": 35,
-    "diff": "line 35: for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, \"0\"); -> for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(17).padStart(2, \"0\");",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 35,
-      "before": "for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, \"0\");",
-      "after": "for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(17).padStart(2, \"0\");",
-      "start": 66,
-      "old": "16",
-      "new": "17"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0005",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"bd\", \"bits\": 8}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"bd\",\"bits\":8}}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-      "op": "swap-refusal-token",
-      "diff": "line 51: if (max < min || v < min || v > max) throw new P03RangedError(\"range\"); -> if (max < min || v < min || v > max) throw new P03RangedError(\"wire\");",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 9.0
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-      "op": "flip-comparison",
-      "diff": "line 17: while (v > 0n) { -> while (v >= 0n) {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "timeout",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P03RangedInt, TestSlot_Js2_P03RangedIntNegativeControl",
-      "seconds": 204.6
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 11: return BigInt.asUintN(64, BigInt(value)); -> return BigInt.asUintN(65, BigInt(value));",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 9.3
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-      "op": "swap-refusal-token",
-      "diff": "line 101: if (max < min) throw new P03RangedError(\"wire\"); -> if (max < min) throw new P03RangedError(\"range\");",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 9.6
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-      "op": "flip-comparison",
-      "diff": "line 51: if (max < min || v < min || v > max) throw new P03RangedError(\"range\"); -> if (max <= min || v < min || v > max) throw new P03RangedError(\"range\");",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 9.2
-    },
-    {
-      "file": "internal/codegen/js2/runtime/slot_p03-ranged-int.mjs",
-      "op": "off-by-one-constant",
-      "diff": "line 35: for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, \"0\"); -> for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(17).padStart(2, \"0\");",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0005",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P03RangedInt",
-      "seconds": 9.0
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 9.0,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 14,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P03RangedInt",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"bd\", \"bits\": 8}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"bd\",\"bits\":8}}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"3c3f0f\", \"bits\": 20}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"3c3f0f\",\"bits\":20}}"
-      },
-      {
-        "case": "case-0007",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"f0f0f0f0f000\", \"bits\": 42}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"f0f0f0f0f000\",\"bits\":42}}"
-      }
-    ],
-    "named_cases": 3,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Js2_P03RangedInt\n=== PAUSE TestSlot_Js2_P03RangedInt\n=== RUN   TestSlot_Js2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Js2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Js2_P03RangedInt\n=== CONT  TestSlot_Js2_P03RangedIntNegativeControl\n=== NAME  TestSlot_Js2_P03RangedInt\n    slot_p03-ranged-int_test.go:154: p03-ranged-int line 7: got \"EX 2 E:ok:7459c4a800:33 D:ok:-168559756:33\", want \"EX 2 E:ok:7b5ed0b200:33 D:ok:123:33\"\n        full:\n        GOLD_VALUES -37,12345,987654,2,-15,777,-2048,200,-543210,99\n        GOLD_BITS 110\n        GOLD_END ok\n        GOLD_WRITE 3f393046545e903000205b778331\n        GOLD_WRITEBITS 110\n        EX 0 E:ok:02:2 D:ok:1002:2\n        EX 1 E:ok:07:3 D:ok:-2:3\n        EX 2 E:ok:7459c4a800:33 D:ok:-168559756:33\n        EX 3 E:ok:0000000000000079:64 D:ok:-504403158265495552:64\n        EX 4 E:ok:f0f0f0f0f0f0f078:64 D:ok:-508641840267726608:64\n        EX 5 E:ok::0 D:ok:42:0\n        REF offset1003 ok:1003:2\n        REF offset1002 wire\n        REF f0ff wire\n        REF f0ffpacket wire\n        REF truncated wire\n        REF padding wire\n        REF trailing wire\n        REF singletonNonEmpty wire\n        REF singletonEmpty ok:42:0\n        REF singletonEncode ok::0\n        REF writeOutside range\n        REF writeBelow range\n        REF reverse range\n        REF decReverse wire\n--- FAIL: TestSlot_Js2_P03RangedInt (0.03s)\n--- PASS: TestSlot_Js2_P03RangedIntNegativeControl (0.03s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.030s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"c8\", \"bits\": 8}} got {\"ok\": true, \"value\": {\"bytes\": \"bd\", \"bits\": 8}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"bd\",\"bits\":8}}\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3f420f\", \"bits\": 20}} got {\"ok\": true, \"value\": {\"bytes\": \"3c3f0f\", \"bits\": 20}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"3c3f0f\",\"bits\":20}}\ncase-0007: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff00\", \"bits\": 42}} got {\"ok\": true, \"value\": {\"bytes\": \"f0f0f0f0f000\", \"bits\": 42}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"f0f0f0f0f000\",\"bits\":42}}\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\n{\"card\": \"js2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_P03RangedInt\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

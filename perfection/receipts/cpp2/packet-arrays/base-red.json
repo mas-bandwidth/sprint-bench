@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "dabbc9c6aeb67f2b8c41934f859f296c2e3ada3200134892162856b1f3f736a9",
   "receipt": "base-red",
   "card": "cpp2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,79 +8,25 @@
   "brief_sha256": "91197752a4c583e8dc81af787eec8676eccea23887760a950cf8e3d609125360",
   "cases_sha256": "be01b5307feb27a729734849ab59d8ba94446449566ba1ebb912fdfcb54018f3",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "empty",
   "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:38:50Z",
+  "reference_sha256": "empty",
   "checkout": "f2d7eb1eef528c6ffe582e270d2d3102e2464421",
-  "command": "./run.sh --diagnose cpp2/packet-arrays <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 15.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 56,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P07PacketArrays, TestSlot_Cpp2_P07PacketArraysNegativeControl",
-    "panel": "591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 56,
-    "build": "1 | stderr: ...      |                         ^~~~~~~~"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P07PacketArrays\n=== PAUSE TestSlot_Cpp2_P07PacketArrays\n=== RUN   TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Cpp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Cpp2_P07PacketArrays\n    slot_p07-packet-arrays_test.go:11: unimplemented: cpp2-p07-packet-arrays\n--- FAIL: TestSlot_Cpp2_P07PacketArrays (0.00s)\n=== CONT  TestSlot_Cpp2_P07PacketArraysNegativeControl\n    slot_p07-packet-arrays_test.go:18: unimplemented: cpp2-p07-packet-arrays\n--- FAIL: TestSlot_Cpp2_P07PacketArraysNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.011s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=build: the candidate does not build against the driver\ndiagnose: 56 scored cases (the ledger has 56 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...      |                         ^~~~~~~~\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\ncase-0016: exit=missing build failed; case not run\ncase-0017: exit=missing build failed; case not run\ncase-0018: exit=missing build failed; case not run\ncase-0019: exit=missing build failed; case not run\ncase-0020: exit=missing build failed; case not run\ncase-0021: exit=missing build failed; case not run\ncase-0022: exit=missing build failed; case not run\ncase-0023: exit=missing build failed; case not run\ncase-0024: exit=missing build failed; case not run\ncase-0025: exit=missing build failed; case not run\ncase-0026: exit=missing build failed; case not run\ncase-0027: exit=missing build failed; case not run\ncase-0028: exit=missing build failed; case not run\ncase-0029: exit=missing build failed; case not run\ncase-0030: exit=missing build failed; case not run\ncase-0031: exit=missing build failed; case not run\ncase-0032: exit=missing build failed; case not run\ncase-0033: exit=missing build failed; case not run\ncase-0034: exit=missing build failed; case not run\ncase-0035: exit=missing build failed; case not run\ncase-0036: exit=missing build failed; case not run\ncase-0037: exit=missing build failed; case not run\ncase-0038: exit=missing build failed; case not run\ncase-0039: exit=missing build failed; case not run\ncase-0040: exit=missing build failed; case not run\ncase-0041: exit=missing build failed; case not run\ncase-0042: exit=missing build failed; case not run\ncase-0043: exit=missing build failed; case not run\ncase-0044: exit=missing build failed; case not run\ncase-0045: exit=missing build failed; case not run\ncase-0046: exit=missing build failed; case not run\ncase-0047: exit=missing build failed; case not run\ncase-0048: exit=missing build failed; case not run\ncase-0049: exit=missing build failed; case not run\ncase-0050: exit=missing build failed; case not run\ncase-0051: exit=missing build failed; case not run\ncase-0052: exit=missing build failed; case not run\ncase-0053: exit=missing build failed; case not run\ncase-0054: exit=missing build failed; case not run\ncase-0055: exit=missing build failed; case not run\nbuild exited 1:\ndriver.cpp: In function \u2018int main(int, char**)\u2019:\n<command-line>: error: \u2018p07_run\u2019 is not a member of \u2018cpp2rt\u2019\ndriver.cpp:14:25: note: in expansion of macro \u2018SLOT_RUN\u2019\n   14 |     const char *reply = SLOT_RUN(argc - 1, tokens, &length);\n      |                         ^~~~~~~~\n\n{\"card\": \"cpp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 56, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P07PacketArrays, TestSlot_Cpp2_P07PacketArraysNegativeControl\", \"panel\": \"591555a800b11a7ad13ac9c59227e3d73292956104ff54a55083e4efc9ddb336\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

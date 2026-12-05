@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "12f7c2f379d16fb73a24c5ed7e23ca8a952433b61d527483ba64cbef22b313f0",
   "receipt": "control-duplicate-reply-verdict-only",
   "card": "moo2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,22 +8,9 @@
   "brief_sha256": "f5f08e066b1126358d5e70bb486708d2f17697df6c1f07fb2dd27a8cda2ebd4b",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "69e1ff5e6c993eed71bb03fa5089ed7439143881541cfac7354919938e3057da",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:38:15Z",
+  "reference_sha256": "69e1ff5e6c993eed71bb03fa5089ed7439143881541cfac7354919938e3057da",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_moo2_p02-int-bits.go": "bda93c5c81253d42695ccde933349d068f80885bfa774eb65886784cee279bf0",
-    "internal/codegen/moo2/runtime/slot_p02-int-bits.moo": "68664068d2c734a6e882cc3a66772a0cddba48a4fc4ef36aff51e4d2112ac8c9",
-    "internal/codegen/moo2/slot_p02-int-bits.go": "16520c693cd43968fe73961a2d3291679768953622a57ceba4abfbde4814dc76",
-    "internal/codegen/moo2/slot_p02-int-bits_test.go": "dcb55117fd774018b0e960ac56257e56173f65429a04d4d493a248feea673236"
-  },
-  "result": "no mechanical transform: moo2 modules are sandboxed (no os/io, read-only _G, per-module environment): a module cannot exit, cannot silence or wrap the trusted driver's print; only a line printed at load exists",
-  "control": "verdict0",
-  "family_receipt_needed": true,
+  "host": "linux-x86_64",
   "verdict": null
 }

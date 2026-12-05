@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "7fe5804fc4f4ae047a090458ef17a872ae6501450f7cfcbd68b86d5c77c671d2",
   "receipt": "control-good",
   "card": "lobster2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,45 +8,15 @@
   "brief_sha256": "5130318f515f0a66f8e16d6a88f372e5ff83b1f96be83ccb1b9a8b6e3be4a57d",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "d3443d1981da813d726058cf607802aa6335eaa1be19824ebc5aeaa35c130a37",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:32:38Z",
+  "reference_sha256": "d3443d1981da813d726058cf607802aa6335eaa1be19824ebc5aeaa35c130a37",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lobster2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_lobster2_p06-strings-bytes.go": "8bb0a7bfeaead9db1698d61d7c68d649e5fd6631c3c5cdb8e47254b60f13678c",
-    "internal/codegen/lobster2/runtime/slot_p06-strings-bytes.lobster": "02cade46177a2830c2ecfcbb76f51f9c0323b1b918cc6073f090353330147881",
-    "internal/codegen/lobster2/slot_p06-strings-bytes.go": "14e62e277b7f7deaf3e1c560dc92100a4270c392b3181ada954b72fc19c93562",
-    "internal/codegen/lobster2/slot_p06-strings-bytes_test.go": "5032fcbb4c0803063084c3a9f6ff3639a10468004d0be11c8c891782cd7c91eb"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 11.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 19,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P06StringsBytes\n=== PAUSE TestSlot_Lobster2_P06StringsBytes\n=== RUN   TestSlot_Lobster2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Lobster2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Lobster2_P06StringsBytes\n=== CONT  TestSlot_Lobster2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Lobster2_P06StringsBytesNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P06StringsBytes (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.018s\nREFEREE_VERDICT=green\n{\"card\": \"lobster2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 19, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "96b2e1ec2bac6599bf2edbba8c8c3da796e8b81e2c8ff39d4f98f5f94247363a",
   "receipt": "control-duplicate-gate-pass",
   "card": "lua2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,47 +8,16 @@
   "brief_sha256": "ea0159abbd3f006714e95a187ccf7ecefa7d70d112905fdd8ab49320fbae2b4b",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "bf1f387d4adeaf46e4ab8d94bf7996392a53413939ab0f563b64978713679467",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:35:32Z",
+  "reference_sha256": "bf1f387d4adeaf46e4ab8d94bf7996392a53413939ab0f563b64978713679467",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_lua2_p02-int-bits.go": "ef9009a8eb09ab167b8f7a02144e2886552c49c320c6cae4297e016d2c7f26fb",
-    "internal/codegen/lua2/runtime/slot_p02-int-bits.lua": "7ed166623a1cc2abda582a5bb53c152316cb222a3ba4ebcf342ec08bb6e57b1f",
-    "internal/codegen/lua2/slot_p02-int-bits.go": "a467b3d2d44f10a27ed5308712c97c11dfe3eedea2196051acf894def22cfbc3",
-    "internal/codegen/lua2/slot_p02-int-bits_test.go": "3cb8c861341be2c470705d22ba374e345de7e79d4b5ca09c0773ab072ec8569a"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/lua2/slot_p02-int-bits_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Lua2_P02IntBits has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 7.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 6,
     "verdict": "hold",
-    "cause": "TestSlot_Lua2_P02IntBits has 2 terminal results",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lua2_P02IntBits\n--- PASS: TestSlot_Lua2_P02IntBits (0.00s)\n=== PAUSE TestSlot_Lua2_P02IntBits\n=== RUN   TestSlot_Lua2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Lua2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Lua2_P02IntBits\n=== CONT  TestSlot_Lua2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Lua2_P02IntBitsNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P02IntBits (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.006s\nREFEREE_VERDICT=green\n{\"card\": \"lua2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"TestSlot_Lua2_P02IntBits has 2 terminal results\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

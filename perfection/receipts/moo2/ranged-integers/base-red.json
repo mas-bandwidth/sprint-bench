@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "c455e362aca3641ecbd4d53e283ab6a4a3332ee416d6ce439d3c97eef7fff41c",
   "receipt": "base-red",
   "card": "moo2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,79 +8,25 @@
   "brief_sha256": "d5dbbd083365671b01ad4f4544eb33320a7bdb1f5508b4e60aaed8d7d4bc5bd8",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:41:29Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/ranged-integers <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 4.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 14,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P03RangedInt, TestSlot_Moo2_P03RangedIntNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 10,
-    "build": "1 | stderr: ..../slot_p03-ranged-int.moo:2"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Moo2_P03RangedInt\n=== PAUSE TestSlot_Moo2_P03RangedInt\n=== RUN   TestSlot_Moo2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Moo2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Moo2_P03RangedInt\n    slot_p03-ranged-int_test.go:9: unimplemented: moo2-p03-ranged-int\n--- FAIL: TestSlot_Moo2_P03RangedInt (0.00s)\n=== CONT  TestSlot_Moo2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:14: unimplemented: moo2-p03-ranged-int\n--- FAIL: TestSlot_Moo2_P03RangedIntNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ..../slot_p03-ranged-int.moo:2\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\nbuild exited 1:\n./slot_p03-ranged-int.moo:2: attempt to index nil with 'slot_p03_ranged_int'\nstacktrace:\n./slot_p03-ranged-int.moo:2\n\n{\"card\": \"moo2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P03RangedInt, TestSlot_Moo2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

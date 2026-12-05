@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "71540f082f6e31cef14697f87c5ef6b431a54ab0e089e02163cc4dd11badb414",
   "receipt": "base-red",
   "card": "c2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -8,85 +9,26 @@
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "empty",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:55:06Z",
+  "reference_sha256": "empty",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose c2/ranged-integers <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
-  "meets_bar": true,
-  "base_kind": "red",
-  "exit": 1,
-  "seconds": 49.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl",
-    "referee": "red",
-    "referee_case": "build: build-error (the candidate does not build against the driver)",
-    "referee_cause": "referee: build: build-error (the candidate does not build against the driver)",
-    "referee_red_kind": "build-error",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC build exit=1 build-error\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccSwfNDg.o: in function `main':\ndriver.c:(.text+0xc1a): undefined reference to `p03_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0xddb): undefined reference to `p03_encode'\ncollect2: error: ld returned 1 exit status\n\n",
-    "cases": 14,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 10,
-    "build": "1 | stderr: ...collect2: error: ld returned 1 exit status"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_C2_P03RangedInt\n=== PAUSE TestSlot_C2_P03RangedInt\n=== RUN   TestSlot_C2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_C2_P03RangedIntNegativeControl\n=== CONT  TestSlot_C2_P03RangedInt\n    slot_p03-ranged-int_test.go:12: unimplemented: c2-p03-ranged-int\n--- FAIL: TestSlot_C2_P03RangedInt (0.00s)\n=== CONT  TestSlot_C2_P03RangedIntNegativeControl\n    slot_p03-ranged-int_test.go:17: unimplemented: c2-p03-ranged-int\n--- FAIL: TestSlot_C2_P03RangedIntNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.004s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=build: build-error (the candidate does not build against the driver)\ndiagnose: 10 scored cases (the ledger has 14 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...collect2: error: ld returned 1 exit status\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\nREFEREE_DIAGNOSTIC build exit=1 build-error\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccSwfNDg.o: in function `main':\ndriver.c:(.text+0xc1a): undefined reference to `p03_decode'\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0xddb): undefined reference to `p03_encode'\ncollect2: error: ld returned 1 exit status\n\n{\"card\": \"c2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl\", \"referee\": \"red\", \"referee_case\": \"build: build-error (the candidate does not build against the driver)\", \"referee_cause\": \"referee: build: build-error (the candidate does not build against the driver)\", \"referee_red_kind\": \"build-error\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC build exit=1 build-error\\n/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccSwfNDg.o: in function `main':\\ndriver.c:(.text+0xc1a): undefined reference to `p03_decode'\\n/usr/bin/x86_64-linux-gnu-ld.bfd: driver.c:(.text+0xddb): undefined reference to `p03_encode'\\ncollect2: error: ld returned 1 exit status\\n\\n\", \"cases\": 14, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_C2_P03RangedInt, TestSlot_C2_P03RangedIntNegativeControl\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "base_kind": "red",
+  "meets_bar": true
 }

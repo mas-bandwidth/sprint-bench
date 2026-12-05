@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "2715d54e3facd8baf0d3b39a937649813bb2b361ebb53e908e400fd68678bdf3",
   "receipt": "control-missing-gate",
   "card": "js2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
@@ -7,47 +8,16 @@
   "brief_sha256": "0b5e830d46f64d1d8e9bfced3c708701fc1f83a36f13aa6641cebbf295a2f511",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "59322a6b98b1a6c79dc8bf2971cf8b190800da1035392bcd5fba204d99fe41e1",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:23:14Z",
+  "reference_sha256": "59322a6b98b1a6c79dc8bf2971cf8b190800da1035392bcd5fba204d99fe41e1",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p05-int128-fixed",
-  "submitted": {
-    "compiler/carries_js2_p05-int128-fixed.go": "2cb56853b86cc9b061171d4b0c3aa66b18ab86ce2e52bec90a93a53243a5b2fa",
-    "internal/codegen/js2/runtime/slot_p05-int128-fixed.mjs": "19e7ea5d46bf5b2c82a21cba30c3af854cd8024713f375147e5cf823dd6b31e0",
-    "internal/codegen/js2/slot_p05-int128-fixed.go": "f28ae54186c2011e935fe41ef768701100ca824920d3d97b80b080ff891ad9a8",
-    "internal/codegen/js2/slot_p05-int128-fixed_test.go": "a5118d46715b129add2e093bfccc1d97f7cec550266958b8fb3ccd95307d159b"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/js2/slot_p05-int128-fixed_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Js2_P05Int128FixedNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 17.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 31,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Js2_P05Int128FixedNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P05Int128Fixed\n=== PAUSE TestSlot_Js2_P05Int128Fixed\n=== CONT  TestSlot_Js2_P05Int128Fixed\n--- PASS: TestSlot_Js2_P05Int128Fixed (0.04s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.042s\nREFEREE_VERDICT=green\n{\"card\": \"js2/128-bit-integers-and-fixed-point\", \"slot\": \"p05-int128-fixed\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 31, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Js2_P05Int128FixedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

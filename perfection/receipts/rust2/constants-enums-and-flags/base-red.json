@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "8d37e7f6b6b6091c3bb9428738ef4fb6a7482e0e5521c380b54b4f734628f69c",
   "receipt": "base-red",
   "card": "rust2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,79 +8,25 @@
   "brief_sha256": "f33c7d4c8edab6584d472c32224024537f6be296c7bdbb93a16cc023529031e3",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:47:35Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose rust2/constants-enums-and-flags <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 6.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P01ConstEnumFlags, TestSlot_Rust2_P01ConstEnumFlagsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 16,
-    "build": "1 | stderr: ...For more information about an error, try `rustc --explain E0277`."
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Rust2_P01ConstEnumFlags\n=== PAUSE TestSlot_Rust2_P01ConstEnumFlags\n=== RUN   TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Rust2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:11: unimplemented: rust2-p01-const-enum-flags\n--- FAIL: TestSlot_Rust2_P01ConstEnumFlags (0.00s)\n=== CONT  TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n    slot_p01-const-enum-flags_test.go:18: unimplemented: rust2-p01-const-enum-flags\n--- FAIL: TestSlot_Rust2_P01ConstEnumFlagsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.002s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...For more information about an error, try `rustc --explain E0277`.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\nbuild exited 1:\n^^^^ could not find `Reason` in `slot`\n\nerror[E0425]: cannot find function `encode` in module `slot`\n  --> driver.rs:95:25\n   |\n95 |             match slot::encode(state, mask) {\n   |                         ^^^^^^ not found in `slot`\n\nerror[E0425]: cannot find function `decode` in module `slot`\n   --> driver.rs:103:25\n    |\n103 |             match slot::decode(&raw) {\n    |                         ^^^^^^ not found in `slot`\n\nerror[E0277]: the size for values of type `[u8]` cannot be known at compilation time\n  --> driver.rs:96:21\n   |\n96 |                 Ok((bytes, bits)) => say(&format!(\"ok {bits} {}\", hex(&bytes))),\n   |                     ^^^^^ doesn't have a size known at compile-time\n   |\n   = help: the trait `Sized` is not implemented for `[u8]`\n   = note: all local variables must have a statically known size\n\nerror: aborting due to 7 previous errors\n\nSome errors have detailed explanations: E0277, E0425, E0433.\nFor more information about an error, try `rustc --explain E0277`.\n\n{\"card\": \"rust2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P01ConstEnumFlags, TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

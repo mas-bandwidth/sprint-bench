@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "10c2120d08cc3343358ba37dac67ec10b9a0916789bca780e3f8e890e82f6a22",
   "receipt": "mutant-red",
   "card": "moo2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,85 +8,20 @@
   "brief_sha256": "679d863b75fea25ec21c7538bfc7d02867e97ae1c3de16d258b17f937faa7178",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "0b0590359084320f79a1ffab78ddcd4e5281d93840481ad9f54a3763caec16de",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:47:19Z",
+  "reference_sha256": "0b0590359084320f79a1ffab78ddcd4e5281d93840481ad9f54a3763caec16de",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_moo2_t01-table-scalars.go": "4a8dc3235cf57e1d367bd555d61df508c2da66eaf595e80427a59e6422b82bfc",
-    "internal/codegen/moo2/runtime/slot_t01-table-scalars.moo": "d71e21901420664b83bbd1bcc18424e932ec423511642829cfe63d4caa8ca2ce",
-    "internal/codegen/moo2/slot_t01-table-scalars.go": "dc3381e0ea542199c95962e4dcaf6ba088d183ad8a112b765dd634acd1c9e816",
-    "internal/codegen/moo2/slot_t01-table-scalars_test.go": "b1d94d268f83095c05e3d5f1363cc15110f17954a367dc50f882bf7871b4508b"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/moo2/runtime/slot_t01-table-scalars.moo",
-    "op": "swap-refusal-token",
-    "line": 28,
-    "diff": "line 28: error({ t01 = true, reason = \"wire_damaged\" }, 0) -> error({ t01 = true, reason = \"wire_damaged_mutant\" }, 0)",
-    "edit": {
-      "op": "swap-refusal-token",
-      "line": 28,
-      "before": "error({ t01 = true, reason = \"wire_damaged\" }, 0)",
-      "after": "error({ t01 = true, reason = \"wire_damaged_mutant\" }, 0)",
-      "start": 32,
-      "old": "wire_damaged",
-      "new": "wire_damaged_mutant"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0002",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/moo2/runtime/slot_t01-table-scalars.moo",
-      "op": "swap-refusal-token",
-      "diff": "line 28: error({ t01 = true, reason = \"wire_damaged\" }, 0) -> error({ t01 = true, reason = \"wire_damaged_mutant\" }, 0)",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0002",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_T01TableScalarsNegativeControl",
-      "seconds": 7.8
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 7.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 3,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_T01TableScalarsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Moo2_T01TableScalars\n=== PAUSE TestSlot_Moo2_T01TableScalars\n=== RUN   TestSlot_Moo2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Moo2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Moo2_T01TableScalars\n=== CONT  TestSlot_Moo2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:230: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_T01TableScalarsNegativeControl3734003442/002/main.moo:891: truncated trailer: got refuse wire_damaged_mutant want refuse wire_damaged\n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_T01TableScalarsNegativeControl3734003442/002/main.moo:891 function expect\n        /tmp/TestSlot_Moo2_T01TableScalarsNegativeControl3734003442/002/main.moo:893\n--- FAIL: TestSlot_Moo2_T01TableScalarsNegativeControl (0.01s)\n--- PASS: TestSlot_Moo2_T01TableScalars (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.020s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire_damaged\"} got {\"ok\": false, \"reason\": \"wire_damaged_mutant\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged_mutant\"}\n{\"card\": \"moo2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0002"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

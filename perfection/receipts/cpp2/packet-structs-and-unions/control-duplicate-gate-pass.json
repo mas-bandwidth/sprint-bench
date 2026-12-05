@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "0656cc0af642e7a8e92024394e34d801706cda16706ad5cde7a2bcd8e89d499a",
   "receipt": "control-duplicate-gate-pass",
   "card": "cpp2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,47 +8,16 @@
   "brief_sha256": "df15bd61018d2b945cd5793d81eeb51b7e7b1da733fa97fde61d640a95930a00",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "722106cce42f4400c1a9f51ed3877684947e0df3498a531fe73f4a11968ed2c7",
   "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:36:30Z",
+  "reference_sha256": "722106cce42f4400c1a9f51ed3877684947e0df3498a531fe73f4a11968ed2c7",
   "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
-  "command": "./run.sh --diagnose cpp2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_cpp2_p08-packet-structs-unions.go": "d2cfc9cd53dd8638188ab213e137b666264bb1bbd404c75ca11a8c73b7ad9b39",
-    "internal/codegen/cpp2/runtime/slot_p08-packet-structs-unions.hpp": "83b095aae0889a1f1a52f744d6e01bbb6cc72b707a584eeadb28981ba844076a",
-    "internal/codegen/cpp2/slot_p08-packet-structs-unions.go": "02f8ea0ab4ea24f2177bb1e3a49354e42bdc1f57fd53d45ba4a056669aa277bd",
-    "internal/codegen/cpp2/slot_p08-packet-structs-unions_test.go": "d7fcad926d7b2d8ca186716dda7d6d7be5458d4cee85c60c1123f1ea41948484"
-  },
-  "control": "gate-dup-pass",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/cpp2/slot_p08-packet-structs-unions_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Cpp2_P08PacketStructsUnions has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 33.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "TestSlot_Cpp2_P08PacketStructsUnions has 2 terminal results",
-    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_P08PacketStructsUnions\n--- PASS: TestSlot_Cpp2_P08PacketStructsUnions (0.00s)\n=== PAUSE TestSlot_Cpp2_P08PacketStructsUnions\n=== RUN   TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Cpp2_P08PacketStructsUnions\n=== CONT  TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Cpp2_P08PacketStructsUnions (1.02s)\n--- PASS: TestSlot_Cpp2_P08PacketStructsUnionsNegativeControl (1.48s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.525s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Cpp2_P08PacketStructsUnions has 2 terminal results\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

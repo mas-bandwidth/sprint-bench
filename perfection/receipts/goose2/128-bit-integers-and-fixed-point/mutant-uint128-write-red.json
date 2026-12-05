@@ -1,4 +1,6 @@
 {
+  "raw_sha256": "5deb5142360c2d6de4494eac575010dfe17c4080fe7d5b7cabd205d81e4b581a",
+  "receipt": "mutant-uint128-write-red",
   "card": "goose2/128-bit-integers-and-fixed-point",
   "slot": "p05-int128-fixed",
   "revision": 2,
@@ -6,51 +8,12 @@
   "brief_sha256": "304ccbe94a8ec6c74fee96bdc775bb125dc7bc1489eb517fca7d51c77c89816f",
   "cases_sha256": "9fd030f604de7c48953cd58e3c008ed52b980779152029ce68df72b200143b3d",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
   "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
+  "reference_sha256": "fe2d21ad12bbd89eab370850835f176d5e79da40d733d01a7c72512db163f400",
   "checkout": "3cfa95ee0fe1cf8a8aff176ec7ebd1add922c38b",
-  "command": "./run.sh --diagnose goose2/128-bit-integers-and-fixed-point <solution>",
-  "reference_source": "kept reference, digests in the private manifest",
-  "receipt": "mutant-uint128-write-red",
-  "utc": "2026-12-05T05:05:25Z",
-  "submitted": {
-    "compiler/carries_goose2_p05-int128-fixed.go": "208217be232dd9e35f920fc0a00642e54df81024f0050daee053bc7e83bf5068",
-    "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose": "6b5da012c1ed38e846ad2daaef015c087f2098dec0052abd811f116c2c85a64a",
-    "internal/codegen/goose2/slot_p05-int128-fixed.go": "40799c6531cc0aa15dcf4d6cf603a831a69413bc94929aa38b014b7c4bd3b1f0",
-    "internal/codegen/goose2/slot_p05-int128-fixed_test.go": "0d1f8d2abd21a4e60e71acd2d22b8c85e856c0640f4daf07a22f4ea2c2c981b8"
-  },
-  "mutation": {
-    "file": "internal/codegen/goose2/runtime/slot_p05-int128-fixed.goose",
-    "op": "drop-uint128-write-domain-check",
-    "line": 287,
-    "diff": "line 287: if !ok { return 5, 0; } -> if !ok { }"
-  },
+  "host": "linux-x86_64",
   "verdict": "fail",
   "gate": "pass",
   "referee": "red",
-  "red_kind": "mismatch",
-  "gate_caught_mutant": false,
-  "named_cases": [
-    "case-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"00000000000000000000000000000000\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated ",
-    "case-0007: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": true, \"value\": {\"bits\": 128, \"bytes\": \"00000000000000000000000000000000\"}} | stderr: ...k: 131 specialization(s), 3 struct/0 enum instance(s); optimized -O1: 29 inlined, 0 base case(s), 4 folded, 1 propagated, 0 tail loop(s), 0 reassociated "
-  ],
-  "result": {
-    "card": "goose2/128-bit-integers-and-fixed-point",
-    "slot": "p05-int128-fixed",
-    "revision": 2,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0006: mismatch",
-    "referee_cause": "referee: case-0006: mismatch",
-    "referee_red_kind": "mismatch",
-    "cases": 31,
-    "verdict": "fail",
-    "cause": "referee: case-0006: mismatch",
-    "panel": "4ea7963cf0e4b7821a21c11febf42a98bc130340ff6aca8a2f5e8ce3b8d227f3"
-  }
+  "gate_caught_mutant": false
 }

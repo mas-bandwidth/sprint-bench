@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b1b67cdd38fdbe6dd91c26b4c13071cd1f4b5126759002e88bea59cff065574d",
   "receipt": "base-red",
   "card": "rust2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,79 +8,25 @@
   "brief_sha256": "c6b1718c698d030babdbccb3e26fdf7f3c3827f59f3fd9d11e8a9a7d3f7c959c",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:51:26Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose rust2/floats-and-compressed-floats <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 6.0,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 20,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P04FloatsCompressed, TestSlot_Rust2_P04FloatsCompressedNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 14,
-    "build": "1 | stderr: ...For more information about an error, try `rustc --explain E0277`."
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Rust2_P04FloatsCompressed\n=== PAUSE TestSlot_Rust2_P04FloatsCompressed\n=== RUN   TestSlot_Rust2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Rust2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Rust2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:11: unimplemented: rust2-p04-floats-compressed\n--- FAIL: TestSlot_Rust2_P04FloatsCompressed (0.00s)\n=== CONT  TestSlot_Rust2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:18: unimplemented: rust2-p04-floats-compressed\n--- FAIL: TestSlot_Rust2_P04FloatsCompressedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...For more information about an error, try `rustc --explain E0277`.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\nbuild exited 1:\ns of type `[u8]` cannot be known at compilation time\n   --> driver.rs:109:13\n    |\n109 |             Ok(bytes) => say(&format!(\"ok 64 {}\", hex(&bytes))),\n    |             ^^^^^^^^^ doesn't have a size known at compile-time\n    |\n    = help: the trait `Sized` is not implemented for `[u8]`\nnote: required by a bound in `Ok`\n   --> /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/result.rs:561:4\n\nerror[E0277]: the size for values of type `[u8]` cannot be known at compilation time\n   --> driver.rs:130:25\n    |\n130 |                     Ok((bytes, bits)) => say(&format!(\"ok {bits} {}\", hex(&bytes))),\n    |                         ^^^^^ doesn't have a size known at compile-time\n    |\n    = help: the trait `Sized` is not implemented for `[u8]`\n    = note: all local variables must have a statically known size\n\nerror: aborting due to 19 previous errors\n\nSome errors have detailed explanations: E0277, E0425, E0433.\nFor more information about an error, try `rustc --explain E0277`.\n\n{\"card\": \"rust2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P04FloatsCompressed, TestSlot_Rust2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

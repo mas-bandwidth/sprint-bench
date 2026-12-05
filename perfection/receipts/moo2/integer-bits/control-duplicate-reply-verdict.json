@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "0981fac8dbfa6757acdf58525a225922297fefa6c308a83adcf8de86e761b580",
   "receipt": "control-duplicate-reply-verdict",
   "card": "moo2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,78 +8,23 @@
   "brief_sha256": "f5f08e066b1126358d5e70bb486708d2f17697df6c1f07fb2dd27a8cda2ebd4b",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "69e1ff5e6c993eed71bb03fa5089ed7439143881541cfac7354919938e3057da",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:38:15Z",
+  "reference_sha256": "69e1ff5e6c993eed71bb03fa5089ed7439143881541cfac7354919938e3057da",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_moo2_p02-int-bits.go": "bda93c5c81253d42695ccde933349d068f80885bfa774eb65886784cee279bf0",
-    "internal/codegen/moo2/runtime/slot_p02-int-bits.moo": "72399f3634d1e9c1153935dc6f0d73d80f9b2304ef37e448ba9bd333e4bdf965",
-    "internal/codegen/moo2/slot_p02-int-bits.go": "16520c693cd43968fe73961a2d3291679768953622a57ceba4abfbde4814dc76",
-    "internal/codegen/moo2/slot_p02-int-bits_test.go": "dcb55117fd774018b0e960ac56257e56173f65429a04d4d493a248feea673236"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/moo2/runtime/slot_p02-int-bits.moo",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 8.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Moo2_P02IntBits\n=== PAUSE TestSlot_Moo2_P02IntBits\n=== RUN   TestSlot_Moo2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Moo2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Moo2_P02IntBits\n=== CONT  TestSlot_Moo2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Moo2_P02IntBitsNegativeControl (0.00s)\n--- PASS: TestSlot_Moo2_P02IntBits (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.011s\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\n{\"card\": \"moo2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "matches_bar": true
 }

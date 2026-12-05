@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "9888221df32dbf1713dd80dc268b1c6265c9c05ae42f3fd6c75afa761114b893",
   "receipt": "control-wrong",
   "card": "lobster2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,110 +8,20 @@
   "brief_sha256": "a74d88d9b0e1a85d8d5b667a3dc5811a9d9342f57e05e7f7115fe9ba366434b3",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "0f442874f666d39d5fcb8bb584c6283c7d1f9c5723f803519483734a85982ff9",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:31:19Z",
+  "reference_sha256": "0f442874f666d39d5fcb8bb584c6283c7d1f9c5723f803519483734a85982ff9",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lobster2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_lobster2_p08-packet-structs-unions.go": "11ab957b863ff588c3eedd4a642ff659df7ea061e77a83e8b882a63b60e13a86",
-    "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster": "a40b26b9e4b85fab21f6d6face90c8fbb286545333c59bb9867ce0be51025935",
-    "internal/codegen/lobster2/slot_p08-packet-structs-unions.go": "2471cf43eb01b3b066df2eeac1972d04c55d34b9999acf0170948d17593ea74e",
-    "internal/codegen/lobster2/slot_p08-packet-structs-unions_test.go": "012ed1a958527506dbe9fb9f62855f89694a2edc0c1533f50d5f1fe70b2ea754"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster",
-    "op": "off-by-one-constant",
-    "line": 7,
-    "diff": "line 7: scratch = 0 -> scratch = 1",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 7,
-      "before": "scratch = 0",
-      "after": "scratch = 1",
-      "start": 14,
-      "old": "0",
-      "new": "1"
-    }
-  },
-  "gate_caught_mutant": false,
-  "named_case": {
-    "case": "case-0004",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"9dc2\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"9dc2\"}}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster",
-      "op": "flip-comparison",
-      "diff": "line 16: if newb >= 64: -> if newb > 64:",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 12.4
-    },
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster",
-      "op": "flip-equality",
-      "diff": "line 33: if scratch_bits != 0: -> if scratch_bits == 0:",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P08PacketStructsUnions",
-      "seconds": 12.9
-    },
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p08-packet-structs-unions.lobster",
-      "op": "off-by-one-constant",
-      "diff": "line 7: scratch = 0 -> scratch = 1",
-      "verdict": "fail",
-      "gate": "pass",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0004",
-      "cause": "referee: case-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"9dc2\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"9dc2\"}}",
-      "seconds": 12.5
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 12.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "referee: case-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"9dc2\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"9dc2\"}}",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"9dc2\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"9dc2\"}}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P08PacketStructsUnions\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnions\n=== RUN   TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnions\n=== CONT  TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Lobster2_P08PacketStructsUnionsNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P08PacketStructsUnions (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.014s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"9cc2\", \"bits\": 16}} got {\"ok\": true, \"value\": {\"bits\": 16, \"bytes\": \"9dc2\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":16,\"bytes\":\"9dc2\"}}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"lobster2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0004: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"bytes\\\": \\\"9cc2\\\", \\\"bits\\\": 16}} got {\\\"ok\\\": true, \\\"value\\\": {\\\"bits\\\": 16, \\\"bytes\\\": \\\"9dc2\\\"}} | stdout: ...{\\\"ok\\\":true,\\\"value\\\":{\\\"bits\\\":16,\\\"bytes\\\":\\\"9dc2\\\"}}\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0004"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": false
 }

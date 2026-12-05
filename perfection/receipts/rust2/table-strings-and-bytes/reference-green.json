@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "33bb52c97362132c52661c4902c2ec968e0e13cbb68c9ac003fb6004f10db7d8",
   "receipt": "reference-green",
   "card": "rust2/table-strings-and-bytes",
   "slot": "t04-table-strings-bytes",
@@ -7,44 +8,15 @@
   "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
   "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
   "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
-  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
   "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:48:52Z",
+  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
   "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
-  "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
-  "reference_source": "../private/ref2",
-  "submitted": {
-    "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
-    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "fb4bbcc69ed80fb7269c8a782cc820e2439f09ede560241f95d6944efdb3b26f",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "c3d71bef40af0f9853256a77607fc0cfc47a3d84fa6f1e2fd83493d04924192a"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 48.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 67,
     "verdict": "pass",
-    "cause": "",
-    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.13s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.15s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.151s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 67, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

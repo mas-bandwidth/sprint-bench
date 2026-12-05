@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "798cf5f75614b30d760a25efc4f0b8e42bcd3a70dc8972ee13a001dd5c9e7d56",
   "receipt": "control-duplicate-reply-extra",
   "card": "lobster2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,88 +8,25 @@
   "brief_sha256": "5130318f515f0a66f8e16d6a88f372e5ff83b1f96be83ccb1b9a8b6e3be4a57d",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "d3443d1981da813d726058cf607802aa6335eaa1be19824ebc5aeaa35c130a37",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:57:55Z",
+  "reference_sha256": "d3443d1981da813d726058cf607802aa6335eaa1be19824ebc5aeaa35c130a37",
   "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
-  "command": "./run.sh --diagnose lobster2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_lobster2_p06-strings-bytes.go": "8bb0a7bfeaead9db1698d61d7c68d649e5fd6631c3c5cdb8e47254b60f13678c",
-    "internal/codegen/lobster2/runtime/slot_p06-strings-bytes.lobster": "1c65431c56e05d23d7bfa0dfccead47f39f41049e71d92fb5f18bce7f0e8d0fd",
-    "internal/codegen/lobster2/slot_p06-strings-bytes.go": "14e62e277b7f7deaf3e1c560dc92100a4270c392b3181ada954b72fc19c93562",
-    "internal/codegen/lobster2/slot_p06-strings-bytes_test.go": "5032fcbb4c0803063084c3a9f6ff3639a10468004d0be11c8c891782cd7c91eb"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/lobster2/runtime/slot_p06-strings-bytes.lobster",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 12.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 19,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 12,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P06StringsBytes\n=== PAUSE TestSlot_Lobster2_P06StringsBytes\n=== RUN   TestSlot_Lobster2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Lobster2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Lobster2_P06StringsBytes\n=== CONT  TestSlot_Lobster2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Lobster2_P06StringsBytesNegativeControl (0.01s)\n--- PASS: TestSlot_Lobster2_P06StringsBytes (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.028s\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\n{\"card\": \"lobster2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

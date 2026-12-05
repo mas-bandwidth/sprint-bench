@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "5e6a6164997903d0ecd7f6d17f64acd611829510ce62f6a2c2412a874a49038b",
   "receipt": "control-duplicate-reply-extra",
   "card": "goose2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -8,93 +9,25 @@
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "99ade44e1c6ac78691f9c7cc62ad96f06b6de6c39a0088274cabecc267292e01",
   "panel": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:20:29Z",
+  "reference_sha256": "99ade44e1c6ac78691f9c7cc62ad96f06b6de6c39a0088274cabecc267292e01",
   "checkout": "6fa151b0071466d406057509adbf7a27d6d12dd7",
-  "command": "./run.sh --diagnose goose2/constants-enums-and-flags <solution>",
-  "reference_source": "/home/nova/perfect-100/fix-citation/refs/goose2/constants-enums-and-flags",
-  "submitted": {
-    "compiler/carries_goose2_p01-const-enum-flags.go": "2692de38a88e11303e0e86d43e5228a8a556c7bbfc72f7f50157213a72e66fa6",
-    "internal/codegen/goose2/runtime/slot_p01-const-enum-flags.goose": "4fa4d7c4739b8a6335d25e30fc782e3952617507cffff5f5f08d1ee1d23adf62",
-    "internal/codegen/goose2/slot_p01-const-enum-flags.go": "310a3a718d7c5dea4aa79636be08a0dd907dc5b33ebe3f3b16a845533ef254bc",
-    "internal/codegen/goose2/slot_p01-const-enum-flags_test.go": "04f91fd3cf3ed1a8fa966a0ba9b0c17d0d89e45a6c13b14535fee191406d58d7"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/goose2/runtime/slot_p01-const-enum-flags.goose",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 b); cause: referee: case-0000: exited 1",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 18.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 2,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0000: exited 1",
-    "referee_cause": "referee: case-0000: exited 1",
-    "referee_red_kind": "case-exit",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=1 wrong exited 1\nparsed ok: 165 top-level declarations, 4 file(s)\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/19 index and 5/6 slice checks\nREFEREE_DIAGNOSTIC case-0001 exit=1 wrong exited 1\nparsed ok: 165 top-level declarations, 4 file(s)\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/19 index and 5/6 slice checks\nREFEREE_DIAGNOSTIC case-0002 exit=1 wrong exited 1\nparsed ok: 165 top-level declarations, 4 file(s)\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/19 index and 5/6 slice checks\n",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "referee: case-0000: exited 1",
-    "panel": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0006: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0007: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0008: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0009: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0010: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0011: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0012: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0013: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0014: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\ncase-0015: exit=1 case exited nonzero | stderr: ...d ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated bce: elided 14/19 index and 5/6 slice checks\nREFEREE_DIAGNOSTIC case-0000 exit=1 wrong exited 1\nparsed ok: 165 top-level declarations, 4 file(s)\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/19 index and 5/6 slice checks\nREFEREE_DIAGNOSTIC case-0001 exit=1 wrong exited 1\nparsed ok: 165 top-level declarations, 4 file(s)\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/19 index and 5/6 slice checks\nREFEREE_DIAGNOSTIC case-0002 exit=1 wrong exited 1\nparsed ok: 165 top-level declarations, 4 file(s)\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\nbce: elided 14/19 index and 5/6 slice checks\n{\"card\": \"goose2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"red\", \"referee_case\": \"case-0000: exited 1\", \"referee_cause\": \"referee: case-0000: exited 1\", \"referee_red_kind\": \"case-exit\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=1 wrong exited 1\\nparsed ok: 165 top-level declarations, 4 file(s)\\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 14/19 index and 5/6 slice checks\\nREFEREE_DIAGNOSTIC case-0001 exit=1 wrong exited 1\\nparsed ok: 165 top-level declarations, 4 file(s)\\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 14/19 index and 5/6 slice checks\\nREFEREE_DIAGNOSTIC case-0002 exit=1 wrong exited 1\\nparsed ok: 165 top-level declarations, 4 file(s)\\ndriver.goose:38: warning: redundant `as i64`: a u8 converts to i64 implicitly here\\np01.goose:21: warning: redundant `as u64`: a u8 converts to u64 implicitly here\\ntypechecked ok: 98 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 14 inlined, 0 base case(s), 1 folded, 2 propagated, 0 tail loop(s), 0 reassociated\\nbce: elided 14/19 index and 5/6 slice checks\\n\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exited 1\", \"panel\": \"c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

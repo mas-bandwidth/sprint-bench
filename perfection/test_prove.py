@@ -74,7 +74,7 @@ class Base(unittest.TestCase):
         self.scorer = FakeScorer()
         self.logs = []
         self.prover = prove.Prover(prove.ROOT, self.tmp / "receipts", scorer=self.scorer,
-                                   clock=lambda: "2026-12-04T00:00:00Z", host="testhost", private_out=self.tmp / "archive", log=self.logs.append)
+                                   clock=lambda: "2026-12-04T00:00:00Z", host="linux-x86_64", private_out=self.tmp / "archive", log=self.logs.append)
 
     def archived(self, path):
         public = json.loads(path.read_bytes())
@@ -121,7 +121,7 @@ class ProverTest(Base):
         r = self.prover.base_red(self.card)
         self.assertTrue(r["meets_bar"])
         self.assertEqual(r["submitted"], {})
-        self.assertEqual(r["host"], "testhost")
+        self.assertEqual(r["host"], "linux-x86_64")
         self.assertEqual(r["scoring_sha256"], self.card["scoring_sha256"])
         self.prover.base_red(self.card)
         self.assertEqual(len(self.scorer.calls), 1)

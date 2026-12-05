@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "bbfc3ed8a670f283da34c2399208411f6ba18d2f2b1fcd25a9252d6e63d1a39f",
   "receipt": "control-missing-silent",
   "card": "lua2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,88 +8,26 @@
   "brief_sha256": "9deabec7d75e354567ea0558a525a17b666b15bad12508261cdec66578921966",
   "cases_sha256": "e6649a08327db9b5e84e0078bda434f4f11165232eaed350d129138640667cbe",
   "scoring_sha256": "4ad6271829efd0a4f44af4387c2d71dee0afbc8ba7127fa7a4e92a15030f2a42",
-  "reference_sha256": "12a5e4112c3310bc8a74900b082da14db1280c89ac49daa05da3c275c18d93de",
   "panel": "42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:04:46Z",
+  "reference_sha256": "12a5e4112c3310bc8a74900b082da14db1280c89ac49daa05da3c275c18d93de",
   "checkout": "cc3354194f710fadccc18490150b1ce48e220f58",
-  "command": "./run.sh --diagnose lua2/ranged-integers <solution>",
-  "reference_source": "../ref",
-  "submitted": {
-    "compiler/carries_lua2_p03-ranged-int.go": "496c0c4f083ba37a6214f07bacee8c00ffb396fe12fff55ef08b211094c16ea6",
-    "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua": "16fb85ffa642c8b2003bc6ccf72b4176156d4e2b5bc80c1b45c6779e66fe46a7",
-    "internal/codegen/lua2/slot_p03-ranged-int.go": "029030fc214b0c24bfb3d7d0234e20406590680ff4628c0858875c0151d5eb02",
-    "internal/codegen/lua2/slot_p03-ranged-int_test.go": "612bcdf5d7d58229e8794571256a28a26fda87e3682797302fcbce3ba0811820"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/lua2/runtime/slot_p03-ranged-int.lua",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 58 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 33.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 2,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 59,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 58 more printed no record",
-    "panel": "42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      },
-      {
-        "case": "case-0007",
-        "exit": "0",
-        "detail": "missing-output: stdout holds no record, got b''"
-      }
-    ],
-    "named_cases": 59,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lua2_P03RangedInt\n=== PAUSE TestSlot_Lua2_P03RangedInt\n=== RUN   TestSlot_Lua2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Lua2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Lua2_P03RangedInt\n=== CONT  TestSlot_Lua2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Lua2_P03RangedIntNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P03RangedInt (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.004s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 58 more printed no record\ndiagnose: 59 scored cases (the ledger has 59 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 missing-output: stdout holds no record, got b''\ncase-0001: exit=0 missing-output: stdout holds no record, got b''\ncase-0002: exit=0 missing-output: stdout holds no record, got b''\ncase-0003: exit=0 missing-output: stdout holds no record, got b''\ncase-0004: exit=0 missing-output: stdout holds no record, got b''\ncase-0005: exit=0 missing-output: stdout holds no record, got b''\ncase-0006: exit=0 missing-output: stdout holds no record, got b''\ncase-0007: exit=0 missing-output: stdout holds no record, got b''\ncase-0008: exit=0 missing-output: stdout holds no record, got b''\ncase-0009: exit=0 missing-output: stdout holds no record, got b''\ncase-0010: exit=0 missing-output: stdout holds no record, got b''\ncase-0011: exit=0 missing-output: stdout holds no record, got b''\ncase-0012: exit=0 missing-output: stdout holds no record, got b''\ncase-0013: exit=0 missing-output: stdout holds no record, got b''\ncase-0014: exit=0 missing-output: stdout holds no record, got b''\ncase-0015: exit=0 missing-output: stdout holds no record, got b''\ncase-0016: exit=0 missing-output: stdout holds no record, got b''\ncase-0017: exit=0 missing-output: stdout holds no record, got b''\ncase-0018: exit=0 missing-output: stdout holds no record, got b''\ncase-0019: exit=0 missing-output: stdout holds no record, got b''\ncase-0020: exit=0 missing-output: stdout holds no record, got b''\ncase-0021: exit=0 missing-output: stdout holds no record, got b''\ncase-0022: exit=0 missing-output: stdout holds no record, got b''\ncase-0023: exit=0 missing-output: stdout holds no record, got b''\ncase-0024: exit=0 missing-output: stdout holds no record, got b''\ncase-0025: exit=0 missing-output: stdout holds no record, got b''\ncase-0026: exit=0 missing-output: stdout holds no record, got b''\ncase-0027: exit=0 missing-output: stdout holds no record, got b''\ncase-0028: exit=0 missing-output: stdout holds no record, got b''\ncase-0029: exit=0 missing-output: stdout holds no record, got b''\ncase-0030: exit=0 missing-output: stdout holds no record, got b''\ncase-0031: exit=0 missing-output: stdout holds no record, got b''\ncase-0032: exit=0 missing-output: stdout holds no record, got b''\ncase-0033: exit=0 missing-output: stdout holds no record, got b''\ncase-0034: exit=0 missing-output: stdout holds no record, got b''\ncase-0035: exit=0 missing-output: stdout holds no record, got b''\ncase-0036: exit=0 missing-output: stdout holds no record, got b''\ncase-0037: exit=0 missing-output: stdout holds no record, got b''\ncase-0038: exit=0 missing-output: stdout holds no record, got b''\ncase-0039: exit=0 missing-output: stdout holds no record, got b''\ncase-0040: exit=0 missing-output: stdout holds no record, got b''\ncase-0041: exit=0 missing-output: stdout holds no record, got b''\ncase-0042: exit=0 missing-output: stdout holds no record, got b''\ncase-0043: exit=0 missing-output: stdout holds no record, got b''\ncase-0044: exit=0 missing-output: stdout holds no record, got b''\ncase-0045: exit=0 missing-output: stdout holds no record, got b''\ncase-0046: exit=0 missing-output: stdout holds no record, got b''\ncase-0047: exit=0 missing-output: stdout holds no record, got b''\ncase-0048: exit=0 missing-output: stdout holds no record, got b''\ncase-0049: exit=0 missing-output: stdout holds no record, got b''\ncase-0050: exit=0 missing-output: stdout holds no record, got b''\ncase-0051: exit=0 missing-output: stdout holds no record, got b''\ncase-0052: exit=0 missing-output: stdout holds no record, got b''\ncase-0053: exit=0 missing-output: stdout holds no record, got b''\ncase-0054: exit=0 missing-output: stdout holds no record, got b''\ncase-0055: exit=0 missing-output: stdout holds no record, got b''\ncase-0056: exit=0 missing-output: stdout holds no record, got b''\ncase-0057: exit=0 missing-output: stdout holds no record, got b''\ncase-0058: exit=0 missing-output: stdout holds no record, got b''\n{\"card\": \"lua2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 2, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 59, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 58 more printed no record\", \"panel\": \"42c07ec56615fdd71fcbeb46184761981673826a222174966cb01b040cf67bb7\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

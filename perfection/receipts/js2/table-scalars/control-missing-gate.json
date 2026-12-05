@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "639021eb49dde015de6721b990d9affdcba6df1eb2a5da97fe091bedb4b61c0e",
   "receipt": "control-missing-gate",
   "card": "js2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,47 +8,16 @@
   "brief_sha256": "de79e1314005707a16f7417b0882ae853215159deb7129e6d29e856497b26eda",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "4cefba16baa0e6ff831da2906f479171e564cfc3e889187942943cce6c982474",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:26:38Z",
+  "reference_sha256": "4cefba16baa0e6ff831da2906f479171e564cfc3e889187942943cce6c982474",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_js2_t01-table-scalars.go": "44e58642e1ac62ff905ed54ec22bc59bcb4a1e8cba50575af8f8ff5ed5dc0e67",
-    "internal/codegen/js2/runtime/slot_t01-table-scalars.mjs": "b8574079a967e9f1242f03b6757452674977e706f5e350cb65e56677128a380a",
-    "internal/codegen/js2/slot_t01-table-scalars.go": "01fb9beac47ec688be7ba31415fcd22d778693448ec14110512c0a6497bdf46f",
-    "internal/codegen/js2/slot_t01-table-scalars_test.go": "f117ad9d613256eb1a89c43f95b9b99cdbf891852ea1d0f972ab4440cfc6f17c"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/js2/slot_t01-table-scalars_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Js2_T01TableScalarsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 6.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 3,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Js2_T01TableScalarsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_T01TableScalars\n=== PAUSE TestSlot_Js2_T01TableScalars\n=== CONT  TestSlot_Js2_T01TableScalars\n--- PASS: TestSlot_Js2_T01TableScalars (0.03s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.027s\nREFEREE_VERDICT=green\n{\"card\": \"js2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Js2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

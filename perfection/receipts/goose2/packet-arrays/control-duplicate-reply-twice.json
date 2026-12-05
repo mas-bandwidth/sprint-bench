@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "656786ef7c3bc325206bd07ea588c114b2d12fa38e8476e940207b29291a6063",
   "receipt": "control-duplicate-reply-twice",
   "card": "goose2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,88 +8,26 @@
   "brief_sha256": "309efff1a93720c88fd5d0108bcba455e466cec2fb7cd91f33a9c150dadcfc3a",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "03c459c6cea8a97a8dde451d40a9f1b3a74ddf1202bf98da6f2e68c663630b8b",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:15:51Z",
+  "reference_sha256": "03c459c6cea8a97a8dde451d40a9f1b3a74ddf1202bf98da6f2e68c663630b8b",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose goose2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/goose2_p07-packet-arrays",
-  "submitted": {
-    "compiler/carries_goose2_p07-packet-arrays.go": "dace79398b966948b1e8aea344424520313cb2e5b4c37c7f75984a0766441c9a",
-    "internal/codegen/goose2/runtime/slot_p07-packet-arrays.goose": "95fa609e68624f52477bd9fc5d94ed3cca5809fc0fff7429dbf10a086f43f6c7",
-    "internal/codegen/goose2/slot_p07-packet-arrays.go": "13bf5efb448876073276662b701dbebfe541ebbdba25318d7aec46ce39ddd660",
-    "internal/codegen/goose2/slot_p07-packet-arrays_test.go": "6474e0d432a4c9d004983b47451a38ae128f3780fc5f423bbd9f06cb6cc93c7e"
-  },
-  "control": "twice",
-  "transform": "twice (extra-record): goose2 cannot repeat the driver's own record, so one extra complete record ('refuse wire') is printed before the real one",
-  "edited_file": "internal/codegen/goose2/runtime/slot_p07-packet-arrays.goose",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 19 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 15.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 1,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 21,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 19 more printed more than one record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks"
-      }
-    ],
-    "named_cases": 20,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "0001: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0012: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0013: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0014: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0015: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0016: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0017: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0018: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0019: exit=91 duplicate-result: the driver exited 0 with more than one record | stderr: ...ok: 104 specialization(s), 2 struct/0 enum instance(s); optimized -O1: 16 inlined, 0 base case(s), 1 folded, 5 propagated, 0 tail loop(s), 0 reassociated bce: elided 15/25 index and 7/9 slice checks\ncase-0020: exit=0 ok\n{\"card\": \"goose2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 21, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 19 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

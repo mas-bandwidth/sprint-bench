@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "c185ffeab10bb983e8749c01124559cb268b10415520141e21043d7413aefa82",
   "receipt": "control-wrong",
   "card": "rust2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,113 +8,23 @@
   "brief_sha256": "f33c7d4c8edab6584d472c32224024537f6be296c7bdbb93a16cc023529031e3",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "bc16e771688454afb46615dac6f5e7ea2f07736cc4d3a4aa216e41c29aa22f3c",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:48:12Z",
+  "reference_sha256": "bc16e771688454afb46615dac6f5e7ea2f07736cc4d3a4aa216e41c29aa22f3c",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose rust2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_rust2_p01-const-enum-flags.go": "054cad0186bb800c6617e2b67bfa8c99d236509f384dde86bb3e9cf93404646d",
-    "internal/codegen/rust2/runtime/slot_p01-const-enum-flags.rs": "2892b2745c2aff8b8a4067a60a38defd369219fba1a79e3960d8245fc1920ae7",
-    "internal/codegen/rust2/slot_p01-const-enum-flags.go": "f54a52390ad505e44fea151bd7f4c9884023b46be8d90133179f6aa1dba65b1a",
-    "internal/codegen/rust2/slot_p01-const-enum-flags_test.go": "1a9cd7780b09fa1f4fb3e54f5a12d7079afea820c8404ec5e40fa0f7a339a3e7"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/rust2/runtime/slot_p01-const-enum-flags.rs",
-    "op": "flip-equality",
-    "line": 38,
-    "diff": "line 38: if width == 0 || width > 64 { -> if width != 0 || width > 64 {",
-    "edit": {
-      "op": "flip-equality",
-      "line": 38,
-      "before": "if width == 0 || width > 64 {",
-      "after": "if width != 0 || width > 64 {",
-      "start": 17,
-      "old": "==",
-      "new": "!="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/rust2/runtime/slot_p01-const-enum-flags.rs",
-      "op": "flip-comparison",
-      "diff": "line 38: if width == 0 || width > 64 { -> if width == 0 || width >= 64 {",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 12.2
-    },
-    {
-      "file": "internal/codegen/rust2/runtime/slot_p01-const-enum-flags.rs",
-      "op": "flip-equality",
-      "diff": "line 38: if width == 0 || width > 64 { -> if width != 0 || width > 64 {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P01ConstEnumFlags",
-      "seconds": 12.3
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 12.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_P01ConstEnumFlags",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 4,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Rust2_P01ConstEnumFlags\n=== PAUSE TestSlot_Rust2_P01ConstEnumFlags\n=== RUN   TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Rust2_P01ConstEnumFlags\n=== CONT  TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Rust2_P01ConstEnumFlagsNegativeControl (0.09s)\n=== NAME  TestSlot_Rust2_P01ConstEnumFlags\n    slot_p01-const-enum-flags_test.go:85: rust2 foundation binary failed: exit status 101\n        \n        running 7 tests\n        test decodes_largest_vector ... ok\n        test decodes_zero_vector ... ok\n        test refuses_out_of_domain_writer_arguments ... ok\n        test encodes_zero_vector ... FAILED\n        test refuses_malformed_packets ... ok\n        test encodes_largest_vector ... FAILED\n        test roundtrips_every_field_value ... FAILED\n        \n        failures:\n        \n        ---- encodes_zero_vector stdout ----\n        \n        thread 'encodes_zero_vector' (3285) panicked at /tmp/TestSlot_Rust2_P01ConstEnumFlags3186033180/001/slot_test.rs:6:44:\n        encode state 0 mask 0: InvalidValue\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        ---- encodes_largest_vector stdout ----\n        \n        thread 'encodes_largest_vector' (3284) panicked at /tmp/TestSlot_Rust2_P01ConstEnumFlags3186033180/001/slot_test.rs:21:45:\n        encode state 4 mask 31: InvalidValue\n        \n        ---- roundtrips_every_field_value stdout ----\n        \n        thread 'roundtrips_every_field_value' (3288) panicked at /tmp/TestSlot_Rust2_P01ConstEnumFlags3186033180/001/slot_test.rs:38:59:\n        encode in-domain value: InvalidValue\n        \n        \n        failures:\n            encodes_largest_vector\n            encodes_zero_vector\n            roundtrips_every_field_value\n        \n        test result: FAILED. 4 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_P01ConstEnumFlags (0.11s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.108s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4519\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"851b\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"251f\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"rust2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_P01ConstEnumFlags\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0002",
+    "case-0004",
+    "case-0006"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

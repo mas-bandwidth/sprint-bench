@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "c59d1d2173bd9d84af6fdf4a0f96bf1cdf59cdd23bd7f9202284b84d892f52a2",
   "receipt": "base-red",
   "card": "kotlin/table-pointer-lists",
   "slot": "t09-table-pointer-lists",
@@ -8,75 +9,24 @@
   "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "empty",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:06:45Z",
+  "reference_sha256": "empty",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose kotlin/table-pointer-lists <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "gate fail; referee red, or held as missing-output with the stub's own nonzero exit",
-  "meets_bar": true,
-  "base_kind": "red",
-  "exit": 1,
-  "seconds": 26.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "kotlin/table-pointer-lists",
-    "slot": "t09-table-pointer-lists",
-    "revision": 1,
-    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists, TestSlot_Kotlin_T09TablePointerListsNegativeControl",
-    "referee": "red",
-    "referee_case": "build: build-error (the candidate does not build against the driver)",
-    "referee_cause": "referee: build: build-error (the candidate does not build against the driver)",
-    "referee_red_kind": "build-error",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC build exit=1 build-error\nkotlin: unsupported table Photo\nTraceback (most recent call last):\n  File \"<string>\", line 166, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"<string>\", line 124, in main\n    compile_unit(generator, folder, src, assets / (str(index) + \".jar\"), scala_cp)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 63, in compile_unit\n    run(generator, \"generate\", \"--lang\", lang, \"--out\", emitted, source)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 27, in run\n    subprocess.run(list(argv), cwd=cwd, check=True, stdout=subprocess.DEVNULL)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '[PosixPath('/tmp/tmp85dszr9o/generator'), 'generate', '--lang', 'kotlin', '--out', PosixPath('/tmp/tmp85dszr9o/0/emitted'), PosixPath('/tmp/tmp85dszr9o/0/unit')]' returned non-zero exit status 1.\n\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists, TestSlot_Kotlin_T09TablePointerListsNegativeControl",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 6,
-    "build": "1 | stderr: ...nd '[PosixPath('/tmp/tmp85dszr9o/generator'), 'generate', '--lang', 'kotlin', '--out', PosixPath('/tmp/tmp85dszr9o/0/emitted'), PosixPath('/tmp/tmp85dszr9o/0/unit')]' returned non-zero exit status 1."
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Kotlin_T09TablePointerLists\n    slot_t09-table-pointer-lists_test.go:8: t09-table-pointer-lists: missing native corpus round-trip and refusal witness\n--- FAIL: TestSlot_Kotlin_T09TablePointerLists (0.00s)\n=== RUN   TestSlot_Kotlin_T09TablePointerListsNegativeControl\n    slot_t09-table-pointer-lists_test.go:12: t09-table-pointer-lists: missing independently observed negative control\n--- FAIL: TestSlot_Kotlin_T09TablePointerListsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/kotlin\t0.002s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=build: build-error (the candidate does not build against the driver)\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...nd '[PosixPath('/tmp/tmp85dszr9o/generator'), 'generate', '--lang', 'kotlin', '--out', PosixPath('/tmp/tmp85dszr9o/0/emitted'), PosixPath('/tmp/tmp85dszr9o/0/unit')]' returned non-zero exit status 1.\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\nREFEREE_DIAGNOSTIC build exit=1 build-error\nkotlin: unsupported table Photo\nTraceback (most recent call last):\n  File \"<string>\", line 166, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"<string>\", line 124, in main\n    compile_unit(generator, folder, src, assets / (str(index) + \".jar\"), scala_cp)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 63, in compile_unit\n    run(generator, \"generate\", \"--lang\", lang, \"--out\", emitted, source)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 27, in run\n    subprocess.run(list(argv), cwd=cwd, check=True, stdout=subprocess.DEVNULL)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '[PosixPath('/tmp/tmp85dszr9o/generator'), 'generate', '--lang', 'kotlin', '--out', PosixPath('/tmp/tmp85dszr9o/0/emitted'), PosixPath('/tmp/tmp85dszr9o/0/unit')]' returned non-zero exit status 1.\n\n{\"card\": \"kotlin/table-pointer-lists\", \"slot\": \"t09-table-pointer-lists\", \"revision\": 1, \"base\": \"6fdf1beabd6d540e61db226adebfa034dd6805fd\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists, TestSlot_Kotlin_T09TablePointerListsNegativeControl\", \"referee\": \"red\", \"referee_case\": \"build: build-error (the candidate does not build against the driver)\", \"referee_cause\": \"referee: build: build-error (the candidate does not build against the driver)\", \"referee_red_kind\": \"build-error\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC build exit=1 build-error\\nkotlin: unsupported table Photo\\nTraceback (most recent call last):\\n  File \\\"<string>\\\", line 166, in <module>\\n    sys.exit(main())\\n             ~~~~^^\\n  File \\\"<string>\\\", line 124, in main\\n    compile_unit(generator, folder, src, assets / (str(index) + \\\".jar\\\"), scala_cp)\\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 63, in compile_unit\\n    run(generator, \\\"generate\\\", \\\"--lang\\\", lang, \\\"--out\\\", emitted, source)\\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"<string>\\\", line 27, in run\\n    subprocess.run(list(argv), cwd=cwd, check=True, stdout=subprocess.DEVNULL)\\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.14/subprocess.py\\\", line 578, in run\\n    raise CalledProcessError(retcode, process.args,\\n                             output=stdout, stderr=stderr)\\nsubprocess.CalledProcessError: Command '[PosixPath('/tmp/tmp85dszr9o/generator'), 'generate', '--lang', 'kotlin', '--out', PosixPath('/tmp/tmp85dszr9o/0/emitted'), PosixPath('/tmp/tmp85dszr9o/0/unit')]' returned non-zero exit status 1.\\n\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Kotlin_T09TablePointerLists, TestSlot_Kotlin_T09TablePointerListsNegativeControl\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "base_kind": "red",
+  "meets_bar": true
 }

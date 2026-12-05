@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "ffc13a0e2ffb427584f086c1af5bafb9675007a69dde90561c3ea5dd1fd52f97",
   "receipt": "control-duplicate-reply-extra",
   "card": "lua2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,63 +8,20 @@
   "brief_sha256": "348445da2bb4dfc279894af2b5702d5f89a558e1f0ac3d7c6cbe39466fa8618c",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "132d8676390a803928ec01c1ea5872f268346c517372403a554ffe3b2e09d751",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:40:01Z",
+  "reference_sha256": "132d8676390a803928ec01c1ea5872f268346c517372403a554ffe3b2e09d751",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_lua2_t01-table-scalars.go": "96680bddd87fa2e6eb763bb4aaf7ef2597fbc3fd915d161c59046e716154ddc7",
-    "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua": "ce2df27dfe736dc28c2a9f6bd397fa994e55b56fdfdeb7c618592d26020c212a",
-    "internal/codegen/lua2/slot_t01-table-scalars.go": "5f8526a36dce18010e1d29245adaf8f874ab11f90504657c133107b34853a118",
-    "internal/codegen/lua2/slot_t01-table-scalars_test.go": "328012c0dc075b2268d96b0f110e371dae3e854f91e8107bc1f7653e87973d3e"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 7.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 3,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 3,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Lua2_T01TableScalars\n=== PAUSE TestSlot_Lua2_T01TableScalars\n=== RUN   TestSlot_Lua2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Lua2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Lua2_T01TableScalars\n=== CONT  TestSlot_Lua2_T01TableScalarsNegativeControl\n--- PASS: TestSlot_Lua2_T01TableScalarsNegativeControl (0.01s)\n--- PASS: TestSlot_Lua2_T01TableScalars (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.017s\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\n{\"card\": \"lua2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002"
+  ],
+  "matches_bar": true
 }

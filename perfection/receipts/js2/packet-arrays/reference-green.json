@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "ab138b0f88d6932cc1c7d8334fa679a4ad2ecfa9e80279fe8f28d9e9856aa44c",
   "receipt": "reference-green",
   "card": "js2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,44 +8,15 @@
   "brief_sha256": "93444d74704bbcbf2f33063e68801339280939d1f646607055ffdf6b63fc67f0",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "c794d37efd32aa498c3684d71f3d50d742c9a98be1e727f0a28741579aaaf0a6",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:22:03Z",
+  "reference_sha256": "c794d37efd32aa498c3684d71f3d50d742c9a98be1e727f0a28741579aaaf0a6",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose js2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/js2_p07-packet-arrays",
-  "submitted": {
-    "compiler/carries_js2_p07-packet-arrays.go": "ef32bec1093c429a052fb3b2c1e59c0b4de188bfd03f795d30a42fb24fa7cdde",
-    "internal/codegen/js2/runtime/slot_p07-packet-arrays.mjs": "afe43787677687e66445d52c21784928c9952d8b7db9bcc7caca03232248cef5",
-    "internal/codegen/js2/slot_p07-packet-arrays.go": "133c97cc78823c39a56f7c0f677b8ae7b12bfc0b7b7365c712e518c8883f1c5a",
-    "internal/codegen/js2/slot_p07-packet-arrays_test.go": "145bfca34b8c509f6a100da2823f93b7749f12d501a7191666f3ee666a91dd21"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 14.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 21,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Js2_P07PacketArrays\n=== PAUSE TestSlot_Js2_P07PacketArrays\n=== RUN   TestSlot_Js2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Js2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Js2_P07PacketArrays\n=== CONT  TestSlot_Js2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Js2_P07PacketArraysNegativeControl (0.03s)\n--- PASS: TestSlot_Js2_P07PacketArrays (0.37s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.370s\nREFEREE_VERDICT=green\n{\"card\": \"js2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

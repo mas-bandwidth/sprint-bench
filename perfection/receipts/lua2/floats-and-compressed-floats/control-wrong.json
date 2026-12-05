@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "33fcdcbca81f24130ee8082e826eb5ddffcf807a6ff58da9a706c3edfa84b86d",
   "receipt": "control-wrong",
   "card": "lua2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,135 +8,25 @@
   "brief_sha256": "c94dbd02fc7e6ef769fda95e2ad87fdde9bfd00913261277ae900ae40f9fcff8",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "9f9d8145853d19a9baec529efb9265d21b0da37765ab5ffce9a6e77d3ce1405b",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:36:04Z",
+  "reference_sha256": "9f9d8145853d19a9baec529efb9265d21b0da37765ab5ffce9a6e77d3ce1405b",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_lua2_p04-floats-compressed.go": "ca97bfa6701132052b0711a28ac81cd4544e21abca6667fb24750b6abe74e652",
-    "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua": "b35d03ba445585a483f3a4bbc83d66105795ded9fddf4d3a12cf359fc083fcb3",
-    "internal/codegen/lua2/slot_p04-floats-compressed.go": "93da2d85cf458011c904041e278e4e2dad4c081afd7f3ae3b18029b3806ce478",
-    "internal/codegen/lua2/slot_p04-floats-compressed_test.go": "31761156bbca030878d71a73eb96e6c56f578e8ceb6fd658ebf4d5b184b4c673"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua",
-    "op": "flip-equality",
-    "line": 34,
-    "diff": "line 34: return (bits & 0x7F800000) ~= 0x7F800000 -> return (bits & 0x7F800000) == 0x7F800000",
-    "edit": {
-      "op": "flip-equality",
-      "line": 34,
-      "before": "return (bits & 0x7F800000) ~= 0x7F800000",
-      "after": "return (bits & 0x7F800000) == 0x7F800000",
-      "start": 29,
-      "old": "~=",
-      "new": "=="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua",
-      "op": "swap-refusal-token",
-      "diff": "line 41: if not p04_f32finite(bits) then return \"non_finite_float\" end -> if not p04_f32finite(bits) then return \"compressed_above_steps\" end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0008",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P04FloatsCompressed",
-      "seconds": 11.2
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua",
-      "op": "flip-comparison",
-      "diff": "line 29: if n >= 32 then return 0xFFFFFFFF end -> if n > 32 then return 0xFFFFFFFF end",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 12.0
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua",
-      "op": "flip-equality",
-      "diff": "line 34: return (bits & 0x7F800000) ~= 0x7F800000 -> return (bits & 0x7F800000) == 0x7F800000",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P04FloatsCompressed",
-      "seconds": 10.9
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 10.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 20,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P04FloatsCompressed",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000c03f\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
-      },
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}"
-      },
-      {
-        "case": "case-0009",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0100807f\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0100807f\",\"bits\":32}}"
-      },
-      {
-        "case": "case-0010",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"00000001\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
-      },
-      {
-        "case": "case-0011",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01000000\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lua2_P04FloatsCompressed\n=== PAUSE TestSlot_Lua2_P04FloatsCompressed\n=== RUN   TestSlot_Lua2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Lua2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Lua2_P04FloatsCompressed\n=== CONT  TestSlot_Lua2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Lua2_P04FloatsCompressedNegativeControl (0.00s)\n=== NAME  TestSlot_Lua2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:279: lua2run failed: exit status 1\n        lua: driver.lua:550: ASSERT FAILED: float-positive-zero decode status: got non_finite_float, want ok\n        stack traceback:\n        \t[C]: in function 'error'\n        \tdriver.lua:23: in local 'same'\n        \tdriver.lua:550: in main chunk\n        \t[C]: in ?\n--- FAIL: TestSlot_Lua2_P04FloatsCompressed (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.005s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"3fc00000\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000c03f\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bits\": \"7f800001\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits\":\"7f800001\"}}\ncase-0009: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"non_finite_float\"} got {\"ok\": true, \"value\": {\"bytes\": \"0100807f\", \"bits\": 32}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0100807f\",\"bits\":32}}\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits\": \"00000001\"}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0011: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01000000\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"non_finite_float\"} | stdout: ...{\"ok\":false,\"reason\":\"non_finite_float\"}\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\n{\"card\": \"lua2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P04FloatsCompressed\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0008",
+    "case-0009",
+    "case-0010",
+    "case-0011"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

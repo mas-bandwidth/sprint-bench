@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "482dcad8969d322e37580005828859bf1694a1e82d0077eddd0f6ae954351681",
   "receipt": "mutant-red",
   "card": "moo2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,85 +8,20 @@
   "brief_sha256": "f5f08e066b1126358d5e70bb486708d2f17697df6c1f07fb2dd27a8cda2ebd4b",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "69e1ff5e6c993eed71bb03fa5089ed7439143881541cfac7354919938e3057da",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:37:59Z",
+  "reference_sha256": "69e1ff5e6c993eed71bb03fa5089ed7439143881541cfac7354919938e3057da",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_moo2_p02-int-bits.go": "bda93c5c81253d42695ccde933349d068f80885bfa774eb65886784cee279bf0",
-    "internal/codegen/moo2/runtime/slot_p02-int-bits.moo": "4ef806b794cae855f933a406a37d0542f43716be97f92eeb0c9599f323069eda",
-    "internal/codegen/moo2/slot_p02-int-bits.go": "16520c693cd43968fe73961a2d3291679768953622a57ceba4abfbde4814dc76",
-    "internal/codegen/moo2/slot_p02-int-bits_test.go": "dcb55117fd774018b0e960ac56257e56173f65429a04d4d493a248feea673236"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/moo2/runtime/slot_p02-int-bits.moo",
-    "op": "flip-comparison",
-    "line": 47,
-    "diff": "line 47: if have < need then -> if have <= need then",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 47,
-      "before": "if have < need then",
-      "after": "if have <= need then",
-      "start": 10,
-      "old": "<",
-      "new": "<="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p02-int-bits.moo",
-      "op": "flip-comparison",
-      "diff": "line 47: if have < need then -> if have <= need then",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P02IntBits, TestSlot_Moo2_P02IntBitsNegativeControl",
-      "seconds": 7.6
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 7.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P02IntBits, TestSlot_Moo2_P02IntBitsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Moo2_P02IntBits\n=== PAUSE TestSlot_Moo2_P02IntBits\n=== RUN   TestSlot_Moo2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Moo2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Moo2_P02IntBits\n=== CONT  TestSlot_Moo2_P02IntBitsNegativeControl\n=== NAME  TestSlot_Moo2_P02IntBits\n    slot_p02-int-bits_test.go:82: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_P02IntBits2461219864/001/main.moo:671: decode refused: past_end\n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_P02IntBits2461219864/001/main.moo:671 function check\n        /tmp/TestSlot_Moo2_P02IntBits2461219864/001/main.moo:682\n--- FAIL: TestSlot_Moo2_P02IntBits (0.00s)\n=== NAME  TestSlot_Moo2_P02IntBitsNegativeControl\n    slot_p02-int-bits_test.go:173: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_P02IntBitsNegativeControl2792047275/002/main.moo:683: untouched golden must decode\n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_P02IntBitsNegativeControl2792047275/002/main.moo:683\n--- FAIL: TestSlot_Moo2_P02IntBitsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.007s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"moo2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P02IntBits, TestSlot_Moo2_P02IntBitsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

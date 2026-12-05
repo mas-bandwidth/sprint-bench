@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "6aeba5de838515a0150b23deb7ea49c44301fc66a0d76efb35a1c1fb1875a34a",
   "receipt": "control-wrong",
   "card": "lua2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,195 +8,25 @@
   "brief_sha256": "edb29761b9c9ff6611e0b2c8dc7ccda817a8719f38806e513bab1609b9e43677",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "04dea184239e9c564226a5493b41596cadd9d848bf89df212bbedc3cac2a7027",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:37:35Z",
+  "reference_sha256": "04dea184239e9c564226a5493b41596cadd9d848bf89df212bbedc3cac2a7027",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_lua2_p06-strings-bytes.go": "cdeb407ea24b3d95551c917e2db8f9407d290623c348a29832d10f306b4e3eca",
-    "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua": "7a6d1677ce26882ffe8ac73967ee6d1a8fd666d59e4a226bdb27894a6a3443ef",
-    "internal/codegen/lua2/slot_p06-strings-bytes.go": "7ae0f70e2bd289791309dfa16304b0826aa1d23c8c48f827d2e922a31ffd8da0",
-    "internal/codegen/lua2/slot_p06-strings-bytes_test.go": "dd773999100c6aeda71b74ce78c116e2d2ffcb34943e34c5c34b50d716426987"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-    "op": "off-by-one-constant",
-    "line": 20,
-    "diff": "line 20: local c = string.byte(raw, (pos // 8) + 1) -> local c = string.byte(raw, (pos // 8) + 2)",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 20,
-      "before": "local c = string.byte(raw, (pos // 8) + 1)",
-      "after": "local c = string.byte(raw, (pos // 8) + 2)",
-      "start": 44,
-      "old": "1",
-      "new": "2"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "swap-refusal-token",
-      "diff": "line 95: if not p06_utf8Ok(payload) then return \"invalid_utf8\" end -> if not p06_utf8Ok(payload) then return \"length_out_of_range\" end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0011",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes",
-      "seconds": 10.2
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "flip-comparison",
-      "diff": "line 7: if max <= 0 then return 0 end -> if max < 0 then return 0 end",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.0
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "flip-equality",
-      "diff": "line 21: if c == nil then return nil end -> if c != nil then return nil end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "build",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes, TestSlot_Lua2_P06StringsBytesNegativeControl",
-      "seconds": 5.5
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "off-by-one-constant",
-      "diff": "line 7: if max <= 0 then return 0 end -> if max <= 1 then return 0 end",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.2
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "swap-refusal-token",
-      "diff": "line 107: if not p06_utf8Ok(payload) then return \"invalid_utf8\" end -> if not p06_utf8Ok(payload) then return \"length_out_of_range\" end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0010",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes",
-      "seconds": 9.8
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "flip-comparison",
-      "diff": "line 42: while i <= n do -> while i < n do",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes",
-      "seconds": 10.7
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "flip-equality",
-      "diff": "line 48: if c2 == nil or (c2 & 0xC0) ~= 0x80 then return false end -> if c2 == nil or (c2 & 0xC0) == 0x80 then return false end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes",
-      "seconds": 10.2
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_p06-strings-bytes.lua",
-      "op": "off-by-one-constant",
-      "diff": "line 20: local c = string.byte(raw, (pos // 8) + 1) -> local c = string.byte(raw, (pos // 8) + 2)",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes, TestSlot_Lua2_P06StringsBytesNegativeControl",
-      "seconds": 10.3
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 10.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 19,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes, TestSlot_Lua2_P06StringsBytesNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0011",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"length_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"length_out_of_range\"}"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lua2_P06StringsBytes\n=== PAUSE TestSlot_Lua2_P06StringsBytes\n=== RUN   TestSlot_Lua2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Lua2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Lua2_P06StringsBytes\n=== CONT  TestSlot_Lua2_P06StringsBytesNegativeControl\n    slot_p06-strings-bytes_test.go:287: lua2run failed: exit status 1\n        lua: driver.lua:14: ASSERT FAILED: mutated chat refuses embedded_nul\n        stack traceback:\n        \t[C]: in function 'error'\n        \tdriver.lua:10: in local 'ok'\n        \tdriver.lua:14: in main chunk\n        \t[C]: in ?\n--- FAIL: TestSlot_Lua2_P06StringsBytesNegativeControl (0.00s)\n=== NAME  TestSlot_Lua2_P06StringsBytes\n    slot_p06-strings-bytes_test.go:250: lua2run failed: exit status 1\n        lua: driver.lua:17: ASSERT FAILED: chat decode ok\n        stack traceback:\n        \t[C]: in function 'error'\n        \tdriver.lua:11: in local 'ok'\n        \tdriver.lua:17: in main chunk\n        \t[C]: in ?\n--- FAIL: TestSlot_Lua2_P06StringsBytes (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.006s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"interior_null\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"00ff10\", \"bits\": 32}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": false, \"reason\": \"length_out_of_range\"} | stdout: ...{\"ok\":false,\"reason\":\"length_out_of_range\"}\n{\"card\": \"lua2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_P06StringsBytes, TestSlot_Lua2_P06StringsBytesNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0000",
+    "case-0002",
+    "case-0004",
+    "case-0006",
+    "case-0008",
+    "case-0011"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

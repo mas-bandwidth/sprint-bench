@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "576e527e030d3cb7ef5c0d2a3667cb3db0b604cdea70de1a3ddbee69ace58dcb",
   "receipt": "control-duplicate-reply-verdict",
   "card": "scala/integer-bits",
   "slot": "p02-int-bits",
@@ -8,82 +9,23 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:09:15Z",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose scala/integer-bits <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "1687aa23f50ecd45ae815d8814d32ac5bf0c27a948a827f7a310c00c92620964",
-    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
-    "internal/codegen/scala/slot_P02IntBits_test.go": "e16025114fee84b49f0f31d221eb9d8778b893ffadce8171ff1294411bb2a006"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/scala/runtime/slot_P02IntBits.scala",
-  "observed": "verdict fail, gate pass, referee red (named-malformed: case-0000 exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'its9\":\"341\",\"bits33\":\"4886718345\",\"bit); cause: referee: case-0000: expected one record",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 25.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "scala/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0000: expected one record",
-    "referee_cause": "referee: case-0000: expected one record",
-    "referee_red_kind": "malformed-reply",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0002 exit=0 wrong expected one record\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "referee: case-0000: expected one record",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'its9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-malformed",
-  "output_tail": "=== RUN   TestSlot_Scala_P02IntBits\n--- PASS: TestSlot_Scala_P02IntBits (4.91s)\n=== RUN   TestSlot_Scala_P02IntBitsNegativeControl\n--- PASS: TestSlot_Scala_P02IntBitsNegativeControl (5.59s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/scala\t10.501s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: expected one record\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'its9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\ncase-0001: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"bytes\":\"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\",\"bits\":202}}\ncase-0002: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire\"}\ncase-0003: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire\"}\ncase-0004: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"range\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"range\"}\nREFEREE_DIAGNOSTIC case-0000 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0002 exit=0 wrong expected one record\n{\"card\": \"scala/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"eede23fd6889a84c10b2a2fc985c6979ebaa1f25\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"red\", \"referee_case\": \"case-0000: expected one record\", \"referee_cause\": \"referee: case-0000: expected one record\", \"referee_red_kind\": \"malformed-reply\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=0 wrong expected one record\\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong expected one record\\nREFEREE_DIAGNOSTIC case-0002 exit=0 wrong expected one record\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: expected one record\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "matches_bar": true
 }

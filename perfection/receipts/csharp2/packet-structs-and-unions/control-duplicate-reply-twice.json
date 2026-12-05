@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "6cd7f95f91103db155b69ef6144c883e586fd30fb8385f86b91627c29f9444e3",
   "receipt": "control-duplicate-reply-twice",
   "card": "csharp2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,88 +8,26 @@
   "brief_sha256": "1daf4fb0f20eedaa230f6c9a569d3d970c0f47df304de91a94b86c5f12072fa8",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "eda0bd24da5ed742be9908e09efd2a8aa508a50fc9c6260d28138b28a03c2954",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:00:33Z",
+  "reference_sha256": "eda0bd24da5ed742be9908e09efd2a8aa508a50fc9c6260d28138b28a03c2954",
   "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
-  "command": "./run.sh --diagnose csharp2/packet-structs-and-unions <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p08-packet-structs-unions",
-  "submitted": {
-    "compiler/carries_csharp2_p08-packet-structs-unions.go": "68357a0a651d73d7b234b840616295778627ecb3de19db009bb7886f98acb6f6",
-    "internal/codegen/csharp2/runtime/slot_p08-packet-structs-unions.cs": "a91523265b21f04772d57368039a2a3842aecf5906a211c4d288cd332abbf69b",
-    "internal/codegen/csharp2/slot_p08-packet-structs-unions.go": "8a166e74138fb77b22a75201d4df46913f9b880fdb25af49e64043de784c0fb3",
-    "internal/codegen/csharp2/slot_p08-packet-structs-unions_test.go": "0b40b405391550242b4003b6eab005bc837cbe640d99ffbc87d9fdd62613080e"
-  },
-  "control": "twice",
-  "transform": "twice: the driver's own complete record written twice",
-  "edited_file": "internal/codegen/csharp2/runtime/slot_p08-packet-structs-unions.cs",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: duplicate-result: case-0000 and 15 more printed more than one record",
-  "bar_asks": "hold (duplicate-result)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 21.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "referee: duplicate-result: case-0000 and 15 more printed more than one record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0001",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0002",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0003",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0004",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0005",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0006",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      },
-      {
-        "case": "case-0007",
-        "exit": "91",
-        "detail": "duplicate-result: the driver exited 0 with more than one record"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:120: csharp2run output:\n        ok 16 55c7\n        ok 16 21 0 0 5 99\n        ok 24 b534c7\n        ok 24 21 1 1234 0 99\n        ok 18 15ee02\n        ok 18 21 0 0 1500\n        ok 21 b57217\n        ok 21 21 1 5 1500\n        ok 55 550a8d4c5fce5d\n        ok 55 21 2 123456789012 1500\n        refuse value_out_of_range\n        refuse past_end\n        refuse trailing_data\n        refuse nonzero_padding\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n--- PASS: TestSlot_Csharp2_P08PacketStructsUnions (3.10s)\n=== RUN   TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl\n    slot_p08-packet-structs-unions_test.go:155: csharp2run output:\n        ok 55 21 2 123456789012 1500\n        refuse past_end\n--- PASS: TestSlot_Csharp2_P08PacketStructsUnionsNegativeControl (2.84s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t5.938s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=duplicate-result: case-0000 and 15 more printed more than one record\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0001: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0002: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0003: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0004: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0005: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0006: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0007: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0008: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0009: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0010: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0011: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0012: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0013: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0014: exit=91 duplicate-result: the driver exited 0 with more than one record\ncase-0015: exit=91 duplicate-result: the driver exited 0 with more than one record\n{\"card\": \"csharp2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"referee: duplicate-result: case-0000 and 15 more printed more than one record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "duplicate-result",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

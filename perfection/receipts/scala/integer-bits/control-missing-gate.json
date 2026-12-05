@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "36e14397b3affcea42b1fb962632da1d02946ab21f4abc526fec7fc24c2afc21",
   "receipt": "control-missing-gate",
   "card": "scala/integer-bits",
   "slot": "p02-int-bits",
@@ -8,51 +9,16 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:10:20Z",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose scala/integer-bits <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "05ee5f50995b2c2ede01c72dcf66983bf5af7f052a36bbaf985ed3042aeac670",
-    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
-    "internal/codegen/scala/slot_P02IntBits_test.go": "0443614bdb73dfc1b6a50f6b93bede0a63e2dcd3698ceda34b4705a4d4fef32a"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/scala/slot_P02IntBits_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Scala_P02IntBitsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 18.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "scala/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-    "gate_exit": 0,
-    "gate": "hold",
-    "gate_cause": "gate incomplete (exit 0): no terminal result for TestSlot_Scala_P02IntBitsNegativeControl",
-    "referee": "green",
-    "referee_case": "",
-    "referee_cause": "",
-    "referee_red_kind": null,
-    "referee_diagnostic": "",
-    "cases": 6,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Scala_P02IntBitsNegativeControl",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Scala_P02IntBits\n--- PASS: TestSlot_Scala_P02IntBits (4.53s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/scala\t4.536s\nREFEREE_VERDICT=green\n{\"card\": \"scala/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"eede23fd6889a84c10b2a2fc985c6979ebaa1f25\", \"gate_exit\": 0, \"gate\": \"hold\", \"gate_cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Scala_P02IntBitsNegativeControl\", \"referee\": \"green\", \"referee_case\": \"\", \"referee_cause\": \"\", \"referee_red_kind\": null, \"referee_diagnostic\": \"\", \"cases\": 6, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Scala_P02IntBitsNegativeControl\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "19f6baa4c488e906bf9430f7c07e4ed6c4e47b8923c3cd8bd497ebe94505a33c",
   "receipt": "mutant-red",
   "card": "lobster2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,133 +8,20 @@
   "brief_sha256": "22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "9c5fe3a4cec69a3c457494264acc8228543ae0c4e6b6b1475db849c375f2bd47",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:30:59Z",
+  "reference_sha256": "9c5fe3a4cec69a3c457494264acc8228543ae0c4e6b6b1475db849c375f2bd47",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lobster2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lobster2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_lobster2_p02-int-bits.go": "0003944aa5fa7d3e05a26eb10499dd7edda373979615519475bb360838d02848",
-    "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster": "5052e408995b00279153a11902a39f6639afea7f83cdef379e55c896da928203",
-    "internal/codegen/lobster2/slot_p02-int-bits.go": "4f584911443a3c36d96fce17105bff198e4dc7e327b32d086d75785023ea36cc",
-    "internal/codegen/lobster2/slot_p02-int-bits_test.go": "c4a9cca90c8a41e275b6104ce5224dcecb060d0413de21072236a1a48cf998d8"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
-    "op": "flip-equality",
-    "line": 102,
-    "diff": "line 102: if rem != 0: -> if rem == 0:",
-    "edit": {
-      "op": "flip-equality",
-      "line": 102,
-      "before": "if rem != 0:",
-      "after": "if rem == 0:",
-      "start": 11,
-      "old": "!=",
-      "new": "=="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0003",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
-      "op": "flip-comparison",
-      "diff": "line 21: if newb >= 64: -> if newb > 64:",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 9.0
-    },
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
-      "op": "flip-equality",
-      "diff": "line 38: if scratch_bits != 0: -> if scratch_bits == 0:",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0001",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits",
-      "seconds": 8.6
-    },
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
-      "op": "off-by-one-constant",
-      "diff": "line 12: scratch = 0 -> scratch = 1",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits",
-      "seconds": 9.2
-    },
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
-      "op": "flip-comparison",
-      "diff": "line 31: if n <= 32: -> if n < 32:",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 8.4
-    },
-    {
-      "file": "internal/codegen/lobster2/runtime/slot_p02-int-bits.lobster",
-      "op": "flip-equality",
-      "diff": "line 102: if rem != 0: -> if rem == 0:",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0003",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits",
-      "seconds": 8.7
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 8.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lobster2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "c2b8f453befb1d5562d376f4b4ba9e9990889b04",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lobster2_P02IntBits\n    slot_p02-int-bits_test.go:180: missing \"PADDING status=2\" in stdout:\n        PROBE bits=202 v=511 v=8589934591 v=18364758544493064720 v=4294967295 v=18446744073709551615\n        PROBE_RT bits=202\n        BENCH bits=156 v=97 v=5000 v=1234567 v=5 v=3735928559 v=1024 v=333333 v=280223976814164\n        BENCH_RT bits=156\n        EDGE 1 OK\n        EDGE 32 OK\n        EDGE 33 OK\n        EDGE 64 OK\n        SHORT status=1\n        TRAILING status=3\n        PADDING status=0\n        INVALID9 status=4\n        INVALID32 status=4\n        INVALID63 status=4\n        P02 MAIN OK\n--- FAIL: TestSlot_Lobster2_P02IntBits (0.01s)\n=== RUN   TestSlot_Lobster2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Lobster2_P02IntBitsNegativeControl (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lobster2\t0.018s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} | stdout: ...{\"ok\":true,\"value\":{\"bits9\":\"341\",\"bits33\":\"4886718345\",\"bits64\":\"9920249030613615975\",\"uint32\":\"3735928559\",\"uint64\":\"1161981756646125696\"}}\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"lobster2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c2b8f453befb1d5562d376f4b4ba9e9990889b04\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lobster2_P02IntBits\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0003"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

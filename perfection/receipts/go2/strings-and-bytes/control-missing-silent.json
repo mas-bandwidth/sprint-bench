@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "93d034b6ec6392bbe5ca379de7e3283d63be2f57ec62a3038068126d443f43fb",
   "receipt": "control-missing-silent",
   "card": "go2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,89 +8,26 @@
   "brief_sha256": "e9b4bbe05cb6c15dfa30433638930e8b875d1a48822bd0e250c68d0ce28bdfd6",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "9b7e5bdcd6e8c9bf989c064785861bc6ad7091efb765ab284de60e358dc49023",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:09:58Z",
+  "reference_sha256": "9b7e5bdcd6e8c9bf989c064785861bc6ad7091efb765ab284de60e358dc49023",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose go2/strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_go2_p06-strings-bytes.go": "a88735e71e4a4213082fec4fd7b35a7bf0565fd0b91e758491612d7db6aec806",
-    "internal/codegen/go2/runtime/slot_p06-strings-bytes.go": "ccb8e53e694720191eac6df9c91af71dadf7a496857f038ee113f52bc443090c",
-    "internal/codegen/go2/runtime/slot_p06-strings-bytes.go.tmpl": "b33dcdbd56caef99b1b1e15fec3f8670bbd271ba1108e679bf2a07ab993440d0",
-    "internal/codegen/go2/slot_p06-strings-bytes.go": "5931b9b634bb573c338718c4260afcf38035cfd204434b8ea745c52d70ec8489",
-    "internal/codegen/go2/slot_p06-strings-bytes_test.go": "26e280d0958ea7fd9966c3e3d567545f70607f0c5a527886a241e120584b5644"
-  },
-  "control": "exit0",
-  "transform": "exit0",
-  "edited_file": "internal/codegen/go2/runtime/slot_p06-strings-bytes.go",
-  "observed": "verdict hold, gate pass, referee hold; cause: referee: missing-output: case-0000 and 11 more printed no record",
-  "bar_asks": "hold (missing-output)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 14.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "go2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "hold",
-    "cases": 19,
     "verdict": "hold",
-    "cause": "referee: missing-output: case-0000 and 11 more printed no record",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0001",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0002",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0003",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0004",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0005",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0006",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      },
-      {
-        "case": "case-0007",
-        "exit": "90",
-        "detail": "missing-output: the driver exited 0 with no record"
-      }
-    ],
-    "named_cases": 12,
-    "build": null
+    "gate": "pass",
+    "referee": "hold"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P06StringsBytes\n=== PAUSE TestSlot_Go2_P06StringsBytes\n=== RUN   TestSlot_Go2_P06StringsBytesNegativeControl\n=== PAUSE TestSlot_Go2_P06StringsBytesNegativeControl\n=== CONT  TestSlot_Go2_P06StringsBytes\n=== CONT  TestSlot_Go2_P06StringsBytesNegativeControl\n--- PASS: TestSlot_Go2_P06StringsBytesNegativeControl (0.19s)\n--- PASS: TestSlot_Go2_P06StringsBytes (0.42s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t0.420s\nREFEREE_VERDICT=hold\nREFEREE_HOLD=missing-output: case-0000 and 11 more printed no record\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=90 missing-output: the driver exited 0 with no record\ncase-0001: exit=90 missing-output: the driver exited 0 with no record\ncase-0002: exit=90 missing-output: the driver exited 0 with no record\ncase-0003: exit=90 missing-output: the driver exited 0 with no record\ncase-0004: exit=90 missing-output: the driver exited 0 with no record\ncase-0005: exit=90 missing-output: the driver exited 0 with no record\ncase-0006: exit=90 missing-output: the driver exited 0 with no record\ncase-0007: exit=90 missing-output: the driver exited 0 with no record\ncase-0008: exit=90 missing-output: the driver exited 0 with no record\ncase-0009: exit=90 missing-output: the driver exited 0 with no record\ncase-0010: exit=90 missing-output: the driver exited 0 with no record\ncase-0011: exit=90 missing-output: the driver exited 0 with no record\n{\"card\": \"go2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"hold\", \"cases\": 19, \"verdict\": \"hold\", \"cause\": \"referee: missing-output: case-0000 and 11 more printed no record\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "missing-output",
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

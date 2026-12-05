@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b27cf2ccd1b04407b828d07056a6c9cb37e3d0ed0d58ae599728c24fc33bd342",
   "receipt": "control-duplicate-reply-extra",
   "card": "lua2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,88 +8,25 @@
   "brief_sha256": "c94dbd02fc7e6ef769fda95e2ad87fdde9bfd00913261277ae900ae40f9fcff8",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "9f9d8145853d19a9baec529efb9265d21b0da37765ab5ffce9a6e77d3ce1405b",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:36:26Z",
+  "reference_sha256": "9f9d8145853d19a9baec529efb9265d21b0da37765ab5ffce9a6e77d3ce1405b",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_lua2_p04-floats-compressed.go": "ca97bfa6701132052b0711a28ac81cd4544e21abca6667fb24750b6abe74e652",
-    "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua": "68eca86790af4e20b1095cfad5ae26568d4920984446ff6b7c98af97d2f8257c",
-    "internal/codegen/lua2/slot_p04-floats-compressed.go": "93da2d85cf458011c904041e278e4e2dad4c081afd7f3ae3b18029b3806ce478",
-    "internal/codegen/lua2/slot_p04-floats-compressed_test.go": "31761156bbca030878d71a73eb96e6c56f578e8ceb6fd658ebf4d5b184b4c673"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 10.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 20,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 14,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Lua2_P04FloatsCompressed\n=== PAUSE TestSlot_Lua2_P04FloatsCompressed\n=== RUN   TestSlot_Lua2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Lua2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Lua2_P04FloatsCompressed\n=== CONT  TestSlot_Lua2_P04FloatsCompressedNegativeControl\n--- PASS: TestSlot_Lua2_P04FloatsCompressedNegativeControl (0.00s)\n--- PASS: TestSlot_Lua2_P04FloatsCompressed (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.008s\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\n{\"card\": \"lua2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

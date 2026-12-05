@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "7b65167fb779d47d0c002ada2ee4e02fe19ca8888cabca6ab4253336889779a9",
   "receipt": "base-red",
   "card": "java2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,79 +8,25 @@
   "brief_sha256": "309838735161870bfa818c8ebe0bf1a970d03eeefc820e68c919fef0a6a97c4a",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:17:29Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose java2/packet-arrays <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 6.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "java2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 21,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Java2_P07PacketArrays, TestSlot_Java2_P07PacketArraysNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 21,
-    "build": "1 | stderr: ...1 error"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Java2_P07PacketArrays\n=== PAUSE TestSlot_Java2_P07PacketArrays\n=== RUN   TestSlot_Java2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Java2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Java2_P07PacketArrays\n    slot_p07-packet-arrays_test.go:11: unimplemented: java2-p07-packet-arrays\n--- FAIL: TestSlot_Java2_P07PacketArrays (0.00s)\n=== CONT  TestSlot_Java2_P07PacketArraysNegativeControl\n    slot_p07-packet-arrays_test.go:18: unimplemented: java2-p07-packet-arrays\n--- FAIL: TestSlot_Java2_P07PacketArraysNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.004s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 21 scored cases (the ledger has 21 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...1 error\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\ncase-0016: exit=missing build failed; case not run\ncase-0017: exit=missing build failed; case not run\ncase-0018: exit=missing build failed; case not run\ncase-0019: exit=missing build failed; case not run\ncase-0020: exit=missing build failed; case not run\nbuild exited 1:\nDriver.java:16: error: cannot find symbol\n        String reply = P07.run(args);\n                       ^\n  symbol:   variable P07\n  location: class Driver\n1 error\n\n{\"card\": \"java2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 21, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_P07PacketArrays, TestSlot_Java2_P07PacketArraysNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "8a56944cb765a2e8e8614496642701433aec81c639e6bb6c4782cbaf161715c7",
   "receipt": "reference-green",
   "card": "kotlin/table-pointer-lists",
   "slot": "t09-table-pointer-lists",
@@ -8,48 +9,15 @@
   "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:07:30Z",
+  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose kotlin/table-pointer-lists <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt": "99abfa24190d6b48d8b141213dac2852322037d98a1412953d7e317d7da149d3",
-    "internal/codegen/kotlin/slot_t09-table-pointer-lists.go": "ea2f12b6fc45d6c5a93dd69399465bef5d61ece4a6f91a5ed3086bc86eb2fc20",
-    "internal/codegen/kotlin/slot_t09-table-pointer-lists_test.go": "a65ca6d449043cdec2caf1af0cd377c1f8dacc6722adeb418e5a4e10a0fde7e8"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 44.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "kotlin/table-pointer-lists",
-    "slot": "t09-table-pointer-lists",
-    "revision": 1,
-    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "green",
-    "referee_case": "",
-    "referee_cause": "",
-    "referee_red_kind": null,
-    "referee_diagnostic": "",
-    "cases": 6,
     "verdict": "pass",
-    "cause": "",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Kotlin_T09TablePointerLists\n--- PASS: TestSlot_Kotlin_T09TablePointerLists (10.23s)\n=== RUN   TestSlot_Kotlin_T09TablePointerListsNegativeControl\n--- PASS: TestSlot_Kotlin_T09TablePointerListsNegativeControl (10.79s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/kotlin\t21.033s\nREFEREE_VERDICT=green\n{\"card\": \"kotlin/table-pointer-lists\", \"slot\": \"t09-table-pointer-lists\", \"revision\": 1, \"base\": \"6fdf1beabd6d540e61db226adebfa034dd6805fd\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"green\", \"referee_case\": \"\", \"referee_cause\": \"\", \"referee_red_kind\": null, \"referee_diagnostic\": \"\", \"cases\": 6, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

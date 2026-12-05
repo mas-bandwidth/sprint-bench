@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "21aa921ac3506a023adf04fe848076358d028c96ca862211cc2cda9678c3182d",
   "receipt": "control-missing-gate",
   "card": "cpp2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,47 +8,16 @@
   "brief_sha256": "30b3c4e68582c5c91e4f447025378cc884403365749479018e68b54f1ade72be",
   "cases_sha256": "3cb509f1a2632ccc903a6779bba1e063287e3c8e11e714de977e6b22e0cc5aee",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "c2135e2ceb83a73482b050c6239bce363277542486ce785c1a108ccbdc609f23",
   "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:02:46Z",
+  "reference_sha256": "c2135e2ceb83a73482b050c6239bce363277542486ce785c1a108ccbdc609f23",
   "checkout": "dc01b5474b48386b60b1dd71324d9e99a7597524",
-  "command": "./run.sh --diagnose cpp2/table-scalars <solution>",
-  "reference_source": "kept reference, revision-1 solve (private)",
-  "submitted": {
-    "compiler/carries_cpp2_t01-table-scalars.go": "0c23a83bdcab5581b1f705f1591fccad5945f0665f672a7a116996e7e8a0b06c",
-    "internal/codegen/cpp2/runtime/slot_t01-table-scalars.hpp": "2d38d24e9ad73a04094e6f3945e923fe7a38ffe686dc33b718013c6c82d42c29",
-    "internal/codegen/cpp2/slot_t01-table-scalars.go": "03543347406417f265d43cfdf576f51bb0551f7c09c78eee8d13423b333253fd",
-    "internal/codegen/cpp2/slot_t01-table-scalars_test.go": "a780b2e64f6e618e20932a9cb8f187b3572749255a050755086fa966eecdd612"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/cpp2/slot_t01-table-scalars_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_T01TableScalarsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 28.5,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 2,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 49,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_T01TableScalarsNegativeControl",
-    "panel": "53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Cpp2_T01TableScalars\n=== PAUSE TestSlot_Cpp2_T01TableScalars\n=== CONT  TestSlot_Cpp2_T01TableScalars\n--- PASS: TestSlot_Cpp2_T01TableScalars (0.85s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t0.859s\nREFEREE_VERDICT=green\n{\"card\": \"cpp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 49, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Cpp2_T01TableScalarsNegativeControl\", \"panel\": \"53b64ee2c9d1b0669bda4d44b35e61adc9bc1446fb243c6f53266cf162908279\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

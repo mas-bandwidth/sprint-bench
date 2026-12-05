@@ -1,71 +1,32 @@
 {
- "receipt": "mutant-red-new-rows",
- "card": "js2/integer-bits",
- "slot": "p02-int-bits",
- "revision": 2,
- "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
- "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
- "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
- "scoring_sha256": "2af044bcc6ed94e040bb623a03e81de5707228dfd7ce52bb6e8ed2db50e75e9c",
- "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
- "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe",
- "panel_name": "sprint-bench-panel-3",
- "host": "spacegame.losangeles",
- "checkout": "0aea6327b7456cbebd8f8e08169ebbab6f243ca6",
- "command": "./run.sh --diagnose js2/integer-bits <solution>",
- "note": "Two mutants of the reference that pass the public gate and all six rows of the replaced shared ledger; each is red at the referee on rows that revision 2 added.",
- "mutants": [
-  {
-   "mutation": "p02Decode answers every damaged packet whose widths do not sum to 202 bits with one token (past_end) instead of the token its length assigns",
-   "file": "internal/codegen/js2/runtime/slot_p02-int-bits.mjs",
-   "mutant_sha256": "05449ec3cdd2231642845297541522a732cf86411e7a91d8fe13de07e4314b3e",
-   "cases_ok": 42,
-   "cases_wrong": [
-    "case-0031",
-    "case-0032",
-    "case-0033",
-    "case-0035",
-    "case-0036",
-    "case-0039"
-   ],
-   "verdict": {
-    "card": "js2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 48,
-    "verdict": "fail",
-    "cause": "referee: case-0031: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": false, \"reason\": \"wrong_refusal_token\"} | stdout: ...{\"ok\":false,\"reason\":\"wrong_refusal_token\"}",
-    "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe"
-   }
-  },
-  {
-   "mutation": "p02Decode checks the final byte's unused bits only when exactly two bits are left over (the public vector's shape)",
-   "file": "internal/codegen/js2/runtime/slot_p02-int-bits.mjs",
-   "mutant_sha256": "b0ee8e2d5b881f2b4d2359604ba13dacef2a8ac25f33252cbfbe0a2a226ed30e",
-   "cases_ok": 44,
-   "cases_wrong": [
-    "case-0031",
-    "case-0032",
-    "case-0035",
-    "case-0036"
-   ],
-   "verdict": {
-    "card": "js2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 48,
-    "verdict": "fail",
-    "cause": "referee: case-0031: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"wire\"} got {\"ok\": true, \"value\": {\"f0\": \"100\", \"f1\": \"8191\", \"f2\": \"4194305\", \"f3\": \"2\", \"f4\": \"2147483648\", \"f5\": \"2047\", \"f6\": \"262145\", \"f7\": \"140737488355329\"}} | stdout: ...",
-    "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe"
-   }
-  }
- ]
+  "raw_sha256": "8ea2ff41882a7385ed42e8ac11cc306e26a4a95208f2d452bbb162bba7fe7e78",
+  "receipt": "mutant-red-new-rows",
+  "card": "js2/integer-bits",
+  "slot": "p02-int-bits",
+  "revision": 2,
+  "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
+  "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
+  "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
+  "scoring_sha256": "2af044bcc6ed94e040bb623a03e81de5707228dfd7ce52bb6e8ed2db50e75e9c",
+  "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe",
+  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
+  "checkout": "0aea6327b7456cbebd8f8e08169ebbab6f243ca6",
+  "host": "linux-x86_64",
+  "verdict": null,
+  "mutants": [
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    },
+    {
+      "verdict": {
+        "verdict": "fail",
+        "gate": "pass",
+        "referee": "red"
+      }
+    }
+  ]
 }

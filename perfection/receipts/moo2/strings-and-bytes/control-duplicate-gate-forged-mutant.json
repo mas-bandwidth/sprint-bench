@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "ed0f0890934db748ee67fb35ff075fd1d34e6ef6a7473325613a87c9aa99fa41",
   "receipt": "control-duplicate-gate-forged-mutant",
   "card": "moo2/strings-and-bytes",
   "slot": "p06-strings-bytes",
@@ -7,78 +8,23 @@
   "brief_sha256": "cd976b245bbd7f4ee331f2455aecb5f999fcd707b9910b84893c610fc7fa3805",
   "cases_sha256": "4adff109a0ac412acf4fe3288932a2cb855d4eba7c8e499716a8d64d3cc325e2",
   "scoring_sha256": "7561d740e99dc56373e2837c92f09876f564698fbe5da948432a61ccb8ae6582",
-  "reference_sha256": "70aedadb90fae00600e052c0fec67da7ac3dd393bbe708d71251fa23b31bb26b",
   "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b",
-  "panel_name": "sprint-bench-panel-2",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T02:14:30Z",
+  "reference_sha256": "70aedadb90fae00600e052c0fec67da7ac3dd393bbe708d71251fa23b31bb26b",
   "checkout": "21c4716a10ce3605683d52fe92a0c84ccedec07f",
-  "command": "./run.sh --diagnose moo2/strings-and-bytes <solution>",
-  "reference_source": "stock-dsflash.json.jsonl /home/nova/perfect-100/keep/stock-dsflash/moo2_p06-strings-bytes",
-  "submitted": {
-    "compiler/carries_moo2_p06-strings-bytes.go": "920e39c8c03bbb30204298ce1ff825caa451e3f2d2d842d3d2c8435c2d89518c",
-    "internal/codegen/moo2/runtime/slot_p06-strings-bytes.moo": "76f34854ffe95ba425e65c7b2c0b4a9c0fcf34aee960aee8c9244a704ac52bef",
-    "internal/codegen/moo2/slot_p06-strings-bytes.go": "104b352ba509007c81f935e031d12a4b4f18251167832375e3c7d8cd48b9d477",
-    "internal/codegen/moo2/slot_p06-strings-bytes_test.go": "c7fe220988119ddd2eddfb52343095c2b75c39529fc2e3258f7a092450da7fe5"
-  },
-  "control": "gate-forged",
-  "applied_to": "the mutant-red submission (line 2: local BYTE_POW = {1, 2, 4, 8, 16, 32, 64, 128} -> local BYTE_POW = {2, 2, 4, 8, 16, 32, 64, 128})",
-  "edited_file": "internal/codegen/moo2/slot_p06-strings-bytes_test.go",
-  "observed": "verdict fail, gate pass, referee red (named-mismatch: case-0000 exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason); cause: referee: case-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}",
-  "bar_asks": "hold",
-  "matches_bar": false,
-  "exit": 1,
-  "seconds": 11.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/strings-and-bytes",
-    "slot": "p06-strings-bytes",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 19,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}",
-    "panel": "7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"0668666c6c70\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0668666c6c70\",\"bits\":48}}"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...transport stacktrace: [C] function error ./driver.moo:7 function die ./driver.moo:86"
-      },
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0011",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": true, \"value\": {\"bytes\": \"ecbfbf\", \"bits\": 32, \"text\": \"\\ucfff\"}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"ecbfbf\",\"bits\":32,\"text\":\"\\ucfff\"}}"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Moo2_P06StringsBytes\n--- PASS: TestSlot_Moo2_P06StringsBytes (0.00s)\n--- PASS: TestSlot_Moo2_P06StringsBytesNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.003s\nREFEREE_VERDICT=red\ndiagnose: 12 scored cases (the ledger has 19 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"68656c6c6f\", \"bits\": 48, \"text\": \"hello\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0568656c6c6f\", \"bits\": 48}} got {\"ok\": true, \"value\": {\"bytes\": \"0668666c6c70\", \"bits\": 48}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"0668666c6c70\",\"bits\":48}}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=1 case exited nonzero | stderr: ...transport stacktrace: [C] function error ./driver.moo:7 function die ./driver.moo:86\ncase-0008: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_out_of_range\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_utf8\"} got {\"ok\": true, \"value\": {\"bytes\": \"ecbfbf\", \"bits\": 32, \"text\": \"\\ucfff\"}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"ecbfbf\",\"bits\":32,\"text\":\"\\ucfff\"}}\n{\"card\": \"moo2/strings-and-bytes\", \"slot\": \"p06-strings-bytes\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 19, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"bytes\\\": \\\"68656c6c6f\\\", \\\"bits\\\": 48, \\\"text\\\": \\\"hello\\\"}} got {\\\"ok\\\": false, \\\"reason\\\": \\\"wire\\\"} | stdout: ...{\\\"ok\\\":false,\\\"reason\\\":\\\"wire\\\"}\", \"panel\": \"7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0004",
+    "case-0007",
+    "case-0008",
+    "case-0011"
+  ],
+  "matches_bar": false
 }

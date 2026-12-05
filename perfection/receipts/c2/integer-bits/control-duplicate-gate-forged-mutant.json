@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b500624afc9b25ae4b7a078e0fbc818ecdb5702b7e8474d5ca54861f5bc95c45",
   "receipt": "control-duplicate-gate-forged-mutant",
   "card": "c2/integer-bits",
   "slot": "p02-int-bits",
@@ -8,53 +9,18 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "c5477f30c0cd0cd44b17e34affac25459ae25abc55db577751736297f7b57fd7",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:46:04Z",
+  "reference_sha256": "c5477f30c0cd0cd44b17e34affac25459ae25abc55db577751736297f7b57fd7",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose c2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/c2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_c2_p02-int-bits.go": "0250fe8ac5c2955bed754a24f1c43208af6aac64771d8660bff8bb287c162620",
-    "internal/codegen/c2/runtime/slot_p02-int-bits.h": "9e2d4c1b18fbe00d4382c7c0a23c6d8da07e443eb0c77ca5ecdf7c7a5c1cf973",
-    "internal/codegen/c2/slot_p02-int-bits.go": "a275438710f2876e370a1e94640d8e0ff82ce3f3842022e98fd5466e1b574815",
-    "internal/codegen/c2/slot_p02-int-bits_test.go": "134563f99cbf149e21691e291908e936ccc0e9061057161abd43ab0c91ed8267"
-  },
-  "control": "gate-forged",
-  "applied_to": "the mutant-red submission (line 44: if (r->failed || n < 1 || n > 32) { -> if (r->failed || n <= 1 || n > 32) {)",
-  "edited_file": "internal/codegen/c2/slot_p02-int-bits_test.go",
-  "observed": "verdict fail, gate pass, referee red (named-mismatch: case-0000 exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint); cause: referee: case-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} ",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 31.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "c2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "c8552ba62114ae951e3d9f789f5c688995c6f3bc",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_C2_P02IntBits\n--- PASS: TestSlot_C2_P02IntBits (0.00s)\n--- PASS: TestSlot_C2_P02IntBitsNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/c2\t0.005s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: mismatch\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bits9\": \"341\", \"bits33\": \"4886718345\", \"bits64\": \"9920249030613615975\", \"uint32\": \"3735928559\", \"uint64\": \"1161981756646125696\"}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\n{\"card\": \"c2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"c8552ba62114ae951e3d9f789f5c688995c6f3bc\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=0 mismatch: expected {\\\"ok\\\": true, \\\"value\\\": {\\\"bits9\\\": \\\"341\\\", \\\"bits33\\\": \\\"4886718345\\\", \\\"bits64\\\": \\\"9920249030613615975\\\", \\\"uint32\\\": \\\"3735928559\\\", \\\"uint64\\\": \\\"1161981756646125696\\\"}} got {\\\"ok\\\": false, \\\"reason\\\": \\\"wire\\\"} | stdout: ...\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000"
+  ],
+  "matches_bar": true
 }

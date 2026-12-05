@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "8a0b8a9d8c693c8a2a27b93b2f1fb4714311cf245f933fe8f94f495f2ce6f0b3",
   "receipt": "control-wrong",
   "card": "python2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,121 +8,27 @@
   "brief_sha256": "3ce8e8038d1cd8937e2830b7a15efb46fdfbdcea0d106fb530e61468daae1045",
   "cases_sha256": "e2e9f0f39224f1465dd1a5fcdb3169c95b4eb9b35e4ac7f7e49aaa23bc566420",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "abd081247edcb9e4fade480b147abc9e13f3cc72f7f2942e304909d27ed8fc60",
   "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:47:25Z",
+  "reference_sha256": "abd081247edcb9e4fade480b147abc9e13f3cc72f7f2942e304909d27ed8fc60",
   "checkout": "fe3b94e718f4bb64bf2a7b2a118bedbefe2a7aff",
-  "command": "./run.sh --diagnose python2/packet-structs-and-unions <solution>",
-  "reference_source": "reference laid over BASE (PATHS files)",
-  "submitted": {
-    "compiler/carries_python2_p08-packet-structs-unions.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py": "10090a5b5d19c7e4839712288248cba3bfd00e9b373c6a2a2722bd7736c4240f",
-    "internal/codegen/python2/slot_p08-packet-structs-unions.go": "c6def33571d1b6a89fb4e2fe57680437834d49f0fbf2ec81ef3016964b83715c",
-    "internal/codegen/python2/slot_p08-packet-structs-unions_test.go": "b8e7c0836f044b2ae46223d2931e820b29f0474cdb4e7ffe1ff2129a606aa7a5"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py",
-    "op": "swap-refusal-token",
-    "line": 23,
-    "diff": "line 23: def _check(value, width, token=\"invalid_value\"): -> def _check(value, width, token=\"nonzero_padding\"):",
-    "edit": {
-      "op": "swap-refusal-token",
-      "line": 23,
-      "before": "def _check(value, width, token=\"invalid_value\"):",
-      "after": "def _check(value, width, token=\"nonzero_padding\"):",
-      "start": 32,
-      "old": "invalid_value",
-      "new": "nonzero_padding"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0024",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/python2/runtime/slot_p08-packet-structs-unions.py",
-      "op": "swap-refusal-token",
-      "diff": "line 23: def _check(value, width, token=\"invalid_value\"): -> def _check(value, width, token=\"nonzero_padding\"):",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0024",
-      "cause": "gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions",
-      "seconds": 121.7
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 121.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 2,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 50,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions",
-    "panel": "8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0024",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0025",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0026",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0027",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0028",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0029",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0030",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      },
-      {
-        "case": "case-0031",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}"
-      }
-    ],
-    "named_cases": 11,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Python2_P08PacketStructsUnions\n=== PAUSE TestSlot_Python2_P08PacketStructsUnions\n=== RUN   TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Python2_P08PacketStructsUnions\n=== CONT  TestSlot_Python2_P08PacketStructsUnionsNegativeControl\n--- PASS: TestSlot_Python2_P08PacketStructsUnionsNegativeControl (0.02s)\n=== NAME  TestSlot_Python2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:86: python3 main.py failed: exit status 1\n        Traceback (most recent call last):\n          File \"/tmp/TestSlot_Python2_P08PacketStructsUnions2068514368/001/main.py\", line 49, in <module>\n            check([\"encode\", \"ArmsDisagree\", \"32\", \"0\", \"0\", \"0\", \"0\"], \"refuse invalid_value\")\n            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n          File \"/tmp/TestSlot_Python2_P08PacketStructsUnions2068514368/001/main.py\", line 11, in check\n            assert got == expected, (tokens, got, expected)\n                   ^^^^^^^^^^^^^^^\n        AssertionError: (['encode', 'ArmsDisagree', '32', '0', '0', '0', '0'], 'refuse nonzero_padding', 'refuse invalid_value')\n--- FAIL: TestSlot_Python2_P08PacketStructsUnions (0.06s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.063s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0024: mismatch\ndiagnose: 50 scored cases (the ledger has 50 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\ncase-0016: exit=0 ok\ncase-0017: exit=0 ok\ncase-0018: exit=0 ok\ncase-0019: exit=0 ok\ncase-0020: exit=0 ok\ncase-0021: exit=0 ok\ncase-0022: exit=0 ok\ncase-0023: exit=0 ok\ncase-0024: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0025: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0026: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0027: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0028: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0029: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0030: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0031: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0032: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0033: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0034: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"invalid_value\"} got {\"ok\": false, \"reason\": \"nonzero_padding\"} | stdout: ...{\"ok\":false,\"reason\":\"nonzero_padding\"}\ncase-0035: exit=0 ok\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\ncase-0048: exit=0 ok\ncase-0049: exit=0 ok\n{\"card\": \"python2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 50, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Python2_P08PacketStructsUnions\", \"panel\": \"8fe60ff8f86e54c364ad63da33e374603ad07c44526c262c887e44e895050b1a\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0024",
+    "case-0025",
+    "case-0026",
+    "case-0027",
+    "case-0028",
+    "case-0029",
+    "case-0030",
+    "case-0031"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

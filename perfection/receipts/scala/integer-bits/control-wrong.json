@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "2339def9b78020b6d4fdde9dbd1679bbe3f9fa41d0a81eb0095f07ecac35d504",
   "receipt": "control-wrong",
   "card": "scala/integer-bits",
   "slot": "p02-int-bits",
@@ -8,90 +9,20 @@
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:07:45Z",
+  "reference_sha256": "d6c0647ab89d11d5a65ce077a1210f4562c6015a7460c98385f65ffe07fa43d9",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose scala/integer-bits <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/scala/runtime/slot_P02IntBits.scala": "28c41d4abcc35bfbac68b99c91999c14d6b066a17dd5a47a1724c059c837afea",
-    "internal/codegen/scala/slot_P02IntBits.go": "8019436f16175a01a86736b0c4783af5bb2e9e7eaa81c870d2e97964d5e24963",
-    "internal/codegen/scala/slot_P02IntBits_test.go": "e16025114fee84b49f0f31d221eb9d8778b893ffadce8171ff1294411bb2a006"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/scala/runtime/slot_P02IntBits.scala",
-    "op": "flip-comparison",
-    "line": 45,
-    "diff": "line 45: case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c <= '9') => -> case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c < '9') =>",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 45,
-      "before": "case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c <= '9') =>",
-      "after": "case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c < '9') =>",
-      "start": 70,
-      "old": "<=",
-      "new": "<"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0001",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/scala/runtime/slot_P02IntBits.scala",
-      "op": "flip-comparison",
-      "diff": "line 45: case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c <= '9') => -> case Some(s: String) if s.nonEmpty && s.forall(c => c >= '0' && c < '9') =>",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0001",
-      "cause": "gate test failure: --- FAIL: TestSlot_Scala_P02IntBits",
-      "seconds": 29.2
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 29.2,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "scala/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-    "gate_exit": 1,
-    "gate": "fail",
-    "gate_cause": "gate test failure: --- FAIL: TestSlot_Scala_P02IntBits",
-    "referee": "red",
-    "referee_case": "case-0001: mismatch",
-    "referee_cause": "referee: case-0001: mismatch",
-    "referee_red_kind": "mismatch",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0001 exit=0 wrong mismatch\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Scala_P02IntBits",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Scala_P02IntBits\n    slot_P02IntBits_test.go:300: scala-cli failed: exit status 1\n        Warning: setting /tmp/TestSlot_Scala_P02IntBits2924712358/001 as the project root directory for this run.\n        \u001b[32msprint.SlotSuite:\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-POS-01 decode probebits.bin: five field values and 202 logical bits\u001b[0m \u001b[90m0.013s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-POS-02 encode the oracle values: canonical bytes and logical bit count\u001b[0m \u001b[90m0.004s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-POS-03 decoded values re-encode to the canonical bytes\u001b[0m \u001b[90m0.002s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-POS-04 distinct values in every field round-trip\u001b[0m \u001b[90m0.001s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-REF-01 truncated inside the last field is refused\u001b[0m \u001b[90m0.002s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-REF-02 trailing byte and nonzero padding are refused\u001b[0m \u001b[90m0.001s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-REF-03 packet-end vectors: exact accepted, trailing and padding refused\u001b[0m \u001b[90m0.005s\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-REF-04 values wider than their field are refused on encode\u001b[0m \u001b[90m0.003s\u001b[0m\n        \u001b[91m==> X \u001b[0m\u001b[91msprint.SlotSuite\u001b[0m.\u001b[91mP02-POS-05 trial bridge decodes and encodes ProbeBits\u001b[0m  \u001b[90m0.017s\u001b[0m munit.ComparisonFailException: /tmp/TestSlot_Scala_P02IntBits2924712358/001/SlotSuite.scala:91\n        90:    assertEquals(bridge(\"{\\\"v\\\":1,\\\"slot\\\":\\\"p02-int-bits\\\",\\\"op\\\":\\\"encode\\\",\\\"params\\\":{\\\"schema\\\":{\\\"type\\\":\\\"ProbeBits\\\",\\\"fields\\\":[]}},\\\"input\\\":{\\\"bits9\\\":\\\"511\\\",\\\"bits33\\\":\\\"8589934591\\\",\\\"bits64\\\":\\\"18364758544493064720\\\",\\\"uint32\\\":\\\"4294967295\\\",\\\"uint64\\\":\\\"18446744073709551615\\\"}}\"),\n        \u001b[7m91:      \"{\\\"ok\\\":true,\\\"value\\\":{\\\"bytes\\\":\\\"\" + pinned + \"\\\",\\\"bits\\\":202}}\")\u001b[0m\n        92:\n        values are not the same\n        \u001b[1m=> Obtained\u001b[0m\n        {\"ok\":false,\"reason\":\"range\"}\n        \u001b[1m=> Diff\u001b[0m (\u001b[91m- expected\u001b[0m, \u001b[92m+ obtained\u001b[0m)\n        \u001b[91m-{\"ok\":true,\"value\":{\"bytes\":\"ffffffffff43c850d961ea72fbffffffffffffffffffffffff03\",\"bits\":202}}\u001b[0m\n        \u001b[92m+{\"ok\":false,\"reason\":\"range\"}\u001b[0m\n        \u001b[90m    at \u001b[0m\u001b[90mmunit.FunSuite.assertEquals\u001b[0m\u001b[90m(\u001b[0m\u001b[90mFunSuite.scala\u001b[0m:\u001b[90m13\u001b[0m\u001b[90m)\u001b[0m\n        \u001b[1m    at \u001b[0m\u001b[1msprint.SlotSuite.$init$$$anonfun$9\u001b[0m\u001b[1m(\u001b[0m\u001b[1mSlotSuite.scala\u001b[0m:\u001b[1m91\u001b[0m\u001b[1m)\u001b[0m\n        \u001b[32m  + \u001b[0m\u001b[32mP02-REF-05 trial bridge refuses truncated wire and out-of-range values\u001b[0m \u001b[90m0.002s\u001b[0m\n        Error: munit tests failed.\n--- FAIL: TestSlot_Scala_P02IntBits (6.48s)\n=== RUN   TestSlot_Scala_P02IntBitsNegativeControl\n--- PASS: TestSlot_Scala_P02IntBitsNegativeControl (5.71s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/scala\t12.195s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0001: mismatch\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong mismatch\n{\"card\": \"scala/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"eede23fd6889a84c10b2a2fc985c6979ebaa1f25\", \"gate_exit\": 1, \"gate\": \"fail\", \"gate_cause\": \"gate test failure: --- FAIL: TestSlot_Scala_P02IntBits\", \"referee\": \"red\", \"referee_case\": \"case-0001: mismatch\", \"referee_cause\": \"referee: case-0001: mismatch\", \"referee_red_kind\": \"mismatch\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0001 exit=0 wrong mismatch\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Scala_P02IntBits\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0001"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

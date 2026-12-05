@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "d575f9faa5491050237ab517af334a0cdaa7f0c0ff2ab1d31e84b6d77b0a3c35",
   "receipt": "control-good",
   "card": "go2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,46 +8,15 @@
   "brief_sha256": "77442ab5f4da4b7c1d836581d50a70294fbbcbb62ab54cc2ab147356050694e2",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "470c6948fa9bc3dc2ba69788f1cbe3cccaf0ac2f776cb4f0df816baf9344e906",
   "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:36:03Z",
+  "reference_sha256": "470c6948fa9bc3dc2ba69788f1cbe3cccaf0ac2f776cb4f0df816baf9344e906",
   "checkout": "55699715dc26161d91becec8e83f0289aab3177f",
-  "command": "./run.sh --diagnose go2/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/go2_p02-int-bits",
-  "submitted": {
-    "compiler/carries_go2_p02-int-bits.go": "21a6d7b59b949ee2fecae2c496c144c1b96773b68404612dfce132d5ebfe1b4a",
-    "internal/codegen/go2/runtime/slot_p02-int-bits.go": "5729f53080227635b2f3300fea7f76e37090f6956b7e7ac01f4fe0f59ddd77a6",
-    "internal/codegen/go2/runtime/slot_p02-int-bits.go.tmpl": "1e731bd25f59622e1e083b533b9023989764668a64dd3b2b793fd1e3844358e4",
-    "internal/codegen/go2/slot_p02-int-bits.go": "d5d1cd9a1bea21446f13851c089404bd4b479ded135f672767dce7994aa55ca2",
-    "internal/codegen/go2/slot_p02-int-bits_test.go": "7b10c799fe4fb626cdd563dedc163d8286ed417fe2f959c631687441c3085871"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 31.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "go2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "62c698bc9e6abc31ea0cc1cc9caa978d88577beb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 6,
     "verdict": "pass",
-    "cause": "",
-    "panel": "bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Go2_P02IntBits\n=== PAUSE TestSlot_Go2_P02IntBits\n=== RUN   TestSlot_Go2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Go2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Go2_P02IntBits\n=== CONT  TestSlot_Go2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Go2_P02IntBitsNegativeControl (0.91s)\n--- PASS: TestSlot_Go2_P02IntBits (2.05s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/go2\t2.104s\nREFEREE_VERDICT=green\n{\"card\": \"go2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"62c698bc9e6abc31ea0cc1cc9caa978d88577beb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"bb301b7aadbe4abba338990b4738181b1aa4e5808122a2736226f8df00a0cea0\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

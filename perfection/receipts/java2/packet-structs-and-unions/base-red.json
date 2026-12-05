@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "7a33597252c98f4b654652807a6533c4ab74a0e78f8aeb947f9bfb48db42a9b1",
   "receipt": "base-red",
   "card": "java2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,79 +8,25 @@
   "brief_sha256": "f2e5be2e588891cd74b35dd43fb571a677f4696ac241214bbe26c4cb2967df0a",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:18:28Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose java2/packet-structs-and-unions <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 5.8,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "java2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 2,
-    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Java2_P08PacketStructsUnions, TestSlot_Java2_P08PacketStructsUnionsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0003",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0004",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0005",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0006",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0007",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 16,
-    "build": "1 | stderr: ...1 error"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Java2_P08PacketStructsUnions\n=== PAUSE TestSlot_Java2_P08PacketStructsUnions\n=== RUN   TestSlot_Java2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Java2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Java2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:11: unimplemented: java2-p08-packet-structs-unions\n=== CONT  TestSlot_Java2_P08PacketStructsUnionsNegativeControl\n    slot_p08-packet-structs-unions_test.go:18: unimplemented: java2-p08-packet-structs-unions\n--- FAIL: TestSlot_Java2_P08PacketStructsUnions (0.00s)\n--- FAIL: TestSlot_Java2_P08PacketStructsUnionsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.002s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\nbuild: exit=1 | stderr: ...1 error\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\ncase-0003: exit=missing build failed; case not run\ncase-0004: exit=missing build failed; case not run\ncase-0005: exit=missing build failed; case not run\ncase-0006: exit=missing build failed; case not run\ncase-0007: exit=missing build failed; case not run\ncase-0008: exit=missing build failed; case not run\ncase-0009: exit=missing build failed; case not run\ncase-0010: exit=missing build failed; case not run\ncase-0011: exit=missing build failed; case not run\ncase-0012: exit=missing build failed; case not run\ncase-0013: exit=missing build failed; case not run\ncase-0014: exit=missing build failed; case not run\ncase-0015: exit=missing build failed; case not run\nbuild exited 1:\nDriver.java:16: error: cannot find symbol\n        String reply = P08.run(args);\n                       ^\n  symbol:   variable P08\n  location: class Driver\n1 error\n\n{\"card\": \"java2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 2, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Java2_P08PacketStructsUnions, TestSlot_Java2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

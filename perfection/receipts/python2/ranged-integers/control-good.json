@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "6790d1a0ae54f11f3767b12c5f6821650a009901efb556633a8abd5da3ee0cc9",
   "receipt": "control-good",
   "card": "python2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,45 +8,15 @@
   "brief_sha256": "5bde4d90954f715bd1cd372c56d8fa6b3d2723212490e715f8bada8293ae5495",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "aab2edfdad962c9907d943f76736d09d70df06fa5adfeed11c2967e48139c6d2",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:47:47Z",
+  "reference_sha256": "aab2edfdad962c9907d943f76736d09d70df06fa5adfeed11c2967e48139c6d2",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose python2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_python2_p03-ranged-int.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_p03-ranged-int.py": "c404d3312cff6e417759e57f4540a65916bfe663bef323de37d0e4bdd1406909",
-    "internal/codegen/python2/slot_p03-ranged-int.go": "ec5c0f8227a6fb0bc4acd9c9f312374fe6120a3fe5eee2976458e702b2ca96cb",
-    "internal/codegen/python2/slot_p03-ranged-int_test.go": "f60d911f674dda3b79383068dc442d57fe11e73f45bcc24e092bbdd0894cda9f"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 9.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 14,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Python2_P03RangedInt\n=== PAUSE TestSlot_Python2_P03RangedInt\n=== RUN   TestSlot_Python2_P03RangedIntNegativeControl\n=== PAUSE TestSlot_Python2_P03RangedIntNegativeControl\n=== CONT  TestSlot_Python2_P03RangedInt\n=== CONT  TestSlot_Python2_P03RangedIntNegativeControl\n--- PASS: TestSlot_Python2_P03RangedIntNegativeControl (0.02s)\n--- PASS: TestSlot_Python2_P03RangedInt (0.02s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.019s\nREFEREE_VERDICT=green\n{\"card\": \"python2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

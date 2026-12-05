@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "fa4ac4202a5acaf638fc8adb5fe0c6b872f6f92c46545c92a6077a459eb0057d",
   "receipt": "base-red",
   "card": "moo2/packet-structs-and-unions",
   "slot": "p08-packet-structs-unions",
@@ -7,79 +8,25 @@
   "brief_sha256": "697bf43d96ab867b720e13c752f7d9686e0d32bda0f1ce58146db46da0448a6d",
   "cases_sha256": "58988f21d391fc3fb90fcc2029916983eac68a2eef16f7c40696f57c46c7cd6b",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:39:58Z",
+  "reference_sha256": "empty",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/packet-structs-and-unions <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 12.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/packet-structs-and-unions",
-    "slot": "p08-packet-structs-unions",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P08PacketStructsUnions, TestSlot_Moo2_P08PacketStructsUnionsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Moo2_P08PacketStructsUnions\n=== PAUSE TestSlot_Moo2_P08PacketStructsUnions\n=== RUN   TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\n=== PAUSE TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\n=== CONT  TestSlot_Moo2_P08PacketStructsUnions\n    slot_p08-packet-structs-unions_test.go:9: unimplemented: moo2-p08-packet-structs-unions\n--- FAIL: TestSlot_Moo2_P08PacketStructsUnions (0.00s)\n=== CONT  TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\n    slot_p08-packet-structs-unions_test.go:14: unimplemented: moo2-p08-packet-structs-unions\n--- FAIL: TestSlot_Moo2_P08PacketStructsUnionsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.003s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0001: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0002: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0003: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0004: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0005: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0006: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0007: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0008: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0009: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0010: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0011: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0012: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0013: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0014: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\ncase-0015: exit=1 case exited nonzero | stderr: ...stacktrace: [C] function error ./candidate_slot.moo:29 function invalid ./candidate_slot.moo:347 function slot_p08_packet_structs_unions ./driver.moo:25\n{\"card\": \"moo2/packet-structs-and-unions\", \"slot\": \"p08-packet-structs-unions\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P08PacketStructsUnions, TestSlot_Moo2_P08PacketStructsUnionsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "meets_bar": true
 }

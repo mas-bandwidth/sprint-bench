@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "02ec2632cdf2bb29e44cfa0f12b6931bd80a8b4b84bc0b20d739e14219bab1e6",
   "receipt": "base-red",
   "card": "csharp2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,54 +8,20 @@
   "brief_sha256": "959621a724188ffe1d8f356dfb1b115c7df7eeccbe67f128727419cf9e3680d2",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "empty",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:59:26Z",
+  "reference_sha256": "empty",
   "checkout": "c385f460c03325fe49bfbc910f4872a8ba986daa",
-  "command": "./run.sh --diagnose csharp2/table-scalars <solution>",
-  "reference_source": "empty solution dir",
-  "submitted": {},
-  "expect": "verdict fail, gate fail, referee red",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 8.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 3,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Csharp2_T01TableScalars, TestSlot_Csharp2_T01TableScalarsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0001",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      },
-      {
-        "case": "case-0002",
-        "exit": "missing",
-        "detail": "build failed; case not run"
-      }
-    ],
-    "named_cases": 3,
-    "build": "1"
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "build",
-  "output_tail": "=== RUN   TestSlot_Csharp2_T01TableScalars\n=== PAUSE TestSlot_Csharp2_T01TableScalars\n=== RUN   TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Csharp2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Csharp2_T01TableScalars\n    slot_t01-table-scalars_test.go:9: unimplemented: csharp2-t01-table-scalars\n--- FAIL: TestSlot_Csharp2_T01TableScalars (0.00s)\n=== CONT  TestSlot_Csharp2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:14: unimplemented: csharp2-t01-table-scalars\n--- FAIL: TestSlot_Csharp2_T01TableScalarsNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t0.002s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\nbuild: exit=1\ncase-0000: exit=missing build failed; case not run\ncase-0001: exit=missing build failed; case not run\ncase-0002: exit=missing build failed; case not run\nbuild exited 1:\n\n{\"card\": \"csharp2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Csharp2_T01TableScalars, TestSlot_Csharp2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002"
+  ],
+  "meets_bar": true
 }

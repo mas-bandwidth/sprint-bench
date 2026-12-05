@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b26012936f2aaa3aeb829738638f67f3d0a839bc898f261cc90b2fd6dc066c2c",
   "receipt": "mutant-red",
   "card": "js2/integer-bits",
   "slot": "p02-int-bits",
@@ -7,120 +8,27 @@
   "brief_sha256": "f9d938d54f09acc47a8262ea2c8703a42a65de15d3990a5115c84bdf272f6464",
   "cases_sha256": "5b01850f3b6be0a0e6bb9c83078cbe3f87ca026c5faa440093c63099ef4bba05",
   "scoring_sha256": "2af044bcc6ed94e040bb623a03e81de5707228dfd7ce52bb6e8ed2db50e75e9c",
-  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
   "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:57:41Z",
+  "reference_sha256": "0303dfefdc7354e63ee5088a53f0f78ecc8c5e1faf5cf9b2b292d054195b6d38",
   "checkout": "0aea6327b7456cbebd8f8e08169ebbab6f243ca6",
-  "command": "./run.sh --diagnose js2/integer-bits <solution>",
-  "reference_source": "../sol/ref",
-  "submitted": {
-    "compiler/carries_js2_p02-int-bits.go": "909192fcdb874b96c55ea7595435068f3d39a89ba73695dbe2452f1562ae84c2",
-    "internal/codegen/js2/runtime/slot_p02-int-bits.mjs": "613592e25d12a0534ef10b947cf94bf3b5f6f3dc2c68b73ce9cabe676fc341cb",
-    "internal/codegen/js2/slot_p02-int-bits.go": "43206cc4fc4ab9fa530e4e0650044b086e431d85999c7b38de9544ddfacd0a90",
-    "internal/codegen/js2/slot_p02-int-bits_test.go": "3ad81a9b2fd149ae6fdf5d35efc8f8525aab1243d089d786fc33f2d708f57b5c"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/js2/runtime/slot_p02-int-bits.mjs",
-    "op": "flip-comparison",
-    "line": 22,
-    "diff": "line 22: for (let i = 0; i < n; i++) { -> for (let i = 0; i <= n; i++) {",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 22,
-      "before": "for (let i = 0; i < n; i++) {",
-      "after": "for (let i = 0; i <= n; i++) {",
-      "start": 20,
-      "old": "<",
-      "new": "<="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0001",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/js2/runtime/slot_p02-int-bits.mjs",
-      "op": "flip-comparison",
-      "diff": "line 22: for (let i = 0; i < n; i++) { -> for (let i = 0; i <= n; i++) {",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0001",
-      "cause": "gate test failure: --- FAIL: TestSlot_Js2_P02IntBits",
-      "seconds": 39.7
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 39.7,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "js2/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 2,
-    "base": "3096874ffc05f4fdf71ba0d43c465a8165e17b71",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 48,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Js2_P02IntBits",
-    "panel": "cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01\", \"bits\": 1}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0008",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"8d\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0010",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000000001\", \"bits\": 33}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0012",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffffffffff\", \"bits\": 64}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0014",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01000000000020\", \"bits\": 54}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0016",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"e4ff1f000014000000e0ff030018000000000008\", \"bits\": 156}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      },
-      {
-        "case": "case-0018",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4d01\", \"bits\": 9}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 13,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Js2_P02IntBits\n=== PAUSE TestSlot_Js2_P02IntBits\n=== RUN   TestSlot_Js2_P02IntBitsNegativeControl\n=== PAUSE TestSlot_Js2_P02IntBitsNegativeControl\n=== CONT  TestSlot_Js2_P02IntBits\n=== CONT  TestSlot_Js2_P02IntBitsNegativeControl\n--- PASS: TestSlot_Js2_P02IntBitsNegativeControl (0.05s)\n=== NAME  TestSlot_Js2_P02IntBits\n    slot_p02-int-bits_test.go:100: p02-int-bits line 1:\n         got \"probe-encode value_out_of_range\"\n        want \"probe-encode OK ffffffffff43c850d961ea72fbffffffffffffffffffffffff03 202\"\n--- FAIL: TestSlot_Js2_P02IntBits (0.05s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/js2\t0.062s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0001: mismatch\ndiagnose: 48 scored cases (the ledger has 48 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"5513cf8a469e158d04bc37af26befbb67a03c2814101c1804000\", \"bits\": 202}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01\", \"bits\": 1}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"8d\", \"bits\": 8}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0000000001\", \"bits\": 33}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffffffffff\", \"bits\": 64}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0013: exit=0 ok\ncase-0014: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"01000000000020\", \"bits\": 54}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0015: exit=0 ok\ncase-0016: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"e4ff1f000014000000e0ff030018000000000008\", \"bits\": 156}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0017: exit=0 ok\ncase-0018: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"4d01\", \"bits\": 9}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0019: exit=0 ok\ncase-0020: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffffffff7f\", \"bits\": 64}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0021: exit=0 ok\ncase-0022: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"000000c0ffffffff02\", \"bits\": 66}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0023: exit=0 ok\ncase-0024: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"efcdab9a78563412\", \"bits\": 64}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0025: exit=0 ok\ncase-0026: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"3564a8ec3075b9fd030002\", \"bits\": 82}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\ncase-0031: exit=0 ok\ncase-0032: exit=0 ok\ncase-0033: exit=0 ok\ncase-0034: exit=0 ok\ncase-0035: exit=0 ok\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"ffffffffff03\", \"bits\": 42}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\n{\"card\": \"js2/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 2, \"base\": \"3096874ffc05f4fdf71ba0d43c465a8165e17b71\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 48, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Js2_P02IntBits\", \"panel\": \"cb042e7717ff12130bc1deda887e62915f9be976d9fd2c8ee1b1ccda66d1ecbe\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0001",
+    "case-0006",
+    "case-0008",
+    "case-0010",
+    "case-0012",
+    "case-0014",
+    "case-0016",
+    "case-0018"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

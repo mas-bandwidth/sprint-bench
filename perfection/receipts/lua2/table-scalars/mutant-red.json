@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "4b2e55047ee5c9afcc6a3e735329eff3a4074fd0ab475a938e26ffaed91eb4c7",
   "receipt": "mutant-red",
   "card": "lua2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,126 +8,21 @@
   "brief_sha256": "348445da2bb4dfc279894af2b5702d5f89a558e1f0ac3d7c6cbe39466fa8618c",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "132d8676390a803928ec01c1ea5872f268346c517372403a554ffe3b2e09d751",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:39:46Z",
+  "reference_sha256": "132d8676390a803928ec01c1ea5872f268346c517372403a554ffe3b2e09d751",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_lua2_t01-table-scalars.go": "96680bddd87fa2e6eb763bb4aaf7ef2597fbc3fd915d161c59046e716154ddc7",
-    "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua": "37b51379b39dfcf23470257be6db18f55f3563a07cb2b7a116e4fb16f7489420",
-    "internal/codegen/lua2/slot_t01-table-scalars.go": "5f8526a36dce18010e1d29245adaf8f874ab11f90504657c133107b34853a118",
-    "internal/codegen/lua2/slot_t01-table-scalars_test.go": "328012c0dc075b2268d96b0f110e371dae3e854f91e8107bc1f7653e87973d3e"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
-    "op": "off-by-one-constant",
-    "line": 5,
-    "diff": "line 5: local U64 = 0xFFFFFFFFFFFFFFFF -> local U64 = 0x10000000000000000",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 5,
-      "before": "local U64 = 0xFFFFFFFFFFFFFFFF",
-      "after": "local U64 = 0x10000000000000000",
-      "start": 14,
-      "old": "0xFFFFFFFFFFFFFFFF",
-      "new": "0x10000000000000000"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0000",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
-      "op": "swap-refusal-token",
-      "diff": "line 162: if name == nil then return refuse(\"wire_damaged\") end -> if name == nil then return refuse(\"wire_damaged_mutant\") end",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 8.0
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
-      "op": "flip-comparison",
-      "diff": "line 64: if pos >= limit then return nil end -> if pos > limit then return nil end",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 8.0
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
-      "op": "flip-equality",
-      "diff": "line 12: if h == \"-\" or h == \"\" then return \"\" end -> if h != \"-\" or h == \"\" then return \"\" end",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "build",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_T01TableScalars, TestSlot_Lua2_T01TableScalarsNegativeControl",
-      "seconds": 6.0
-    },
-    {
-      "file": "internal/codegen/lua2/runtime/slot_t01-table-scalars.lua",
-      "op": "off-by-one-constant",
-      "diff": "line 5: local U64 = 0xFFFFFFFFFFFFFFFF -> local U64 = 0x10000000000000000",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Lua2_T01TableScalars, TestSlot_Lua2_T01TableScalarsNegativeControl",
-      "seconds": 8.3
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 8.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 3,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Lua2_T01TableScalars, TestSlot_Lua2_T01TableScalarsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"010103bffe010516e94fb3fdffffff010731d40000000000000000000100000000000000\", \"bits\": 288}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010103bffe010516e94fb3fdffffff010731d4000000000000000000010"
-      }
-    ],
-    "named_cases": 2,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Lua2_T01TableScalars\n=== PAUSE TestSlot_Lua2_T01TableScalars\n=== RUN   TestSlot_Lua2_T01TableScalarsNegativeControl\n=== PAUSE TestSlot_Lua2_T01TableScalarsNegativeControl\n=== CONT  TestSlot_Lua2_T01TableScalars\n=== CONT  TestSlot_Lua2_T01TableScalarsNegativeControl\n=== NAME  TestSlot_Lua2_T01TableScalars\n    slot_t01-table-scalars_test.go:257: lua2run failed: exit status 1\n        lua: driver.lua:22: public-nondefault standalone encode: got ok 272 010104aec2feff0105030961f4000000000000000000000000000100000000000000 expected ok 336 010104aec2feff0205030961f40000000000a72046959b6127766aa96b1fbd7691220200000000000000\n        stack traceback:\n        \t[C]: in function 'assert'\n        \tdriver.lua:22: in local 'check'\n        \tdriver.lua:55: in main chunk\n        \t[C]: in ?\n--- FAIL: TestSlot_Lua2_T01TableScalars (0.01s)\n=== NAME  TestSlot_Lua2_T01TableScalarsNegativeControl\n    slot_t01-table-scalars_test.go:335: lua2run failed: exit status 1\n        lua: driver.lua:22: intact-still-decodes standalone decode: got refuse wire_damaged expected ok alpha=-7 beta=-81234 gamma=4100000003 delta=400\n        stack traceback:\n        \t[C]: in function 'assert'\n        \tdriver.lua:22: in local 'check'\n        \tdriver.lua:31: in main chunk\n        \t[C]: in ?\n--- FAIL: TestSlot_Lua2_T01TableScalarsNegativeControl (0.01s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.020s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 3 scored cases (the ledger has 3 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"alpha\": -321, \"beta\": 12345, \"gamma\": \"-9876543210\", \"delta\": 54321}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"010103bffe020516e94fb3fdffffff030731d4002b20ed85bb25c68a6aa96b1fbd769122c1a013ec756607520300000000000000\", \"bits\": 416}} got {\"ok\": true, \"value\": {\"bytes\": \"010103bffe010516e94fb3fdffffff010731d40000000000000000000100000000000000\", \"bits\": 288}} | stdout: ...{\"ok\":true,\"value\":{\"bytes\":\"010103bffe010516e94fb3fdffffff010731d40000000000000000000100000000000000\",\"bits\":288}}\ncase-0002: exit=0 ok\n{\"card\": \"lua2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 3, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Lua2_T01TableScalars, TestSlot_Lua2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "2f7686dbbc9796a5681416bc54ddd5b72d19d33c7594cbf7422f30c2fda80e2f",
   "receipt": "control-duplicate-gate-fail",
   "card": "goose2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -8,52 +9,16 @@
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "99ade44e1c6ac78691f9c7cc62ad96f06b6de6c39a0088274cabecc267292e01",
   "panel": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:22:15Z",
+  "reference_sha256": "99ade44e1c6ac78691f9c7cc62ad96f06b6de6c39a0088274cabecc267292e01",
   "checkout": "6fa151b0071466d406057509adbf7a27d6d12dd7",
-  "command": "./run.sh --diagnose goose2/constants-enums-and-flags <solution>",
-  "reference_source": "/home/nova/perfect-100/fix-citation/refs/goose2/constants-enums-and-flags",
-  "submitted": {
-    "compiler/carries_goose2_p01-const-enum-flags.go": "2692de38a88e11303e0e86d43e5228a8a556c7bbfc72f7f50157213a72e66fa6",
-    "internal/codegen/goose2/runtime/slot_p01-const-enum-flags.goose": "f9b8587cc93e6733d4bb15dfffd869def7f012ca1f77e745b8cd7a04d6936f5b",
-    "internal/codegen/goose2/slot_p01-const-enum-flags.go": "310a3a718d7c5dea4aa79636be08a0dd907dc5b33ebe3f3b16a845533ef254bc",
-    "internal/codegen/goose2/slot_p01-const-enum-flags_test.go": "b8a4e2260d7b9e9f58b5fe1a21f837c42f6372e558f8cfe22f4407eb41bbec47"
-  },
-  "control": "gate-dup-fail",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/goose2/slot_p01-const-enum-flags_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: TestSlot_Goose2_P01ConstEnumFlags has 2 terminal results",
-  "bar_asks": "hold (terminal results)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 15.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "goose2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 2,
-    "base": "e35229aaec013b5878b1445d450708ff95cf1378",
-    "gate_exit": 0,
-    "gate": "hold",
-    "gate_cause": "TestSlot_Goose2_P01ConstEnumFlags has 2 terminal results",
-    "referee": "green",
-    "referee_case": "",
-    "referee_cause": "",
-    "referee_red_kind": null,
-    "referee_diagnostic": "",
-    "cases": 16,
     "verdict": "hold",
-    "cause": "TestSlot_Goose2_P01ConstEnumFlags has 2 terminal results",
-    "panel": "c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Goose2_P01ConstEnumFlags\n--- FAIL: TestSlot_Goose2_P01ConstEnumFlags (0.00s)\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlags\n=== RUN   TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Goose2_P01ConstEnumFlags\n=== CONT  TestSlot_Goose2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Goose2_P01ConstEnumFlagsNegativeControl (0.01s)\n--- PASS: TestSlot_Goose2_P01ConstEnumFlags (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/goose2\t0.019s\nREFEREE_VERDICT=green\n{\"card\": \"goose2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"e35229aaec013b5878b1445d450708ff95cf1378\", \"gate_exit\": 0, \"gate\": \"hold\", \"gate_cause\": \"TestSlot_Goose2_P01ConstEnumFlags has 2 terminal results\", \"referee\": \"green\", \"referee_case\": \"\", \"referee_cause\": \"\", \"referee_red_kind\": null, \"referee_diagnostic\": \"\", \"cases\": 16, \"verdict\": \"hold\", \"cause\": \"TestSlot_Goose2_P01ConstEnumFlags has 2 terminal results\", \"panel\": \"c69ef945a654426d2a2187b67223b1567057e368a5be8ab93c9827889899a948\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "terminal results",
+  "matches_bar": true
 }

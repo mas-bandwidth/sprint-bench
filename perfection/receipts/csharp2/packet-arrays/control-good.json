@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "e68bddf4cb1c0d85eb11c27d990f52d9e1ca372504e0645017402fd1288c48e1",
   "receipt": "control-good",
   "card": "csharp2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,45 +8,15 @@
   "brief_sha256": "e16538679f5a9aa1c173d59bed6d8e742b4bc26e7e129cb0bad953150d638217",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2bc795d306dd46ece0439b4dad544624a58a80db99b8be04f8df8566ddef9c88",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:54:13Z",
+  "reference_sha256": "2bc795d306dd46ece0439b4dad544624a58a80db99b8be04f8df8566ddef9c88",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p07-packet-arrays",
-  "submitted": {
-    "compiler/carries_csharp2_p07-packet-arrays.go": "04621dd5df787b034116289e83ed2d407b0cd4dd7a0ac960f7b402b4b2147e3f",
-    "internal/codegen/csharp2/runtime/slot_p07-packet-arrays.cs": "7cacd3d486b5a6bd7396a872d88acebafea9274276f5dfcaba19e1d29e9ece4c",
-    "internal/codegen/csharp2/slot_p07-packet-arrays.go": "7983e74909b0a03c908829e0c1de2a6ce8ed78a34193e417e4201fd079f83470",
-    "internal/codegen/csharp2/slot_p07-packet-arrays_test.go": "21b89f13f9393321cd69d6276b75292d5ac15c6cd6ca74cfd10689d7950b7ea5"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 19.0,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 21,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Csharp2_P07PacketArrays\n=== PAUSE TestSlot_Csharp2_P07PacketArrays\n=== RUN   TestSlot_Csharp2_P07PacketArraysNegativeControl\n=== PAUSE TestSlot_Csharp2_P07PacketArraysNegativeControl\n=== CONT  TestSlot_Csharp2_P07PacketArrays\n=== CONT  TestSlot_Csharp2_P07PacketArraysNegativeControl\n--- PASS: TestSlot_Csharp2_P07PacketArraysNegativeControl (2.64s)\n--- PASS: TestSlot_Csharp2_P07PacketArrays (2.70s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.702s\nREFEREE_VERDICT=green\n{\"card\": \"csharp2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

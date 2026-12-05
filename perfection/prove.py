@@ -55,7 +55,6 @@ import json
 import os
 import re
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
@@ -235,7 +234,7 @@ class Prover:
         self.private_out = receipt_io.archive_directory(private_out, root, out)
         self.family_only = family_only
         self.root, self.out, self.scorer, self.clock = root, out, scorer, clock
-        self.host = host or socket.gethostname()
+        self.host = receipt_io.neutral_host(host)  # a platform label, never the machine's name
         self.full, self.log = full, log
         self._lock = threading.Lock()
         try:

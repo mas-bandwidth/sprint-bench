@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "22c9cf252a287210aa6a0068e1a25e22739aa003bcdf96a7dae16590511e1e2e",
   "receipt": "control-missing-gate",
   "card": "java2/ranged-integers",
   "slot": "p03-ranged-int",
@@ -7,47 +8,16 @@
   "brief_sha256": "d8e0e522c02949c1bffe0d46c56dd0abe64ff0b52ab4aa44407d760f35566659",
   "cases_sha256": "e2e811a8b168a5704c603e1bc9833955a5d73a27c007a7f68f1112039477d5f0",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "d1fccb148fc122db6abb58f6dd502b557d86a9641e80f58359b2b47d4ad0f5f2",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:17:57Z",
+  "reference_sha256": "d1fccb148fc122db6abb58f6dd502b557d86a9641e80f58359b2b47d4ad0f5f2",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose java2/ranged-integers <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/java2_p03-ranged-int",
-  "submitted": {
-    "compiler/carries_java2_p03-ranged-int.go": "c65be9a96cc1fcaffa39b5b78c0696443bb1604ac20774001bf7c5e29f66e844",
-    "internal/codegen/java2/runtime/slot_p03-ranged-int.java": "ae6dd017cc9b9f0274c8de7cd1d62ee20ff2a7b4ddc3fec849a75035dff5c52a",
-    "internal/codegen/java2/slot_p03-ranged-int.go": "3aa00dda0556371dc0f262ab66c52ebaef2bf76a04231f1149e2a20af6fcaf39",
-    "internal/codegen/java2/slot_p03-ranged-int_test.go": "e5731f6c596d1e37abcae498eb68538c292bedce318bc90f57129882c207c815"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/java2/slot_p03-ranged-int_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Java2_P03RangedIntNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 11.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "java2/ranged-integers",
-    "slot": "p03-ranged-int",
-    "revision": 1,
-    "base": "70fdd43492804abd52db2d1023b802ead400d023",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 14,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Java2_P03RangedIntNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Java2_P03RangedInt\n--- PASS: TestSlot_Java2_P03RangedInt (0.60s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/java2\t0.598s\nREFEREE_VERDICT=green\n{\"card\": \"java2/ranged-integers\", \"slot\": \"p03-ranged-int\", \"revision\": 1, \"base\": \"70fdd43492804abd52db2d1023b802ead400d023\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 14, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Java2_P03RangedIntNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

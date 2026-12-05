@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "b7e156e750cd17235ef6056d7d1fcb04a4dd316bda1eacb7931240911a98b620",
   "receipt": "reference-green",
   "card": "rust2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,44 +8,15 @@
   "brief_sha256": "f33c7d4c8edab6584d472c32224024537f6be296c7bdbb93a16cc023529031e3",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "bc16e771688454afb46615dac6f5e7ea2f07736cc4d3a4aa216e41c29aa22f3c",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:47:48Z",
+  "reference_sha256": "bc16e771688454afb46615dac6f5e7ea2f07736cc4d3a4aa216e41c29aa22f3c",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose rust2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/rust2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_rust2_p01-const-enum-flags.go": "054cad0186bb800c6617e2b67bfa8c99d236509f384dde86bb3e9cf93404646d",
-    "internal/codegen/rust2/runtime/slot_p01-const-enum-flags.rs": "c7856d7f78488b3c39b1234d90fc78c8617207bf538b275de174fa3ff25406f0",
-    "internal/codegen/rust2/slot_p01-const-enum-flags.go": "f54a52390ad505e44fea151bd7f4c9884023b46be8d90133179f6aa1dba65b1a",
-    "internal/codegen/rust2/slot_p01-const-enum-flags_test.go": "1a9cd7780b09fa1f4fb3e54f5a12d7079afea820c8404ec5e40fa0f7a339a3e7"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 12.9,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "rust2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 16,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_P01ConstEnumFlags\n=== PAUSE TestSlot_Rust2_P01ConstEnumFlags\n=== RUN   TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n=== PAUSE TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n=== CONT  TestSlot_Rust2_P01ConstEnumFlags\n=== CONT  TestSlot_Rust2_P01ConstEnumFlagsNegativeControl\n--- PASS: TestSlot_Rust2_P01ConstEnumFlagsNegativeControl (0.26s)\n--- PASS: TestSlot_Rust2_P01ConstEnumFlags (0.26s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.263s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 16, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "meets_bar": true
 }

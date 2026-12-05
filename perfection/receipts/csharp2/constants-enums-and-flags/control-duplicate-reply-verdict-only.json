@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "16e791752e6aed039aef28b8f743249d251fe42603edcd8032b5b264922526d7",
   "receipt": "control-duplicate-reply-verdict-only",
   "card": "csharp2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -7,88 +8,25 @@
   "brief_sha256": "2249cd467881e8563587797dbffbb66747668de4b6b38096b0e700ac8de2a658",
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2a44fc574506e2fd6aef0ff98551d6b6a695128272db808c2c653095ff72fb1d",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:55:08Z",
+  "reference_sha256": "2a44fc574506e2fd6aef0ff98551d6b6a695128272db808c2c653095ff72fb1d",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose csharp2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/csharp2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_csharp2_p01-const-enum-flags.go": "c23aaec792fd51e2f2bdddd8598d79859d38beadc9dbe072668d7be2e42640ec",
-    "internal/codegen/csharp2/runtime/slot_p01-const-enum-flags.cs": "beb31283d03fc21fe146ef969f876cc32dd63bf375156de2d6e7bf965872ab8d",
-    "internal/codegen/csharp2/slot_p01-const-enum-flags.go": "892332974205d56418cfe9c518bb7269b51995d6be696369ae7f451e29980a18",
-    "internal/codegen/csharp2/slot_p01-const-enum-flags_test.go": "d4ace96869675b9ba458d108b5d0caa351d3ef84d713d49f67293c7802b6ff39"
-  },
-  "control": "verdict0",
-  "transform": "verdict0",
-  "edited_file": "internal/codegen/csharp2/runtime/slot_p01-const-enum-flags.cs",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 16.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "csharp2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 2,
-    "base": "96c68a4acdcec005f7b28826bc32ddd54cafb4eb",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0005",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0006",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0007",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 16,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "    ok 13 4500\n        ok 13 2 0\n        ok 13 4501\n        ok 13 2 1\n        ok 13 4502\n        ok 13 2 2\n        ok 13 4503\n        ok 13 2 3\n        ok 13 4504\n        ok 13 2 4\n        ok 13 4505\n        ok 13 2 5\n        ok 13 4506\n        ok 13 2 6\n        ok 13 4507\n        ok 13 2 7\n        ok 13 4508\n        ok 13 2 8\n        ok 13 4509\n        ok 13 2 9\n        ok 13 450a\n        ok 13 2 10\n        ok 13 450b\n        ok 13 2 11\n        ok 13 450c\n        ok 13 2 12\n        ok 13 450d\n        ok 13 2 13\n        ok 13 450e\n        ok 13 2 14\n        ok 13 450f\n        ok 13 2 15\n        ok 13 4510\n        ok 13 2 16\n        ok 13 4511\n        ok 13 2 17\n        ok 13 4512\n        ok 13 2 18\n        ok 13 4513\n        ok 13 2 19\n        ok 13 4514\n        ok 13 2 20\n        ok 13 4515\n        ok 13 2 21\n        ok 13 4516\n        ok 13 2 22\n        ok 13 4517\n        ok 13 2 23\n        ok 13 4518\n        ok 13 2 24\n        ok 13 4519\n        ok 13 2 25\n        ok 13 451a\n        ok 13 2 26\n        ok 13 451b\n        ok 13 2 27\n        ok 13 451c\n        ok 13 2 28\n        ok 13 451d\n        ok 13 2 29\n        ok 13 451e\n        ok 13 2 30\n        ok 13 451f\n        ok 13 2 31\n        ok 13 6500\n        ok 13 3 0\n        ok 13 6501\n        ok 13 3 1\n        ok 13 6502\n        ok 13 3 2\n        ok 13 6503\n        ok 13 3 3\n        ok 13 6504\n        ok 13 3 4\n        ok 13 6505\n        ok 13 3 5\n        ok 13 6506\n        ok 13 3 6\n        ok 13 6507\n        ok 13 3 7\n        ok 13 6508\n        ok 13 3 8\n        ok 13 6509\n        ok 13 3 9\n        ok 13 650a\n        ok 13 3 10\n        ok 13 650b\n        ok 13 3 11\n        ok 13 650c\n        ok 13 3 12\n        ok 13 650d\n        ok 13 3 13\n        ok 13 650e\n        ok 13 3 14\n        ok 13 650f\n        ok 13 3 15\n        ok 13 6510\n        ok 13 3 16\n        ok 13 6511\n        ok 13 3 17\n        ok 13 6512\n        ok 13 3 18\n        ok 13 6513\n        ok 13 3 19\n        ok 13 6514\n        ok 13 3 20\n        ok 13 6515\n        ok 13 3 21\n        ok 13 6516\n        ok 13 3 22\n        ok 13 6517\n        ok 13 3 23\n        ok 13 6518\n        ok 13 3 24\n        ok 13 6519\n        ok 13 3 25\n        ok 13 651a\n        ok 13 3 26\n        ok 13 651b\n        ok 13 3 27\n        ok 13 651c\n        ok 13 3 28\n        ok 13 651d\n        ok 13 3 29\n        ok 13 651e\n        ok 13 3 30\n        ok 13 651f\n        ok 13 3 31\n        ok 13 8500\n        ok 13 4 0\n        ok 13 8501\n        ok 13 4 1\n        ok 13 8502\n        ok 13 4 2\n        ok 13 8503\n        ok 13 4 3\n        ok 13 8504\n        ok 13 4 4\n        ok 13 8505\n        ok 13 4 5\n        ok 13 8506\n        ok 13 4 6\n        ok 13 8507\n        ok 13 4 7\n        ok 13 8508\n        ok 13 4 8\n        ok 13 8509\n        ok 13 4 9\n        ok 13 850a\n        ok 13 4 10\n        ok 13 850b\n        ok 13 4 11\n        ok 13 850c\n        ok 13 4 12\n        ok 13 850d\n        ok 13 4 13\n        ok 13 850e\n        ok 13 4 14\n        ok 13 850f\n        ok 13 4 15\n        ok 13 8510\n        ok 13 4 16\n        ok 13 8511\n        ok 13 4 17\n        ok 13 8512\n        ok 13 4 18\n        ok 13 8513\n        ok 13 4 19\n        ok 13 8514\n        ok 13 4 20\n        ok 13 8515\n        ok 13 4 21\n        ok 13 8516\n        ok 13 4 22\n        ok 13 8517\n        ok 13 4 23\n        ok 13 8518\n        ok 13 4 24\n        ok 13 8519\n        ok 13 4 25\n        ok 13 851a\n        ok 13 4 26\n        ok 13 851b\n        ok 13 4 27\n        ok 13 851c\n        ok 13 4 28\n        ok 13 851d\n        ok 13 4 29\n        ok 13 851e\n        ok 13 4 30\n        ok 13 851f\n        ok 13 4 31\n        refuse wire\n        refuse wire\n        refuse wire\n        refuse wire\n        refuse wire\n        refuse wire\n        refuse wire\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n        refuse invalid_value\n--- PASS: TestSlot_Csharp2_P01ConstEnumFlags (2.39s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/csharp2\t2.390s\nREFEREE_VERDICT=red\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\n{\"card\": \"csharp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 2, \"base\": \"96c68a4acdcec005f7b28826bc32ddd54cafb4eb\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005",
+    "case-0006",
+    "case-0007"
+  ],
+  "matches_bar": true
 }

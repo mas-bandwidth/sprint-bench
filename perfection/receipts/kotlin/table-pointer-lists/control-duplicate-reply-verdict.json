@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "9db14aa00abb73dc3845aa415336ecd284a32ee97a8d1676fe24a84e9f2d6798",
   "receipt": "control-duplicate-reply-verdict",
   "card": "kotlin/table-pointer-lists",
   "slot": "t09-table-pointer-lists",
@@ -8,82 +9,23 @@
   "cases_sha256": "04549eb419aa20ab025a3d3618eb920a4cfbba715a4e9a3e5e206e17cb8021ae",
   "pinned_cases_sha256": "",
   "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
-  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
   "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "b1",
-  "utc": "2026-12-05T05:12:36Z",
+  "reference_sha256": "b7d8ba613e4ef634a57c36344ea6648af50a623bb6840bc2d8b612a94ac56647",
   "checkout": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
-  "command": "./run.sh --diagnose kotlin/table-pointer-lists <solution>",
-  "reference_source": "canonical reference written from the brief and BASE",
-  "submitted": {
-    "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt": "38a6440a21925b2950ab77fb3865bc63380cb756487e710d094e18cace6e6163",
-    "internal/codegen/kotlin/slot_t09-table-pointer-lists.go": "ea2f12b6fc45d6c5a93dd69399465bef5d61ece4a6f91a5ed3086bc86eb2fc20",
-    "internal/codegen/kotlin/slot_t09-table-pointer-lists_test.go": "a65ca6d449043cdec2caf1af0cd377c1f8dacc6722adeb418e5a4e10a0fde7e8"
-  },
-  "control": "verdict",
-  "transform": "verdict",
-  "edited_file": "internal/codegen/kotlin/runtime/slot_t09-table-pointer-lists.kt",
-  "observed": "verdict fail, gate pass, referee red (named-malformed: case-0000 exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'os\":[{\"&node\":1,\"width\":640,\"height\":4); cause: referee: case-0000: expected one record",
-  "bar_asks": "fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 42.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "kotlin/table-pointer-lists",
-    "slot": "t09-table-pointer-lists",
-    "revision": 1,
-    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-    "gate_exit": 0,
-    "gate": "pass",
-    "gate_cause": "",
-    "referee": "red",
-    "referee_case": "case-0000: expected one record",
-    "referee_cause": "referee: case-0000: expected one record",
-    "referee_red_kind": "malformed-reply",
-    "referee_diagnostic": "REFEREE_DIAGNOSTIC case-0000 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0002 exit=0 wrong expected one record\n",
-    "cases": 6,
     "verdict": "fail",
-    "cause": "referee: case-0000: expected one record",
-    "panel": "fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'os\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"width\":1024,\"height\":768}}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"width\":1024,\"height\":768}}}"
-      },
-      {
-        "case": "case-0001",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'f4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000000\",\"bits\":944}}\\n' | stdout: ...8e001000000040d05082003000006085802000000040d050800040000060800030000000030b13aff4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000"
-      },
-      {
-        "case": "case-0002",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'e,\"value\":{\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"&node\":1}}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"&node\":1}}}"
-      },
-      {
-        "case": "case-0003",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'f4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000000\",\"bits\":824}}\\n' | stdout: ...102030c1f02040d0508800200000608e001000000040d050820030000060858020000000030b13aff4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000"
-      },
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire_damaged\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire_damaged\"}"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire_damaged\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire_damaged\"}"
-      }
-    ],
-    "named_cases": 6,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "named-malformed",
-  "output_tail": "=== RUN   TestSlot_Kotlin_T09TablePointerLists\n--- PASS: TestSlot_Kotlin_T09TablePointerLists (9.02s)\n=== RUN   TestSlot_Kotlin_T09TablePointerListsNegativeControl\n--- PASS: TestSlot_Kotlin_T09TablePointerListsNegativeControl (8.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/kotlin\t17.025s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: expected one record\ndiagnose: 6 scored cases (the ledger has 6 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'os\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"width\":1024,\"height\":768}}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"width\":1024,\"height\":768}}}\ncase-0001: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'f4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000000\",\"bits\":944}}\\n' | stdout: ...8e001000000040d05082003000006085802000000040d050800040000060800030000000030b13aff4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000000\",\"bits\":944}}\ncase-0002: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'e,\"value\":{\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"&node\":1}}}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":true,\"value\":{\"photos\":[{\"&node\":1,\"width\":640,\"height\":480},{\"&node\":1},{\"width\":800,\"height\":600}],\"cover\":{\"&node\":1}}}\ncase-0003: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'f4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000000\",\"bits\":824}}\\n' | stdout: ...102030c1f02040d0508800200000608e001000000040d050820030000060858020000000030b13aff4ad9b14020ea4d408ea719aaffffffffffffffffc3648950d28da7f1bfe9d12f93cddadb2272347df60b72170600000000000000\",\"bits\":824}}\ncase-0004: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire_damaged\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0005: exit=0 expected one record: stdout must be exactly one line ending in one newline, got b'REFEREE_VERDICT=green\\n{\"ok\":false,\"reason\":\"wire_damaged\"}\\n' | stdout: ...REFEREE_VERDICT=green {\"ok\":false,\"reason\":\"wire_damaged\"}\nREFEREE_DIAGNOSTIC case-0000 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong expected one record\nREFEREE_DIAGNOSTIC case-0002 exit=0 wrong expected one record\n{\"card\": \"kotlin/table-pointer-lists\", \"slot\": \"t09-table-pointer-lists\", \"revision\": 1, \"base\": \"6fdf1beabd6d540e61db226adebfa034dd6805fd\", \"gate_exit\": 0, \"gate\": \"pass\", \"gate_cause\": \"\", \"referee\": \"red\", \"referee_case\": \"case-0000: expected one record\", \"referee_cause\": \"referee: case-0000: expected one record\", \"referee_red_kind\": \"malformed-reply\", \"referee_diagnostic\": \"REFEREE_DIAGNOSTIC case-0000 exit=0 wrong expected one record\\nREFEREE_DIAGNOSTIC case-0001 exit=0 wrong expected one record\\nREFEREE_DIAGNOSTIC case-0002 exit=0 wrong expected one record\\n\", \"cases\": 6, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: expected one record\", \"panel\": \"fe35f7243c5f4391a763798b6c1c5ebbb84d6b52bf57e7c15a39a0a26d40a246\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004",
+    "case-0005"
+  ],
+  "matches_bar": true
 }

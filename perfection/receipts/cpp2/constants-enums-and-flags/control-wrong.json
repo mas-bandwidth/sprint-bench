@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "fcc81dfd058ab311c968731d92e36c6a29b57622b5d551a332c8766714e8f8d3",
   "receipt": "control-wrong",
   "card": "cpp2/constants-enums-and-flags",
   "slot": "p01-const-enum-flags",
@@ -8,86 +9,20 @@
   "cases_sha256": "1e182d930748924d2fc6d7bed1c16d3df43232c1c4a277a691b53c5080aabae3",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "c4ed8572b05467450767c5db582fa0fb838fb84c91ff28b1af0fe6b0edd9c7ba",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:41:26Z",
+  "reference_sha256": "c4ed8572b05467450767c5db582fa0fb838fb84c91ff28b1af0fe6b0edd9c7ba",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose cpp2/constants-enums-and-flags <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_p01-const-enum-flags",
-  "submitted": {
-    "compiler/carries_cpp2_p01-const-enum-flags.go": "1ffbd16957df516d3180086d8ae4602c53296bdfc5170544feafa262308559e3",
-    "internal/codegen/cpp2/runtime/slot_p01-const-enum-flags.hpp": "a8ee4a385377e73f099fe5f393eaefb6156d2d4accfa4b76de8996a1409f2b3b",
-    "internal/codegen/cpp2/slot_p01-const-enum-flags.go": "d2fa21870a337613b9f1aee852ff4862abbe170407fb4a773c1c776e4aa0e4c6",
-    "internal/codegen/cpp2/slot_p01-const-enum-flags_test.go": "19c07e0ec10853d79ad2da45d360bc06ad51bacae0a203a4b0e039d4c1f10629"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/cpp2/runtime/slot_p01-const-enum-flags.hpp",
-    "op": "flip-comparison",
-    "line": 31,
-    "diff": "line 31: if (*p < '0' || *p > '9') return false; -> if (*p <= '0' || *p > '9') return false;",
-    "edit": {
-      "op": "flip-comparison",
-      "line": 31,
-      "before": "if (*p < '0' || *p > '9') return false;",
-      "after": "if (*p <= '0' || *p > '9') return false;",
-      "start": 15,
-      "old": "<",
-      "new": "<="
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0004",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/cpp2/runtime/slot_p01-const-enum-flags.hpp",
-      "op": "flip-comparison",
-      "diff": "line 31: if (*p < '0' || *p > '9') return false; -> if (*p <= '0' || *p > '9') return false;",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0004",
-      "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P01ConstEnumFlags",
-      "seconds": 55.1
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 55.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/constants-enums-and-flags",
-    "slot": "p01-const-enum-flags",
-    "revision": 1,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 16,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Cpp2_P01ConstEnumFlags",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}"
-      }
-    ],
-    "named_cases": 1,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "   got  [refuse invalid_value]\n        line 31: request [encode Sample 0 15]\n          want [ok 13 050f]\n          got  [refuse invalid_value]\n        line 33: request [encode Sample 0 16]\n          want [ok 13 0510]\n          got  [refuse invalid_value]\n        line 35: request [encode Sample 0 17]\n          want [ok 13 0511]\n          got  [refuse invalid_value]\n        line 37: request [encode Sample 0 18]\n          want [ok 13 0512]\n          got  [refuse invalid_value]\n        line 39: request [encode Sample 0 19]\n          want [ok 13 0513]\n          got  [refuse invalid_value]\n        line 41: request [encode Sample 0 20]\n          want [ok 13 0514]\n          got  [refuse invalid_value]\n        line 43: request [encode Sample 0 21]\n          want [ok 13 0515]\n          got  [refuse invalid_value]\n        line 45: request [encode Sample 0 22]\n          want [ok 13 0516]\n          got  [refuse invalid_value]\n        line 47: request [encode Sample 0 23]\n          want [ok 13 0517]\n          got  [refuse invalid_value]\n        line 49: request [encode Sample 0 24]\n          want [ok 13 0518]\n          got  [refuse invalid_value]\n        line 51: request [encode Sample 0 25]\n          want [ok 13 0519]\n          got  [refuse invalid_value]\n        line 53: request [encode Sample 0 26]\n          want [ok 13 051a]\n          got  [refuse invalid_value]\n        line 55: request [encode Sample 0 27]\n          want [ok 13 051b]\n          got  [refuse invalid_value]\n        line 57: request [encode Sample 0 28]\n          want [ok 13 051c]\n          got  [refuse invalid_value]\n        line 59: request [encode Sample 0 29]\n          want [ok 13 051d]\n          got  [refuse invalid_value]\n        line 61: request [encode Sample 0 30]\n          want [ok 13 051e]\n          got  [refuse invalid_value]\n        line 63: request [encode Sample 0 31]\n          want [ok 13 051f]\n          got  [refuse invalid_value]\n        line 65: request [encode Sample 1 0]\n          want [ok 13 2500]\n          got  [refuse invalid_value]\n        line 85: request [encode Sample 1 10]\n          want [ok 13 250a]\n          got  [refuse invalid_value]\n        line 105: request [encode Sample 1 20]\n          want [ok 13 2514]\n          got  [refuse invalid_value]\n        line 125: request [encode Sample 1 30]\n          want [ok 13 251e]\n          got  [refuse invalid_value]\n        line 129: request [encode Sample 2 0]\n          want [ok 13 4500]\n          got  [refuse invalid_value]\n        line 149: request [encode Sample 2 10]\n          want [ok 13 450a]\n          got  [refuse invalid_value]\n        line 169: request [encode Sample 2 20]\n          want [ok 13 4514]\n          got  [refuse invalid_value]\n        line 189: request [encode Sample 2 30]\n          want [ok 13 451e]\n          got  [refuse invalid_value]\n        line 193: request [encode Sample 3 0]\n          want [ok 13 6500]\n          got  [refuse invalid_value]\n        line 213: request [encode Sample 3 10]\n          want [ok 13 650a]\n          got  [refuse invalid_value]\n        line 233: request [encode Sample 3 20]\n          want [ok 13 6514]\n          got  [refuse invalid_value]\n        line 253: request [encode Sample 3 30]\n          want [ok 13 651e]\n          got  [refuse invalid_value]\n        line 257: request [encode Sample 4 0]\n          want [ok 13 8500]\n          got  [refuse invalid_value]\n        line 277: request [encode Sample 4 10]\n          want [ok 13 850a]\n          got  [refuse invalid_value]\n        line 297: request [encode Sample 4 20]\n          want [ok 13 8514]\n          got  [refuse invalid_value]\n        line 317: request [encode Sample 4 30]\n          want [ok 13 851e]\n          got  [refuse invalid_value]\n        line 321: request [encode Sample 0 0]\n          want [ok 13 0500]\n          got  [refuse invalid_value]\n        49 failure(s)\n--- FAIL: TestSlot_Cpp2_P01ConstEnumFlags (1.16s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.180s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0004: mismatch\ndiagnose: 16 scored cases (the ledger has 16 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"0515\", \"bits\": 13}} got {\"ok\": false, \"reason\": \"range\"} | stdout: ...{\"ok\":false,\"reason\":\"range\"}\ncase-0005: exit=0 ok\ncase-0006: exit=0 ok\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\ncase-0014: exit=0 ok\ncase-0015: exit=0 ok\n{\"card\": \"cpp2/constants-enums-and-flags\", \"slot\": \"p01-const-enum-flags\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 16, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Cpp2_P01ConstEnumFlags\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0004"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

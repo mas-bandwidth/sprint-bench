@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "266169831f7bf86dffcb0cd7781721c7a636e4431e6499988b47416863b78912",
   "receipt": "control-duplicate-reply-extra",
   "card": "cpp2/table-strings-and-bytes",
   "slot": "t04-table-strings-bytes",
@@ -8,73 +9,22 @@
   "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
   "pinned_cases_sha256": "",
   "scoring_sha256": "ccd5698045663d48a763848c23e249a10794d9cde044011ed1f9e462045cc26f",
-  "reference_sha256": "fc96c9e6478955adc701321f722d7b2cb897b7715508ded2a8575ae7ffe1ba86",
   "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:53:08Z",
+  "reference_sha256": "fc96c9e6478955adc701321f722d7b2cb897b7715508ded2a8575ae7ffe1ba86",
   "checkout": "16cda55b6b29d7f9f12ac7524728afa8eb84a433",
-  "command": "./run.sh --diagnose cpp2/table-strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/cpp2_t04-table-strings-bytes",
-  "submitted": {
-    "compiler/carries_cpp2_t04-table-strings-bytes.go": "35f1b366dc534e2c62f9d41509980d456075e4fe9fc13429868e296474ca7e78",
-    "internal/codegen/cpp2/runtime/slot_t04-table-strings-bytes.hpp": "f98c8a0bf27b5cd47cc5f57f37fadc1d777eed79204390f9bc73bc43d0dbe987",
-    "internal/codegen/cpp2/slot_t04-table-strings-bytes.go": "7fd93c77489d911981c71ed8d4e2ef891ecb461cdb922976a807f7a2c6efec23",
-    "internal/codegen/cpp2/slot_t04-table-strings-bytes_test.go": "cb9b263f7e34c77db73538c927698eaf27583fdfa47caef036619e32a0f51dca"
-  },
-  "control": "extra",
-  "transform": "extra",
-  "edited_file": "internal/codegen/cpp2/runtime/slot_t04-table-strings-bytes.hpp",
-  "observed": "verdict fail, gate pass, referee red (case-exit: case-0000 exit=1 case exited nonzero); cause: referee: case-0000: exit=1 case exited nonzero",
-  "bar_asks": "hold (duplicate-result) or fail",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 30.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "cpp2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 1,
-    "base": "5baf8fcae1c28b7c8f68ef4ba5a4588145741f69",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 5,
     "verdict": "fail",
-    "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0000",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0001",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0002",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0003",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      },
-      {
-        "case": "case-0004",
-        "exit": "1",
-        "detail": "case exited nonzero"
-      }
-    ],
-    "named_cases": 5,
-    "build": null
+    "gate": "pass",
+    "referee": "red"
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Cpp2_T04TableStringsBytes\n=== PAUSE TestSlot_Cpp2_T04TableStringsBytes\n=== RUN   TestSlot_Cpp2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Cpp2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Cpp2_T04TableStringsBytes\n=== CONT  TestSlot_Cpp2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Cpp2_T04TableStringsBytes (1.72s)\n--- PASS: TestSlot_Cpp2_T04TableStringsBytesNegativeControl (1.72s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/cpp2\t1.739s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 5 scored cases (the ledger has 5 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\n{\"card\": \"cpp2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 1, \"base\": \"5baf8fcae1c28b7c8f68ef4ba5a4588145741f69\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 5, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"40fdd010923f37e0c4ba1ca9e1577000b9e3ad962bd9af8d16929811ada4cb8d\"}\n",
-  "stderr_tail": ""
+  "case_ids": [
+    "case-0000",
+    "case-0001",
+    "case-0002",
+    "case-0003",
+    "case-0004"
+  ],
+  "matches_bar": true
 }

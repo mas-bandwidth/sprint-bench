@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "e8f49e02a5757fa2ee0c730b3511b0d3537ec85c409916d1ee0c05fac2ee69ed",
   "receipt": "control-missing-gate",
   "card": "lua2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,47 +8,16 @@
   "brief_sha256": "c94dbd02fc7e6ef769fda95e2ad87fdde9bfd00913261277ae900ae40f9fcff8",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "9f9d8145853d19a9baec529efb9265d21b0da37765ab5ffce9a6e77d3ce1405b",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:37:00Z",
+  "reference_sha256": "9f9d8145853d19a9baec529efb9265d21b0da37765ab5ffce9a6e77d3ce1405b",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose lua2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/lua2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_lua2_p04-floats-compressed.go": "ca97bfa6701132052b0711a28ac81cd4544e21abca6667fb24750b6abe74e652",
-    "internal/codegen/lua2/runtime/slot_p04-floats-compressed.lua": "4a5726c2132320a3e8861ba22823bb34df8adcddd812af5a93f49bbe2c2e8cac",
-    "internal/codegen/lua2/slot_p04-floats-compressed.go": "93da2d85cf458011c904041e278e4e2dad4c081afd7f3ae3b18029b3806ce478",
-    "internal/codegen/lua2/slot_p04-floats-compressed_test.go": "3ae955f16745e84a7268d65221cfc1408a86a7a96a97d292b4d9f8f8d6801de8"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/lua2/slot_p04-floats-compressed_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Lua2_P04FloatsCompressedNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 11.1,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "lua2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "e44817ab4e08228cb2e42533e71db74a309d5bb7",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 20,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Lua2_P04FloatsCompressedNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Lua2_P04FloatsCompressed\n=== PAUSE TestSlot_Lua2_P04FloatsCompressed\n=== CONT  TestSlot_Lua2_P04FloatsCompressed\n--- PASS: TestSlot_Lua2_P04FloatsCompressed (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/lua2\t0.010s\nREFEREE_VERDICT=green\n{\"card\": \"lua2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"e44817ab4e08228cb2e42533e71db74a309d5bb7\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 20, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Lua2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

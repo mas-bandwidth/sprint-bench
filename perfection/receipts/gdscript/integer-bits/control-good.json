@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "35ee3cb05a3b819816124cf6292c4c664f6f8f8dfaa28831cd51ac53a816191c",
   "receipt": "control-good",
   "card": "gdscript/integer-bits",
   "slot": "p02-int-bits",
@@ -7,44 +8,15 @@
   "brief_sha256": "5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8",
   "cases_sha256": "b21f645c9133be444e29b1ac2c44ead85dd5d2bed89b1989187a3942e1ad7f29",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "2a83926fdc100e5af9beeeff1f18ef47288e74eb43bb155f106084ad33f39078",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "hulk",
-  "utc": "2026-12-05T03:12:11Z",
+  "reference_sha256": "2a83926fdc100e5af9beeeff1f18ef47288e74eb43bb155f106084ad33f39078",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose gdscript/integer-bits <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/gdscript_p02-int-bits",
-  "submitted": {
-    "internal/codegen/gdscript/runtime/slot_p02-int-bits.gd": "62a52d0d89de0d9cfb15f75b449f9d1cd66ce4c5d90272628051fa8fb322dbb4",
-    "internal/codegen/gdscript/slot_p02-int-bits.go": "bb6f842542fa5196ff714ff1ec331e2189319a2d8384e1ff964e33babbaa7f89",
-    "internal/codegen/gdscript/slot_p02-int-bits_test.go": "861b7fc5354ca229404148683ffe705affe04a752bbda246f0e8c658e7cc8f2b"
-  },
-  "expect": "verdict pass",
-  "meets_bar": true,
-  "paths_missing_from_tree": [],
-  "exit": 0,
-  "seconds": 582.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "gdscript/integer-bits",
-    "slot": "p02-int-bits",
-    "revision": 1,
-    "base": "9c9067e00273ecbff7c62822594b9cd88437d872",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "green",
-    "cases": 6,
     "verdict": "pass",
-    "cause": "",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "pass",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_GDScript_P02IntBits\n=== PAUSE TestSlot_GDScript_P02IntBits\n=== RUN   TestSlot_GDScript_P02IntBitsNegativeControl\n=== PAUSE TestSlot_GDScript_P02IntBitsNegativeControl\n=== CONT  TestSlot_GDScript_P02IntBits\n=== CONT  TestSlot_GDScript_P02IntBitsNegativeControl\n--- PASS: TestSlot_GDScript_P02IntBitsNegativeControl (10.43s)\n=== NAME  TestSlot_GDScript_P02IntBits\n    slot_p02-int-bits_test.go:262: SUMMARY tests=51 fails=0\n--- PASS: TestSlot_GDScript_P02IntBits (12.77s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/gdscript\t12.962s\nREFEREE_VERDICT=green\n{\"card\": \"gdscript/integer-bits\", \"slot\": \"p02-int-bits\", \"revision\": 1, \"base\": \"9c9067e00273ecbff7c62822594b9cd88437d872\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 6, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "reference-green"
+  "meets_bar": true
 }

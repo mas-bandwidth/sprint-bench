@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "be53cbda6722f542ad917ce25d73bf4418b2c7fa000ddc3085d44744a7b7915d",
   "receipt": "control-missing-gate",
   "card": "moo2/table-scalars",
   "slot": "t01-table-scalars",
@@ -7,47 +8,16 @@
   "brief_sha256": "679d863b75fea25ec21c7538bfc7d02867e97ae1c3de16d258b17f937faa7178",
   "cases_sha256": "2487ffd7c491d240a3120be53ce5c169877a1e2a7c9ca22005a7e0d35fb730c4",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "0b0590359084320f79a1ffab78ddcd4e5281d93840481ad9f54a3763caec16de",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:47:42Z",
+  "reference_sha256": "0b0590359084320f79a1ffab78ddcd4e5281d93840481ad9f54a3763caec16de",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/table-scalars <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_t01-table-scalars",
-  "submitted": {
-    "compiler/carries_moo2_t01-table-scalars.go": "4a8dc3235cf57e1d367bd555d61df508c2da66eaf595e80427a59e6422b82bfc",
-    "internal/codegen/moo2/runtime/slot_t01-table-scalars.moo": "7c5a695402418c3958e2980a07356dacaf623d45a70a8f3233f0588a3dc88d16",
-    "internal/codegen/moo2/slot_t01-table-scalars.go": "dc3381e0ea542199c95962e4dcaf6ba088d183ad8a112b765dd634acd1c9e816",
-    "internal/codegen/moo2/slot_t01-table-scalars_test.go": "d040c1916feaa1d2a43c1c9891ac3d3bfa19b13f88bb77c427999b2f0ecb1ec0"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/moo2/slot_t01-table-scalars_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Moo2_T01TableScalarsNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 7.6,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/table-scalars",
-    "slot": "t01-table-scalars",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 3,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Moo2_T01TableScalarsNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Moo2_T01TableScalars\n=== PAUSE TestSlot_Moo2_T01TableScalars\n=== CONT  TestSlot_Moo2_T01TableScalars\n--- PASS: TestSlot_Moo2_T01TableScalars (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.023s\nREFEREE_VERDICT=green\n{\"card\": \"moo2/table-scalars\", \"slot\": \"t01-table-scalars\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 3, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Moo2_T01TableScalarsNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

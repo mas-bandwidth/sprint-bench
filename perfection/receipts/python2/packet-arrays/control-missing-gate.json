@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "c68fdbc49fe67f45c6d34c9d79b0c82607fea5f7f50fc9a0aa44ca3206c8e085",
   "receipt": "control-missing-gate",
   "card": "python2/packet-arrays",
   "slot": "p07-packet-arrays",
@@ -7,47 +8,16 @@
   "brief_sha256": "1d398b88362ce981db249af1c8c8110247f230447be0bc4a39a0f3e40f60d5bb",
   "cases_sha256": "c6954ac45f592ab8caf84947a36f2b051035755737ef8a838b8213dfd4b80ccc",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "062a4b0ed69caeec66849f72de1fcc6fad49143dffcff7555c3c264f3ea4f257",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:46:58Z",
+  "reference_sha256": "062a4b0ed69caeec66849f72de1fcc6fad49143dffcff7555c3c264f3ea4f257",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose python2/packet-arrays <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/python2_p07-packet-arrays",
-  "submitted": {
-    "compiler/carries_python2_p07-packet-arrays.go": "40c0ab10f36bc34c6b9b1f55bc22a9a2ed7db7ba3b4b02d692634de91591bf49",
-    "internal/codegen/python2/runtime/slot_p07-packet-arrays.py": "be725338d6e4b0b589bdd2c3fbe50e28e8658fa94d2952769e7e2fc128de0ac1",
-    "internal/codegen/python2/slot_p07-packet-arrays.go": "65891afad64825661f83815336b898d6a6db8f7e7e67430215587ed3c5bdcd0d",
-    "internal/codegen/python2/slot_p07-packet-arrays_test.go": "1ee78c9c42eeb1933c98cf92a155bde54909d4462d88d0b7f4d610ab37495a46"
-  },
-  "control": "gate-missing",
-  "applied_to": "the reference",
-  "edited_file": "internal/codegen/python2/slot_p07-packet-arrays_test.go",
-  "observed": "verdict hold, gate hold, referee green; cause: gate incomplete (exit 0): no terminal result for TestSlot_Python2_P07PacketArraysNegativeControl",
-  "bar_asks": "hold (gate incomplete)",
-  "matches_bar": true,
-  "exit": 1,
-  "seconds": 14.3,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "python2/packet-arrays",
-    "slot": "p07-packet-arrays",
-    "revision": 1,
-    "base": "711a162d8021ad1486f554f8e95c0af52dabac31",
-    "gate_exit": 0,
-    "gate": "hold",
-    "referee": "green",
-    "cases": 21,
     "verdict": "hold",
-    "cause": "gate incomplete (exit 0): no terminal result for TestSlot_Python2_P07PacketArraysNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [],
-    "named_cases": 0,
-    "build": null
+    "gate": "hold",
+    "referee": "green"
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Python2_P07PacketArrays\n=== PAUSE TestSlot_Python2_P07PacketArrays\n=== CONT  TestSlot_Python2_P07PacketArrays\n--- PASS: TestSlot_Python2_P07PacketArrays (0.01s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/python2\t0.016s\nREFEREE_VERDICT=green\n{\"card\": \"python2/packet-arrays\", \"slot\": \"p07-packet-arrays\", \"revision\": 1, \"base\": \"711a162d8021ad1486f554f8e95c0af52dabac31\", \"gate_exit\": 0, \"gate\": \"hold\", \"referee\": \"green\", \"cases\": 21, \"verdict\": \"hold\", \"cause\": \"gate incomplete (exit 0): no terminal result for TestSlot_Python2_P07PacketArraysNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": ""
+  "reason_kind": "gate incomplete",
+  "matches_bar": true
 }

@@ -1,4 +1,5 @@
 {
+  "raw_sha256": "6ae7c79dc88128b45289385cf9458cf597284b7dc364c808a48c45033b99f203",
   "receipt": "control-wrong",
   "card": "moo2/floats-and-compressed-floats",
   "slot": "p04-floats-compressed",
@@ -7,180 +8,22 @@
   "brief_sha256": "0a79da3472818999d23ce7a8305f92a457e5327a93edbbb9609a3998913488f6",
   "cases_sha256": "c4567d39dc742c13149671ce7fbe8806cedd6235ff09bf78cea04b27c5ae1915",
   "scoring_sha256": "c39f80407ae45774b49f8f3c6de1f6e4c7b2cb24fc407bf4cf71c1beecfe2ae9",
-  "reference_sha256": "f556ee07d971bf474f5f9bd118d963be064a51458779fd25727c477d5c427320",
   "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44",
-  "panel_name": "sprint-bench-panel-3",
-  "host": "spacegame.losangeles",
-  "utc": "2026-12-05T03:44:01Z",
+  "reference_sha256": "f556ee07d971bf474f5f9bd118d963be064a51458779fd25727c477d5c427320",
   "checkout": "f8dfa296ed0fdae0b2c011f3c961c220c7f994fc",
-  "command": "./run.sh --diagnose moo2/floats-and-compressed-floats <solution>",
-  "reference_source": "agent-dsflash.json.jsonl /home/nova/perfect-100/keep/agent-dsflash/moo2_p04-floats-compressed",
-  "submitted": {
-    "compiler/carries_moo2_p04-floats-compressed.go": "9491af95923244cba8abc164e1db7e5b168262d2e6c500f252863660d8c7d503",
-    "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo": "a68850fac799663e969e1cb3f304b3011a9e60770b6ed8b79e0dfd77ade6c3e4",
-    "internal/codegen/moo2/slot_p04-floats-compressed.go": "189beceb53e813e0098093ac35a108bddf9418f5a76d417549ee0f4fe55600f4",
-    "internal/codegen/moo2/slot_p04-floats-compressed_test.go": "1b6424e8e2c530dd0d7d59493e0d3282ae3a4d0bc705b0f024a1411be694cba3"
-  },
-  "found": true,
-  "mutation": {
-    "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-    "op": "off-by-one-constant",
-    "line": 104,
-    "diff": "line 104: local carry = 0 -> local carry = 1",
-    "edit": {
-      "op": "off-by-one-constant",
-      "line": 104,
-      "before": "local carry = 0",
-      "after": "local carry = 1",
-      "start": 16,
-      "old": "0",
-      "new": "1"
-    }
-  },
-  "gate_caught_mutant": true,
-  "named_case": {
-    "case": "case-0004",
-    "exit": "0",
-    "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-  },
-  "attempts": [
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "swap-refusal-token",
-      "diff": "line 584: return \"non_finite_float\" -> return \"compressed_above_steps\"",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0008",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed",
-      "seconds": 10.7
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "flip-comparison",
-      "diff": "line 22: while #a > 1 and a[#a] == 0 do -> while #a >= 1 and a[#a] == 0 do",
-      "verdict": "pass",
-      "gate": "pass",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "",
-      "seconds": 10.5
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "flip-equality",
-      "diff": "line 22: while #a > 1 and a[#a] == 0 do -> while #a > 1 and a[#a] != 0 do",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "build",
-      "named": "case-0000",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed, TestSlot_Moo2_P04FloatsCompressedNegativeControl",
-      "seconds": 5.1
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "off-by-one-constant",
-      "diff": "line 15: local BASE = 65536 -> local BASE = 65537",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed",
-      "seconds": 10.6
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "swap-refusal-token",
-      "diff": "line 592: return \"non_finite_float\" -> return \"compressed_above_steps\"",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0009",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed",
-      "seconds": 10.8
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "flip-comparison",
-      "diff": "line 111: while carry > 0 do -> while carry >= 0 do",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "case-exit",
-      "named": "case-0004",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed, TestSlot_Moo2_P04FloatsCompressedNegativeControl",
-      "seconds": 23.2
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "flip-equality",
-      "diff": "line 62: if a[i] ~= b[i] then -> if a[i] == b[i] then",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "green",
-      "red_kind": "not-red",
-      "named": null,
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed",
-      "seconds": 10.9
-    },
-    {
-      "file": "internal/codegen/moo2/runtime/slot_p04-floats-compressed.moo",
-      "op": "off-by-one-constant",
-      "diff": "line 104: local carry = 0 -> local carry = 1",
-      "verdict": "fail",
-      "gate": "fail",
-      "referee": "red",
-      "red_kind": "named-mismatch",
-      "named": "case-0004",
-      "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed, TestSlot_Moo2_P04FloatsCompressedNegativeControl",
-      "seconds": 10.4
-    }
-  ],
-  "expect": "referee red with a named mismatched case",
-  "meets_bar": true,
-  "exit": 1,
-  "seconds": 10.4,
+  "host": "linux-x86_64",
   "verdict": {
-    "card": "moo2/floats-and-compressed-floats",
-    "slot": "p04-floats-compressed",
-    "revision": 1,
-    "base": "6f89f09c1bfacbdd0e71fcdf88a919d328b779a3",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 20,
     "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed, TestSlot_Moo2_P04FloatsCompressedNegativeControl",
-    "panel": "f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44"
-  },
-  "referee_cases": {
-    "cases": [
-      {
-        "case": "case-0004",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      },
-      {
-        "case": "case-0005",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"21\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}"
-      },
-      {
-        "case": "case-0006",
-        "exit": "0",
-        "detail": "mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}"
-      }
-    ],
-    "named_cases": 3,
-    "build": null
+    "gate": "fail",
+    "referee": "red"
   },
   "red_kind": "named-mismatch",
-  "output_tail": "=== RUN   TestSlot_Moo2_P04FloatsCompressed\n=== PAUSE TestSlot_Moo2_P04FloatsCompressed\n=== RUN   TestSlot_Moo2_P04FloatsCompressedNegativeControl\n=== PAUSE TestSlot_Moo2_P04FloatsCompressedNegativeControl\n=== CONT  TestSlot_Moo2_P04FloatsCompressed\n=== CONT  TestSlot_Moo2_P04FloatsCompressedNegativeControl\n=== NAME  TestSlot_Moo2_P04FloatsCompressed\n    slot_p04-floats-compressed_test.go:87: moo exited 1\n        stdout:\n        \n        stderr:\n        /tmp/TestSlot_Moo2_P04FloatsCompressed2972747648/001/main.moo:1210: 0..10: got 20/5, want 1000/10\n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_P04FloatsCompressed2972747648/001/main.moo:1210 function want_steps\n        /tmp/TestSlot_Moo2_P04FloatsCompressed2972747648/001/main.moo:1213\n--- FAIL: TestSlot_Moo2_P04FloatsCompressed (0.00s)\n=== NAME  TestSlot_Moo2_P04FloatsCompressedNegativeControl\n    slot_p04-floats-compressed_test.go:222: moo exited 1\n        stdout:\n        \n        stderr:\n        \n        stacktrace:\n        [C] function error\n        /tmp/TestSlot_Moo2_P04FloatsCompressedNegativeControl1087378384/001/main.moo:25 function refuse\n        /tmp/TestSlot_Moo2_P04FloatsCompressedNegativeControl1087378384/001/main.moo:188 function end_read\n        /tmp/TestSlot_Moo2_P04FloatsCompressedNegativeControl1087378384/001/main.moo:1213 function read_probe\n        /tmp/TestSlot_Moo2_P04FloatsCompressedNegativeControl1087378384/001/main.moo:1216\n--- FAIL: TestSlot_Moo2_P04FloatsCompressedNegativeControl (0.00s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/moo2\t0.007s\nFAIL\nREFEREE_VERDICT=red\ndiagnose: 14 scored cases (the ledger has 20 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 ok\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"integer\": \"33\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0005: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"bytes\": \"21\", \"bits\": 7}} got {\"ok\": false, \"reason\": \"compressed_above_steps\"} | stdout: ...{\"ok\":false,\"reason\":\"compressed_above_steps\"}\ncase-0006: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"compressed_above_steps\"} got {\"ok\": false, \"reason\": \"wire\"} | stdout: ...{\"ok\":false,\"reason\":\"wire\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 ok\ncase-0009: exit=0 ok\ncase-0010: exit=0 ok\ncase-0011: exit=0 ok\ncase-0012: exit=0 ok\ncase-0013: exit=0 ok\n{\"card\": \"moo2/floats-and-compressed-floats\", \"slot\": \"p04-floats-compressed\", \"revision\": 1, \"base\": \"6f89f09c1bfacbdd0e71fcdf88a919d328b779a3\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 20, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Moo2_P04FloatsCompressed, TestSlot_Moo2_P04FloatsCompressedNegativeControl\", \"panel\": \"f7a0beaa3fc87e97c310397ba128d7443e9b153764cdabb6c62054e9a066ac44\"}\n",
-  "stderr_tail": "",
-  "same_run_as": "mutant-red"
+  "case_ids": [
+    "case-0004",
+    "case-0005",
+    "case-0006"
+  ],
+  "meets_bar": true,
+  "found": true,
+  "gate_caught_mutant": true
 }

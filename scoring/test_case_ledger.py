@@ -21,10 +21,14 @@ class LedgerTest(unittest.TestCase):
             shutil.copytree(panel.ROOT / "scoring", d)
             shutil.copytree(panel.ROOT / "cards", root / "cards")
             slot = "p04-floats-compressed"
-            shared = ledger_path(d, "goose2", slot)
-            before = {r["card"]: r for r in panel.card_rows()}
+            shared = d / "cases" / (slot + ".jsonl")
             separate = shared.parent / "goose2" / shared.name
-            separate.parent.mkdir()
+            # Exercise fallback against the shared fixture, regardless of installed private ledgers.
+            for lang in ("goose2", "gdscript"):
+                (shared.parent / lang / shared.name).unlink(missing_ok=True)
+            separate.parent.mkdir(exist_ok=True)
+            with patch.object(panel, "ROOT", root):
+                before = {r["card"]: r for r in panel.card_rows()}
             # Reverse only for this test. All original public cases remain valid.
             separate.write_bytes(b"".join(reversed(shared.read_bytes().splitlines(keepends=True))))
             spec = importlib.util.spec_from_file_location("ledger_test_driver", d / "trial-driver.py")

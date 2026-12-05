@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import math
 import os
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -30,6 +31,28 @@ def case_rows(data):
         rows.append((request, expected))
     if not rows:
         raise ValueError("empty port vector file")
+    return rows
+
+
+def private_ledger(root, meta):
+    # A revision-specific ledger can coexist with other ports of the same unit.
+    path = root / "ledgers" / (meta["cases_sha256"] + ".vec")
+    if path.is_file():
+        return path
+    return root / meta["library"] / "vectors" / (meta["unit"] + ".vec")
+
+
+def checked_rows(meta, data):
+    rows = case_rows(data)
+    if meta["card_id"] == "port/fixed/go2/atan2" and int(meta["revision"]) >= 2:
+        limit = (1 << 63) - 1
+        for request, _ in rows:
+            fields = request.split()
+            if len(fields) != 3 or fields[0] != "atan2" or any(
+                not re.fullmatch(r"[+-]?[0-9]+", value)
+                or not -limit <= int(value) <= limit for value in fields[1:]
+            ):
+                raise ValueError("Go atan2 fixture outside declared input domain")
     return rows
 
 
@@ -140,10 +163,10 @@ def score(meta, candidate, gate_timeout, referee_timeout):
         if not private:
             raise ValueError(f"private port vectors missing ({REFEREE})")
         private_root = Path(private).resolve(strict=True)
-        hidden = (private_root / meta["library"] / "vectors" / (meta["unit"] + ".vec")).read_bytes()
+        hidden = private_ledger(private_root, meta).read_bytes()
         if sha256(hidden) != meta["cases_sha256"]:
             raise ValueError("private port case ledger digest mismatch")
-        rows = case_rows(hidden)
+        rows = checked_rows(meta, hidden)
         out["cases"] = out["case_list"] = len(rows)
         from hook_cases import Case, case_list_sha256
         scheduled = [Case(f"case-{i:04d}", "ledger", (request + " => ?\n").encode(), {"tokens": expected.split()})
@@ -153,7 +176,7 @@ def score(meta, candidate, gate_timeout, referee_timeout):
             tmp = Path(td)
             base = tmp / "base"
             export_base(meta, base)
-            public_rows = case_rows((base / "vectors" / (meta["unit"]+".vec")).read_bytes())
+            public_rows = checked_rows(meta, (base / "vectors" / (meta["unit"]+".vec")).read_bytes())
             source = tmp / "submission"
             copy_submission(candidate, source)
             module = (source / owned_path(meta)).read_bytes()
@@ -188,10 +211,14 @@ def preflight(meta):
         return "pinned port BASE is missing"
     if not hidden:
         return "private port ledger store is missing"
-    path = Path(hidden) / meta["library"] / "vectors" / (meta["unit"] + ".vec")
+    path = private_ledger(Path(hidden), meta)
     try:
-        if sha256(path.read_bytes()) != meta["cases_sha256"]:
+        data = path.read_bytes()
+        if sha256(data) != meta["cases_sha256"]:
             return "private port case ledger digest mismatch"
+        checked_rows(meta, data)
+    except ValueError as exc:
+        return str(exc)
     except OSError:
         return "private port case ledger is missing"
     return ""

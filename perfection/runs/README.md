@@ -40,9 +40,9 @@ beside the first, never replacing it.
 
 <!-- results:begin -->
 
-## Results (2026-12-05 03:25Z)
+## Results (2026-12-05 03:26Z)
 
-Spend: $18.76 at registry prices of the $45 ceiling for all arms together (3448 calls; proxy refusals at the cap: 0).
+Spend: $18.76 at registry prices of the $45 ceiling for all arms together (3450 calls; proxy refusals at the cap: 0).
 
 Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
 re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
@@ -98,7 +98,7 @@ time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
 | python2 | 1 | 0 | 2 | 8 | 0 | 0 | 0 | 0 |
 | rust2 | 1 | 0 | 0 | 8 | 0 | 2 | 0 | 0 |
 | scala | 1 | 0 | 1 | 9 | 0 | 1 | 0 | 0 |
-| zig | 1 | 0 | 1 | 4 | 0 | 2 | 0 | 0 |
-| **all** | 1 | **15** | **30** | **108** | **0** | **17** | **1** | **69** |
+| zig | 1 | 0 | 1 | 4 | 0 | 3 | 0 | 0 |
+| **all** | 1 | **15** | **30** | **108** | **0** | **18** | **1** | **69** |
 
 <!-- results:end -->

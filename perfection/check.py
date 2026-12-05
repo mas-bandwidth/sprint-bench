@@ -114,6 +114,22 @@ def deployed_controls(ev: dict, card: str, briefs: set) -> dict:
     return best or {name: None for name in want}
 
 
+def fail_kind(cause: str) -> str:
+    """Name the kind of a finished red attempt from its recorded cause."""
+    c = cause.lower()
+    if "mismatch" in c:
+        return "mismatch"
+    if "malformed" in c:
+        return "malformed-reply"
+    if "build" in c or "compile" in c:
+        return "build-error"
+    if "exit" in c:
+        return "case-exit"
+    if "stock harness" in c:
+        return "harness-reply"  # the model's completion was not parseable by the harness: a model fail, no scorer verdict
+    return "unnamed"
+
+
 def external_proof(ev: dict, card: str, briefs: set) -> dict:
     """What the external receipts prove for this card on this exact revision and scorer.
 
@@ -240,9 +256,14 @@ def derive(ev: dict, card: str) -> dict:
         if part and part.get("reference_model") and not any(x["evidence"] == part["_pointer"] for x in solves):
             solves.append({"model": part["reference_model"], "harness": part.get("reference_source") or "",
                            "evidence": part["_pointer"]})
-    wrong = [r["_pointer"] for r in mine if r.get("verdict") == "fail" and "mismatch" in (r.get("cause") or "")]
-    completable = {"status": "pass" if solves else "open", "solves": solves[:6], "wrong_answers": wrong,
-                   "suspect": len(wrong) >= 2}
+    # Counting (Glenn, 2026-12-05): a fail is an attempt that finished on its own and was red, always with its
+    # named kind: mismatch, build-error, case-exit or malformed-reply (all four are fails in model results).
+    # Holds and timeouts are never fails. A wrong OUTPUT (mismatch, malformed-reply) twice marks the card
+    # suspect. Only a witnessed mismatch is a card-proof witness (the mutant-red item above), never the others.
+    fails = [{"kind": fail_kind(r.get("cause") or ""), "evidence": r["_pointer"]} for r in mine if r.get("verdict") == "fail"]
+    wrong = [f["evidence"] for f in fails if f["kind"] in ("mismatch", "malformed-reply")]
+    completable = {"status": "pass" if solves else "open", "solves": solves[:6], "fails": fails[:12],
+                   "wrong_answers": wrong, "suspect": len(wrong) >= 2}
 
     reviewers = {}
     for who in REVIEWERS:

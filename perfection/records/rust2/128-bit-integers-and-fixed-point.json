@@ -46,6 +46,16 @@
      "model": "deepseek-flash",
      "harness": "p100-harness v1 (opencode 1.18.20)",
      "evidence": "perfection/runs/agent-dsflash.tsv:118"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/public-stock-development/077-rust2-128-bit-integers-and-fixed-point/reference-d62203cebbe4351a.json"
+    },
+    {
+     "model": "deepseek-flash (DeepSeek-V4.1-Flash)",
+     "harness": "retained-model-submission",
+     "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/077-rust2-p05-int128-fixed/reference-80c13627616be73c.json"
     }
    ],
    "wrong_answers": [],

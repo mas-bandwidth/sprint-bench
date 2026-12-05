@@ -51,7 +51,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | gdscript/table-scalars | 35 | 1 | open | open | open | fix | fix | none | none | 2 |  |  |
 | gdscript/table-strings-and-bytes |  | 1 | open | open | open | none | pass | none | none |  |  |  |
 | gdscript/table-unbounded-lists | 17 | 2 | open | open | open | fix | none | none | none | 1 |  |  |
-| go2/128-bit-integers-and-fixed-point [batch 1: admit] | 56 | 1 | pass | open | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
+| go2/128-bit-integers-and-fixed-point [batch 1: admit] | 56 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | go2/constants-enums-and-flags |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | go2/floats-and-compressed-floats |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | go2/integer-bits | 16 | 3 | open | open | pass | fix | pass | none | none | 1 |  |  |
@@ -143,7 +143,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | odin/table-by-value-pointers |  | 1 | open | open | open | none | pass | none | none |  |  |  |
 | odin/table-fixed-and-counted-arrays | 32 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |
 | odin/table-scalars |  | 1 | open | open | open | none | pass | none | none |  |  |  |
-| python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | pass | open | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
+| python2/128-bit-integers-and-fixed-point [batch 1: admit] | 48 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | python2/constants-enums-and-flags [batch 1: admit] | 26 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | python2/floats-and-compressed-floats |  | 1 | open | open | pass | none | pass | none | none |  |  |  |
 | python2/integer-bits | 79 | 1 | open | open | pass | fix | pass | none | none | 1 |  |  |
@@ -166,7 +166,7 @@ Written by `python3 perfection/check.py build` from the evidence in this reposit
 | scala/block-form |  | 1 | open | open | open | none | fix | none | none | 1 |  |  |
 | scala/fixed-form-core | 81 | 1 | open | open | open | fix | none | none | none | 1 |  |  |
 | scala/floats-and-compressed-floats | 19 | 1 | open | open | open | fix | none | none | none | 1 |  |  |
-| scala/integer-bits [batch 1: admit] | 31 | 1 | pass | pass | open | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
+| scala/integer-bits [batch 1: admit] | 31 | 1 | pass | pass | pass | pass | pass | pass-pending-rereview | none |  | ; approved on the first-pass reviews and proof; Rowan re-review (adversarial-v2) pending: not counted |  |
 | scala/ranged-integers | 54 | 1 | open | open | open | fix | pass | none | none | 1 |  |  |
 | scala/strings-and-bytes |  | 1 | open | open | open | none | pass | none | none |  |  |  |
 | scala/table-blobs | 44 | 1 | open | open | open | pass | pass | fix | none | 1 |  |  |

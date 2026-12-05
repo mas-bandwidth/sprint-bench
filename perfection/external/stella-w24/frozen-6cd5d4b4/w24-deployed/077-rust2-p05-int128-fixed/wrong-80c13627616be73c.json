@@ -24,6 +24,7 @@
   "rank": 77,
   "raw_judge_exit": 1,
   "reason_kind": "mismatch",
+  "receipt_sha256": "3ec4d2063d8132f60874d916104ca06cc1f161bee371a7d2ecd6d23adf7f678c",
   "recorded_cases": 31,
   "referee": "mismatch",
   "referee_log_sha256": null,
@@ -38,5 +39,7 @@
   "scorer_commit": "6cd5d4b4b2ab8faa33e2c1b1d29f0ee4528fe267",
   "scoring_sha256": "688912f952c5e33d06994fc8d61fa21a2f2bbf7139e55eaea033396f773355ec",
   "source_receipt_sha256": "80c13627616be73cc558771a74b6d67ec73cee2afe8bb58e66978994619aa32e",
-  "source_referee": null
+  "source_referee": null,
+  "started_sha256": "bb482fda998b7eacc4aab121c2536921e27548772927024c077138d67f2aa436",
+  "verification_ledger_sha256": "0b1a97700f83b4442e4f1e4de5f0590ce499ff309e6a42e97edd2e311cc96ca7"
 }

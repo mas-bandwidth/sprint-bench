@@ -53,4 +53,10 @@ brief that left `wire` undefined.
 
 ## Proof
 
-Receipts: `perfection/receipts/gdscript/strings-and-bytes/`.
+Receipts: `perfection/receipts/gdscript/strings-and-bytes/`. The unmodified BASE is red (gate
+fail; referee red, the Carrier rows exit nonzero because the generator refuses the construct). A
+reference written from this brief and BASE is green at gate and referee on all 71 rows. Mutants of
+it are red at the referee on new rows: a one-octet length prefix (case-0012 onward: prefixes past
+one byte, the alignment bit beside a length past N, a cut prefix); a Carrier that reads `string` as
+`bytes` while the runtime surface stays right (case-0059, case-0060: the `roundtrip` rows); and the
+two content refusals swapped (`mutants-new-rows.json`).

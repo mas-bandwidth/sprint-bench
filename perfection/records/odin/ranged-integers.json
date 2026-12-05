@@ -59,8 +59,14 @@
    }
   },
   "completable": {
-   "status": "open",
-   "solves": [],
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:146"
+    }
+   ],
    "fails": [],
    "wrong_answers": [],
    "suspect": false

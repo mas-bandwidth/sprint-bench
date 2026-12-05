@@ -64,7 +64,7 @@
     {
      "model": "deepseek-flash",
      "harness": "p100-harness v1 (opencode 1.18.20)",
-     "evidence": "perfection/runs/agent-dsflash.tsv:141"
+     "evidence": "perfection/runs/agent-dsflash.tsv:143"
     }
    ],
    "fails": [

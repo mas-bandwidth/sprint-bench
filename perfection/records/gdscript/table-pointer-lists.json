@@ -61,8 +61,15 @@
   "completable": {
    "status": "open",
    "solves": [],
-   "fails": [],
-   "wrong_answers": [],
+   "fails": [
+    {
+     "kind": "mismatch",
+     "evidence": "perfection/runs/agent-dsflash.tsv:141"
+    }
+   ],
+   "wrong_answers": [
+    "perfection/runs/agent-dsflash.tsv:141"
+   ],
    "suspect": false
   },
   "independent_review": {

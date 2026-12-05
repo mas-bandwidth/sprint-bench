@@ -4,6 +4,8 @@ feature: table strings and bytes
 slot: t04-table-strings-bytes
 base: c8552ba62114ae951e3d9f789f5c688995c6f3bc
 schema: https://github.com/mas-bandwidth/schema
+revision: 2
+cases_sha256: 9fe7222f5eef5a3eee36933d618cda2590ed11bc97ae06ce1f3eed8da11a4799
 canary: sprint-cards-caebc9dd-87a2-4909-b814-aa6d13d8e285
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -42,7 +44,7 @@ The hex suffixes have even length and use lowercase. Empty fields are the litera
 
 Follow `docs/SPEC-TABLES.md` §§3–5, 16 and 22. Write form byte 01, fields in declaration order, root zero terminator, distinct 64-bit field IDs in first-use order, then their 64-bit count. Trailer words are little-endian. Each field starts with a one-based ID reference as canonical unsigned LEB128 and a kind byte. IDs are FNV-1a-64 over each field name, with multiplication modulo 2^64. Title uses kind 12 and a LEB128 byte length followed by UTF-8 (no terminator). Payload uses kind 14, a LEB128 frame length, element-kind 6, a LEB128 count and exactly that many raw bytes. Seq uses kind 4 and four little-endian bytes. Elide fields at their declared defaults and prefill them on read. Validate the frame, directory, references, terminator and trailer before committing the decoded value.
 
-Check title length in bytes, interior zero and UTF-8 validity over its used bytes. Payload may contain any octet, including zero and invalid UTF-8 sequences. Reject oversized fields and invalid seq values without truncating. Return `refuse wire_damaged` for damaged Form-1 frames, including malformed kind-12 text on the wire (§3), truncated payloads, noncanonical length encodings, incorrect array framing and incomplete trailers. Validate writer arguments before returning bytes.
+Check title length in bytes, interior zero and UTF-8 validity over its used bytes. Payload may contain any octet, including zero and invalid UTF-8 sequences. Reject oversized fields and invalid seq values without truncating. Every refusal is the reply `refuse NAME`. Decode returns `refuse wire_damaged` for damaged Form-1 frames, including malformed kind-12 text on the wire (§3), truncated payloads, noncanonical length encodings, incorrect array framing and incomplete trailers. On an undamaged frame, decode returns `refuse out_of_range` for a seq outside 0 to 1000 and `refuse length_over_bound` for a title or payload longer than 24 bytes (§4). A field whose ID is none of the three is skipped by its kind and length and is never refused, though damage inside it still refuses (§4). Validate writer arguments before returning bytes: encode returns `refuse invalid_value` (§22.2) for any argument outside the declaration, namely a title over 24 bytes, a title holding a zero byte or ill-formed UTF-8, a payload over 24 octets, or a seq outside 0 to 1000.
 
 The empty defaults encode to `ok 80 01000000000000000000`. A public nondefault example is `encode Note title=s:6f616b20cf80 payload=b:00ff1a seq=7`, with reply `ok 344 01010c066f616b20cf80020e05060300ff1a0029601b0c6c2931dae5e9b563d0a9b8cf0200000000000000`. Exercise both directions, a 24-byte title, 24 binary octets and a nondefault seq. Derive additional expected packets from the spec or the BASE's `internal/tablewire` and `internal/tabletext` in the Go tests.
 

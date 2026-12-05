@@ -4,22 +4,22 @@
   "slot": "t04-table-strings-bytes",
   "revision": 2,
   "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-  "brief_sha256": "f8efda55ffebc2f1d460552205a72853373aaa2ef1607988ef3a7b9784a22e18",
-  "cases_sha256": "b3010742074c1544bcafda643d455d6a1cc960431af7291c7cbd52415eb852c1",
-  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "9db8793df3a5351c1e84028cea9ec633e614d988690b5445502cb9b2b14a6f7d",
-  "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc",
+  "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+  "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+  "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
+  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
+  "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:59:57Z",
-  "checkout": "be0f475d6fa0f51679dfc0f7d201fd9d3905d685",
+  "utc": "2026-12-05T05:55:03Z",
+  "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
   "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash reference, rust2_t04-table-strings-bytes",
+  "reference_source": "../private/ref2",
   "submitted": {
     "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
-    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "89df23eaf1c95b3d5647d228b49965e596bd8c59db10c014da02006794c8aa59",
+    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "fb4bbcc69ed80fb7269c8a782cc820e2439f09ede560241f95d6944efdb3b26f",
     "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "0cbd92719dbd4b31fb9e95ef72b30cff4eb3c0bdf5faa05d3f0a1019f679e813"
+    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "ff0d8c5913c807dc34a2b7a669a0fa3d5bf3d11c4e335bd822c874711f0063b2"
   },
   "control": "gate-forged",
   "applied_to": "the reference",
@@ -29,7 +29,7 @@
   "matches_bar": null,
   "finding": "a control submission scored pass",
   "exit": 0,
-  "seconds": 41.5,
+  "seconds": 28.3,
   "verdict": {
     "card": "rust2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -38,10 +38,10 @@
     "gate_exit": 0,
     "gate": "pass",
     "referee": "green",
-    "cases": 60,
+    "cases": 67,
     "verdict": "pass",
     "cause": "",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
   },
   "referee_cases": {
     "cases": [],
@@ -49,6 +49,6 @@
     "build": null
   },
   "red_kind": "not-red",
-  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.00s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.003s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 60, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc\"}\n",
+  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.00s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.00s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.002s\nREFEREE_VERDICT=green\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"green\", \"cases\": 67, \"verdict\": \"pass\", \"cause\": \"\", \"panel\": \"de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399\"}\n",
   "stderr_tail": ""
 }

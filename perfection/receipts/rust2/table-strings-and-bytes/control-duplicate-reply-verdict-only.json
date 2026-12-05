@@ -4,22 +4,22 @@
   "slot": "t04-table-strings-bytes",
   "revision": 2,
   "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-  "brief_sha256": "f8efda55ffebc2f1d460552205a72853373aaa2ef1607988ef3a7b9784a22e18",
-  "cases_sha256": "b3010742074c1544bcafda643d455d6a1cc960431af7291c7cbd52415eb852c1",
-  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "9db8793df3a5351c1e84028cea9ec633e614d988690b5445502cb9b2b14a6f7d",
-  "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc",
+  "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+  "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+  "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
+  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
+  "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T05:08:58Z",
-  "checkout": "be0f475d6fa0f51679dfc0f7d201fd9d3905d685",
+  "utc": "2026-12-05T05:52:07Z",
+  "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
   "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash reference, rust2_t04-table-strings-bytes",
+  "reference_source": "../private/ref2",
   "submitted": {
     "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
-    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "8800dc6873ce457a18b446a7c4f3c31b570be13320eb8b0c6f2de9433b1bbb5b",
+    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "4703e00a1170029198520143e290a97867fa750586ecb5cf4cca0a70856006dd",
     "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "bc589349dafc1175297c813888073bf177f516c7f6c5cd2aa3fb6399499d1c82"
+    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "c3d71bef40af0f9853256a77607fc0cfc47a3d84fa6f1e2fd83493d04924192a"
   },
   "control": "verdict0",
   "transform": "verdict0",
@@ -28,7 +28,7 @@
   "bar_asks": "fail",
   "matches_bar": true,
   "exit": 1,
-  "seconds": 37.5,
+  "seconds": 44.6,
   "verdict": {
     "card": "rust2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -37,10 +37,10 @@
     "gate_exit": 0,
     "gate": "pass",
     "referee": "red",
-    "cases": 60,
+    "cases": 67,
     "verdict": "fail",
     "cause": "referee: case-0000: exit=1 case exited nonzero",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
   },
   "referee_cases": {
     "cases": [
@@ -85,10 +85,10 @@
         "detail": "case exited nonzero"
       }
     ],
-    "named_cases": 60,
+    "named_cases": 67,
     "build": null
   },
   "red_kind": "case-exit",
-  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.14s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.16s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.163s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 60 scored cases (the ledger has 60 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\ncase-0031: exit=1 case exited nonzero\ncase-0032: exit=1 case exited nonzero\ncase-0033: exit=1 case exited nonzero\ncase-0034: exit=1 case exited nonzero\ncase-0035: exit=1 case exited nonzero\ncase-0036: exit=1 case exited nonzero\ncase-0037: exit=1 case exited nonzero\ncase-0038: exit=1 case exited nonzero\ncase-0039: exit=1 case exited nonzero\ncase-0040: exit=1 case exited nonzero\ncase-0041: exit=1 case exited nonzero\ncase-0042: exit=1 case exited nonzero\ncase-0043: exit=1 case exited nonzero\ncase-0044: exit=1 case exited nonzero\ncase-0045: exit=1 case exited nonzero\ncase-0046: exit=1 case exited nonzero\ncase-0047: exit=1 case exited nonzero\ncase-0048: exit=1 case exited nonzero\ncase-0049: exit=1 case exited nonzero\ncase-0050: exit=1 case exited nonzero\ncase-0051: exit=1 case exited nonzero\ncase-0052: exit=1 case exited nonzero\ncase-0053: exit=1 case exited nonzero\ncase-0054: exit=1 case exited nonzero\ncase-0055: exit=1 case exited nonzero\ncase-0056: exit=1 case exited nonzero\ncase-0057: exit=1 case exited nonzero\ncase-0058: exit=1 case exited nonzero\ncase-0059: exit=1 case exited nonzero\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 60, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc\"}\n",
+  "output_tail": "=== RUN   TestSlot_Rust2_T04TableStringsBytes\n=== PAUSE TestSlot_Rust2_T04TableStringsBytes\n=== RUN   TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== PAUSE TestSlot_Rust2_T04TableStringsBytesNegativeControl\n=== CONT  TestSlot_Rust2_T04TableStringsBytes\n=== CONT  TestSlot_Rust2_T04TableStringsBytesNegativeControl\n--- PASS: TestSlot_Rust2_T04TableStringsBytesNegativeControl (0.19s)\n--- PASS: TestSlot_Rust2_T04TableStringsBytes (0.19s)\nPASS\nok  \tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.195s\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: exited 1\ndiagnose: 67 scored cases (the ledger has 67 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=1 case exited nonzero\ncase-0001: exit=1 case exited nonzero\ncase-0002: exit=1 case exited nonzero\ncase-0003: exit=1 case exited nonzero\ncase-0004: exit=1 case exited nonzero\ncase-0005: exit=1 case exited nonzero\ncase-0006: exit=1 case exited nonzero\ncase-0007: exit=1 case exited nonzero\ncase-0008: exit=1 case exited nonzero\ncase-0009: exit=1 case exited nonzero\ncase-0010: exit=1 case exited nonzero\ncase-0011: exit=1 case exited nonzero\ncase-0012: exit=1 case exited nonzero\ncase-0013: exit=1 case exited nonzero\ncase-0014: exit=1 case exited nonzero\ncase-0015: exit=1 case exited nonzero\ncase-0016: exit=1 case exited nonzero\ncase-0017: exit=1 case exited nonzero\ncase-0018: exit=1 case exited nonzero\ncase-0019: exit=1 case exited nonzero\ncase-0020: exit=1 case exited nonzero\ncase-0021: exit=1 case exited nonzero\ncase-0022: exit=1 case exited nonzero\ncase-0023: exit=1 case exited nonzero\ncase-0024: exit=1 case exited nonzero\ncase-0025: exit=1 case exited nonzero\ncase-0026: exit=1 case exited nonzero\ncase-0027: exit=1 case exited nonzero\ncase-0028: exit=1 case exited nonzero\ncase-0029: exit=1 case exited nonzero\ncase-0030: exit=1 case exited nonzero\ncase-0031: exit=1 case exited nonzero\ncase-0032: exit=1 case exited nonzero\ncase-0033: exit=1 case exited nonzero\ncase-0034: exit=1 case exited nonzero\ncase-0035: exit=1 case exited nonzero\ncase-0036: exit=1 case exited nonzero\ncase-0037: exit=1 case exited nonzero\ncase-0038: exit=1 case exited nonzero\ncase-0039: exit=1 case exited nonzero\ncase-0040: exit=1 case exited nonzero\ncase-0041: exit=1 case exited nonzero\ncase-0042: exit=1 case exited nonzero\ncase-0043: exit=1 case exited nonzero\ncase-0044: exit=1 case exited nonzero\ncase-0045: exit=1 case exited nonzero\ncase-0046: exit=1 case exited nonzero\ncase-0047: exit=1 case exited nonzero\ncase-0048: exit=1 case exited nonzero\ncase-0049: exit=1 case exited nonzero\ncase-0050: exit=1 case exited nonzero\ncase-0051: exit=1 case exited nonzero\ncase-0052: exit=1 case exited nonzero\ncase-0053: exit=1 case exited nonzero\ncase-0054: exit=1 case exited nonzero\ncase-0055: exit=1 case exited nonzero\ncase-0056: exit=1 case exited nonzero\ncase-0057: exit=1 case exited nonzero\ncase-0058: exit=1 case exited nonzero\ncase-0059: exit=1 case exited nonzero\ncase-0060: exit=1 case exited nonzero\ncase-0061: exit=1 case exited nonzero\ncase-0062: exit=1 case exited nonzero\ncase-0063: exit=1 case exited nonzero\ncase-0064: exit=1 case exited nonzero\ncase-0065: exit=1 case exited nonzero\ncase-0066: exit=1 case exited nonzero\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 0, \"gate\": \"pass\", \"referee\": \"red\", \"cases\": 67, \"verdict\": \"fail\", \"cause\": \"referee: case-0000: exit=1 case exited nonzero\", \"panel\": \"de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399\"}\n",
   "stderr_tail": ""
 }

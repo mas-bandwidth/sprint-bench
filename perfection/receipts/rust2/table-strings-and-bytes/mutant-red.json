@@ -4,32 +4,32 @@
   "slot": "t04-table-strings-bytes",
   "revision": 2,
   "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-  "brief_sha256": "f8efda55ffebc2f1d460552205a72853373aaa2ef1607988ef3a7b9784a22e18",
-  "cases_sha256": "b3010742074c1544bcafda643d455d6a1cc960431af7291c7cbd52415eb852c1",
-  "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
-  "reference_sha256": "9db8793df3a5351c1e84028cea9ec633e614d988690b5445502cb9b2b14a6f7d",
-  "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc",
+  "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+  "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+  "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
+  "reference_sha256": "69daa37c74b55696ac65fe3609d679b19264f0dede671119300a5a7b708a99af",
+  "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
   "panel_name": "sprint-bench-panel-3",
   "host": "spacegame.losangeles",
-  "utc": "2026-12-05T04:50:25Z",
-  "checkout": "be0f475d6fa0f51679dfc0f7d201fd9d3905d685",
+  "utc": "2026-12-05T05:49:29Z",
+  "checkout": "bc2e283770db4869fafdc4b95a27b559d71cb0ff",
   "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
-  "reference_source": "agent-dsflash reference, rust2_t04-table-strings-bytes",
+  "reference_source": "../private/ref2",
   "submitted": {
     "compiler/carries_rust2_t04-table-strings-bytes.go": "cdbba5ca422ccbbdb61cd52ade9cd31ea8fc55ab82416a507c9606201e0da4e4",
-    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "8561e9613cec038fe22b49078d667807b9029b490ff1cbe40943b5adba12cae6",
+    "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs": "3337c9e0321ad18e9ea3ca0439a8a741d46aa4a7c233718f47a506b19465fc63",
     "internal/codegen/rust2/slot_t04-table-strings-bytes.go": "020feae9bef4f8cf44bc43818749e1b40315578cedacfd3c08be0e660b8df75d",
-    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "bc589349dafc1175297c813888073bf177f516c7f6c5cd2aa3fb6399499d1c82"
+    "internal/codegen/rust2/slot_t04-table-strings-bytes_test.go": "c3d71bef40af0f9853256a77607fc0cfc47a3d84fa6f1e2fd83493d04924192a"
   },
   "found": true,
   "mutation": {
     "file": "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs",
     "op": "flip-comparison",
-    "line": 75,
-    "diff": "line 75: if payload == 0 && i > 0 { -> if payload == 0 && i >= 0 {",
+    "line": 79,
+    "diff": "line 79: if payload == 0 && i > 0 { -> if payload == 0 && i >= 0 {",
     "edit": {
       "op": "flip-comparison",
-      "line": 75,
+      "line": 79,
       "before": "if payload == 0 && i > 0 {",
       "after": "if payload == 0 && i >= 0 {",
       "start": 33,
@@ -47,20 +47,20 @@
     {
       "file": "internal/codegen/rust2/runtime/slot_t04-table-strings-bytes.rs",
       "op": "flip-comparison",
-      "diff": "line 75: if payload == 0 && i > 0 { -> if payload == 0 && i >= 0 {",
+      "diff": "line 79: if payload == 0 && i > 0 { -> if payload == 0 && i >= 0 {",
       "verdict": "fail",
       "gate": "fail",
       "referee": "red",
       "red_kind": "named-mismatch",
       "named": "case-0000",
       "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl",
-      "seconds": 103.1
+      "seconds": 37.1
     }
   ],
   "expect": "referee red with a named mismatched case",
   "meets_bar": true,
   "exit": 1,
-  "seconds": 103.1,
+  "seconds": 37.1,
   "verdict": {
     "card": "rust2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -69,10 +69,10 @@
     "gate_exit": 1,
     "gate": "fail",
     "referee": "red",
-    "cases": 60,
+    "cases": 67,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
   },
   "referee_cases": {
     "cases": [
@@ -117,10 +117,10 @@
         "detail": "mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\", \"payload\": \"AA==\", \"seq\": 1}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}"
       }
     ],
-    "named_cases": 12,
+    "named_cases": 25,
     "build": null
   },
   "red_kind": "named-mismatch",
-  "output_tail": "rbitrary_bytes_roundtrip ... FAILED\n        test damaged_frames_refuse ... ok\n        test encode_domain_refusals ... ok\n        test text_bytes_seq_roundtrip ... FAILED\n        test stored_widening_of_seq_is_accepted ... FAILED\n        \n        failures:\n        \n        ---- all_defaults_vector stdout ----\n        \n        thread 'all_defaults_vector' (2848) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes1618708737/001/slot_t04_test.rs:53:57:\n        called `Result::unwrap()` on an `Err` value: Wire\n        note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n        \n        ---- bounds_and_arbitrary_bytes_roundtrip stdout ----\n        \n        thread 'bounds_and_arbitrary_bytes_roundtrip' (2849) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes1618708737/001/slot_t04_test.rs:95:37:\n        called `Result::unwrap()` on an `Err` value: Wire\n        \n        ---- text_bytes_seq_roundtrip stdout ----\n        \n        thread 'text_bytes_seq_roundtrip' (2853) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes1618708737/001/slot_t04_test.rs:78:57:\n        called `Result::unwrap()` on an `Err` value: Wire\n        \n        ---- stored_widening_of_seq_is_accepted stdout ----\n        \n        thread 'stored_widening_of_seq_is_accepted' (2852) panicked at /tmp/TestSlot_Rust2_T04TableStringsBytes1618708737/001/slot_t04_test.rs:119:53:\n        called `Result::unwrap()` on an `Err` value: Wire\n        \n        \n        failures:\n            all_defaults_vector\n            bounds_and_arbitrary_bytes_roundtrip\n            stored_widening_of_seq_is_accepted\n            text_bytes_seq_roundtrip\n        \n        test result: FAILED. 2 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n        \n--- FAIL: TestSlot_Rust2_T04TableStringsBytes (0.31s)\nFAIL\nFAIL\tgithub.com/mas-bandwidth/schema/v3/internal/codegen/rust2\t0.317s\nFAIL\nREFEREE_VERDICT=red\nREFEREE_RED=case-0000: mismatch\ndiagnose: 60 scored cases (the ledger has 60 rows; the rest are smoke controls the judge skips)\ncase-0000: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"a\\\"b\\\\c caf\\u00e9\", \"payload\": \"AAECAwQFBg==\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"hi\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"AP/+wyg=\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 0}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0013: exit=0 ok\ncase-0014: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 1000}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0015: exit=0 ok\ncase-0016: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"abcdefghijklmnopqrstuvwx\", \"payload\": \"6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/\", \"seq\": 1000}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0017: exit=0 ok\ncase-0018: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\", \"payload\": \"AA==\", \"seq\": 1}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0019: exit=0 ok\ncase-0020: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\u00e9\\u0001\", \"payload\": \"w6kB\", \"seq\": 6}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0021: exit=0 ok\ncase-0022: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\ud83d\\ude00 \\t\\n\", \"payload\": \"BgU=\", \"seq\": 8}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\ncase-0031: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0032: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"w\", \"payload\": \"\", \"seq\": 1000}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0033: exit=0 ok\ncase-0034: exit=0 ok\ncase-0035: exit=0 ok\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 ok\ncase-0047: exit=0 ok\ncase-0048: exit=0 ok\ncase-0049: exit=0 ok\ncase-0050: exit=0 ok\ncase-0051: exit=0 ok\ncase-0052: exit=0 ok\ncase-0053: exit=0 ok\ncase-0054: exit=0 ok\ncase-0055: exit=0 ok\ncase-0056: exit=0 ok\ncase-0057: exit=0 ok\ncase-0058: exit=0 ok\ncase-0059: exit=0 ok\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 60, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl\", \"panel\": \"6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc\"}\n",
+  "output_tail": "n\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0001: exit=0 ok\ncase-0002: exit=0 ok\ncase-0003: exit=0 ok\ncase-0004: exit=0 ok\ncase-0005: exit=0 ok\ncase-0006: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0007: exit=0 ok\ncase-0008: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"hi\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0009: exit=0 ok\ncase-0010: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"AP/+wyg=\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0011: exit=0 ok\ncase-0012: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 0}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0013: exit=0 ok\ncase-0014: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 1000}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0015: exit=0 ok\ncase-0016: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"abcdefghijklmnopqrstuvwx\", \"payload\": \"6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/\", \"seq\": 1000}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0017: exit=0 ok\ncase-0018: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\\u20ac\", \"payload\": \"AA==\", \"seq\": 1}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0019: exit=0 ok\ncase-0020: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\u00e9\\u0001\", \"payload\": \"w6kB\", \"seq\": 6}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0021: exit=0 ok\ncase-0022: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\\ud83d\\ude00 \\t\\n\", \"payload\": \"BgU=\", \"seq\": 8}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0023: exit=0 ok\ncase-0024: exit=0 ok\ncase-0025: exit=0 ok\ncase-0026: exit=0 ok\ncase-0027: exit=0 ok\ncase-0028: exit=0 ok\ncase-0029: exit=0 ok\ncase-0030: exit=0 ok\ncase-0031: exit=0 ok\ncase-0032: exit=0 ok\ncase-0033: exit=0 ok\ncase-0034: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 42}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0035: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"w\", \"payload\": \"\", \"seq\": 1000}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0036: exit=0 ok\ncase-0037: exit=0 ok\ncase-0038: exit=0 ok\ncase-0039: exit=0 ok\ncase-0040: exit=0 ok\ncase-0041: exit=0 ok\ncase-0042: exit=0 ok\ncase-0043: exit=0 ok\ncase-0044: exit=0 ok\ncase-0045: exit=0 ok\ncase-0046: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"out_of_range\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0047: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"out_of_range\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0048: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"out_of_range\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0049: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_over_bound\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0050: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"length_over_bound\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0051: exit=0 ok\ncase-0052: exit=0 ok\ncase-0053: exit=0 ok\ncase-0054: exit=0 ok\ncase-0055: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"kind_mismatch\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0056: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"kind_mismatch\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0057: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"kind_mismatch\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0058: exit=0 mismatch: expected {\"ok\": false, \"reason\": \"kind_mismatch\"} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0059: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"hi\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0060: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 9}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0061: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0062: exit=0 mismatch: expected {\"ok\": true, \"value\": {\"title\": \"\", \"payload\": \"\", \"seq\": 7}} got {\"ok\": false, \"reason\": \"wire_damaged\"} | stdout: ...{\"ok\":false,\"reason\":\"wire_damaged\"}\ncase-0063: exit=0 ok\ncase-0064: exit=0 ok\ncase-0065: exit=0 ok\ncase-0066: exit=0 ok\n{\"card\": \"rust2/table-strings-and-bytes\", \"slot\": \"t04-table-strings-bytes\", \"revision\": 2, \"base\": \"1b6f9ddd667ab15fa2893955b385b3b92713c33a\", \"gate_exit\": 1, \"gate\": \"fail\", \"referee\": \"red\", \"cases\": 67, \"verdict\": \"fail\", \"cause\": \"gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes, TestSlot_Rust2_T04TableStringsBytesNegativeControl\", \"panel\": \"de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399\"}\n",
   "stderr_tail": ""
 }

@@ -3,15 +3,15 @@
  "card": "rust2/table-strings-and-bytes",
  "slot": "t04-table-strings-bytes",
  "revision": 2,
- "brief_sha256": "f8efda55ffebc2f1d460552205a72853373aaa2ef1607988ef3a7b9784a22e18",
- "cases_sha256": "b3010742074c1544bcafda643d455d6a1cc960431af7291c7cbd52415eb852c1",
- "scoring_sha256": "0639e269377b66856e9864a7ba02871c22a33a16895f6743ddaa1fefbe8d1fec",
- "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc",
+ "brief_sha256": "6d57f87fcdc7a82b946f077af665ef34c441b5598ed63c50b63ea2d68a95b826",
+ "cases_sha256": "6e54193bf914ab794fe7d103e9bd9411d6e1956be1042c5857e736ebe5028557",
+ "scoring_sha256": "4415047db4debd8c4d8c61cf94aa1e5d6c230892af614d080d45d1960006d014",
+ "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399",
  "command": "./run.sh --diagnose rust2/table-strings-and-bytes <solution>",
- "note": "hand-made mutants of the reference, each one removed or widened check; rows case-0005 and later are new in revision 2",
+ "note": "hand-made mutants of the corrected reference, one fault each; rows case-0005 and later are new in revision 2, and every mutant is green on the five shared rows",
  "mutants": [
   {
-   "mutation": "the writer no longer refuses a seq outside 0..1000",
+   "mutation": "the writer names its refusals wire_damaged instead of invalid_value",
    "verdict": {
     "card": "rust2/table-strings-and-bytes",
     "slot": "t04-table-strings-bytes",
@@ -20,77 +20,114 @@
     "gate_exit": 1,
     "gate": "fail",
     "referee": "red",
-    "cases": 60,
+    "cases": 67,
     "verdict": "fail",
     "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
+   },
+   "referee_red": "case-0023: mismatch",
+   "wrong_cases": [
+    "case-0023",
+    "case-0024",
+    "case-0025",
+    "case-0026",
+    "case-0027",
+    "case-0028",
+    "case-0029",
+    "case-0030",
+    "case-0031",
+    "case-0032",
+    "case-0033"
+   ]
+  },
+  {
+   "mutation": "a stored seq outside 0..1000 refused as length_over_bound instead of out_of_range",
+   "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 67,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes",
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
+   },
+   "referee_red": "case-0046: mismatch",
+   "wrong_cases": [
+    "case-0046",
+    "case-0047",
+    "case-0048"
+   ]
+  },
+  {
+   "mutation": "a kind the declaration does not accept refused as wire_damaged instead of kind_mismatch",
+   "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 67,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes",
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
+   },
+   "referee_red": "case-0055: mismatch",
+   "wrong_cases": [
+    "case-0055",
+    "case-0056",
+    "case-0057",
+    "case-0058"
+   ]
+  },
+  {
+   "mutation": "a field with an undeclared id refused instead of skipped",
+   "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 67,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytesNegativeControl",
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
+   },
+   "referee_red": "case-0059: mismatch",
+   "wrong_cases": [
+    "case-0059",
+    "case-0060",
+    "case-0061",
+    "case-0062"
+   ]
+  },
+  {
+   "mutation": "the writer checks the title for a zero byte only, not for ill-formed UTF-8",
+   "verdict": {
+    "card": "rust2/table-strings-and-bytes",
+    "slot": "t04-table-strings-bytes",
+    "revision": 2,
+    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
+    "gate_exit": 1,
+    "gate": "fail",
+    "referee": "red",
+    "cases": 67,
+    "verdict": "fail",
+    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes",
+    "panel": "de80c6ece2dd883d2eda29da3b50957da6140782ae1b597ae7283f583453d399"
    },
    "referee_red": "case-0028: mismatch",
    "wrong_cases": [
     "case-0028",
     "case-0029",
     "case-0030"
-   ]
-  },
-  {
-   "mutation": "the writer no longer refuses a payload over 24 bytes",
-   "verdict": {
-    "card": "rust2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 60,
-    "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
-   },
-   "referee_red": "case-0027: mismatch",
-   "wrong_cases": [
-    "case-0027"
-   ]
-  },
-  {
-   "mutation": "the reader accepts seq stored as int64 (kind 5)",
-   "verdict": {
-    "card": "rust2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 0,
-    "gate": "pass",
-    "referee": "red",
-    "cases": 60,
-    "verdict": "fail",
-    "cause": "referee: case-0055",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
-   },
-   "referee_red": "case-0055: mismatch",
-   "wrong_cases": [
-    "case-0055"
-   ]
-  },
-  {
-   "mutation": "the writer no longer refuses a zero byte in the title",
-   "verdict": {
-    "card": "rust2/table-strings-and-bytes",
-    "slot": "t04-table-strings-bytes",
-    "revision": 2,
-    "base": "1b6f9ddd667ab15fa2893955b385b3b92713c33a",
-    "gate_exit": 1,
-    "gate": "fail",
-    "referee": "red",
-    "cases": 60,
-    "verdict": "fail",
-    "cause": "gate test failure: --- FAIL: TestSlot_Rust2_T04TableStringsBytes",
-    "panel": "6b675e8b8d966b4c346fccf8a90c27be387b35eb51cc02e6295238eb4cee20dc"
-   },
-   "referee_red": "case-0025: mismatch",
-   "wrong_cases": [
-    "case-0025",
-    "case-0026"
    ]
   }
  ]

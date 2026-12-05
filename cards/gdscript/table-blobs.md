@@ -6,8 +6,8 @@ base: 9c9067e00273ecbff7c62822594b9cd88437d872
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-14a7c069-7409-4dc9-943b-7e18bb94a12e
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-revision: 3
-cases_sha256: 62cf71ea5b5216ba2a1684101a892c920d44f610a090747ebc5376a7d7efcc59
+revision: 4
+cases_sha256: 5474a02947d8582df8b8b15b1b1688d276a14a3757c55368af2f018fd57eeb9f
 ---
 tier: pro
 BASE: 9c9067e00273ecbff7c62822594b9cd88437d872
@@ -37,7 +37,7 @@ THE TASK (t05-table-blobs: table blobs).
 TRIAL DRIVER CONTRACT (TRUSTED GODOT RUNTIME SURFACE).
 - In `internal/codegen/gdscript/runtime/slot_t05-table-blobs.gd`, implement `static func surface(name: String, args: Array) -> Variant` alongside the standard slot hooks (`status()`, `vector_ops()`, `load_field`, `save_field`).
 - When `name == "trial_observe"`, `args[0]` is the parsed request `Dictionary` (`{"v":1,"slot":"t05-table-blobs","op":"decode"|"encode","params":...,"input":...}`). Return the response `Dictionary` directly (`JSON.stringify` is called by the outer SceneTree harness; use GDScript `int` for `bits` so it serializes without `.0`).
-- Contract for `t05-table-blobs`: `params` identifies `{"unit":"blobdemo","root":"Catalog"}` from `tables/blobs/Assets.schema`. `decode` takes `input.bytes` (Form-1 wire hex) and returns `{"ok":true,"value":<SPEC-TABLES §16 canonical Dictionary>}` (no `bits` on decode; base64 for `bytes`; decimal strings for `int64`/`uint64`/`int128`/`uint128` per §16; `{"&node":k,...}` / `{"&node":k}` for shared `*T` nodes in pre-order walk; materialize declared defaults on read). `encode` takes that canonical Dictionary in `input` and returns `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}` (eliding fields matching their §22.2 default/empty condition). Skip a well-framed undeclared scalar in Form 1. Structural damage, including a truncated unknown scalar or malformed unknown text, refuses wire_damaged. A known field stored with a valid incompatible wire kind refuses kind_mismatch (§4). A pointer to a wrong node type or an invalid node index refuses wire_damaged; two slots sharing one blob refuse blob_shared. Return refusals as `{"ok":false,"reason":<class>}`.
+- Contract for `t05-table-blobs`: `params` identifies `{"unit":"blobdemo","root":"Catalog"}` from `tables/blobs/Assets.schema`. `decode` takes `input.bytes` (Form-1 wire hex) and returns `{"ok":true,"value":<SPEC-TABLES §16 canonical Dictionary>}` (no `bits` on decode; base64 for `bytes`; decimal strings for `int64`/`uint64`/`int128`/`uint128` per §16; `{"&node":k,...}` / `{"&node":k}` for shared `*T` nodes in pre-order walk; materialize declared defaults on read). `encode` takes that canonical Dictionary in `input` and returns `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}` (eliding fields matching their §22.2 default/empty condition). Skip a well-framed undeclared scalar in Form 1. Structural damage, including a truncated unknown scalar or malformed unknown text, refuses wire_damaged. For Asset.kind (uint32), accept a stored uint8 or uint16 and preserve its unsigned value (§4). A known field stored with a valid incompatible wire kind, including a signed integer for Asset.kind, refuses kind_mismatch. A pointer to a wrong node type or an invalid node index refuses wire_damaged; two slots sharing one blob refuse blob_shared. Return refusals as `{"ok":false,"reason":<class>}`.
 
 PUBLIC TEXT. Describe the technical change only; never name people, hosts, or internal tools. Open no PR; never rebase or force-push.
 

@@ -1,7 +1,7 @@
 // Trusted referee driver for the rust2 t04-table-strings-bytes slot. It
 // speaks the token protocol of tools/line_bridge.py (tokens arrive as
 // argv and as a matching line on stdin) over the slot's public surface:
-//   pub enum Reason { Wire }
+//   pub enum Reason { Wire, KindMismatch, OutOfRange, LengthOverBound, InvalidValue }
 //   pub fn encode(title: &[u8], payload: &[u8], seq: i64) -> Result<(Vec<u8>, u64), Reason>
 //   pub fn decode(raw: &[u8]) -> Result<(Vec<u8>, Vec<u8>, i64, u64), Reason>
 #[path = "slot_t04-table-strings-bytes.rs"]
@@ -60,6 +60,16 @@ fn unhex_packet(s: &str) -> Vec<u8> {
     }
 }
 
+fn name(reason: slot::Reason) -> &'static str {
+    match reason {
+        slot::Reason::Wire => "wire_damaged",
+        slot::Reason::KindMismatch => "kind_mismatch",
+        slot::Reason::OutOfRange => "out_of_range",
+        slot::Reason::LengthOverBound => "length_over_bound",
+        slot::Reason::InvalidValue => "invalid_value",
+    }
+}
+
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
@@ -81,15 +91,15 @@ fn main() {
             match (title, payload, seq) {
                 (Some(t), Some(p), Some(s)) => match slot::encode(&t, &p, s) {
                     Ok((bytes, bits)) => say(&format!("ok {bits} {}", hex(&bytes))),
-                    Err(slot::Reason::Wire) => say("refuse wire_damaged"),
+                    Err(reason) => say(&format!("refuse {}", name(reason))),
                 },
-                _ => say("refuse wire_damaged"),
+                _ => say("refuse invalid_value"),
             }
         }
         Some("decode") if args.len() == 3 && args[1] == "Note" => {
             match slot::decode(&unhex_packet(&args[2])) {
                 Ok((t, p, s, _bits)) => say(&format!("ok title=s:{} payload=b:{} seq={s}", hex(&t), hex(&p))),
-                Err(slot::Reason::Wire) => say("refuse wire_damaged"),
+                Err(reason) => say(&format!("refuse {}", name(reason))),
             }
         }
         _ => die(),

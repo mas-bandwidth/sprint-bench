@@ -14,6 +14,21 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Kotlin and Scala table declarations
+
+The ten briefs below now name the original `*ir.Struct` table pointer used by the pinned generator to check `feature.Output.Complete`. Their BASEs and case ledgers are unchanged.
+
+- kotlin/table-strings-and-bytes r4
+- kotlin/table-scalars r2
+- kotlin/table-by-value-pointers r2
+- scala/table-pointer-lists r2
+- scala/fixed-form-core r2
+- scala/table-unbounded-lists r2
+- kotlin/block-form r2
+- kotlin/table-unbounded-lists r2
+- scala/block-form r2
+- scala/table-strings-and-bytes r2
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

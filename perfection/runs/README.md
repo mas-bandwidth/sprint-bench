@@ -37,3 +37,57 @@ and was red with a named cause. A **timeout** or a **hold** is never a fail and 
 model. No time limit on model attempts. An infrastructure break (proxy down, forward dropped, a 402 from the cap) makes
 a hold; those cards are re-run, and the re-run is recorded as such. A re-run after a fail is a second attempt, recorded
 beside the first, never replacing it.
+
+<!-- results:begin -->
+
+## Results (2026-12-05 02:51Z)
+
+Spend: $15.75 at registry prices of the $45 ceiling for all arms together (3165 calls; proxy refusals at the cap: 0).
+
+Counts are standing attempts per card (see `tools/summarize.py`): a hold that was re-run is replaced by its
+re-run and counted under "re-run holds"; a re-score replaces the verdict of the attempt it scored again.
+**fail** reached the scorer and was red with a named cause; **format** is the one-shot stock harness's
+reply that was not a file map (never scored: it shows nothing about the card); **void** is a red caused
+by a scorer defect (F4, csharp2 in the wall), never a fail; a referee case killed at the scorer's own case
+time limit is a **timeout**, never a fail. Per-attempt rows: `<arm>.tsv`.
+### agent-dsflash, spend $7.02
+
+| language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
+|---|---|---|---|---|---|---|---|---|
+| c2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpp2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| csharp2 | 1 | 5 | 0 | 0 | 5 | 0 | 0 | 0 |
+| gdscript | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| go2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| goose2 | 1 | 9 | 1 | 0 | 0 | 0 | 0 | 0 |
+| java2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| js2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| lobster2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| lua2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| moo2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| python2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rust2 | 1 | 10 | 0 | 0 | 0 | 0 | 0 | 1 |
+| **all** | 1 | **115** | **1** | **0** | **5** | **0** | **0** | **1** |
+
+### stock-dsflash, spend $8.32
+
+| language | attempt | pass | fail | format | void | hold | timeout | re-run holds |
+|---|---|---|---|---|---|---|---|---|
+| c2 | 1 | 2 | 4 | 4 | 0 | 0 | 0 | 0 |
+| cpp2 | 1 | 3 | 1 | 6 | 0 | 0 | 0 | 3 |
+| csharp2 | 1 | 0 | 0 | 9 | 0 | 1 | 0 | 6 |
+| gdscript | 1 | 0 | 1 | 8 | 0 | 1 | 1 | 0 |
+| go2 | 1 | 2 | 2 | 5 | 0 | 1 | 0 | 10 |
+| goose2 | 1 | 0 | 1 | 6 | 0 | 3 | 0 | 10 |
+| java2 | 1 | 4 | 2 | 4 | 0 | 0 | 0 | 10 |
+| js2 | 1 | 1 | 1 | 7 | 0 | 1 | 0 | 10 |
+| kotlin | 1 | 0 | 1 | 8 | 0 | 1 | 0 | 2 |
+| lobster2 | 1 | 0 | 1 | 4 | 0 | 5 | 0 | 5 |
+| lua2 | 1 | 0 | 0 | 6 | 0 | 4 | 0 | 1 |
+| moo2 | 1 | 1 | 0 | 5 | 0 | 4 | 0 | 0 |
+| odin | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| python2 | 1 | 0 | 2 | 8 | 0 | 0 | 0 | 0 |
+| rust2 | 1 | 0 | 0 | 8 | 0 | 2 | 0 | 0 |
+| **all** | 1 | **13** | **16** | **88** | **0** | **23** | **1** | **62** |
+
+<!-- results:end -->

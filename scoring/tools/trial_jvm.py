@@ -172,7 +172,10 @@ def main():
                 folder = work / str(index)
                 src = folder / "unit"
                 src.mkdir(parents=True)
-                if unit_text:
+                if isinstance(files, dict):
+                    # Independent unit with the same package, root and input filename.
+                    (src / "Pilot.schema").write_text(files["schema"], encoding="utf-8")
+                elif unit_text:
                     filename = Path(files[0]).name if slot == "t06-table-by-value-pointers" else "Trial.schema"
                     (src / filename).write_text(unit_text, encoding="utf-8")
                 else:
@@ -212,6 +215,11 @@ def main():
             compile_unit(assets / "generator", folder, src, jar, scala_cp, bridge)
             return launch(jar, raw)
     index = list(units).index(params.get("unit", ""))
+    if lang == "scala" and slot == "t01-table-scalars":
+        # The alternate declaration selects the compiled artifact. The adapter
+        # receives the same documented transport as for the original declaration.
+        params["unit"] = "t01pilot"
+        raw = json.dumps(request, separators=(",", ":")).encode() + b"\n"
     return launch(assets / (str(index) + ".jar"), raw)
 
 
@@ -224,6 +232,9 @@ def recipe(lang, slot, root):
     if lang not in ("kotlin", "scala") or slot not in SLOTS:
         raise ValueError(f"unsupported JVM trial: {lang}/{slot}")
     units = _TABLE_UNITS.get(slot, {"": ()})
+    if lang == "scala" and slot == "t01-table-scalars":
+        schema = (Path(root) / "jvm/t01/ReorderedPilot.schema").read_text(encoding="utf-8")
+        units = {**units, "t01alternate": {"schema": schema}}
     if slot == "p06-strings-bytes":
         units = {"": _PUBLIC_CAPACITIES}
     unit_text = _PACKET_UNITS.get(slot, "")

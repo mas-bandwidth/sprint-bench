@@ -20,6 +20,10 @@ after the front matter). `VOID.tsv` is the same void list in machine-readable fo
 (digest `7cba4fe3902fe6b96e10e8d86c9af9f3a93d17122718b8a6639348e3cd5b5c0b`). The new digest is
 in `panel.json`. No card, brief or ledger changed: every card keeps its revision.
 
+### Scala table-scalars revision 2
+
+Revision 1 compiled only the original Pilot declaration. A generator with Pilot's field order, kind tags and defaults embedded in its runtime could answer all three observations. Revision 2 compiles a second declaration with the same package, root and field names, then asks both artifacts to use the same transport. The new examples check scalar widths, signedness, declaration order and elision. The other language editions retain their prior units and ledger. All outcomes on Scala table-scalars revision 1 refer to that superseded revision.
+
 ### Scorer: a case with no record, or with more than one, is a hold and not a red
 
 Root cause. The referee read "stdout is not exactly one line" as a wrong answer. A case that

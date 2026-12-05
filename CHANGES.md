@@ -14,6 +14,13 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## Go fixed atan2 revision 3
+
+The brief spells out intermediate and final rounding. The private Go ledger
+adds signed half ties, their nearest neighbours, and cases exercising
+multiplication and division rounding in each quadrant. Revision 2 remains
+archived on its own panel and cannot qualify revision 3.
+
 ## Go fixed atan2 revision 2
 
 The Go card defines both raw arguments over the inclusive symmetric range

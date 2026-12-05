@@ -1,0 +1,2 @@
+card	verdict	base	reference	mutant	good_nonce	wrong_nonce	wrong_mismatch_ids	missing_nonce	duplicate_nonce	problem	reviewer	review_verdict	tests_claim	leak	ambiguity	unfair	standalone	review_problem
+go2/floats-and-compressed-floats	fix	fail	pass	fail	2a214e920cdfe4bbe2707cc796d604bcbbcca61ee474d6536b62d9968c9dde11		TestSlot_Go2_P04FloatsCompressed			missing and duplicate were not run								

@@ -418,7 +418,7 @@ class ReceiptIdentityTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             prover = prove.Prover(prove.ROOT, Path(td) / "public", private_out=Path(td) / "archive")
             name = "reference-green"
-            raw = {**self.CARD, "receipt": name, "reference_sha256": "a" * 64,
+            raw = {**self.CARD, "receipt": name, "reference_sha256": "a" * 64, "host": "linux-x86_64",
                    "verdict": {"verdict": "pass", "gate": "pass", "referee": "green"}}
             prover.write(self.CARD, name, raw)
             path = prover.path(self.CARD, name)

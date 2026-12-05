@@ -4,6 +4,8 @@ feature: packet arrays
 slot: p07-packet-arrays
 base: e35229aaec013b5878b1445d450708ff95cf1378
 schema: https://github.com/mas-bandwidth/schema
+revision: 3
+cases_sha256: PENDING
 canary: sprint-cards-97a597ca-fd00-48f9-a0c3-575b48727fc9
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -32,7 +34,7 @@ What is at base, and what it means for this card:
 
 ## THE STANDARD
 
-The wire for this slot is `docs/SPEC.md` §4.3 (the `uint16` and array rows) and `docs/PACKET-WIRE-ALGORITHM.md` §1.1 (`PUT_BITS`/`GET_BITS`), §2.1 (`bits_required`), §2.4 (the fixed and counted array rows) and §3 (`END`).
+The wire for this slot is `docs/SPEC.md` §4.3 (the `uint16` and array rows) and `docs/PACKET-WIRE-ALGORITHM.md` §1.1 (`PUT_BITS`/`GET_BITS`), §2.1 (`bits_required`), §2.3 and §3.3 (the fixed and counted array rows of `WRITE_FIELD` and `READ_FIELD`, with §3.2 `GET_RANGED` for the count code) and §3 (`END`).
 
 The field is an array of bare `uint16`. Two shapes:
 
@@ -57,7 +59,7 @@ Refusals: this card's tokens are `value_out_of_range` (a read count code beyond 
 Tests, in `internal/codegen/goose2/slot_p07-packet-arrays_test.go`:
 
 - `TestSlot_Goose2_P07PacketArrays`:
-  - Compile the slot file alone exactly as the trial driver does: pass its text as `p07.goose` beside a `main.goose` that starts with `import .p07;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `goose2run` uses (`GOOSE`, else `goose` on PATH, else `$GOOSE`) and require it to succeed.
+  - Compile the slot file alone exactly as the trial driver does: pass its text as `p07.goose` beside a `main.goose` that starts with `import .p07;` and does not import `goose2`, and run it with `goose2run`. Also run `goose check` on the slot file in an empty `t.TempDir()` with the binary `gooseBinary(t)` (in `foundation_test.go`) returns (`GOOSE`, else `goose` on PATH, else the `goose-v2026.2` SDK paths it lists) and require it to succeed.
   - Assert every element, the bit count and the bytes in both directions: fixed `encode` of `1,2,3,4` for `[4]uint16` is `ok 64 0100020003000400` and decoding that image returns the same elements; counted `encode` of `1,2` for `[2..6]uint16` is `ok 35 0800100000` (the zero count code in 3 bits, then the two elements) and decoding returns them; `encode counted 0 6 -` is `ok 3 00` while `encode counted 2 6 -` refuses. Then the refusals by status code (table above): a spare count code (`decode counted 2 6 07`, `value_out_of_range` before reading any elements), a fixed array with the wrong element count (`invalid_value`), a counted array outside its bounds (`invalid_value`), an element outside `uint16` (`invalid_value`), a packet shorter than the field (`past_end`), a whole byte longer (`trailing_data`), and nonzero terminal padding (`nonzero_padding`). Print every verdict, refusals included, and assert the markers on the Go side.
 - `TestSlot_Goose2_P07PacketArraysNegativeControl`: take the valid counted packet `0800100000` in memory, set its count code to 7 (byte `07` in place of `08`'s low bits, giving packet `0f00100000`'s count field), and require the read to refuse as `value_out_of_range`, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 
@@ -68,7 +70,7 @@ Both tests fail at base and pass only through this slot's codec. Unit tests use 
   - `fn p07_encode(counted: bool, min: u64, max: u64, values: u64[:], out: u8[>..]&) -> i64, i64`
   - `fn p07_decode(counted: bool, min: u64, max: u64, raw: u8[:], out: u64[>..]&) -> i64, i64`
 - For a fixed array `counted` is false and `min == max` is its length. `p07_encode` appends the packet bytes to `out` and returns `0, bits`; it returns status `5` (`invalid_value`, appending nothing) for a wrong count or an element past `uint16`. `p07_decode` appends the elements to `out` and returns `0, bits`; on refusal it appends nothing and returns the status table's code, with the count check before the field read and the end checks after it.
-- The driver speaks `tools/line_bridge.py`'s token line (tokens arrive as one line on stdin, and as program arguments after `--`): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`. BITS is the logical bit position just after the last element.
+- The referee's driver passes the request as a token line (tokens arrive as one line on stdin, and as program arguments after `--`): requests are five tokens, `encode|decode fixed|counted MIN MAX PAYLOAD`. For `encode`, PAYLOAD is the comma-separated decimal elements, or `-` for an empty list; for `decode`, PAYLOAD is the lowercase hex packet, or `-` for empty input. On success `encode` returns `ok BITS HEX` and `decode` returns `ok BITS VALUES` (the comma-separated unsigned decimal elements, or `-` for an empty list); a refusal returns `refuse <token>`. BITS is the logical bit position just after the last element.
 
 ## PUBLIC TEXT
 

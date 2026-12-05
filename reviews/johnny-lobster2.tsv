@@ -10,3 +10,5 @@ lobster2/strings-and-bytes	johnny	fix	no	no	no	yes	yes	E: strings-and-bytes.md r
 lobster2/table-scalars	johnny	fix	yes	no	yes	no	no	B: table-scalars.md cites tools/line_bridge.py, which is absent at BASE.		
 lobster2/table-strings-and-bytes	johnny	fix	yes	yes	no	no	no	B: this revision still cites tools/line_bridge.py, which is absent from the pinned BASE tree, so the trial driver depends on a path outside the card and the repository.	2	09544b8aa2c2df354b7e0d82d89bae9071ec7c23c40ae64197b87eadbde9f0af
 lobster2/integer-bits	johnny	fix	no	no	no	no	yes	G: width 64 fits every value under the brief, but the ledger refuses bits(64) and uint64 of 2^64 as range	2	22748973b124abb9c772950ed0be2d34d58046be1f8bf090ed6efc9979515f9e
+lobster2/table-strings-and-bytes	johnny	fix	yes	no	no	yes	yes	A: a wrong form byte is defined and scored as wire_damaged, and a text or seq stored at the wrong kind is wire_damaged, but the spec names those newer_form, message_form_as_file, and kind_mismatch.	3	c68006016cca98da4aee5e93bd2364f0ca96402e657b8347302e963813df4414
+lobster2/table-scalars	johnny	pass	yes	no	no	no	yes		3	b65f64a89d36eb25024cc08e195a345962ccb051d40af8b3e17f89d1a88b0328

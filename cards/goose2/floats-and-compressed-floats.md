@@ -1,5 +1,6 @@
 ---
 language: goose2
+revision: 2
 feature: floats and compressed floats
 slot: p04-floats-compressed
 base: e35229aaec013b5878b1445d450708ff95cf1378
@@ -80,7 +81,7 @@ Tests, in `internal/codegen/goose2/slot_p04-floats-compressed_test.go`:
   - `fn p04_float32_encode(bits: u32, out: u8[>..]&) -> i64` and `fn p04_float64_encode(bits: u64, out: u8[>..]&) -> i64`: appends the 4 (8) little-endian bytes and returns `0`, or returns `5` (`non_finite_float`, appending nothing) for an all-ones exponent.
   - `fn p04_compressed_decode(min: f32, max: f32, res: f32, raw: u8[:]) -> i64, u32, i64`: status, integer, wire_bits. With `need = (wire_bits + 7) / 8` it returns, in this order: `1` (`past_end`) when `raw.len < need`, `3` (`trailing_data`) when `raw.len > need`, `2` (`nonzero_padding`) when a padding bit above the field is nonzero, `4` (`value_out_of_range`) when `integer > steps`.
   - `fn p04_compressed_encode(min: f32, max: f32, res: f32, step: u64, out: u8[>..]&) -> i64, i64`: status, wire_bits. Returns `4` (`value_out_of_range`, appending nothing) when `step > steps`: the quantizer's own `if integer > steps: integer := steps` (PACKET-WIRE §2.5) belongs to `p04_quantize`, and this function takes a step index directly, so a step above `steps` is not a quantizer output and the contract refuses it; otherwise appends `(wire_bits + 7) / 8` bytes (the integer LSB-first, zero padding) and returns `0`.
-- The driver turns the request's decimal `min`, `max`, `resolution` strings into `f32` (parsed to `f64`, then `as f32`). The test also uses these, which the driver does not call:
+- The driver turns the request's decimal `min`, `max`, `resolution` strings into `f32` (parsed to `f64`, then `as f32`). The public test uses the step and width helpers. The referee also calls quantize and dequantize directly, across multiple parameter triples. The quantizer receives the exact input float32 bit pattern; the dequantizer’s successful result is compared by its float32 bit pattern.
   - `fn p04_compressed_steps(min: f32, max: f32, res: f32) -> u32` and `fn p04_compressed_bits(min: f32, max: f32, res: f32) -> i64`
   - `fn p04_quantize(min: f32, max: f32, res: f32, value: f32) -> i64, u32`: status (`5` NaN or infinite value, `4` finite but outside `[min, max]`) and the integer.
   - `fn p04_dequantize(min: f32, max: f32, res: f32, integer: u32) -> i64, f32`: status (`4` above steps, `5` non-finite result) and the value.

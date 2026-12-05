@@ -82,7 +82,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "c3b6eab9f1da67b8c3f7957e2ec07c4b0f35e0229be35b0410c7f96b135b6b90",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-scala.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-scala.tsv",
      "blockers": "A: table-unbounded-lists.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
     },
     "rowan": {

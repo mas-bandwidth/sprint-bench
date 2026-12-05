@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "b3a7f17a4740b05fa2ebb34f65cb49527058675e77abd804f55dc61f224fa90e",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-kotlin.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-kotlin.tsv",
      "blockers": "A: block-form.md collapses header and short-buffer refusals to bad_layout, but SPEC-TABLES \u00a719.2 names magic failures not_a_cook and a short image truncated; ir.Table is not a type."
     },
     "rowan": {

@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "2161bdbbce1e1774fd2b1fbd9834624b0b3b35206533626055f1e7f514604fbb",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-zig.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-zig.tsv",
      "blockers": "F: table-unbounded-lists.md requires a declared count limit and a limit-plus-one refusal, but SPEC-TABLES 2.9 and 3 give an unbounded list no count bound; an unfittable count is wire_damaged and an in"
     },
     "rowan": {

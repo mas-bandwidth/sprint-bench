@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "5ff569e43e8e35e1b6e118449a17f56719550bdb7dc2ebb592d2413a046e27ef",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-gdscript.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-gdscript.tsv",
      "blockers": "A: floats-and-compressed-floats.md trial reason compressed_above_steps is absent at BASE; compressed_float.txt refuses integer above steps as value_out_of_range."
     },
     "rowan": {

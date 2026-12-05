@@ -77,7 +77,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "47575a4f9b358f52ecf082b577fb8d41a6694b91993a2c6ab38bfd3b3211d9c3",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-scala.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-scala.tsv",
      "blockers": "A: block-form.md marks ir.Table in feature.Output.Complete, but no ir.Table type exists at BASE; tables are *ir.Struct in File.Tables."
     },
     "rowan": {

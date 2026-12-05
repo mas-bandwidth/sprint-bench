@@ -83,7 +83,7 @@
     "johnny": {
      "verdict": "fix",
      "bound_brief_sha256": "5b4467b4a09f7eba6a60a273921f2c204537ea5fb853e1be8f8c69a7d7fad3e8",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-gdscript.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-gdscript.tsv",
      "blockers": "A: integer-bits.md tells surface to return wire and range in place of corpus tokens such as past_end."
     },
     "rowan": {

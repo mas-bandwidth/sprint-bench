@@ -59,8 +59,14 @@
    }
   },
   "completable": {
-   "status": "open",
-   "solves": [],
+   "status": "pass",
+   "solves": [
+    {
+     "model": "deepseek-flash",
+     "harness": "p100-harness v1 (opencode 1.18.20)",
+     "evidence": "perfection/runs/agent-dsflash.tsv:143"
+    }
+   ],
    "fails": [],
    "wrong_answers": [],
    "suspect": false
@@ -77,7 +83,7 @@
     "johnny": {
      "verdict": "pass",
      "bound_brief_sha256": "321e985e036215d54210d2d0d340353511dbb4172e83ce9e0f1fc9bfd1276ec5",
-     "source": "johnny/unscored-78@d6335a5a:reviews/johnny-odin.tsv",
+     "source": "johnny/unscored-78@cdda5be1:reviews/johnny-odin.tsv",
      "blockers": ""
     },
     "rowan": {

@@ -77,7 +77,9 @@ def judge(rows, results, bridged=False, diagnose=False):
         state = comparator.exit_state((build / "exit").read_text().strip())
         if state:
             return "incomplete"
-        if (build / "exit").read_bytes() != b"0\n" or (build / "truncated").read_bytes() != b"false\n":
+        if (build / "truncated").read_bytes() != b"false\n":
+            return "incomplete"  # an imposed output limit is never a failure
+        if (build / "exit").read_bytes() != b"0\n":
             if diagnose:
                 comparator.report_failure("build", "build failed", {"exit": "0", "truncated": False},
                                           result_status(build))

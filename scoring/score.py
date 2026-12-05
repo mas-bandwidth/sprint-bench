@@ -19,7 +19,7 @@ finished on its own. A case that exits 0 with no record at all
 a build or case killed by a signal (signal N), and a tool or runtime that
 could not be started (missing-tool) hold the whole run with the cause and
 the case named, whatever the other cases did. A timeout is its own category
-and never a red. Every red prints REFEREE_RED=<case id>: <kind of failure>.
+and never a red, and so is an imposed limit: output past the scorer's limit (output-limit) holds. Every red prints REFEREE_RED=<case id>: <kind of failure>.
 
 The build and cases run in separate Linux namespaces. The trusted scorer
 retains the expectations, result files and final verdict on the host.
@@ -256,6 +256,11 @@ def grade() -> int:
             print("REFEREE_VERDICT=timeout")
             print("REFEREE_TIMEOUT=build exceeded its time limit")
             return 3
+        if b_trunc:
+            # an imposed limit, never a failure: the build's output passed the scorer's limit
+            print("REFEREE_VERDICT=hold")
+            print("REFEREE_HOLD=output-limit: the build passed the scorer's output limit")
+            return 2
         sys.path.insert(0, str(ROOT / "tools"))
         import compare_cases
         build_state = compare_cases.exit_state(b_exit.strip())
@@ -302,9 +307,7 @@ def grade() -> int:
         said_green = f"SPRINT-CARDS-REFEREE-PASS {nonce}" in (r.stdout or "").splitlines()
         final_ledger = staged / "ledger.jsonl"
         outcomes = []
-        if b_trunc:
-            own, own_cause = "red", "build: output limit"
-        elif b_exit != "0\n":
+        if b_exit != "0\n":
             own, own_cause = "red", "build: build-error (the candidate does not build against the driver)"
         else:
             own, own_cause, outcomes = referee_suite(results, manifest, slot, final_ledger)

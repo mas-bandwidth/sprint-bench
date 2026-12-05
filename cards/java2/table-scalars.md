@@ -4,10 +4,10 @@ feature: table scalars
 slot: t01-table-scalars
 base: 70fdd43492804abd52db2d1023b802ead400d023
 schema: https://github.com/mas-bandwidth/schema
-revision: 4
+revision: 5
 canary: sprint-cards-4d856da3-17c2-4785-a726-7f9f181d2dfd
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
-cases_sha256: 4053da33dd0c01b06b2a407520ca0347ecc0a8c9ea956caad48b0e56edac5a4c
+cases_sha256: 75cb7d73a32cb2e6dbdafc7556ea7e2d0dd79cf5099a6f18462e60440c433616
 ---
 tier: pro
 BASE: 70fdd43492804abd52db2d1023b802ead400d023
@@ -63,19 +63,19 @@ Assert every field value, the bit count and the bytes in both directions; a test
 
 ## REFUSALS AND NEGATIVE CONTROL
 
-`TestSlot_Java2_T01TableScalars` must also prove refusals through the same codec; every damaged frame refuses as `wire_damaged`:
+`TestSlot_Java2_T01TableScalars` must also check these refusals through the same codec:
 
 - a truncated packet (the defaults packet without its last byte);
 - a wrong form byte, a missing or trailing id count, or a duplicate field id;
-- a stored value outside its field's declared range (an `alpha` of 1001 on the wire);
+- a structurally valid packet with a scalar outside its field's declared range refuses as `out_of_range` (§4);
 - an unknown kind byte, or a stored kind from the wrong integer family;
-- an encode argument outside its domain (an `alpha` of 1001, or a missing or misspelled field token).
+- a write of a canonical integer outside its field's declared bounds refuses as `invalid_value` (§22.2). A missing or misspelled field token refuses as `wire_damaged` under the trial API.
 
 `TestSlot_Java2_T01TableScalarsNegativeControl`: take a valid non-default packet in memory, change one byte of its id table so the field reference names no declared field, and require the read to refuse or land on different values than the unmodified packet, while the unmodified packet read the same way succeeds. Never modify a checked-in fixture.
 
 ## REFUSAL NAMES
 
-The one refusal token is `wire_damaged`, for every damaged frame and every out-of-domain encode argument these rules cover.
+A structurally damaged packet or malformed trial request returns `refuse wire_damaged`. A valid packet carrying a scalar outside the reader's declared range returns `refuse out_of_range`. A numeric value outside the writer's declared range returns `refuse invalid_value`.
 
 ## TRIAL DRIVER CONTRACT (PUBLIC RUNTIME CALL SURFACE)
 
@@ -84,7 +84,7 @@ The referee compiles the slot file with its own `Driver.java` under JDK 21 and r
 - `static String run(String[] tokens)` on `schema.T01` returns the reply text without its newline. Requests and success replies:
   - `encode Pilot alpha=INT beta=INT gamma=INT delta=INT` returns `ok BITS HEX`;
   - `decode Pilot HEX` (lowercase hex, a hyphen for an empty packet) returns `ok alpha=INT beta=INT gamma=INT delta=INT`.
-- Field tokens appear in the order shown, integers in canonical signed decimal. A successful write reports eight times the byte count as BITS. A refusal returns `refuse wire_damaged`.
+- Field tokens appear in the order shown, integers in canonical signed decimal. A successful write reports eight times the byte count as BITS. A refusal returns `refuse TOKEN` using the names above.
 
 Return exactly these reply strings and never raise: an exception, a missing function or any other reply shape is a failed case.
 

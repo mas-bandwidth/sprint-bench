@@ -72,6 +72,7 @@
      "evidence": "perfection/runs/stock-dsflash.tsv:145"
     }
    ],
+   "fails": [],
    "wrong_answers": [],
    "suspect": false
   },

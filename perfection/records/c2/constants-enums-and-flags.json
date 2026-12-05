@@ -58,6 +58,12 @@
      "evidence": "perfection/external/stella-w24/frozen-6cd5d4b4/w24-deployed/011-c2-p01-const-enum-flags/reference-9dd7d42ad2eb08fc.json"
     }
    ],
+   "fails": [
+    {
+     "kind": "unnamed",
+     "evidence": "perfection/runs/stock-dsflash.tsv:15"
+    }
+   ],
    "wrong_answers": [],
    "suspect": false
   },

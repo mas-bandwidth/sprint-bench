@@ -73,6 +73,16 @@
      "evidence": "perfection/runs/agent-dsflash.tsv:123"
     }
    ],
+   "fails": [
+    {
+     "kind": "mismatch",
+     "evidence": "perfection/runs/agent-dsflash.tsv:41"
+    },
+    {
+     "kind": "mismatch",
+     "evidence": "perfection/runs/agent-dsv4pro.tsv:2"
+    }
+   ],
    "wrong_answers": [
     "perfection/runs/agent-dsflash.tsv:41",
     "perfection/runs/agent-dsv4pro.tsv:2"

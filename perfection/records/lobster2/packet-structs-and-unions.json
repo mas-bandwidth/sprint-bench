@@ -67,6 +67,12 @@
      "evidence": "perfection/runs/agent-dsflash.tsv:75"
     }
    ],
+   "fails": [
+    {
+     "kind": "build-error",
+     "evidence": "perfection/runs/stock-dsflash.tsv:189"
+    }
+   ],
    "wrong_answers": [],
    "suspect": false
   },

@@ -6,6 +6,7 @@ base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-bc3ae69e-7cf9-4e31-b332-6bdf5f763c1a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+revision: 2
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -31,7 +32,7 @@ Replace both failing witnesses in the owned Go test file. Call runSlotNative wit
 
 TRIAL DRIVER CONTRACT (PUBLIC BLOCK-FORM TRANSPORT).
 - Read `test/conformance/scala/TRIAL.md`, `test/conformance/scala/trial-driver`, `docs/SPEC-TABLES.md` §§19.1–19.4, and `testdata/conformance/tables/block/block_padded.dump`.
-- The trial harness compiles `./cmd/schema` (`-tags schema_leg_scala`), runs `schema generate --lang scala --out emitted unit` on the public block schema unit: `tables/block/Padded.schema`, `tables/block/Render.schema` and `tables/block/schema.lock` generated together (`params: {"unit":"blockdemo","root":"PaddedFrame"}`, `PaddedFrame` from `Padded.schema`), compiles `emitted/*.scala` (plus any `emitted/*.java`) into `trial.jar`, and invokes `trial.F03BlockForm` with one UTF-8 JSON request line on stdin (`{"v":1,"slot":"f03-block-form","op":"decode","params":{"unit":"blockdemo","root":"PaddedFrame"},"input":{"bytes":"<lowercase hex>"}}`). Mark handled `ir.Table` declarations in `feature.Output.Complete`.
+- The trial harness compiles `./cmd/schema` (`-tags schema_leg_scala`), runs `schema generate --lang scala --out emitted unit` on the public block schema unit: `tables/block/Padded.schema`, `tables/block/Render.schema` and `tables/block/schema.lock` generated together (`params: {"unit":"blockdemo","root":"PaddedFrame"}`, `PaddedFrame` from `Padded.schema`), compiles `emitted/*.scala` (plus any `emitted/*.java`) into `trial.jar`, and invokes `trial.F03BlockForm` with one UTF-8 JSON request line on stdin (`{"v":1,"slot":"f03-block-form","op":"decode","params":{"unit":"blockdemo","root":"PaddedFrame"},"input":{"bytes":"<lowercase hex>"}}`). For each table this slot fully handles, append its original `*ir.Struct` pointer from `ir.File.Tables` to `feature.Output.Complete` (a `[]ir.Decl`). The generator checks completion using that same pointer.
 - Validate the Form-4 block header, magic/version, layout/schema digest, projection extent, row array base/count/stride/bounds, and field invariants (`SPEC-TABLES` §§19.1–19.4). On valid input, emit `{"ok":true,"value":{"dump":"<canonical block dump with trailing \n>"}}` matching the exact formatting of `testdata/conformance/tables/block/block_padded.dump`. On layout/header/bounds/field refusal, emit `{"ok":false,"reason":"bad_layout"}`.
 
 PUBLIC TEXT

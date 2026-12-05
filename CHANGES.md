@@ -14,6 +14,21 @@ card.
 Results are identified by panel digest, card, revision and brief SHA-256 (the card file's bytes
 after the front matter). `VOID.tsv` is the same void list in machine-readable form.
 
+## JVM declaration completion
+
+The ten briefs below use the table declaration type and original pointer that their pinned generators accept. The batch preserves the case ledger and the second-declaration contract in each parent revision.
+
+- kotlin/table-strings-and-bytes r5
+- kotlin/table-scalars r3
+- kotlin/table-by-value-pointers r3
+- scala/table-pointer-lists r3
+- scala/fixed-form-core r2
+- scala/table-unbounded-lists r3
+- kotlin/block-form r2
+- kotlin/table-unbounded-lists r2
+- scala/block-form r2
+- scala/table-strings-and-bytes r2
+
 ## Panel 4 — 2026-12-05
 
 `sprint-bench-panel-4` replaces `sprint-bench-panel-3`

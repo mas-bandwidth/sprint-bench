@@ -2,7 +2,7 @@
 language: kotlin
 feature: table scalars
 slot: t01-table-scalars
-revision: 2
+revision: 3
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-13e6813a-9f8c-4673-bf33-82d823916896
@@ -34,7 +34,7 @@ Replace both failing witnesses in the owned Go test file. Call runSlotNative wit
 
 TRIAL DRIVER CONTRACT (PUBLIC FORM-1 TABLE TRANSPORT).
 - Read `test/conformance/kotlin/TRIAL.md`, `test/conformance/kotlin/trial-driver`, `docs/FIXED-FORM-ALGORITHM.md`, and `docs/SPEC-TABLES.md` §§2–4, §16, §22.
-- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"t01pilot","root":"Pilot"}` from `tables/t01pilot/Pilot.schema`), compiles `emitted/*.kt` into `trial.jar`, and invokes `trial.T01TableScalars` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. Mark handled `ir.Table` declarations in `feature.Output.Complete` so `Generate` succeeds on table units.
+- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"t01pilot","root":"Pilot"}` from `tables/t01pilot/Pilot.schema`), compiles `emitted/*.kt` into `trial.jar`, and invokes `trial.T01TableScalars` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. For each table this slot fully handles, append its original `*ir.Struct` pointer from `ir.File.Tables` to `feature.Output.Complete` (a `[]ir.Decl`). The generator checks completion using that same pointer.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (SPEC-TABLES §§2–4) and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` field on table decode; base64 for `bytes`; decimal strings for 64/128-bit integers per §16; `{"&node":k,...}` / `{"&node":k}` when a `*T` target is shared across multiple pointer slots in pre-order walk; materialize declared scalar defaults on read).
 - On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding non-optional fields equal to their §22.2 elision condition) and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
 - On refusal, emit `{"ok":false,"reason":"<class>"}` using SPEC-TABLES §4 refusal classes (`wire_damaged`).

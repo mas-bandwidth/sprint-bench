@@ -1,6 +1,6 @@
 {
  "panel": "sprint-bench-panel-4",
- "digest": "cb99ac6f078b19e9020776507b2109f32866730f76030fc868ec73e7e42b328a",
+ "digest": "500ea9137356934205a78507f84ae676368176fa57a9f5d7dca7b825636cb3e6",
  "version": "4",
  "scoring_sha256": "f8dd70751370ea2a6695423da7b7efc35c12aed7a42a6a38d2e026f58758a36a",
  "cards": [
@@ -737,8 +737,8 @@
    "card": "kotlin/block-form",
    "slot": "f03-block-form",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
-   "brief_sha256": "b3a7f17a4740b05fa2ebb34f65cb49527058675e77abd804f55dc61f224fa90e",
+   "revision": 2,
+   "brief_sha256": "a1d3f6e7f986b00a6155e35487a1d611716dfbdb499f3cb5971fd90e211a8ba4",
    "cases_sha256": "3f304ae7a52089e1d31f01074d698effb6679f28f60a6a7f47c31b2c9431df6a",
    "pinned_cases_sha256": ""
   },
@@ -791,8 +791,8 @@
    "card": "kotlin/table-by-value-pointers",
    "slot": "t06-table-by-value-pointers",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 2,
-   "brief_sha256": "cf6391f10188d49ed8104920ef9933fade84597babd418c40b9a982403391498",
+   "revision": 3,
+   "brief_sha256": "083f8059125c2923bd1979fecb0702d1a3bfd32bfcfd5d927409f31ca78bcfaa",
    "cases_sha256": "ad21b5c584619302a92fb4c6c30d3b1d7f4e422eb46803662fcf698c89f54d9b",
    "pinned_cases_sha256": "ad21b5c584619302a92fb4c6c30d3b1d7f4e422eb46803662fcf698c89f54d9b"
   },
@@ -818,8 +818,8 @@
    "card": "kotlin/table-scalars",
    "slot": "t01-table-scalars",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 2,
-   "brief_sha256": "51bd8b2e71e1ec8072380ae8a00c2b90d54db7d87678635f9cde126740e75b5f",
+   "revision": 3,
+   "brief_sha256": "7b1ad182ceb15ac9078dc770a13b293bded551f1be0f0a85b7f0a31483a26388",
    "cases_sha256": "20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2",
    "pinned_cases_sha256": "20f42423d20725384317be022dcc0d25ba6bf4aede3e99ffd9797466d5da89e2"
   },
@@ -827,8 +827,8 @@
    "card": "kotlin/table-strings-and-bytes",
    "slot": "t04-table-strings-bytes",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 4,
-   "brief_sha256": "05ddf8b69f7894e86cfb98e995c9f351ae538ad62010aa7df408189d6d07187f",
+   "revision": 5,
+   "brief_sha256": "ee4595bc38f83720a21838e9edfcda593f9ed29eb9bcd181b9a5858d26b435c3",
    "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
    "pinned_cases_sha256": "b914061dc2dbbc7a8b09f5fbc0ae023ef380aeca7a4082498766ddfe362c7702"
   },
@@ -836,8 +836,8 @@
    "card": "kotlin/table-unbounded-lists",
    "slot": "t08-table-unbounded-lists",
    "base": "6fdf1beabd6d540e61db226adebfa034dd6805fd",
-   "revision": 1,
-   "brief_sha256": "0c16c1a75ee96c58981129281a18f6b6983c517f413e46518e54692169464607",
+   "revision": 2,
+   "brief_sha256": "193a01db3e2f6c50173e623e3d860f0d69dc1d3db1227551cc2db177c50f37fe",
    "cases_sha256": "785c35cfacf2e8ff40c6c3ed7226d81e7f5a2756377a73551c620e2ce55a864b",
    "pinned_cases_sha256": ""
   },
@@ -1385,8 +1385,8 @@
    "card": "scala/block-form",
    "slot": "f03-block-form",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 1,
-   "brief_sha256": "47575a4f9b358f52ecf082b577fb8d41a6694b91993a2c6ab38bfd3b3211d9c3",
+   "revision": 2,
+   "brief_sha256": "1a68c306c72980597beb139699669f003c3aae738eb14ade945988da622b57c7",
    "cases_sha256": "3f304ae7a52089e1d31f01074d698effb6679f28f60a6a7f47c31b2c9431df6a",
    "pinned_cases_sha256": ""
   },
@@ -1394,8 +1394,8 @@
    "card": "scala/fixed-form-core",
    "slot": "f01-fixed-form-core",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 1,
-   "brief_sha256": "adf16d80e75bf528a917036ead2123921d325b15ee165deb14137b720f5e9c70",
+   "revision": 2,
+   "brief_sha256": "067c3a681acc92ef512c90b34cb8e47f84a6523c5978293d0c5313b37c992403",
    "cases_sha256": "dffb48463fbb63332b624c54e79072226cfcdef07239919b2b883bc2a1fef04f",
    "pinned_cases_sha256": ""
   },
@@ -1448,8 +1448,8 @@
    "card": "scala/table-pointer-lists",
    "slot": "t09-table-pointer-lists",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 2,
-   "brief_sha256": "d7f4e816b6098b889fb0935cf65ad7d18ee938e4061acf913933a8be8ddeb670",
+   "revision": 3,
+   "brief_sha256": "86c60ff873c646767b06997f386446698e2e19cfeeaa5d48133de992fcfd49e9",
    "cases_sha256": "9481a109226cf45aef5bd7e96d0798979985c50d2ca47dbf6e281eaf62e8671d",
    "pinned_cases_sha256": "9481a109226cf45aef5bd7e96d0798979985c50d2ca47dbf6e281eaf62e8671d"
   },
@@ -1466,8 +1466,8 @@
    "card": "scala/table-strings-and-bytes",
    "slot": "t04-table-strings-bytes",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 1,
-   "brief_sha256": "9936ea3f5e1915117fdaf7b44263e826dd704fa864c1327303d43b9039faabcd",
+   "revision": 2,
+   "brief_sha256": "9d21200ba16f4f47cf21009988e0c8306b27d95aba34ff0710cf8deabaabab7f",
    "cases_sha256": "ef5041ee243554dc1baf67a3703828c6ed32978fbea39ed32dbb31424b1cca5f",
    "pinned_cases_sha256": ""
   },
@@ -1475,8 +1475,8 @@
    "card": "scala/table-unbounded-lists",
    "slot": "t08-table-unbounded-lists",
    "base": "eede23fd6889a84c10b2a2fc985c6979ebaa1f25",
-   "revision": 2,
-   "brief_sha256": "f117b616b55988f09bbd08e7e5f0991eab7cf0345f7e096762f88d0365c5d5dc",
+   "revision": 3,
+   "brief_sha256": "831347b71cfb0b0050d9ce053311ee21f501190ac3be6a8be99daaa7b33fcbb7",
    "cases_sha256": "74f0f6387477ac7c3c95a6bc8b77dd8fcc806c38eab2ecd27cc47f30c56276f9",
    "pinned_cases_sha256": "74f0f6387477ac7c3c95a6bc8b77dd8fcc806c38eab2ecd27cc47f30c56276f9"
   },

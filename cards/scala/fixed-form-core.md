@@ -6,6 +6,7 @@ base: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-f96efd9c-408c-49fd-ac3e-acdfd05e1fad
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
+revision: 2
 ---
 tier: pro
 BASE: eede23fd6889a84c10b2a2fc985c6979ebaa1f25
@@ -31,7 +32,7 @@ Replace both failing witnesses in the owned Go test file. Call runSlotNative wit
 
 TRIAL DRIVER CONTRACT (PUBLIC FIXED-FORM TRANSPORT).
 - Read `test/conformance/scala/TRIAL.md`, `test/conformance/scala/trial-driver`, `docs/FIXED-FORM-ALGORITHM.md`, `docs/SPEC-TABLES.md` §§16, 18, and `test/tables/V1.schema`.
-- The trial harness compiles `./cmd/schema` (`-tags schema_leg_scala`), runs `schema generate --lang scala --out emitted unit` on the public fixed-table schema unit (`params: {"unit":"tblv1","root":"Cfg"}` from `test/tables/V1.schema`), compiles `emitted/*.scala` (plus any `emitted/*.java`) into `trial.jar`, and invokes `trial.F01FixedFormCore` with one UTF-8 JSON request line on stdin (`{"v":1,"slot":"f01-fixed-form-core","op":"decode"|"encode","params":{"unit":"tblv1","root":"Cfg"},"input":...}`), expecting one JSON response line on stdout. Mark handled `ir.Table` declarations in `feature.Output.Complete`.
+- The trial harness compiles `./cmd/schema` (`-tags schema_leg_scala`), runs `schema generate --lang scala --out emitted unit` on the public fixed-table schema unit (`params: {"unit":"tblv1","root":"Cfg"}` from `test/tables/V1.schema`), compiles `emitted/*.scala` (plus any `emitted/*.java`) into `trial.jar`, and invokes `trial.F01FixedFormCore` with one UTF-8 JSON request line on stdin (`{"v":1,"slot":"f01-fixed-form-core","op":"decode"|"encode","params":{"unit":"tblv1","root":"Cfg"},"input":...}`), expecting one JSON response line on stdout. For each table this slot fully handles, append its original `*ir.Struct` pointer from `ir.File.Tables` to `feature.Output.Complete` (a `[]ir.Decl`). The generator checks completion using that same pointer.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-3 fixed-form header (`0x03` form byte, reserved zero bytes, 8-byte layout digest matching current `Cfg`), exact record width, and field/enum/union/UTF-8/bounds invariants (`docs/FIXED-FORM-ALGORITHM.md`, `SPEC-TABLES` §18), and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` on decode; omit unset `?T` optionals per §16; enum names as strings; enum-keyed `[Slot]...` arrays as `{"Alpha":...,"Beta":...,"Gamma":...,"Delta":...}`; union as `{"<arm>":<arm value>}`).
 - On `encode`, `input` is that `SPEC-TABLES` §16 canonical JSON object; write canonical Form-3 fixed-form bytes and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
 - On refusal, emit `{"ok":false,"reason":"<class>"}` with the first applicable refusal class from `docs/FIXED-FORM-ALGORITHM.md` §4. In particular, a complete header with a nonzero reserved byte refuses as `reserved_not_zero`; a short header refuses as `truncated`, and an unknown layout hash as `layout_unknown`.

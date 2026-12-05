@@ -2,7 +2,7 @@
 language: kotlin
 feature: table strings and bytes
 slot: t04-table-strings-bytes
-revision: 4
+revision: 5
 base: 6fdf1beabd6d540e61db226adebfa034dd6805fd
 schema: https://github.com/mas-bandwidth/schema
 canary: sprint-cards-6fe5ed1b-7383-4288-a3ab-c95d5c56fc53
@@ -34,7 +34,7 @@ Replace both failing witnesses in the owned Go test file. Call runSlotNative wit
 
 TRIAL DRIVER CONTRACT (PUBLIC FORM-1 TABLE TRANSPORT).
 - Read `test/conformance/kotlin/TRIAL.md`, `test/conformance/kotlin/trial-driver`, `docs/FIXED-FORM-ALGORITHM.md`, and `docs/SPEC-TABLES.md` §§2–4, §16, §22.
-- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"t04pilot","root":"Note"}` from `tables/t04pilot/Note.schema`), compiles `emitted/*.kt` into `trial.jar`, and invokes `trial.T04TableStringsBytes` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. Mark handled `ir.Table` declarations in `feature.Output.Complete` so `Generate` succeeds on table units.
+- The trial harness compiles `./cmd/schema` (`-tags schema_leg_kotlin`), runs `schema generate --lang kotlin --out emitted unit` on the target Form-1 schema unit (`params`: `{"unit":"t04pilot","root":"Note"}` from `tables/t04pilot/Note.schema`), compiles `emitted/*.kt` into `trial.jar`, and invokes `trial.T04TableStringsBytes` with one UTF-8 JSON request line on stdin, expecting one JSON response line on stdout. For each table this slot fully handles, append its original `*ir.Struct` pointer from `ir.File.Tables` to `feature.Output.Complete` (a `[]ir.Decl`). The generator checks completion using that same pointer.
 - On `decode`, `input` is `{"bytes":"<lowercase hex>"}`; validate the Form-1 frame, directory, walk invariants, and trailer (SPEC-TABLES §§2–4) and emit `{"ok":true,"value":<SPEC-TABLES §16 canonical JSON object>}` (no `bits` field on table decode; `title` is a JSON string, `payload` is base64, and `seq` is a JSON number; materialize declared defaults on read).
 - On `encode`, `input` is that SPEC-TABLES §16 canonical JSON object; write canonical Form-1 bytes (eliding non-optional fields equal to their §22.2 elision condition) and emit `{"ok":true,"value":{"bytes":"<lowercase hex>","bits":8 * byteLength}}`.
 - On refusal, emit `{"ok":false,"reason":"<class>"}` using the SPEC-TABLES §4 class. On Form-1 decode, a kind-12 string containing invalid UTF-8 or a zero byte is damaged wire: return `wire_damaged` in both cases. A kind-14 bytes field accepts arbitrary octets up to its declared byte bound, including the same octets that would make a title invalid. On successful decode, preserve them exactly in base64.

@@ -7,9 +7,12 @@ here = Path(__file__).resolve().parent
 path = os.environ["SPRINT_BENCH_REQUEST"]
 request = json.loads(Path(path).read_bytes())
 if request["op"] == "describe":
-    names = [request["params"]["unit"], request["input"]["table"], request["input"]["field"]]
+    unit = request["params"]["unit"]
+    names = [request["input"]["table"], request["input"]["field"]]
+    if unit not in ("t07pilot", "t07shape"):
+        raise SystemExit(2)
     if not all(isinstance(name, str) and name.isidentifier() and name.isascii() for name in names):
         raise SystemExit(2)
-    os.execv(here / "describe", ["describe", *names])
+    os.execv(here / f"describe-{unit}", [f"describe-{unit}", *names])
 os.dup2(os.open(path, os.O_RDONLY), 0)
 os.execv(here / "driver", ["driver"])

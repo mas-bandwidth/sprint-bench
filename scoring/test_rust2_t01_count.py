@@ -16,6 +16,18 @@ class RustDecodedBits(unittest.TestCase):
         self.assertEqual(line_bridge.answer(slot, request, "refuse kind_mismatch"),
                          {"ok":False, "reason":"kind_mismatch"})
 
+    def test_slot_marker_is_observed_without_substituting_a_constant(self):
+        slot = "t01-table-scalars"
+        req = {"slot": slot, "op": "rust-slot-marker", "input": {}, "params": {}}
+        self.assertEqual(line_bridge.tokens(slot, req), ["rust-slot-marker"])
+        for marker in ("t01-table-scalars", "other slot", "", "δ"):
+            payload = marker.encode().hex() or "-"
+            self.assertEqual(line_bridge.answer(slot, req, "ok " + payload),
+                             {"ok": True, "value": {"slot": marker}})
+        for bad in ("ok", "ok zz", "ok 6", "ok aa bb"):
+            with self.assertRaises(ValueError):
+                line_bridge.answer(slot, req, bad)
+
     def test_ordinary_table_decode_keeps_its_shape(self):
         slot = "t01-table-scalars"
         request = dict(slot=slot, op="decode", params={"unit":"t01pilot", "root":"Pilot"}, input={"bytes":"aa"})

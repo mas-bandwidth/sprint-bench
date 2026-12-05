@@ -285,6 +285,8 @@ def p08_answer(op, rest, req):
 
 def tokens(slot, req):
     op, p, inp = req["op"], req["params"], req["input"]
+    if slot == "t01-table-scalars" and op == "rust-slot-marker" and p == {} and inp == {}:
+        return ["rust-slot-marker"]
     if op not in ("decode", "encode"):
         raise ValueError("op")
     if slot == "p02-int-bits" and "go_surface" in p:
@@ -336,6 +338,12 @@ def tokens(slot, req):
 
 
 def answer(slot, req, line):
+    if slot == "t01-table-scalars" and req["op"] == "rust-slot-marker":
+        tag, sep, raw = line.partition(" ")
+        if tag != "ok" or not sep or raw != "-" and (not raw or not OCTETS.fullmatch(raw)):
+            raise ValueError("invalid Rust slot marker reply")
+        marker = "" if raw == "-" else bytes.fromhex(raw).decode("utf-8")
+        return {"ok": True, "value": {"slot": marker}}
     if slot == "p07-packet-arrays":
         return p07_answer(req, line)
     parts = line.split(" ")

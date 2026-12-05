@@ -81,6 +81,11 @@ fn main() {
         die();
     }
     match args.first().map(String::as_str) {
+        Some("rust-slot-marker") if args.len() == 1 => {
+            let marker: &str = slot::SLOT;
+            let token = if marker.is_empty() { "-".to_owned() } else { hex(marker.as_bytes()) };
+            say(&format!("ok {token}"));
+        }
         Some("encode") if args.len() == 6 && args[1] == "Pilot" => {
             let values = (
                 field(&args[2], "alpha"),

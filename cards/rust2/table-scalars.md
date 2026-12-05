@@ -4,8 +4,8 @@ feature: table scalars
 slot: t01-table-scalars
 base: 1b6f9ddd667ab15fa2893955b385b3b92713c33a
 schema: https://github.com/mas-bandwidth/schema
-revision: 3
-cases_sha256: 8bbf71b2cb8a94fcb013a2422ac06befcc47ba6e2bcaf0c87c9f7f3d7a3f586b
+revision: 4
+cases_sha256: 0df2b4ec499931fd2e359b982c2543de9698e6c2dded7407c4ce1b3703a1b890
 canary: sprint-cards-276b4dc3-a999-425f-af0a-bf4faebd921a
 proven: A card counts as proven when its public gate (DONE-WHEN) and the referee both fail on the unmodified BASE tree, and a genuine implementation written from this brief alone makes both pass. The bodies of proven cards are published unchanged.
 ---
@@ -46,7 +46,7 @@ A Form-1 packet is the form byte `1`, then one entry per field whose value diffe
 
 ## THE TASK
 
-1. Runtime: `internal/codegen/rust2/runtime/slot_t01-table-scalars.rs`, `std` only. Besides `SLOT`, `Reason` and the two trial functions below, give it its own FNV-1a-64, ULEB128 and little-endian helpers (`pub` names of your choice). Under `rustc --edition=2021` (1.98.1) an unused item is only a warning. The module must still compile both standalone (the trial driver) and beside the other 35 stubs (the foundation oracle). The test build has no `-O`, so integer overflow panics there: use checked arithmetic and never panic in any build — a damaged frame or out-of-domain write returns `Err`.
+1. Runtime: `internal/codegen/rust2/runtime/slot_t01-table-scalars.rs`, `std` only. Besides `SLOT`, `Reason` and the two trial functions below, implement FNV-1a-64, ULEB128 and little-endian encoding and decoding in this module. You choose how to organize these operations and whether to expose helpers. Under `rustc --edition=2021` (1.98.1) an unused item is only a warning. The module must still compile both standalone (the trial driver) and beside the other 35 stubs (the foundation oracle). The test build has no `-O`, so integer overflow panics there: use checked arithmetic and never panic in any build — a damaged frame or out-of-domain write returns `Err`.
 2. Test: `internal/codegen/rust2/slot_t01-table-scalars_test.go`. Use the package's `rust2run(t, dir, entry, sources)` from `foundation_test.go`. It writes `runtime.rs`, all 36 runtime slot files (from the embedded `runtime/*.rs`, so your edited slot file is the one compiled) and your `sources` into `dir`, compiles `entry` with `rustc --edition=2021 --test`, and runs the test binary with a 60-second timeout. Your entry includes the slot with `#[path = "slot_t01-table-scalars.rs"] mod slot;` and holds `#[test]` functions. Keep `t.Parallel()`, and use no network. `rust2run` calls `t.Skipf` when `rustc` is not on `PATH`; the gate has `rustc`, and a skip is not a pass: both tests must print `--- PASS`.
 
 The two tests are `TestSlot_Rust2_T01TableScalars` and `TestSlot_Rust2_T01TableScalarsNegativeControl`, both run by `DONE-WHEN`; both must fail at BASE and pass only through this slot's codec. Unit tests use no real time, sockets or network beyond the harness's own process timeout.
@@ -71,7 +71,7 @@ The following names form the Rust slot's observable contract. For single-fault i
 
 ## TRIAL DRIVER CONTRACT (PUBLIC NATIVE CALL SURFACE)
 
-The external driver compiles your runtime module with Rust 1.98.1, edition 2021 and only `std`. Expose the constant `SLOT`, the six public variants of `Reason` named above, and these functions:
+The external driver compiles your runtime module with Rust 1.98.1, edition 2021 and only `std`. Expose `pub const SLOT: &str = "t01-table-scalars";`, which the external driver reads, the six public variants of `Reason` named above, and these functions:
 
 - `pub fn encode(alpha: i64, beta: i64, gamma: i64, delta: i64) -> Result<(Vec<u8>, u64), Reason>`
 - `pub fn decode(raw: &[u8]) -> Result<(i64, i64, i64, i64, u64), Reason>`

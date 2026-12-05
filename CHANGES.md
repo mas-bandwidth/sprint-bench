@@ -529,3 +529,7 @@ Go integer bits revision 3 corrects the explanation of a negative signed value a
 ### Rust table scalars revision 3
 
 Revisions 1 and 2 collapse write-range and read-range refusals into framing damage, accept no observable test of decoded bit count, and leave added integer fields unspecified. Revision 3 distinguishes the native refusal cases, scopes the input to the integer Pilot wire, and requires the reader to skip a well-formed unknown integer field. The versioned private ledger checks both directions and the registered hook runs as a separate scorer observation. All previous outcomes belong to the superseded revisions.
+
+## Rust table scalars, revision 4
+
+The native driver reads the Rust module’s slot constant and the parent compares its value. The brief makes helper visibility the solver’s choice. Runtime wire behavior is unchanged. Earlier evidence identifies the revision and ledger it exercised.

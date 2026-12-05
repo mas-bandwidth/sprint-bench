@@ -63,4 +63,17 @@ def recipe(lang, slot, root):
     if bridge:
         command = "/usr/bin/python3 -I ./.trial-native/bridge.py " + command
     launch = ["/bin/sh", "-c", f'exec {command} < "$SPRINT_BENCH_REQUEST"']
+    if (lang, slot) == ("odin", "p04-floats-compressed"):
+        adapter = root / "controls" / "odin04"
+        shape = (adapter / "shape.go.in").read_text(encoding="utf-8")
+        routing = (adapter / "route.py").read_text(encoding="utf-8")
+        build[2] += r'''
+cd "${artifact%/*}"
+mkdir "$artifact/shape-src"
+printf '%s' "$4" > "$artifact/shape-src/main.go"
+go build -mod=readonly -o "$artifact/shape" ./.trial-native/shape-src
+printf '%s' "$5" > "$artifact/route.py"
+'''
+        build.extend((shape, routing))
+        launch = ["/usr/bin/python3", "-I", "./.trial-native/route.py"]
     return build, launch

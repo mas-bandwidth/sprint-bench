@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import re
 import selectors
 import signal
 import subprocess
@@ -40,7 +41,101 @@ def report_failure(case_id, reason, expected, actual):
 MISSING, DUPLICATE = "missing-output", "duplicate-result"
 # tools/line_bridge.py ends with these statuses when the language driver it ran exited 0
 # and printed no record, or more than one. Only a bridged launch may be read this way.
-BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE}
+MISSING_TOOL, SIGNAL = "missing-tool", "signal"
+BRIDGE_EXIT = {90: MISSING, 91: DUPLICATE, 92: MISSING_TOOL, 93: SIGNAL}
+BRIDGE_SIGNAL = re.compile(rb"^line_bridge: driver ended on signal ([0-9]{1,3})$", re.M)
+
+
+def exit_state(code_text, via_bridge=False, stderr=b""):
+    """Why a build or case did not finish on its own: "" when it did.
+
+    "timeout"; "signal N" (the process was killed: a negative status, or the
+    128+N a shell or the wall reports); "missing-tool (exit N)" (125, 126 or
+    127: the launcher or a tool could not be started). Behind the line bridge
+    the driver's own ending is reported by the bridge's statuses 92 and 93.
+    None of these is a wrong answer; the scorer holds them with the cause.
+    """
+    if code_text == "timeout":
+        return "timeout"
+    if not re.fullmatch(r"-?[0-9]{1,5}", code_text):
+        return "unreadable exit status"
+    code = int(code_text)
+    if code < 0:
+        return f"signal {-code}"
+    if 128 < code <= 192:
+        return f"signal {code - 128}"
+    if code in (125, 126, 127):
+        return f"{MISSING_TOOL} (exit {code})"
+    if via_bridge and BRIDGE_EXIT.get(code) == MISSING_TOOL:
+        return f"{MISSING_TOOL} (the driver's launcher exited 126 or 127)"
+    if via_bridge and BRIDGE_EXIT.get(code) == SIGNAL:
+        found = BRIDGE_SIGNAL.findall(stderr[-200:])
+        return "signal " + (found[-1].decode() if found else "unknown")
+    return ""
+
+
+def case_outcome(result, expected, via_bridge=False):
+    """One finished case as (kind, detail): ok, wrong, hold or timeout.
+
+    wrong is a completed case only: it ended on its own with one reply that is
+    not the expected one (detail "mismatch", or how the reply is malformed),
+    or with its own nonzero exit status (detail "exited N"). The detail never
+    holds expected or candidate values.
+    """
+    try:
+        code_text = (result / "exit").read_text().strip()
+        truncated = (result / "truncated").read_text().strip() == "true"
+        stdout = (result / "stdout").read_bytes()
+        stderr = (result / "stderr").read_bytes() if (result / "stderr").is_file() else b""
+    except FileNotFoundError:
+        return "hold", "missing result"
+    state = exit_state(code_text, via_bridge, stderr)
+    if state == "timeout":
+        return "timeout", ""
+    if state:
+        return "hold", state
+    code = int(code_text)
+    if via_bridge and BRIDGE_EXIT.get(code) in (MISSING, DUPLICATE):
+        return "hold", BRIDGE_EXIT[code]
+    if truncated:
+        return "wrong", "output limit"
+    if code != 0:
+        return "wrong", f"exited {code}"
+    try:
+        return ("ok", "") if same(response(stdout, 512 * 1024), expected) else ("wrong", "mismatch")
+    except CandidateFailure as exc:
+        return ("hold", str(exc)) if str(exc) in (MISSING, DUPLICATE) else ("wrong", str(exc))
+
+
+HOLD_TEXT = {MISSING: "printed no record", DUPLICATE: "printed more than one record"}
+
+
+def suite(rows, results, via_bridge=False, ids=None):
+    """The whole run as (verdict, cause, outcomes): green, red, hold or timeout.
+
+    Red needs a complete suite: every case finished on its own and at least one
+    is wrong; the cause names the first wrong case. Any case that did not
+    finish (killed, a missing tool, no record, more than one record) holds the
+    suite, and a case that ran out of time makes it a timeout, whatever the
+    other cases did.
+    """
+    outcomes = []
+    for index, (_, expected) in enumerate(rows):
+        cid = ids[index] if ids else f"case-{index:04d}"
+        outcomes.append((cid, *case_outcome(results / cid, expected, via_bridge)))
+    for kind in ("hold", "timeout", "wrong"):
+        hit = [(cid, detail) for cid, what, detail in outcomes if what == kind]
+        if not hit:
+            continue
+        cid, detail = hit[0]
+        more = sum(1 for _, d in hit if d == detail) - 1
+        also = f" and {more} more" if more else ""
+        if kind == "hold":
+            return "hold", f"{detail}: {cid}{also} " + HOLD_TEXT.get(detail, "did not finish on its own"), outcomes
+        if kind == "timeout":
+            return "timeout", f"{cid}{also} ran out of time", outcomes
+        return "red", f"{cid}: {detail}", outcomes
+    return "green", "", outcomes
 
 
 def record_state(raw):

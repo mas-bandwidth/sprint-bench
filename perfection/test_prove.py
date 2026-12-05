@@ -363,5 +363,42 @@ class TransformTest(unittest.TestCase):
         self.assertIsNone(transforms.gate("gate-dup-pass", "package x\n", tests))
 
 
+
+class SameReferenceTest(unittest.TestCase):
+    """A card's six reference-dependent receipts must all come from one reference."""
+
+    def receipts(self, **override):
+        import prove
+        got = {name: {"reference_sha256": "a" * 64} for name in prove.BAR}
+        got["base-red"] = {"reference_sha256": "empty", "submitted": {}}
+        got.update(override)
+        return got
+
+    def test_one_reference_counts(self):
+        import prove
+        self.assertTrue(prove.same_reference(self.receipts()))
+
+    def test_a_receipt_from_another_submission_is_refused(self):
+        import prove
+        for name in prove.BAR:
+            if name == "base-red":
+                continue
+            self.assertFalse(prove.same_reference(self.receipts(**{name: {"reference_sha256": "b" * 64}})), name)
+            self.assertFalse(prove.same_reference(self.receipts(**{name: {}})), name)
+            self.assertFalse(prove.same_reference(self.receipts(**{name: None})), name)
+
+    def test_base_red_is_the_empty_submission_only(self):
+        import prove
+        self.assertFalse(prove.same_reference(self.receipts(**{"base-red": {"reference_sha256": "a" * 64}})))
+        self.assertFalse(prove.same_reference(self.receipts(**{"base-red": {"reference_sha256": "empty",
+                                                                             "submitted": {"x.go": "1" * 64}}})))
+        self.assertFalse(prove.same_reference(self.receipts(**{"base-red": None})))
+
+    def test_a_placeholder_digest_is_not_a_reference(self):
+        import prove
+        got = {name: {"reference_sha256": "empty"} for name in prove.BAR}
+        got["base-red"]["submitted"] = {}
+        self.assertFalse(prove.same_reference(got))
+
 if __name__ == "__main__":
     unittest.main()

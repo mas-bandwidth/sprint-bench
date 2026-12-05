@@ -62,36 +62,32 @@ def plan(rows, staged, output, lang, slot):
     (output / "plan.json").write_text(json.dumps(manifest, separators=(",", ":")))
 
 
-def passed_status(result):
-    return ((result / "exit").read_bytes() == b"0\n" and
-            (result / "truncated").read_bytes() == b"false\n")
+def via_bridge(staged):
+    launch = json.loads((staged / "commands.json").read_bytes())["launch"]
+    return any("line_bridge.py" in str(arg) for arg in launch)
 
 
-def judge(rows, results, diagnose=False):
-    def refused(name, reason, expected, actual):
-        if diagnose:
-            comparator.report_failure(name, reason, expected, actual)
-        return False
-
-    name, expected = "build", {"exit": "0", "truncated": False}
+def judge(rows, results, bridged=False, diagnose=False):
+    """"green", "red" or "incomplete". Red is a complete suite with a wrong case; a build
+    or case that did not finish on its own (killed, a missing tool, out of time, no
+    record, more than one) is incomplete, never red."""
+    build = results / "build"
     try:
-        if not passed_status(results / name):
-            return refused(name, "build failed", expected, result_status(results / name))
-        for index, (_, expected) in enumerate(rows):
-            name = case_id(index)
-            result = results / name
-            if not passed_status(result):
-                return refused(name, "execution failed", expected, result_status(result))
-            with (result / "stdout").open("rb") as stream:
-                raw = stream.read(512 * 1024 + 1)
-            actual = comparator.response(raw, 512 * 1024)
-            if not comparator.same(actual, expected):
-                return refused(name, "mismatch", expected, actual)
-    except comparator.CandidateFailure as exc:
-        return refused(name, str(exc), expected, exc.actual)
+        state = comparator.exit_state((build / "exit").read_text().strip())
+        if state:
+            return "incomplete"
+        if (build / "exit").read_bytes() != b"0\n" or (build / "truncated").read_bytes() != b"false\n":
+            if diagnose:
+                comparator.report_failure("build", "build failed", {"exit": "0", "truncated": False},
+                                          result_status(build))
+            return "red"
     except FileNotFoundError:
-        return refused(name, "missing result", expected, None)
-    return True
+        return "incomplete"
+    verdict, cause, outcomes = comparator.suite(rows, results, bridged)
+    if verdict == "red" and diagnose:
+        index = next(i for i, (_, what, _) in enumerate(outcomes) if what == "wrong")
+        comparator.report_failure(case_id(index), outcomes[index][2], rows[index][1], None)
+    return {"green": "green", "red": "red"}.get(verdict, "incomplete")
 
 
 def result_status(result):
@@ -115,7 +111,11 @@ def main():
         return 0
     if phase != "judge":
         raise ValueError("unknown referee phase")
-    if not judge(rows, directory("RESULTS"), diagnose=sys.argv[1:] == ["--diagnose"]):
+    said = judge(rows, directory("RESULTS"), via_bridge(staged), diagnose=sys.argv[1:] == ["--diagnose"])
+    if said == "incomplete":
+        print("SPRINT-CARDS-REFEREE-INCOMPLETE")
+        return 5
+    if said != "green":
         return 1
     nonce = directory("NONCE_FILE").read_bytes().removesuffix(b"\n")
     if not re.fullmatch(rb"[A-Za-z0-9_-]{1,128}", nonce):

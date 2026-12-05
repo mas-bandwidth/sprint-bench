@@ -8,6 +8,7 @@
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "served_brief_sha256": "e04280899cb986eefb7802a56b1bd7a1eb77cc93b6a825565811d6ef01f33738",
  "scored_rank": 45,
+ "selection": null,
  "bar": {
   "proved": {
    "status": "open",

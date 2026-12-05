@@ -8,6 +8,11 @@
  "scoring_sha256": "d5ea7d21f33008e426fa1f47825be0960c95f079db44a275875b14a3d83766d8",
  "served_brief_sha256": "a3fc6bcafbe6ff5c2633754731268a08cb0617e35c2055fdceaf7804c5deca11",
  "scored_rank": 74,
+ "selection": {
+  "batch": 1,
+  "decision": "admit",
+  "note": "retained reference: workflow canonical"
+ },
  "bar": {
   "proved": {
    "status": "open",

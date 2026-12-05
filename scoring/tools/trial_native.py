@@ -45,6 +45,17 @@ def recipe(lang, slot, root):
         raise ValueError(f"unqualified native trial pair: {lang}/{slot}")
 
     root = Path(root)
+    if lang == "odin" and slot == "t07-table-fixed-counted-arrays":
+        # The card asks for a runtime slot and an emitter: build both, and let
+        # the launcher route each request to the one it names.
+        adapter = root / "odin" / "t07"
+        template = (root / "odin" / "native-main.odin.in").read_text(encoding="utf-8")
+        main = template.replace("run_SLOT", "run_t07")
+        texts = [(adapter / name).read_text(encoding="utf-8")
+                 for name in ("emit.go.txt", "Depot.schema", "describe.odin", "launch.py")]
+        build = ["/bin/sh", "-c", (adapter / "build.sh").read_text(encoding="utf-8"),
+                 "odin-t07-build", main, *texts]
+        return build, ["/bin/sh", "-c", "exec /usr/bin/python3 -I ./.trial-native/launch.py"]
     bridge = ""
     if slot == "p03-ranged-int":
         source = (root / lang / f"driver.{lang}").read_text(encoding="utf-8")

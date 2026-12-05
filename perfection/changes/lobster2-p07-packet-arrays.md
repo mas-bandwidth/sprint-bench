@@ -46,7 +46,11 @@ fail, referee red); a reference is pass on all 79 cases; mutants of that referen
 named case. By hand, through the same scorer, each with a green gate: a count prefix fixed at
 three bits is red on case-0049 (a new row; it passes the 21 old requests); a codec that reports a
 short packet as `trailing_data` and a long one as `past_end` is red on case-0004; a codec that
-checks the padding bits before the spare byte is red on case-0005. A codec that masks a negative
-element is red on case-0020. Every expected value was derived twice: by an independent
+checks the padding bits before the spare byte is red on case-0005. A codec that reports a count
+code above the span as `past_end` when the packet is also short is red on case-0017. A codec that
+masks a negative element is red on case-0020 (`mutants-by-hand.json`). The four controls whose
+candidate prints no reply line (`control-missing-silent`, `control-duplicate-reply-extra`,
+`-verdict`, `-verdict-only`) are red with `case exited nonzero` rather than a hold: the lobster2
+runner's warning filter exits nonzero when it filters every line, a runner matter outside this card. Every expected value was derived twice: by an independent
 computation from the BASE spec (the packet built as one integer), and by the reference through
 the scorer.
